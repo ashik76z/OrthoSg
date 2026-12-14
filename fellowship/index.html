@@ -3,331 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paediatric Orthopaedics Clinical Fellowship · KKH · OrthoSG</title>
-<meta name="description" content="6- or 12-month clinical fellowship in paediatric orthopaedics at KK Women's and Children's Hospital: tracks, month-by-month pathway, research deliverables, assessment and how to apply.">
+<title>KKH Paediatric Orthopaedics Clinical Fellowship · OrthoSG</title>
+<meta name="description" content="6- or 12-month clinical fellowship in paediatric orthopaedics at KK Women's and Children's Hospital: tracks, month-by-month pathway, research deliverables, assessment, on-call escalation and how to enquire.">
 <link rel="canonical" href="https://www.orthosg.org/fellowship">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0F1B24;--bg:#EEF1F0;--line:#D5DCDA;--mute:#4A5862;--teal:#0B6E69;--teal2:#084E4A;--mint:#5FD0C5;--soft:#E3F1EF;--amber:#8A4B08;--peach:#FBEFE3;--pd:#6B3A06;--dk2:#1E2E3A;--lt:#C9D4D2;--lt2:#B8C6C3}
+:root{--ink:#13232B;--bg:#F6F7F6;--paper:#fff;--line:#D7DEDC;--mute:#4A5862;--teal:#0B6E69;--teal2:#084E4A;--soft:#E6F1EF;--amber:#8A4B08;--peach:#FBEFE3;--pd:#6B3A06;--red:#9F2D20}
 *{box-sizing:border-box}
-body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}a:hover{color:var(--teal2)}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;margin:0;letter-spacing:-.01em}
-.w{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.2}
+h2{font-size:clamp(26px,3vw,34px)}h3{font-size:19px}
+p{margin:.5em 0}
+.w{max-width:1160px;margin:0 auto;padding-left:32px;padding-right:32px}
+.sec{padding-top:72px;padding-bottom:24px}
 .mono{font-family:'IBM Plex Mono',monospace}
-.eyebrow{margin:0 0 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-.h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
-.lead{font-size:17px;line-height:1.6;color:var(--mute);margin:16px 0 0;max-width:720px}
-.dark{background:var(--ink);color:#E6ECEA}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
-.card h3{font-size:20px}.card p{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.row{display:flex;flex-wrap:wrap;gap:24px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none}
-.seg{display:inline-flex;padding:4px;border-radius:12px;background:#DDE3E1}
-.seg button{min-height:44px;padding:0 20px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.kicker{margin:0 0 10px;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:17px;color:var(--mute);max-width:760px;margin-top:12px}
+.muted{color:var(--mute)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card p{font-size:15px;color:var(--mute);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font:600 15px 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn:hover{background:#000;color:#fff}.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:#fff;color:var(--ink)}
+.seg{display:inline-flex;padding:4px;border-radius:10px;background:#E2E7E5}
+.seg button{min-height:42px;padding:0 18px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-header{background:var(--ink);color:#E6ECEA;position:sticky;top:0;z-index:20}
-header .w{padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#E6ECEA;font:600 16px 'Space Grotesk',sans-serif}.brand:hover{color:#fff}.brand span{color:#8FA3A0;font-weight:500}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}nav::-webkit-scrollbar{display:none}
-nav a{padding:12px 14px;border-radius:8px;color:var(--lt);text-decoration:none;font-size:14px;white-space:nowrap}
-nav a:hover{color:#fff}nav a.on{background:var(--dk2);color:#fff}nav a.cta{background:var(--mint);color:var(--ink);font-weight:600}
-.view{display:none}.view.on{display:block;animation:rise .4s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes floorpan{from{background-position:0 0}to{background-position:0 48px}}
-@keyframes drift{0%,100%{transform:rotateX(58deg) rotateZ(-38deg)}50%{transform:rotateX(52deg) rotateZ(-30deg)}}
-@keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-/* cube */
-.stage{position:relative;width:100%;max-width:480px;height:400px;perspective:1100px;display:flex;align-items:center;justify-content:center}
-.floor{position:absolute;left:-10%;right:-10%;bottom:-60px;height:260px;transform:rotateX(72deg);transform-origin:bottom;background-image:repeating-linear-gradient(0deg,rgba(95,208,197,.22) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,rgba(95,208,197,.22) 0 1px,transparent 1px 48px);animation:floorpan 3s linear infinite}
-.bob{animation:bob 6s ease-in-out infinite;transform-style:preserve-3d}
-.cube{position:relative;width:240px;height:240px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.face{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(18,34,44,.94);border:1px solid var(--mint);border-radius:14px;backface-visibility:hidden}
-.face .n{font:13px 'IBM Plex Mono',monospace;color:var(--mint)}.face .t{font:600 22px/1.15 'Space Grotesk',sans-serif;color:#fff}.face .s{font-size:13px;line-height:1.45;color:var(--lt2)}
-.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.comp button{min-height:48px;padding:8px 10px;border-radius:8px;border:1px solid #3A4E58;background:transparent;color:#E6ECEA;font:500 13px 'IBM Plex Sans',sans-serif;text-align:left;cursor:pointer}
-.comp button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--ink)}
-.stat b{display:block;font:600 32px 'Space Grotesk',sans-serif}.stat span{font-size:14px;color:var(--mute)}
-.chip{padding:7px 12px;border-radius:999px;background:var(--soft);color:var(--teal2);font-size:14px}
-.lab{font:12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
-.t{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:15px;line-height:1.5}
-.t th,.t td{border-bottom:1px solid var(--line);padding:14px 18px;text-align:left;vertical-align:top}
-.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
-.t thead th{background:#F6F8F7}.t .hi{background:#F4FAF9}.t thead .hi{background:var(--soft);color:var(--teal2)}
-.t tbody th{font-weight:500}
-.arrow{color:var(--mint);font-family:'IBM Plex Mono',monospace}
-/* pathway */
-.plane{perspective:1600px;perspective-origin:50% 50%;padding:24px 0 8px}
-.plane>div{transform:rotateX(18deg);transform-style:preserve-3d;transform-origin:50% 50%}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--teal2);font-size:14px;margin:0 6px 6px 0}
+ul.clean{margin:10px 0 0;padding-left:20px}ul.clean li{margin:4px 0}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none}.brand span{color:var(--mute);font-weight:500}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}nav::-webkit-scrollbar{display:none}
+nav a{padding:9px 11px;border-radius:6px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--soft);color:var(--ink)}nav a.cta{background:var(--teal);color:#fff;font-weight:600}
+.notice{background:var(--peach);color:var(--pd);font-size:14px;border-bottom:1px solid #EBD3BC}
+.notice .w{padding-top:9px;padding-bottom:9px}
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .w{padding-top:56px;padding-bottom:48px}
+.hero h1{font-size:clamp(32px,4.4vw,48px);max-width:820px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:36px}
+.stat{border-left:3px solid var(--teal);padding:4px 0 4px 14px}.stat b{display:block;font-size:24px}.stat span{font-size:14px;color:var(--mute)}
+.tw{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.t{border-collapse:separate;border-spacing:0;width:100%;min-width:720px;font-size:15px;line-height:1.5}
+.t th,.t td{border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top}
+.t thead th{background:#F1F4F3}.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}.t tbody th{font-weight:500}
+.plane{perspective:1600px;padding:8px 0}
+.plane>div{transform:rotateX(12deg);transform-style:preserve-3d;transform-origin:50% 50%}
+.raillab{display:flex;justify-content:space-between;gap:12px;font:12px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px}
 .rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;transform-style:preserve-3d}
-.raillab{display:flex;justify-content:space-between;gap:12px;font:12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 20px}
-.mo{min-height:112px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .35s;box-shadow:0 2px 4px rgba(15,27,36,.22)}
-.mo .m{font:12px 'IBM Plex Mono',monospace;opacity:.8}.mo .nm{margin-top:6px;font:600 17px/1.2 'Space Grotesk',sans-serif}.mo .tg{margin-top:8px;font-size:12px;font-weight:600;color:var(--amber)}
-.mo.off{background:#E4E8E7;opacity:.55}.mo.off .tg{color:var(--mute)}
-.mo.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateZ(28px) translateY(-6px);box-shadow:0 18px 30px rgba(15,27,36,.22);opacity:1}.mo.on .tg{color:var(--mint)}
-.esc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:15px}
-.esc li{padding:16px 18px;border-radius:10px;background:#fff;border:1px solid #E6CBB0}
-.esc li.k{background:var(--peach);color:var(--pd);font-weight:600}
-/* research */
-.slabs{position:relative;width:220px;height:220px;transform-style:preserve-3d;animation:drift 8s ease-in-out infinite}
-.slab{position:absolute;inset:0;border-radius:16px;display:flex;align-items:flex-end;padding:18px;font:13px 'IBM Plex Mono',monospace;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;box-shadow:0 10px 30px rgba(15,27,36,.18)}
-.tl{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 28px;border-bottom:1px solid #E4E8E7;transition:opacity .4s}
-.tl .a{flex:0 0 120px;font:14px 'IBM Plex Mono',monospace;color:var(--teal)}.tl .b{flex:1 1 420px;min-width:0;font-size:15px}
-.tag{flex:0 0 auto;align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--teal2)}.tag.x{background:var(--ink);color:#fff}
-.proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;perspective:1200px;margin-top:20px}
-.pj{min-height:92px;padding:16px 18px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform .6s cubic-bezier(.2,.8,.2,1),background .4s,color .4s}
-.pj .v{font:12px 'IBM Plex Mono',monospace}.pj.ok{background:var(--teal);color:#fff;border:1px solid var(--teal)}.pj.wait{background:#fff;color:var(--mute);border:1px dashed var(--mute)}.pj.no{background:#F3D9C2;color:var(--pd);border:1px solid #E6CBB0}
-.gov{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:15px}.gov li{padding:18px;border:1px solid #2E434E;border-radius:12px}
-/* apply */
-.gate{display:flex;gap:16px;align-items:flex-start;padding:14px 20px;border-radius:10px;cursor:pointer}.gate.on{background:#F0F8F6}
-.gate input{width:22px;height:22px;accent-color:var(--teal);margin:2px 0 0;flex:none}
-.gate b{display:block;font-size:16px}.gate small{font-size:14px;color:var(--mute);line-height:1.45}
-.blocks{display:flex;gap:10px;align-items:flex-end;transform:rotateX(58deg) rotateZ(-28deg);transform-style:preserve-3d}
-.blk{width:38px;height:38px;border-radius:6px;background:#DDE3E1;border:1px solid #C3CDCA;transition:transform .6s cubic-bezier(.2,1.4,.4,1),background .4s}
-.blk.on{background:var(--teal);border-color:var(--teal2);box-shadow:0 18px 24px rgba(11,110,105,.25)}
-.faq{border-bottom:1px solid var(--line)}
-.faq button{width:100%;min-height:64px;padding:18px 0;display:flex;gap:20px;align-items:center;justify-content:space-between;background:transparent;border:0;text-align:left;cursor:pointer;font:600 18px 'Space Grotesk',sans-serif;color:var(--ink)}
-.faq .pl{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #C3CDCA;display:flex;align-items:center;justify-content:center;font:18px 'IBM Plex Mono',monospace;transition:transform .3s}
-.faq button[aria-expanded=true] .pl{transform:rotate(45deg)}
-.faq p{margin:0 0 22px;max-width:720px;font-size:16px;line-height:1.65;color:var(--mute);animation:open .3s ease both}
-footer{background:var(--ink);color:var(--lt2);font-size:13px;line-height:1.6}footer a{color:var(--mint)}
-@media(max-width:720px){.w{padding-left:20px;padding-right:20px}.rail{grid-template-columns:repeat(3,minmax(0,1fr))}.plane>div{transform:none}.mo.on{transform:translateY(-4px)}.esc,.gov{grid-template-columns:1fr}h1{font-size:40px!important}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mo{min-height:100px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;transition:transform .25s ease,box-shadow .25s ease,opacity .25s;box-shadow:0 1px 2px rgba(19,35,43,.12)}
+.mo .m{font:12px 'IBM Plex Mono',monospace;color:var(--mute)}.mo .nm{margin-top:4px;font-weight:600;font-size:15px;line-height:1.25}.mo .tg{margin-top:6px;font-size:12px;font-weight:600;color:var(--amber)}
+.mo.off{background:#EDF0EF;opacity:.6}.mo.off .tg{color:var(--mute)}
+.mo.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateZ(22px) translateY(-4px);box-shadow:0 14px 24px rgba(19,35,43,.2);opacity:1}.mo.on .m,.mo.on .tg{color:#9FE0D8}
+.detail{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:20px}
+.mile{background:var(--soft);border-radius:12px;padding:24px}
+.esc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.esc li{padding:12px 14px;border-radius:8px;background:#fff;border:1px solid #E6CBB0;font-size:15px}.esc li.k{background:var(--peach);color:var(--pd);font-weight:600}
+.scn{display:flex;flex-direction:column;gap:12px}
+.scn .opts{display:flex;flex-wrap:wrap;gap:8px}
+.scn .opts button{flex:1 1 180px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.scn .opts button:hover{border-color:var(--ink)}
+.fb{padding:12px 14px;border-radius:8px;font-size:14px}.fb.ok{background:var(--soft);color:var(--teal2)}.fb.no{background:#F8E1DD;color:var(--red)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:20px}
+.bk{border-radius:12px;padding:20px;border:1px solid var(--line);background:#fff}
+.bk h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}.bk h3 span{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.bk ul{margin:12px 0 0;padding-left:18px;font-size:15px}.bk li{margin:5px 0}
+.bk.ok{border-top:4px solid var(--teal)}.bk.wait{border-top:4px dashed var(--mute);background:#FAFBFA}.bk.no{border-top:4px solid #D59A6A}
+.tl{display:grid;grid-template-columns:130px 1fr auto;gap:6px 20px;padding:14px 20px;border-bottom:1px solid #E7ECEA;align-items:start}
+.tl:last-child{border-bottom:0}.tl .a{font:14px 'IBM Plex Mono',monospace;color:var(--teal)}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--teal2);white-space:nowrap}.tag.x{background:var(--ink);color:#fff}
+.dim{opacity:.4}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:4px;top:14px;font:20px 'IBM Plex Mono',monospace;color:var(--mute)}
+details[open] summary::after{content:'\2212'}
+details p{margin:0 0 18px;color:var(--mute);max-width:760px}
+.gate{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;border-radius:8px;cursor:pointer}.gate:hover{background:#F6F8F7}
+.gate input{width:20px;height:20px;accent-color:var(--teal);margin:3px 0 0;flex:none}
+.gate b{display:block;font-weight:600}.gate small{font-size:14px;color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:#E2E7E5;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .2s}
+label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.inp{width:100%;min-height:44px;padding:10px 12px;border:1px solid #B9C4C1;border-radius:8px;font:15px 'IBM Plex Sans',sans-serif;background:#fff;color:var(--ink)}
+textarea.inp{min-height:260px;font:13px/1.55 'IBM Plex Mono',monospace;resize:vertical;background:#FAFBFA}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.steps li{counter-increment:s}.steps li::before{content:'0' counter(s);font:13px 'IBM Plex Mono',monospace;color:var(--teal)}
+footer{margin-top:72px;background:var(--ink);color:#C9D4D2;font-size:14px}footer a{color:#9FE0D8}
+@media(max-width:760px){.w{padding-left:20px;padding-right:20px}.rail{grid-template-columns:repeat(3,minmax(0,1fr))}.plane>div{transform:none}.mo.on{transform:translateY(-3px)}.detail{grid-template-columns:1fr}.tl{grid-template-columns:1fr}.hd nav{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ header nav,.noprint,.seg,.scn .opts,#enq-actions,.notice{display:none!important}
+ header{position:static;border:0}body{background:#fff;font-size:12pt}
+ .hero,.card,.bk,.tw,.mile{border-color:#bbb!important;break-inside:avoid}
+ .plane>div{transform:none!important}.mo{box-shadow:none!important}
+ .sec{padding-top:24px}footer{background:#fff;color:#000;border-top:1px solid #999}footer a{color:#000}
+ a[href^="mailto"]::after{content:" (" attr(href) ")";font-size:10pt}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="w">
-<a class="brand" href="#overview"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#5FD0C5" stroke-width="1.6" aria-hidden="true"><path d="M14 3v22M8 7h12M7 13h14M8 19h12"/><circle cx="14" cy="25" r="1.5"/></svg>KKH Paediatric Orthopaedics <span>/ Clinical Fellowship</span></a>
-<nav aria-label="Fellowship pages">
-<a href="#overview" data-v="overview">Overview</a>
-<a href="#pathway" data-v="pathway">Pathway</a>
-<a href="#research" data-v="research">Research &amp; assessment</a>
-<a href="#apply" data-v="apply" class="cta">FAQ &amp; apply</a>
+<div class="w hd">
+<a class="brand" href="#overview"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#0B6E69" stroke-width="1.8" aria-hidden="true"><path d="M14 3v22M8 7h12M7 13h14M8 19h12"/><circle cx="14" cy="25" r="1.5"/></svg>KKH Paediatric Orthopaedics <span>· Clinical Fellowship</span></a>
+<nav aria-label="On this page">
+<a href="#overview">Overview</a><a href="#tracks">Tracks</a><a href="#pathway">Pathway</a><a href="#oncall">On-call</a><a href="#research">Research</a><a href="#assessment">Assessment</a><a href="#faq">FAQ</a><a href="#apply" class="cta">Enquire</a>
 </nav>
 </div>
+<div class="notice"><div class="w"><strong>Clinical Fellows only.</strong> This programme is for doctors with Singapore Medical Council (SMC) registration and KKH clinical privileges. It does not cover Clinical Observers, who have no hands-on clinical duties. This page is information only, not an offer or a guarantee of a place.</div></div>
 </header>
 
 <main>
-<!-- OVERVIEW -->
-<section class="view" id="overview">
-<div class="dark" style="overflow:hidden">
-<div class="w row" style="padding-top:72px;padding-bottom:88px;gap:48px;align-items:center">
-<div style="flex:1 1 460px;min-width:0">
-<p class="eyebrow" style="color:var(--mint)">KK Women's and Children's Hospital · SingHealth</p>
-<h1 style="font-size:60px;line-height:1.04;letter-spacing:-.02em;color:#fff">Paediatric orthopaedics, from the ward up.</h1>
-<p style="margin:24px 0 0;font-size:19px;line-height:1.55;color:var(--lt);max-width:540px">A 6- or 12-month clinical fellowship for surgeons ready to work as full members of a paediatric orthopaedic service — ward rounds, clinics, theatre and supervised 24-hour on-call — with a structured route from observer to supervised primary surgeon.</p>
-<div class="row" style="gap:12px;margin-top:36px">
-<a class="btn" href="#pathway" style="background:var(--mint);color:var(--ink)">Walk the month-by-month pathway</a>
-<a class="btn" href="#apply" style="border:1px solid #4A5E68;color:#E6ECEA;font-weight:400">Check eligibility</a>
+<section class="hero" id="overview">
+<div class="w">
+<p class="kicker">KK Women's and Children's Hospital · SingHealth</p>
+<h1>KKH Paediatric Orthopaedics Clinical Fellowship</h1>
+<p class="lead" style="font-size:18px">A 6- or 12-month hands-on clinical fellowship at KK Women's and Children's Hospital. You work as part of the departmental team across the wards, specialist clinics, operating theatres and supervised 24-hour on-call, and you complete a research deliverable before you leave.</p>
+<div class="row" style="margin-top:28px">
+<a class="btn" href="#apply">Check readiness and enquire</a>
+<a class="btn ghost" href="#pathway">See the month-by-month pathway</a>
+<button type="button" class="btn ghost noprint" id="printbtn">Print or save as PDF</button>
+</div>
+<div class="stats">
+<div class="stat"><b>6 or 12 months</b><span>Duration fixed before you start</span></div>
+<div class="stat"><b>2 tracks</b><span>General or Subspecialty-Focused</span></div>
+<div class="stat"><b>Ages 0–18</b><span>Full paediatric range</span></div>
+<div class="stat"><b>Quarterly reviews</b><span>Across six core competencies</span></div>
+<div class="stat"><b>Research output</b><span>Abstract; plus manuscript at 12 months</span></div>
 </div>
 </div>
-<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:28px">
-<div class="stage" id="stage"><div class="floor" aria-hidden="true"></div><div class="bob"><div class="cube" id="cube" role="img" aria-label="Cube showing the six core competencies"></div></div></div>
-<div style="width:100%;max-width:520px">
-<p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8FA3A0">Six core competencies — assessed every quarter</p>
-<div class="comp" id="comp" role="group" aria-label="Competencies"></div>
-</div>
-</div>
-</div>
-</div>
+</section>
 
-<div style="background:#fff;border-bottom:1px solid var(--line)">
-<div class="w row" style="padding-top:28px;padding-bottom:28px;gap:24px 48px">
-<div class="stat" style="flex:1 1 160px"><b>6 or 12</b><span>months, fixed before you start</span></div>
-<div class="stat" style="flex:1 1 160px"><b>2 tracks</b><span>General or Subspecialty-Focused</span></div>
-<div class="stat" style="flex:1 1 160px"><b>0–18 yrs</b><span>full paediatric age range</span></div>
-<div class="stat" style="flex:1 1 160px"><b>Quarterly</b><span>formal competency reviews</span></div>
-<div class="stat" style="flex:1 1 160px"><b>1–2 outputs</b><span>abstract; plus manuscript at 12 months</span></div>
+<section class="w sec" id="tracks">
+<p class="kicker">Clinical tracks</p>
+<h2>Choose your clinical track: General or Subspecialty-Focused</h2>
+<p class="lead">Both tracks are available at 6 or 12 months. On both, you take part fully in ward work and the 24-hour on-call roster. The track decides where your clinics and operating lists are weighted.</p>
+<div class="two" style="margin-top:24px">
+<div class="card">
+<h3>General Paediatric Orthopaedics</h3>
+<p>Broad training across the full paediatric spectrum, with rotational exposure to the specialty clinics.</p>
+<p><strong style="color:var(--ink)">Clinics (3–4 half-days a week):</strong> general, deformity, trauma follow-up and developmental.<br><strong style="color:var(--ink)">Theatre (1–2 days a week):</strong> trauma fixation, deformity correction, DDH, clubfoot and general lists.</p>
+<div style="margin-top:14px"><span class="chip">Trauma &amp; growth plate injuries</span><span class="chip">DDH</span><span class="chip">Clubfoot (Ponseti)</span><span class="chip">Limb length &amp; angular deformity</span><span class="chip">Spine</span><span class="chip">Neuromuscular</span><span class="chip">Infection</span><span class="chip">Tumour</span><span class="chip">Gait analysis</span><span class="chip">Sports injuries</span><span class="chip">Safeguarding recognition</span></div>
+</div>
+<div class="card">
+<h3>Subspecialty-Focused</h3>
+<p>Concentrated diagnostic, non-operative and operative training in one agreed area, alongside core trauma and on-call.</p>
+<p><strong style="color:var(--ink)">Clinics:</strong> weighted towards your subspecialty, with trauma and general clinics.<br><strong style="color:var(--ink)">Theatre:</strong> subspecialty procedures alongside core trauma lists, with advanced adjuncts where available.</p>
+<p style="margin-top:14px;font-weight:600;color:var(--ink)">Subspecialty options</p>
+<div style="margin-top:8px"><span class="chip">Sports, Arthroscopy &amp; Joint Preservation</span><span class="chip">Spine</span><span class="chip">Foot &amp; Ankle / Limb Reconstruction</span></div>
 </div>
 </div>
-
-<div class="w" style="padding-top:88px;padding-bottom:40px">
-<div class="row" style="align-items:flex-end;justify-content:space-between">
-<div style="max-width:640px"><p class="eyebrow">Choose a track</p><h2 class="h2">Same service. Different weighting.</h2>
-<p class="lead">Both tracks run at 6 or 12 months. Both share ward work and 24-hour on-call. What changes is where your clinics and operating lists are weighted.</p></div>
-<div class="seg" role="group" aria-label="Track"><button type="button" data-track="gen" aria-pressed="true">General</button><button type="button" data-track="sub" aria-pressed="false">Subspecialty-Focused</button></div>
-</div>
-<div class="row" style="margin-top:36px">
-<div class="card" id="trackcard" style="flex:2 1 520px;min-width:0;padding:36px;border-radius:16px"></div>
-<div class="dark" style="flex:1 1 300px;min-width:0;border-radius:16px;padding:36px">
-<div class="lab" style="color:var(--mint)">Every fellow, every track</div>
-<ul style="margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;font-size:15px;line-height:1.5">
-<li style="display:flex;gap:12px"><span class="arrow">→</span>Daily ward rounds, inpatient care, acute referrals and handovers</li>
-<li style="display:flex;gap:12px"><span class="arrow">→</span>Rostered, supervised 24-hour on-call, with post-call rest per institutional policy</li>
-<li style="display:flex;gap:12px"><span class="arrow">→</span>Weekly academic sessions: journal club, M&amp;M, X-ray review, gait analysis</li>
-<li style="display:flex;gap:12px"><span class="arrow">→</span>Surgical logbook kept from Day 1</li>
+<div class="card" style="margin-top:16px;background:var(--soft);border-color:#C5DFDA">
+<h3>What every fellow does, on either track</h3>
+<ul class="clean" style="color:var(--ink)">
+<li>Daily ward rounds, inpatient care, acute referrals and handovers</li>
+<li>Rostered, supervised 24-hour on-call, with post-call rest under institutional policy</li>
+<li>Weekly academic sessions: journal club, M&amp;M, X-ray review, case discussion, gait analysis</li>
+<li>A surgical logbook kept from Day 1</li>
 </ul>
 </div>
-</div>
-</div>
 
-<div class="w" style="padding-top:48px;padding-bottom:48px">
-<p class="eyebrow">6 months or 12</p>
-<h2 class="h2" style="margin-bottom:28px">What the extra six months buy you</h2>
-<div style="overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px">
+<h2 style="margin-top:56px;font-size:24px">6-month and 12-month fellowships compared</h2>
+<div class="tw" style="margin-top:16px">
 <table class="t">
-<thead><tr><th scope="col" style="width:24%">Element</th><th scope="col" style="width:38%">6-month</th><th scope="col" class="hi" style="width:38%">12-month</th></tr></thead>
+<thead><tr><th scope="col" style="width:22%">Element</th><th scope="col" style="width:39%">6-month</th><th scope="col" style="width:39%">12-month</th></tr></thead>
 <tbody>
-<tr><th scope="row">Clinical depth</th><td>Foundation, integration and targeted consolidation within your track</td><td class="hi">Core consolidation (Months 1–6), then advanced complexity, higher supervised autonomy and teaching/MDT leadership (Months 7–12)</td></tr>
-<tr><th scope="row">Formal reviews</th><td>Month 3 (mid-point), Month 6 (exit)</td><td class="hi">Months 3, 6 (mid-point), 9 and 12 (exit)</td></tr>
-<tr><th scope="row">360-degree evaluation</th><td>Month 5</td><td class="hi">Month 11 (optional Month 6 check if indicated)</td></tr>
-<tr><th scope="row">Research output</th><td>One completed abstract — finalised Month 5, submitted Month 6</td><td class="hi">Abstract by Month 6, plus a manuscript submission or second completed project by Month 12</td></tr>
-<tr><th scope="row">On-call &amp; ward work</th><td>Full participation</td><td class="hi">Full participation</td></tr>
+<tr><th scope="row">Clinical depth</th><td>Foundation, integration and targeted consolidation within your track</td><td>Core consolidation (Months 1–6), then advanced complexity, higher supervised autonomy and teaching/MDT leadership (Months 7–12)</td></tr>
+<tr><th scope="row">Formal reviews</th><td>Month 3 (mid-point) and Month 6 (exit)</td><td>Months 3, 6 (mid-point), 9 and 12 (exit)</td></tr>
+<tr><th scope="row">360-degree evaluation</th><td>Month 5</td><td>Month 11 (optional Month 6 check if indicated)</td></tr>
+<tr><th scope="row">Research output</th><td>One completed abstract: finalised Month 5, submitted Month 6</td><td>Abstract by Month 6, plus a manuscript submission or second completed project by Month 12</td></tr>
+<tr><th scope="row">Ward work and on-call</th><td>Full participation</td><td>Full participation</td></tr>
 </tbody>
 </table>
 </div>
+
+<h2 style="margin-top:56px;font-size:24px">Six core competencies, assessed every quarter</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>1. Patient Care</h3><p>Clinical assessment, supervised operating (observer → assistant → supervised primary surgeon), post-operative care, and prompt recognition and escalation of safeguarding concerns.</p></div>
+<div class="card"><h3>2. Medical Knowledge</h3><p>Paediatric orthopaedic pathology, growth and development, imaging and diagnostics, current evidence and guidelines.</p></div>
+<div class="card"><h3>3. Practice-Based Learning</h3><p>Logbook from Day 1, journal clubs, M&amp;M, reflection on feedback, and quality improvement where feasible.</p></div>
+<div class="card"><h3>4. Communication</h3><p>With patients, families and the multidisciplinary team; clear documentation; constructive clinical discussion.</p></div>
+<div class="card"><h3>5. Professionalism</h3><p>Reliability, SMC ethical standards, and strict adherence to the PDPA, confidentiality and data security.</p></div>
+<div class="card"><h3>6. Systems-Based Practice</h3><p>Departmental protocols, child protection pathways, MDT meetings, and working with radiology, pharmacy, nursing and allied health.</p></div>
 </div>
 
-<div class="w" style="padding-top:48px;padding-bottom:96px">
-<p class="eyebrow">Who supports you</p>
-<h2 class="h2" style="margin-bottom:28px">One mentor, a whole department behind them</h2>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px">
-<div class="dark" style="border-radius:14px;padding:24px"><div class="mono" style="font-size:12px;color:var(--mint)">PRIMARY</div><h3 style="margin-top:10px;font-size:20px">Mentor</h3><p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--lt)">Daily supervision, weekly check-ins, research guidance, first point of contact.</p></div>
-<div class="card"><h3>Programme Director</h3><p>Programme oversight, quarterly assessments, escalation and governance.</p></div>
-<div class="card"><h3>In-house physicians</h3><p>Day-to-day operations, ward coordination, liaison with your mentor.</p></div>
-<div class="card"><h3>Coordinator, PgME &amp; HR</h3><p>SMC licensing, IT/EMR access, leave, rostering and onboarding.</p></div>
-<div class="card"><h3>Nursing &amp; allied health</h3><p>Ward nursing, cast room and Ponseti nurses, physio, OT and orthotics.</p></div>
-</div>
+<h2 style="margin-top:56px;font-size:24px">Who supervises and supports you</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card" style="border-color:var(--teal)"><h3>Mentor (primary supervisor)</h3><p>An SMC-approved consultant: daily supervision, weekly check-ins, research guidance, and your first point of contact.</p></div>
+<div class="card"><h3>Programme Director</h3><p>Programme oversight, quarterly formal assessments, escalation and governance.</p></div>
+<div class="card"><h3>In-house physicians</h3><p>Day-to-day operations, ward coordination and liaison with your mentor.</p></div>
+<div class="card"><h3>Fellowship Coordinator, PgME &amp; HR</h3><p>SMC licensing administration, IT/EMR access, leave, rostering and onboarding.</p></div>
+<div class="card"><h3>Nursing &amp; allied health</h3><p>Ward nursing, cast room and Ponseti nurses, physiotherapy, occupational therapy and orthotics.</p></div>
 </div>
 </section>
 
-<!-- PATHWAY -->
-<section class="view" id="pathway">
-<div class="w row" style="padding-top:72px;padding-bottom:24px;align-items:flex-end;justify-content:space-between">
-<div style="max-width:680px"><p class="eyebrow">Clinical progression pathway</p>
-<h1 style="font-size:52px;line-height:1.06;letter-spacing:-.02em">Month by month, from orientation to exit.</h1>
-<p class="lead" style="margin-top:18px">Every fellow follows Phase 1. Twelve-month fellows continue into Phase 2 for harder cases, more supervised autonomy and teaching. Pick a duration, then select any month.</p></div>
+<section class="w sec" id="pathway">
+<div class="row" style="justify-content:space-between;align-items:flex-end">
+<div><p class="kicker">Clinical progression pathway</p><h2>Month-by-month pathway</h2>
+<p class="lead">All fellows follow Phase 1 (Months 1–6). Twelve-month fellows continue into Phase 2 (Months 7–12) for more complex cases, more supervised autonomy and teaching. Select a month to see what happens.</p></div>
 <div class="seg" role="group" aria-label="Fellowship duration"><button type="button" data-dur="6">6 months</button><button type="button" data-dur="12">12 months</button></div>
 </div>
-<div class="w"><div class="plane"><div>
+<div class="plane"><div>
 <div class="raillab"><span>Phase 1 · Core progression · all fellows</span><span>Months 1–6</span></div>
 <div class="rail" id="p1"></div>
-<div class="raillab" style="margin-top:22px"><span>Phase 2 · Advanced progression &amp; leadership · 12-month fellows</span><span>Months 7–12</span></div>
+<div class="raillab"><span>Phase 2 · Advanced progression &amp; leadership · 12-month fellows</span><span>Months 7–12</span></div>
 <div class="rail" id="p2"></div>
-</div></div></div>
-<div class="w" style="padding-top:24px;padding-bottom:56px"><div class="row" id="mdetail" aria-live="polite"></div></div>
+</div></div>
+<div class="detail" id="mdetail" aria-live="polite"></div>
 
-<div style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-<div class="w" style="padding-top:64px;padding-bottom:64px">
-<p class="eyebrow">Operative progression</p>
-<h2 class="h2">Earned by competence, not by calendar</h2>
-<p class="lead">You move up as you show you are safe, within your SMC registration and approved privileges. Every case is under SMC-approved consultant supervision.</p>
-<div class="row" style="margin-top:36px;gap:12px;align-items:stretch">
-<div style="flex:1 1 220px;padding:24px;border-radius:14px;background:#F6F8F7;border:1px solid var(--line)"><div class="mono" style="font-size:12px;color:var(--mute)">STAGE 1</div><h3 style="margin-top:8px;font-size:24px">Observer</h3><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">Month 1: clinics and theatre in your track.</p></div>
-<div aria-hidden="true" style="display:flex;align-items:center;color:var(--teal);font-size:22px">→</div>
-<div style="flex:1 1 220px;padding:24px;border-radius:14px;background:var(--soft);border:1px solid #A9D5CF"><div class="mono" style="font-size:12px;color:var(--teal2)">STAGE 2</div><h3 style="margin-top:8px;font-size:24px">Assistant</h3><p style="margin:8px 0 0;font-size:14px;color:#2F4A47">Month 2 onwards: rising operative involvement.</p></div>
-<div aria-hidden="true" style="display:flex;align-items:center;color:var(--teal);font-size:22px">→</div>
-<div class="dark" style="flex:1 1 220px;padding:24px;border-radius:14px"><div class="mono" style="font-size:12px;color:var(--mint)">STAGE 3</div><h3 style="margin-top:8px;font-size:24px">Supervised primary surgeon</h3><p style="margin:8px 0 0;font-size:14px;color:var(--lt)">From Month 3 in appropriate cases; complex reconstructions in Months 10–11.</p></div>
-</div>
-</div>
-</div>
-
-<div class="w row" style="padding-top:64px;padding-bottom:96px;gap:32px">
-<div style="flex:1 1 360px;min-width:0"><p class="eyebrow" style="color:var(--amber)">On call</p><h2 class="h2" style="line-height:1.15">These go straight to the consultant.</h2>
-<p class="lead">Immediate consultant escalation is mandatory. You will be expected to know this list from your first on-call.</p></div>
-<ul class="esc" style="flex:1 1 520px;min-width:0">
-<li>Open fractures</li><li>Neurovascular compromise</li><li>Suspected compartment syndrome</li><li>Septic arthritis / osteomyelitis</li><li>Unstable polytrauma</li><li>Unexpected clinical deterioration</li><li class="k">Suspected non-accidental injury / safeguarding concern</li>
-</ul>
+<h2 style="margin-top:56px;font-size:24px">How operative progression works under SMC supervision</h2>
+<p class="lead">You move from observer to assistant to supervised primary surgeon as you show you are safe, within your SMC registration and approved privileges. Every operation is under SMC-approved consultant supervision; fellows do not operate independently.</p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><p class="mono" style="margin:0;font-size:12px">STAGE 1</p><h3 style="margin-top:4px">Observer</h3><p>Month 1: clinics and theatre in your track.</p></div>
+<div class="card"><p class="mono" style="margin:0;font-size:12px">STAGE 2</p><h3 style="margin-top:4px">Assistant</h3><p>From Month 2: increasing operative involvement in core procedures.</p></div>
+<div class="card"><p class="mono" style="margin:0;font-size:12px">STAGE 3</p><h3 style="margin-top:4px">Supervised primary surgeon</h3><p>From Month 3 in appropriate cases; complex reconstructions in Months 10–11 for 12-month fellows.</p></div>
 </div>
 </section>
 
-<!-- RESEARCH -->
-<section class="view" id="research">
-<div class="w row" style="padding-top:72px;padding-bottom:40px;gap:40px;align-items:center">
-<div style="flex:1 1 520px;min-width:0"><p class="eyebrow">Mandatory research deliverable</p>
-<h1 style="font-size:52px;line-height:1.06;letter-spacing:-.02em">You leave with something submitted.</h1>
-<p class="lead" style="margin-top:18px">Six-month fellows submit one completed abstract. Twelve-month fellows add a journal-ready manuscript or a second completed project. A departmental consultant serves as Principal Investigator.</p>
-<div class="seg" role="group" aria-label="Fellowship duration" style="margin-top:28px"><button type="button" data-dur="6">6 months</button><button type="button" data-dur="12">12 months</button></div></div>
-<div aria-hidden="true" style="flex:1 1 360px;min-width:0;height:340px;perspective:1000px;display:flex;align-items:center;justify-content:center"><div class="slabs" id="slabs"></div></div>
-</div>
-<div class="w" style="padding-top:16px;padding-bottom:56px"><div id="rtl" style="background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden"></div></div>
+<section class="w sec" id="oncall">
+<p class="kicker" style="color:var(--amber)">24-hour on-call</p>
+<h2>Mandatory immediate consultant escalation</h2>
+<p class="lead">On call, these situations must go to the on-call consultant immediately, at any hour. You are expected to know this list from your first shift.</p>
+<ul class="esc" style="margin-top:16px">
+<li>Open fractures</li><li>Neurovascular compromise</li><li>Suspected compartment syndrome</li><li>Septic arthritis / osteomyelitis</li><li>Unstable polytrauma</li><li>Unexpected clinical deterioration</li><li class="k">Suspected non-accidental injury / safeguarding concern</li>
+</ul>
+<h3 style="margin-top:32px">Self-check: what would you do at 03:00?</h3>
+<p class="muted" style="font-size:14px">Three short illustrative scenarios. They test the escalation rule only and are not clinical guidance.</p>
+<div class="grid" id="scenarios" style="margin-top:12px"></div>
+</section>
 
-<div class="w" style="padding-top:24px;padding-bottom:56px">
-<p class="eyebrow">Project feasibility</p>
-<h2 class="h2">Will your idea fit in <span id="durtxt">6</span> months?</h2>
-<p class="lead" style="margin-top:12px">SingHealth CIRB review typically takes 6–12+ weeks, so timing decides what is realistic. Switch the duration above to see the picture change.</p>
-<div class="row" style="margin-top:20px;gap:16px;font-size:13px;color:var(--mute)">
-<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:var(--teal)"></span>Recommended</span>
-<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:#fff;border:1px dashed var(--mute)"></span>Needs 12 months</span>
-<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:#F3D9C2"></span>Avoid — exceeds fellowship</span>
+<section class="w sec" id="research">
+<div class="row" style="justify-content:space-between;align-items:flex-end">
+<div><p class="kicker">Research</p><h2>Mandatory research deliverables (6-month vs 12-month)</h2>
+<p class="lead">Six-month fellows submit one completed abstract. Twelve-month fellows also complete a journal-ready manuscript or a second project. A departmental SMC-approved consultant is Principal Investigator. Fellows complete CITI/GCP ethics training in Month 1, before accessing study data.</p></div>
+<div class="seg" role="group" aria-label="Fellowship duration"><button type="button" data-dur="6">6 months</button><button type="button" data-dur="12">12 months</button></div>
 </div>
-<div class="proj" id="proj"></div>
-</div>
+<div class="tw" style="margin-top:20px" id="rtl"></div>
 
-<div class="dark"><div class="w row" style="padding-top:56px;padding-bottom:56px;gap:32px">
-<div style="flex:1 1 320px;min-width:0"><p class="eyebrow" style="color:var(--mint)">Data governance</p><h2 style="font-size:32px;line-height:1.2;color:#fff">Patient data stays in approved systems. Always.</h2></div>
-<ul class="gov" style="flex:2 1 520px;min-width:0">
+<h2 style="margin-top:48px;font-size:24px">Which projects fit <span id="durtxt">12</span> months?</h2>
+<p class="lead">SingHealth CIRB review typically takes 6–12+ weeks, so the timeline limits what is realistic. The lists below regroup when you change the duration.</p>
+<div class="buckets" id="buckets"></div>
+
+<div class="card" style="margin-top:24px;border-color:#E6CBB0;background:var(--peach)">
+<h3 style="color:var(--pd)">Data governance: patient data stays in approved systems</h3>
+<ul class="clean" style="color:var(--pd)">
 <li>No patient-identifiable data or clinical images on personal devices or personal cloud drives</li>
 <li>Nothing uploaded to unapproved public AI platforms</li>
 <li>Clinical photography only with documented consent and approved capture systems</li>
-<li>CITI/GCP ethics training completed in Month 1, before you touch study data</li>
 </ul>
-</div></div>
-
-<div class="w" style="padding-top:72px;padding-bottom:96px">
-<p class="eyebrow">How you are assessed</p>
-<h2 class="h2" style="margin-bottom:28px">Four instruments, reviewed every quarter</h2>
-<div class="grid">
-<div class="card"><h3>Surgical logbook</h3><p>From Day 1: cases and your role, procedures, on-call cases, clinics and academic activity.</p></div>
-<div class="card"><h3>Workplace-based</h3><p>Direct observation, Mini-CEX, journal critique and case discussions.</p></div>
-<div class="card"><h3>360-degree evaluation</h3><p>Pre-exit: Month 5 (6-month) or Month 11 (12-month).</p></div>
-<div class="card"><h3>Quarterly reviews</h3><p>Months 3 and 6, or 3, 6, 9 and 12 — across all six competencies.</p></div>
-</div>
-<div class="row" style="margin-top:32px;gap:16px">
-<div style="flex:2 1 480px;min-width:0;background:var(--soft);border-radius:14px;padding:28px"><h3 style="font-size:22px;color:var(--teal2)">Certificate of Fellowship Completion</h3><p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#2F4A47">Signed by your Mentor, Programme Director and Head of Department once you have: satisfactory quarterly assessments, a verified logbook and portfolio, the research deliverable with dataset handed to the PI, and met attendance and leave requirements.</p></div>
-<div class="card" style="flex:1 1 300px;min-width:0;padding:28px"><h3 style="font-size:22px">If you fall behind</h3><p style="font-size:15px;line-height:1.6">A documented 4–6 week remediation plan with explicit targets and closer supervision, agreed with your mentor and the Programme Director.</p></div>
-</div>
 </div>
 </section>
 
-<!-- APPLY -->
-<section class="view" id="apply">
-<div class="w" style="padding-top:72px;padding-bottom:48px">
-<p class="eyebrow">Readiness check</p>
-<h1 style="max-width:820px;font-size:52px;line-height:1.06;letter-spacing:-.02em">Before any clinical work, seven gates must clear.</h1>
-<p class="lead" style="margin-top:18px">Operating, ward duties and on-call start only after registration, clearances and privileges are formally approved. Tick what you already have in hand to see where you stand.</p>
-<div class="row" style="margin-top:40px;gap:32px;align-items:center">
-<div id="gates" style="flex:1 1 480px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 8px"></div>
-<div aria-live="polite" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:24px">
-<div aria-hidden="true" style="perspective:900px;width:100%;max-width:420px;height:240px;display:flex;align-items:flex-end;justify-content:center"><div class="blocks" id="blocks"></div></div>
-<div style="text-align:center"><div style="font:600 56px/1 'Space Grotesk',sans-serif"><span id="done">0</span><span style="color:#8FA3A0">/7</span></div>
-<div id="verdict" style="margin-top:10px;font-size:16px;color:var(--mute);max-width:340px"></div></div>
+<section class="w sec" id="assessment">
+<p class="kicker">Assessment</p>
+<h2>How you are assessed</h2>
+<div class="grid" style="margin-top:20px">
+<div class="card"><h3>Surgical logbook</h3><p>From Day 1: cases and your role, procedures, on-call cases, clinics and academic activity.</p></div>
+<div class="card"><h3>Workplace-based assessments</h3><p>Direct observation, Mini-CEX, journal critique and case discussions.</p></div>
+<div class="card"><h3>360-degree evaluation</h3><p>Before exit: Month 5 (6-month) or Month 11 (12-month).</p></div>
+<div class="card"><h3>Formal quarterly reviews</h3><p>Months 3 and 6, or Months 3, 6, 9 and 12, across all six competencies.</p></div>
 </div>
+<div class="two" style="margin-top:16px">
+<div class="card"><h3>Certificate of Fellowship Completion</h3><p>Signed by your Mentor, Programme Director and Head of Department when you have satisfactory quarterly assessments, a verified logbook and portfolio, the research deliverable with dataset handed to the PI, and met attendance and leave requirements.</p></div>
+<div class="card"><h3>If you fall behind</h3><p>Your mentor and the Programme Director agree a documented 4–6 week remediation plan with explicit targets and closer supervision.</p></div>
+</div>
+</section>
+
+<section class="w sec" id="faq">
+<p class="kicker">FAQ</p>
+<h2>Frequently asked questions</h2>
+<div style="margin-top:12px;max-width:900px">
+<details><summary>On the Subspecialty-Focused track, do I still do ward work and 24-hour on-call?</summary><p>Yes. Every fellow, on either track and either duration, is part of the departmental team: daily ward rounds, inpatient care, acute referrals, handovers and the supervised 24-hour on-call roster, allocated equitably with post-call rest. Subspecialty fellows have their elective clinics and operating lists weighted towards their area.</p></details>
+<details><summary>How much will I operate, and when can I be primary surgeon?</summary><p>Progression is competency-based: observer, then assistant, then supervised primary surgeon. It depends on your SMC registration, approved privileges and demonstrated safety. All operating is under SMC-approved consultant supervision; fellows do not practise autonomously.</p></details>
+<details><summary>Can I extend from 6 to 12 months, or change track after starting?</summary><p>Duration and track are confirmed before you start, based on departmental capacity, supervisor availability and SMC approval. Changes are not automatic: they need early discussion with your mentor and the Programme Director, Head of Department approval, and SMC/HR re-approval well before your end date.</p></details>
+<details><summary>Can I realistically finish the research in 6 months?</summary><p>Yes, if the project is chosen for the timeline. Agree it with your mentor in Weeks 1–4 and complete CITI/GCP in Month 1. Fellows work on existing CIRB-approved departmental datasets or CIRB-exempt audit/QI projects, with a departmental consultant as PI. Twelve-month fellows can start scoping before arrival.</p></details>
+<details><summary>What about leave, post-call rest and the certificate?</summary><p>Leave and post-call rest follow institutional HR and MOH duty-hour policies. Request leave in advance through the Fellowship Coordinator/HR, with your mentor's approval. The certificate requires satisfactory quarterly assessments, a verified logbook and portfolio, the research deliverable with dataset handover, and met attendance requirements.</p></details>
+<details><summary>What are the eligibility criteria, funding arrangements and lead times?</summary><p>Please ask the Fellowship Coordinator, <a href="mailto:jessica.oo@kkh.com.sg">Jessica Oo</a>. She will advise on eligibility for SMC registration, funding and sponsorship, intake dates and the application process for your situation.</p></details>
+</div>
+</section>
+
+<section class="w sec" id="apply">
+<p class="kicker">Enquire</p>
+<h2>Before you apply</h2>
+<div class="two" style="margin-top:20px">
+<div class="card">
+<h3>Scope</h3>
+<p>This programme is for <strong style="color:var(--ink)">Clinical Fellows</strong> who will hold SMC registration and KKH clinical privileges. Clinical Observers have no hands-on clinical or operative duties and are not covered by this programme.</p>
+<p>Clinical duties, operating and on-call begin only after SMC registration, malpractice/indemnity clearance, health and immunisation clearance, and institutional clinical privileges are formally approved.</p>
+</div>
+<div class="card">
+<h3>Ask the coordinator about</h3>
+<p>Eligibility for SMC registration, funding and sponsorship, intake dates and lead times, and the application checklist. These depend on your circumstances, so the Fellowship Coordinator, <a href="mailto:jessica.oo@kkh.com.sg">Jessica Oo</a>, advises on them directly.</p>
 </div>
 </div>
 
-<div style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-<div class="w row" style="padding-top:72px;padding-bottom:72px;gap:40px">
-<div style="flex:1 1 300px;min-width:0"><p class="eyebrow">Questions applicants ask</p><h2 class="h2" style="line-height:1.15">Straight answers</h2></div>
-<div id="faqs" style="flex:2 1 620px;min-width:0"></div>
+<div class="two" style="margin-top:24px;align-items:start">
+<div class="card">
+<h3>1. Readiness check</h3>
+<p>Tick what you already have in hand. Your answers go into the enquiry alongside.</p>
+<div id="gates" style="margin:10px -10px 0"></div>
+<div style="margin-top:14px;display:flex;align-items:center;gap:12px"><div class="bar" style="flex:1"><i id="gbar" style="width:0"></i></div><span class="mono" id="gcount" style="font-size:14px">0/7</span></div>
+<p id="verdict" style="margin-top:8px"></p>
+</div>
+<div class="card">
+<h3>2. Build your enquiry</h3>
+<p>Your choices create a structured email to the Fellowship Coordinator. Nothing is sent until you send it yourself.</p>
+<label class="f">Duration</label>
+<div class="seg" role="group" aria-label="Fellowship duration"><button type="button" data-dur="6">6 months</button><button type="button" data-dur="12">12 months</button></div>
+<label class="f" for="e-track">Track</label>
+<select class="inp" id="e-track"><option value="General Paediatric Orthopaedics">General Paediatric Orthopaedics</option><option value="Subspecialty-Focused">Subspecialty-Focused</option></select>
+<div id="e-subwrap" hidden><label class="f" for="e-sub">Subspecialty</label>
+<select class="inp" id="e-sub"><option>Sports, Arthroscopy &amp; Joint Preservation</option><option>Spine</option><option>Foot &amp; Ankle / Limb Reconstruction</option></select></div>
+<label class="f" for="e-start">Preferred start (month and year)</label>
+<input class="inp" id="e-start" type="text" placeholder="e.g. July 2027" autocomplete="off">
+<label class="f" for="e-role">Current role and country of practice</label>
+<input class="inp" id="e-role" type="text" placeholder="e.g. Orthopaedic registrar, Malaysia" autocomplete="off">
+<label class="f" for="e-preview">Email preview</label>
+<textarea class="inp" id="e-preview" readonly></textarea>
+<div class="row" id="enq-actions" style="margin-top:14px;gap:10px">
+<a class="btn" id="e-mail" href="mailto:jessica.oo@kkh.com.sg">Open in email</a>
+<button type="button" class="btn ghost" id="e-copy">Copy enquiry</button>
+<span id="e-copied" class="muted" style="align-self:center;font-size:14px" aria-live="polite"></span>
+</div>
+<p style="font-size:13px">To: <a href="mailto:jessica.oo@kkh.com.sg">jessica.oo@kkh.com.sg</a></p>
 </div>
 </div>
 
-<div class="w" style="padding-top:72px;padding-bottom:72px">
-<p class="eyebrow">How to apply</p>
-<h2 class="h2" style="margin-bottom:28px">From enquiry to Week 1</h2>
-<ol class="grid" style="margin:0;padding:0;list-style:none">
-<li class="card"><div class="mono" style="font-size:13px;color:var(--teal)">01</div><h3 style="margin-top:8px">Enquire</h3><p>Contact the Fellowship Coordinator, <a href="mailto:jessica.oo@kkh.com.sg">Jessica Oo</a>. Intake dates are discussed with her directly.</p></li>
-<li class="card"><div class="mono" style="font-size:13px;color:var(--teal)">02</div><h3 style="margin-top:8px">Apply</h3><p>State your preferred duration and track.</p></li>
-<li class="card"><div class="mono" style="font-size:13px;color:var(--teal)">03</div><h3 style="margin-top:8px">Confirm &amp; license</h3><p>Duration and track are confirmed before you start; SMC registration and privileging follow through PgME and HR.</p></li>
-<li class="dark" style="border-radius:14px;padding:24px"><div class="mono" style="font-size:13px;color:var(--mint)">04</div><h3 style="margin-top:8px;font-size:20px">Week 1 onboarding</h3><p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--lt)">Meet your mentor and Programme Director: privileges, on-call roster, escalation rules, PDPA/IT, assessment, research PI.</p></li>
+<h2 style="margin-top:56px;font-size:24px">From enquiry to Week 1</h2>
+<ol class="steps" style="margin-top:16px">
+<li class="card"><h3 style="margin-top:6px">Enquire</h3><p>Email the Fellowship Coordinator, Jessica Oo. Intake dates are discussed with her directly.</p></li>
+<li class="card"><h3 style="margin-top:6px">Apply</h3><p>State your preferred duration and track.</p></li>
+<li class="card"><h3 style="margin-top:6px">Confirmation and licensing</h3><p>Duration and track are confirmed before you start. SMC registration and privileging are processed through PgME and HR.</p></li>
+<li class="card"><h3 style="margin-top:6px">Week 1 onboarding</h3><p>Meet your mentor and the Programme Director to confirm privileges, the on-call roster and rest rules, escalation triggers, PDPA/IT rules, assessment, and your research PI and project.</p></li>
 </ol>
-<div class="row" style="margin-top:36px;gap:12px">
-<a class="btn" href="mailto:jessica.oo@kkh.com.sg" style="background:var(--ink);color:#fff">Email Jessica Oo, Fellowship Coordinator</a>
-<a class="btn" href="#pathway" style="border:1px solid var(--ink);color:var(--ink);font-weight:400">Review the pathway again</a>
-</div>
-</div>
 </section>
 </main>
 
-<footer><div class="w row" style="padding-top:40px;padding-bottom:40px;justify-content:space-between">
-<p style="margin:0;max-width:760px">This information is for prospective applicants. It is not an offer or a guarantee of fellowship approval. Clinical duties begin only after SMC registration, indemnity, health clearance and institutional privileges are approved. The programme is for Clinical Fellows with valid SMC registration and institutional privileges, not Clinical Observers.</p>
+<footer><div class="w" style="padding-top:36px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
+<p style="margin:0;max-width:760px">Information for prospective applicants. It is not an offer or a guarantee of fellowship approval. The programme is for Clinical Fellows with valid SMC registration and institutional clinical privileges, not Clinical Observers.</p>
 <p class="mono" style="margin:0">Programme guide · Dec 2026 · <a href="/">orthosg.org</a></p>
 </div></footer>
 
@@ -335,98 +354,82 @@ footer{background:var(--ink);color:var(--lt2);font-size:13px;line-height:1.6}foo
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var S={face:0,tx:0,ty:0,track:'gen',dur:12,sel:1,rdur:6,gates:[0,0,0,0,0,0,0],open:0};
+var S={dur:12,sel:1,gates:[0,0,0,0,0,0,0]};
 
-/* router */
-var views=['overview','pathway','research','apply'];
-function route(){var h=location.hash.slice(1);if(views.indexOf(h)<0)h='overview';
- $$('.view').forEach(function(v){v.classList.toggle('on',v.id===h)});
- $$('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===h&&!a.classList.contains('cta'));if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);
-
-/* cube */
-var C=[['Patient Care','Assessment, supervised operating, post-op care, safeguarding'],['Medical Knowledge','Pathology, growth and development, imaging, current evidence'],['Practice-Based Learning','Logbook, journal club, M&M, reflection, QI'],['Communication','Families, MDT, documentation, clinical discussion'],['Professionalism','Reliability, SMC ethics, PDPA and data security'],['Systems-Based Practice','Protocols, child protection, MDTs, resource awareness']];
-var TF=['translateZ(120px)','rotateY(90deg) translateZ(120px)','rotateY(180deg) translateZ(120px)','rotateY(-90deg) translateZ(120px)','rotateX(90deg) translateZ(120px)','rotateX(-90deg) translateZ(120px)'];
-var ROT=[[0,0],[0,-90],[0,-180],[0,90],[-90,0],[90,0]];
-$('#cube').innerHTML=C.map(function(c,i){return '<div class="face" style="transform:'+TF[i]+'"><span class="n">0'+(i+1)+' / 06</span><span class="t">'+esc(c[0])+'</span><span class="s">'+esc(c[1])+'</span></div>'}).join('');
-$('#comp').innerHTML=C.map(function(c,i){return '<button type="button" data-f="'+i+'">'+esc(c[0])+'</button>'}).join('');
-function cube(){$('#cube').style.transform='rotateX('+(ROT[S.face][0]+S.ty)+'deg) rotateY('+(ROT[S.face][1]+S.tx)+'deg)';
- $$('#comp button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.f===S.face)})}
-$('#comp').addEventListener('click',function(e){var b=e.target.closest('button');if(b){S.face=+b.dataset.f;cube()}});
-$('#stage').addEventListener('mousemove',function(e){var r=this.getBoundingClientRect();S.tx=Math.round(((e.clientX-r.left)/r.width-.5)*30);S.ty=Math.round(-((e.clientY-r.top)/r.height-.5)*24);cube()});
-$('#stage').addEventListener('mouseleave',function(){S.tx=S.ty=0;cube()});
-
-/* tracks */
-var T={gen:{title:'General Paediatric Orthopaedics',lead:'Broad training across the full paediatric spectrum, with rotational exposure to every specialty clinic.',clinics:'General, deformity, trauma follow-up and developmental clinics.',theatre:'Trauma fixation, deformity correction, DDH, clubfoot and general lists.',chipLabel:'Core exposure',chips:['Trauma & growth plate injuries','DDH','Clubfoot (Ponseti)','Limb length & angular deformity','Spine','Neuromuscular','Infection','Tumour','Gait analysis','Sports injuries','Safeguarding recognition']},
-sub:{title:'Subspecialty-Focused',lead:'Concentrated diagnostic, non-operative and operative immersion in one agreed area, alongside core trauma and on-call.',clinics:'Weighted towards your subspecialty, with trauma and general clinics.',theatre:'Subspecialty procedures alongside core trauma lists; advanced adjuncts where available.',chipLabel:'Subspecialty options',chips:['Sports, Arthroscopy & Joint Preservation','Spine','Foot & Ankle / Limb Reconstruction']}};
-function track(){var t=T[S.track],c=$('#trackcard');
- c.innerHTML='<h3 style="font-size:26px">'+esc(t.title)+'</h3><p style="font-size:16px;line-height:1.6;margin-top:12px">'+esc(t.lead)+'</p>'+
- '<div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px"><div><div class="lab">Clinics · 3–4 half-days/wk</div><p style="margin:8px 0 0;font-size:15px;color:var(--ink)">'+esc(t.clinics)+'</p></div><div><div class="lab">Theatre · 1–2 days/wk</div><p style="margin:8px 0 0;font-size:15px;color:var(--ink)">'+esc(t.theatre)+'</p></div></div>'+
- '<div class="lab" style="margin-top:28px;color:var(--mute)">'+esc(t.chipLabel)+'</div><div class="row" style="margin-top:10px;gap:8px">'+t.chips.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</div>';
- c.style.animation='none';void c.offsetWidth;c.style.animation='rise .5s ease both';
- $$('[data-track]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.track===S.track)})}
-$$('[data-track]').forEach(function(b){b.addEventListener('click',function(){S.track=b.dataset.track;track()})});
-
-/* pathway */
-var M=[['Foundation','Orientation',['Orientation, compliance modules and CITI/GCP','Join daily ward workflows; observe clinics and theatre','Start supervised 24-hour on-call once privileging is cleared','Set up your surgical logbook','Agree track objectives and research project with mentor and Programme Director']],
-['Integration','Monthly research check-in',['Active contribution to daily clinical work and on-call','More operative involvement in core procedures','Lead supervised clinic assessments','Begin research data collection','Weekly mentor feedback']],
-['Consolidation','Q1 formal review (mid-point for 6-month)',['Supervised primary surgeon in appropriate trauma and core cases','Confident clinic assessments and acute on-call management','Target: core data collection complete']],
+var M=[['Foundation','Orientation',['Orientation, compliance modules and CITI/GCP','Join daily ward workflows; observe clinics and theatre','Start supervised 24-hour on-call once privileging is cleared','Set up your surgical logbook','Agree track objectives and research project with your mentor and the Programme Director']],
+['Integration','Monthly research check-in begins',['Active contribution to daily clinical work and on-call','More operative involvement in core procedures','Lead supervised clinic assessments','Begin research data collection','Weekly mentor feedback']],
+['Consolidation','Q1 formal review (mid-point for 6-month fellows)',['Supervised primary surgeon in appropriate trauma and core cases','Confident clinic assessments and acute on-call management','Target: core data collection complete']],
 ['Advancement','Present at M&M or journal club',['Refine operative technique','Progressive exposure to complex reconstructions','Data analysis and abstract drafting']],
 ['Mastery','Abstract finalised · 360° evaluation (6-month)',['High-autonomy supervised management of routine cases','Smooth coordination of ward and on-call duties','Pre-exit skills assessment for 6-month fellows']],
-['Core completion','Abstract submitted · Q2 review',['6-month: formal exit assessment, logbook and portfolio sign-off','12-month: formal mid-point review setting Phase 2 targets']],
+['Core completion','Abstract submitted · Q2 formal review',['6-month fellows: formal exit assessment, logbook and portfolio sign-off, certification review','12-month fellows: formal mid-point review setting Phase 2 targets']],
 ['Advanced consolidation','Manuscript drafting',['Wider operative breadth and higher case complexity','Advanced or revision procedures for subspecialty fellows','Optional cross-exposure to a complementary area, if agreed']],
-['Advanced consolidation','Manuscript drafting continues',['Continued case complexity within your track','Full manuscript drafting (or second QI/clinical project)']],
+['Advanced consolidation','Manuscript drafting continues',['Continued case complexity within your track','Full manuscript drafting (or a second QI/clinical project)']],
 ['Senior clinical autonomy','Q3 formal review',['Lead complex clinic decisions and MDT presentations under supervision','Teach and mentor junior trainees in clinic, theatre and ward','Co-author manuscript review']],
 ['Leadership & mastery','Lead journal club or M&M',['Supervised primary surgeon in complex reconstructions','Manuscript revision with co-authors']],
 ['Leadership & mastery','360° evaluation · manuscript submission target',['Supervised primary surgeon in complex reconstructions','Target journal submission (or second abstract finalised)']],
-['Completion','Q4 formal exit assessment',['Senior-level competency in your track','Manuscript or second deliverable complete; dataset handed to PI','Full logbook and portfolio sign-off; certification review']]];
+['Completion','Q4 formal exit assessment',['Senior-level competency in your track','Manuscript or second deliverable complete; dataset handed to the PI','Full logbook and portfolio sign-off; certification review']]];
 function tile(i){var n=i+1,off=S.dur===6&&n>6,rev=[3,6,9,12].indexOf(n)>-1&&!off;
  var tag=off?'12-month only':(rev?(n===S.dur?'Exit review':'Formal review'):'');
- return '<button type="button" class="mo'+(n===S.sel?' on':'')+(off?' off':'')+'" data-m="'+n+'" aria-pressed="'+(n===S.sel)+'"><div class="m">M'+n+'</div><div class="nm">'+esc(M[i][0])+'</div><div class="tg">'+tag+'</div></button>'}
+ return '<button type="button" class="mo'+(n===S.sel?' on':'')+(off?' off':'')+'" data-m="'+n+'" aria-pressed="'+(n===S.sel)+'"><div class="m">Month '+n+'</div><div class="nm">'+esc(M[i][0])+'</div><div class="tg">'+tag+'</div></button>'}
 function pathway(){$('#p1').innerHTML=[0,1,2,3,4,5].map(tile).join('');$('#p2').innerHTML=[6,7,8,9,10,11].map(tile).join('');
- var i=S.sel-1,locked=S.dur===6&&S.sel>6,d=$('#mdetail');
- d.innerHTML='<div class="card" style="flex:2 1 520px;min-width:0;padding:36px;border-radius:16px"><div class="mono" style="font-size:13px;color:var(--teal)">MONTH '+S.sel+' · PHASE '+(S.sel<=6?1:2)+'</div><h2 style="margin-top:10px;font-size:34px">'+esc(M[i][0])+'</h2>'+
- (locked?'<p style="margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--peach);color:var(--pd);font-size:14px">This month applies to 12-month fellows only. Duration is confirmed before you start; extensions are not automatic.</p>':'')+
- '<ul style="margin:20px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.55">'+M[i][2].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
- '<div class="dark" style="flex:1 1 280px;min-width:0;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px"><div class="lab" style="color:var(--mint)">Milestones this month</div><div style="font:600 22px/1.3 \'Space Grotesk\',sans-serif">'+esc(M[i][1])+'</div><div style="margin-top:auto;font-size:13px;color:var(--lt2);line-height:1.5">Reviews cover all six core competencies and are led by your mentor and the Programme Director.</div></div>';
- d.style.animation='none';void d.offsetWidth;d.style.animation='rise .4s ease both';
- $$('#pathway [data-dur]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.dur===S.dur)})}
-$('#pathway').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b){S.sel=+b.dataset.m;pathway()}var d=e.target.closest('[data-dur]');if(d){S.dur=+d.dataset.dur;pathway()}});
+ var i=S.sel-1,locked=S.dur===6&&S.sel>6;
+ $('#mdetail').innerHTML='<div class="card"><p class="mono" style="margin:0;font-size:13px;color:var(--teal)">MONTH '+S.sel+' · PHASE '+(S.sel<=6?1:2)+'</p><h3 style="font-size:24px;margin-top:6px">'+esc(M[i][0])+'</h3>'+
+ (locked?'<p style="padding:10px 12px;border-radius:8px;background:var(--peach);color:var(--pd)">This month applies to 12-month fellows only. Duration is confirmed before you start; extensions are not automatic.</p>':'')+
+ '<ul class="clean" style="color:var(--ink)">'+M[i][2].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+ '<div class="mile"><p class="mono" style="margin:0;font-size:12px;color:var(--teal2)">MILESTONE</p><p style="font-size:19px;font-weight:600;margin-top:6px">'+esc(M[i][1])+'</p><p class="muted" style="font-size:14px">Formal reviews cover all six core competencies and are led by your mentor and the Programme Director.</p></div>'}
+$('#pathway').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b){S.sel=+b.dataset.m;pathway()}});
 
-/* research */
-var R=[['Month 1','CITI/GCP, project selection, literature review, protocol outline — or pick an existing CIRB-approved dataset or QI project',0],['Months 2–3','CIRB submission if a new protocol needs it; data collection',0],['Month 4','Data analysis and abstract drafting',0],['Month 5','Abstract finalised',0],['Month 6','Abstract submitted — exit deliverable at 6 months, mid-point at 12',0],['Months 7–8','Full manuscript drafting, or start a second focused clinical/QI project',1],['Months 9–10','Co-author review, statistical refinement, revision',1],['Month 11','Manuscript finalised and submitted to a journal (or second abstract finalised)',1],['Month 12','Conference preparation, submission follow-up, dataset handed to PI',1]];
-var P=[['Existing CIRB-approved departmental dataset','ok'],['CIRB-exempt clinical audit or QI project','ok'],['Retrospective case series','ok'],['Surgical technique description or modification','ok'],['Radiological analysis','ok'],['Complication or learning-curve analysis','ok'],['Survey-based study','ok'],['New prospective cohort or registry study','long'],['Systematic review or meta-analysis','long'],['3D printing/planning or approved AI modelling validation','long'],['Multi-phase QI cycles','long'],['Prospective randomised controlled trial','no'],['Multi-year long-term follow-up','no'],['Complex basic-science or biomechanical project','no']];
-function research(){var six=S.rdur===6;
- $('#rtl').innerHTML=R.map(function(r,i){return '<div class="tl" style="opacity:'+(six&&r[2]?.35:1)+(i===R.length-1?';border-bottom:0':'')+'"><div class="a">'+r[0]+'</div><div class="b">'+esc(r[1])+'</div><div class="tag'+(r[2]?' x':'')+'">'+(r[2]?'12-month':'All fellows')+'</div></div>'}).join('');
- $('#proj').innerHTML=P.map(function(p){var v=p[1]==='long'?(six?'wait':'ok'):p[1];
-  var txt=v==='ok'?(p[1]==='long'?'Feasible at 12 months · start CIRB in Months 1–2':'Recommended'):(v==='wait'?'Needs a 12-month attachment':'Avoid — timeline exceeds fellowship');
-  return '<div class="pj '+v+'" style="transform:rotateY('+(p[1]==='long'&&!six?360:0)+'deg)"><div style="font-size:15px;font-weight:500;line-height:1.4">'+esc(p[0])+'</div><div class="v">'+txt+'</div></div>'}).join('');
- var sl=[['CITI / GCP · Month 1',0,'#DDE3E1','#C3CDCA','#0F1B24',1],['Abstract · Month 6',60,'#0B6E69','#0B6E69','#fff',1],['Manuscript · Month 12',six?60:120,'#0F1B24','#5FD0C5','#5FD0C5',six?0:1]];
- if(!$('#slabs').children.length)$('#slabs').innerHTML=sl.map(function(){return '<div class="slab"></div>'}).join('');
- $$('#slabs .slab').forEach(function(el,i){var s=sl[i];el.textContent=s[0];el.style.cssText='transform:translateZ('+s[1]+'px);background:'+s[2]+';border:1px solid '+s[3]+';color:'+s[4]+';opacity:'+s[5]});
- $('#durtxt').textContent=S.rdur;
- $$('#research [data-dur]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.dur===S.rdur)})}
-$$('#research [data-dur]').forEach(function(b){b.addEventListener('click',function(){S.rdur=+b.dataset.dur;research()})});
+var R=[['Month 1','CITI/GCP, project selection, literature review and protocol outline, or selection of an existing CIRB-approved dataset or QI project',0],['Months 2–3','CIRB submission if a new protocol needs it; data collection',0],['Month 4','Data analysis and abstract drafting',0],['Month 5','Abstract finalised',0],['Month 6','Abstract submitted: exit deliverable at 6 months, mid-point milestone at 12',0],['Months 7–8','Full manuscript drafting, or start a second focused clinical/QI project',1],['Months 9–10','Co-author review, statistical refinement and revision',1],['Month 11','Manuscript finalised and submitted to a journal (or second abstract finalised)',1],['Month 12','Conference preparation, submission follow-up and dataset handover to the PI',1]];
+var P=[['Existing CIRB-approved departmental dataset','ok'],['CIRB-exempt clinical audit or QI project','ok'],['Retrospective case series','ok'],['Surgical technique description or modification','ok'],['Radiological analysis','ok'],['Complication or learning-curve analysis','ok'],['Survey-based study','ok'],['New prospective cohort or registry study (CIRB submitted in Months 1–2)','long'],['Systematic review or meta-analysis','long'],['3D printing/planning or approved AI modelling validation','long'],['Multi-phase QI cycles','long'],['Prospective randomised controlled trial','no'],['Multi-year long-term follow-up','no'],['Complex basic-science or biomechanical project','no']];
+function research(){var six=S.dur===6;
+ $('#rtl').innerHTML=R.map(function(r){return '<div class="tl'+(six&&r[2]?' dim':'')+'"><div class="a">'+r[0]+'</div><div>'+esc(r[1])+'</div><div><span class="tag'+(r[2]?' x':'')+'">'+(r[2]?'12-month only':'All fellows')+'</span></div></div>'}).join('');
+ var ok=P.filter(function(p){return p[1]==='ok'||(!six&&p[1]==='long')}),wait=six?P.filter(function(p){return p[1]==='long'}):[],no=P.filter(function(p){return p[1]==='no'});
+ function li(a){return a.map(function(p){return '<li>'+esc(p[0])+'</li>'}).join('')}
+ var h='<div class="bk ok"><h3>Feasible in '+S.dur+' months <span>'+ok.length+'</span></h3><ul>'+li(ok)+'</ul></div>';
+ if(six)h+='<div class="bk wait"><h3>Requires 12 months <span>'+wait.length+'</span></h3><ul>'+li(wait)+'</ul><button type="button" class="btn ghost noprint" data-dur="12" style="margin-top:12px;min-height:40px">Switch to 12 months</button></div>';
+ h+='<div class="bk no"><h3>Not suitable for fellowship timelines <span>'+no.length+'</span></h3><ul>'+li(no)+'</ul></div>';
+ $('#buckets').innerHTML=h;$('#durtxt').textContent=S.dur}
 
-/* apply */
-var G=[['SMC registration','Eligible for Singapore Medical Council registration as a Clinical Fellow'],['Malpractice / indemnity','Cover in place and cleared'],['Health & immunisation clearance','Occupational health requirements met'],['Institutional clinical privileges','Approved scope for supervised clinical and operative work'],['Duration chosen','6 or 12 months — fixed before you start'],['Track chosen','General, or a named subspecialty area'],['Research direction','An idea that fits your duration, ideally on an existing dataset or QI project']];
-$('#gates').innerHTML=G.map(function(g,i){return '<label class="gate" data-g="'+i+'"><input type="checkbox" data-g="'+i+'"><span><b>'+esc(g[0])+'</b><small>'+esc(g[1])+'</small></span></label>'}).join('');
-$('#blocks').innerHTML=G.map(function(){return '<div class="blk"></div>'}).join('');
-function gates(){var done=0;$$('.gate').forEach(function(l,i){l.classList.toggle('on',!!S.gates[i]);done+=S.gates[i]});
- $$('.blk').forEach(function(b,i){b.classList.toggle('on',!!S.gates[i]);b.style.transform='translateZ('+(S.gates[i]?34+i*10:0)+'px)'});
- $('#done').textContent=done;
- $('#verdict').textContent=done===7?'All gates in hand. You are ready to enquire.':(done>=4?'Most of the way. The Fellowship Coordinator and PgME/HR administer SMC licensing.':'Start with an enquiry — the coordinator will walk you through each gate.')}
-$('#gates').addEventListener('change',function(e){var i=e.target.dataset.g;if(i!=null){S.gates[+i]=e.target.checked?1:0;gates()}});
-var F=[['On the Subspecialty track, do I still do ward work and 24-hour on-call?','Yes. Every fellow, on either track and either duration, is part of the departmental team: daily ward rounds, inpatient care, acute referrals, handovers and the supervised 24-hour on-call roster, allocated equitably with post-call rest. Subspecialty fellows have their elective clinics and operating lists weighted towards their area.'],
-['How much will I operate, and when can I be primary surgeon?','Progression is competency-based: observer, then assistant, then supervised primary surgeon. It depends on your SMC registration, approved privileges and demonstrated safety. All operating is under SMC-approved consultant supervision; fellows do not practise autonomously.'],
-['Can I extend from 6 to 12 months, or change track?','Duration and track are confirmed before you start, based on capacity, supervisor availability and SMC approval. Changes are not automatic: they need early discussion with your mentor and Programme Director, Head of Department approval, and SMC/HR re-approval well before your end date.'],
-['Can I really finish the research in 6 months?','Yes, if the project is chosen for the timeline. Agree it with your mentor in Weeks 1–4 and complete CITI/GCP in Month 1. Fellows work on existing CIRB-approved departmental datasets or CIRB-exempt audit/QI projects, with a departmental consultant as PI. Twelve-month fellows can start scoping before arrival.'],
-['What about leave, post-call rest and the certificate?','Leave and post-call rest follow institutional HR and MOH duty-hour policies. Request leave early through the Fellowship Coordinator with mentor approval. The certificate needs satisfactory quarterly assessments, a verified logbook and portfolio, the research deliverable with dataset handover, and met attendance requirements.']];
-function faqs(){$('#faqs').innerHTML=F.map(function(f,i){var o=S.open===i;return '<div class="faq"><button type="button" data-q="'+i+'" aria-expanded="'+o+'"><span>'+esc(f[0])+'</span><span class="pl" aria-hidden="true">+</span></button>'+(o?'<p>'+esc(f[1])+'</p>':'')+'</div>'}).join('')}
-$('#faqs').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b){var i=+b.dataset.q;S.open=S.open===i?-1:i;faqs();$('#faqs [data-q="'+i+'"]').focus()}});
+function setDur(d){S.dur=d;$$('.seg [data-dur]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.dur===d)});pathway();research();enquiry()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dur]');if(b)setDur(+b.dataset.dur)});
 
-cube();track();pathway();research();gates();faqs();route();
+var SC=[['A child is on the ward after fixation of a supracondylar humerus fracture. At 03:00 the nurse reports pain that keeps rising despite analgesia.','Suspected compartment syndrome is on the mandatory escalation list. Call the on-call consultant immediately; do not wait for the morning round.'],
+['A non-ambulant infant presents with a spiral femoral fracture.','A fracture in a non-ambulant infant raises suspicion of non-accidental injury. Safeguarding concerns are escalated to the on-call consultant immediately.'],
+['A febrile child refuses to bear weight and has raised inflammatory markers.','Suspected septic arthritis or osteomyelitis is on the mandatory escalation list. Escalate to the on-call consultant immediately.']];
+$('#scenarios').innerHTML=SC.map(function(s,i){return '<div class="card scn" data-s="'+i+'"><p class="mono" style="margin:0;font-size:12px;color:var(--amber)">SCENARIO '+(i+1)+'</p><p style="margin:0;color:var(--ink);font-size:15px;font-weight:600">'+esc(s[0])+'</p><div class="opts"><button type="button" data-a="wait">Manage until the morning ward round</button><button type="button" data-a="esc">Escalate to the on-call consultant now</button></div><div class="fbw" aria-live="polite"></div></div>'}).join('');
+$('#scenarios').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var c=b.closest('[data-s]'),i=+c.dataset.s,ok=b.dataset.a==='esc';
+ c.querySelector('.fbw').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><strong>'+(ok?'Correct.':'Escalate now.')+'</strong> '+esc(SC[i][1])+'</div>'});
+
+var G=[['SMC registration','Eligible for Singapore Medical Council registration as a Clinical Fellow'],['Malpractice / indemnity','Cover in place and cleared'],['Health and immunisation clearance','Occupational health requirements met'],['Institutional clinical privileges','Approved scope for supervised clinical and operative work'],['Duration chosen','6 or 12 months, fixed before you start'],['Track chosen','General, or a named subspecialty'],['Research direction','An idea that fits your duration, ideally an existing dataset or QI project']];
+$('#gates').innerHTML=G.map(function(g,i){return '<label class="gate"><input type="checkbox" data-g="'+i+'"><span><b>'+esc(g[0])+'</b><small>'+esc(g[1])+'</small></span></label>'}).join('');
+$('#gates').addEventListener('change',function(e){var i=e.target.dataset.g;if(i!=null){S.gates[+i]=e.target.checked?1:0;gates();enquiry()}});
+function gates(){var d=S.gates.reduce(function(a,b){return a+b},0);$('#gcount').textContent=d+'/7';$('#gbar').style.width=(d/7*100)+'%';
+ $('#verdict').textContent=d===7?'All seven in hand. You are ready to enquire.':(d>=4?'Most of the way. The Fellowship Coordinator and PgME/HR administer SMC licensing.':'You can still enquire now; the coordinator will advise on each item.')}
+function body(){var tr=$('#e-track').value,sub=tr==='Subspecialty-Focused'?' ('+$('#e-sub').value+')':'';
+ var have=G.filter(function(g,i){return S.gates[i]}).map(function(g){return g[0]}),pend=G.filter(function(g,i){return !S.gates[i]}).map(function(g){return g[0]});
+ var subj='Clinical Fellowship enquiry: '+S.dur+'-month, '+tr+sub;
+ var lines=['Dear Jessica,','','I would like to enquire about the KKH Paediatric Orthopaedics Clinical Fellowship.','',
+ 'Preferred duration: '+S.dur+' months','Preferred track: '+tr+sub,'Preferred start: '+($('#e-start').value.trim()||'[please add]'),'Current role and country of practice: '+($('#e-role').value.trim()||'[please add]'),'',
+ 'Readiness ('+have.length+'/7 in hand)','In hand: '+(have.length?have.join('; '):'none yet'),'Pending: '+(pend.length?pend.join('; '):'none'),'',
+ 'Could you advise on intake availability, eligibility and funding requirements, and the application process?','','Kind regards,','[Your name]'];
+ return {subj:subj,text:lines.join('\n')}}
+function enquiry(){$('#e-subwrap').hidden=$('#e-track').value!=='Subspecialty-Focused';var b=body();
+ $('#e-preview').value='To: jessica.oo@kkh.com.sg\nSubject: '+b.subj+'\n\n'+b.text;
+ $('#e-mail').href='mailto:jessica.oo@kkh.com.sg?subject='+encodeURIComponent(b.subj)+'&body='+encodeURIComponent(b.text)}
+['#e-track','#e-sub','#e-start','#e-role'].forEach(function(s){$(s).addEventListener('input',enquiry);$(s).addEventListener('change',enquiry)});
+$('#e-copy').addEventListener('click',function(){var t=$('#e-preview');function done(){$('#e-copied').textContent='Copied'}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done()});else{t.select();document.execCommand('copy');done()}});
+
+$('#printbtn').addEventListener('click',function(){window.print()});
+var openState=[];
+window.addEventListener('beforeprint',function(){openState=$$('details').map(function(d){var o=d.open;d.open=true;return o})});
+window.addEventListener('afterprint',function(){$$('details').forEach(function(d,i){d.open=openState[i]})});
+
+if('IntersectionObserver' in window){var links={};$$('nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){$$('nav a').forEach(function(a){a.classList.remove('on')});var l=links[en.target.id];if(l&&!l.classList.contains('cta'))l.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+ $$('main section[id]').forEach(function(s){io.observe(s)})}
+
+setDur(12);gates();
 })();
 </script>
 </body>
