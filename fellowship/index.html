@@ -128,7 +128,6 @@ footer{margin-top:72px;background:var(--ink);color:#C9D4D2;font-size:14px}footer
 <div class="row" style="margin-top:28px">
 <a class="btn" href="#apply">Check readiness and enquire</a>
 <a class="btn ghost" href="#pathway">See the month-by-month pathway</a>
-<button type="button" class="btn ghost noprint" id="printbtn">Print or save as PDF</button>
 </div>
 <div class="stats">
 <div class="stat"><b>6 or 12 months</b><span>Duration fixed before you start</span></div>
@@ -420,7 +419,6 @@ function enquiry(){$('#e-subwrap').hidden=$('#e-track').value!=='Subspecialty-Fo
 $('#e-copy').addEventListener('click',function(){var t=$('#e-preview');function done(){$('#e-copied').textContent='Copied'}
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done()});else{t.select();document.execCommand('copy');done()}});
 
-$('#printbtn').addEventListener('click',function(){window.print()});
 var openState=[];
 window.addEventListener('beforeprint',function(){openState=$$('details').map(function(d){var o=d.open;d.open=true;return o})});
 window.addEventListener('afterprint',function(){$$('details').forEach(function(d,i){d.open=openState[i]})});
