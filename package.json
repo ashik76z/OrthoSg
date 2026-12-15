@@ -1,0 +1,23 @@
+{
+  "name": "orthosg",
+  "version": "1.0.0",
+  "description": "OrthoSG - Orthopaedic learning, practice and evidence",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashik76z/OrthoSg.git"
+  },
+  "keywords": ["orthopaedics", "medical education", "clinical practice"],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ashik76z/OrthoSg/issues"
+  },
+  "homepage": "https://github.com/ashik76z/OrthoSg#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
