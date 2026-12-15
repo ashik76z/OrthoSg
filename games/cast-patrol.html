@@ -1,0 +1,170 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cast Patrol · OrthoSG Arcade</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px monospace;letter-spacing:1px;padding:6px 3%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar a{color:var(--green);text-decoration:none;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.bar h1{font:normal clamp(22px,4vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+.bar .tools{display:flex;gap:8px;align-items:center}
+.pill{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
+main{width:min(980px,94%);margin:auto;padding:16px 0 40px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px monospace}
+.hud b{display:block;font:normal 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px Arial;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--deep)}.btn.alt{background:transparent;color:var(--green);border:1px solid #859d94}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border-radius:10px;padding:18px 20px;margin:12px 0}
+.panel h2{font:normal 26px/1.1 Georgia,serif;margin:0 0 8px}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%}
+.toast.on{opacity:1}
+details.src{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.src summary{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+details.src li{margin:6px 0}details.src a{color:var(--green)}
+.disc{font-size:12px;color:var(--muted);margin-top:10px}
+.overlay{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay .panel{max-width:520px;width:100%;background:var(--bg);max-height:90vh;overflow:auto}
+.safety{width:min(980px,94%);margin:8px auto 0;font-size:12px;color:var(--muted)}
+.bar{flex-wrap:wrap}
+@media(max-width:360px){.pill{padding:5px 7px;letter-spacing:0}.btn{padding:10px 12px}}
+
+.belt{position:relative;height:260px;background:repeating-linear-gradient(90deg,#d9e1da 0 28px,#cfd8d1 28px 56px);border-radius:10px;overflow:hidden;margin:6px 0 12px}
+.case{position:absolute;top:14px;width:min(360px,82%);background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 4px 14px #0002;border-left:6px solid var(--green)}
+.case h3{margin:0 0 6px;font:bold 15px Arial}.case ul{margin:0;padding-left:18px;font-size:14px}.case li{margin:3px 0}
+.case .tag{font:bold 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choices .btn{min-width:0;overflow-wrap:anywhere;padding:10px 8px}
+.choices .btn{margin:0;min-height:64px;font-size:14px;line-height:1.2}
+.choices .b0{background:#2f6f5e}.choices .b1{background:#c98a00}.choices .b2{background:#b3261e}
+.hearts{letter-spacing:3px}
+.fb{min-height:48px;font-size:14px}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+</style></head><body>
+<main>
+<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Wave</b><span id="wave">1</span></div><div><b>Streak ×</b><span id="mult">1</span></div><div><b>Safety</b><span class="hearts" id="hearts">♥♥♥</span></div><div><b>Time</b><span id="time">90</span>s</div></div>
+<div class="belt" id="belt"></div>
+<div class="choices"><button class="btn b0" data-a="0">Elevate &amp; routine obs</button><button class="btn b1" data-a="1">Release cast to skin, elevate, re-check ≤30 min</button><button class="btn b2" data-a="2">Emergency decompression</button></div>
+<p class="fb" id="fb"></p>
+<div class="panel" id="intro"><h2>Cast Patrol</h2><p class="muted">Plastered limbs roll down the belt. Route each child before the card leaves the belt. Send a brewing compartment syndrome home and the run ends at once. Over-calling costs time and a streak, and sending an established compartment syndrome back for another check costs a heart.</p><button class="btn" id="go">Start shift</button></div>
+<div id="end"></div>
+</main>
+<script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
+const REVIEW_MODE = false; // set false after clinician sign-off to hide the draft banner
+const SRC = {
+  KOCHER:{t:"Kocher MS et al. Differentiating between septic arthritis and transient synovitis of the hip in children. J Bone Joint Surg Am 1999;81(12):1662-70",u:"https://doi.org/10.2106/00004623-199912000-00002"},
+  CAIRD:{t:"Caird MS et al. Factors distinguishing septic arthritis from transient synovitis of the hip in children: a prospective study. J Bone Joint Surg Am 2006;88(6):1251-7",u:"https://doi.org/10.2106/JBJS.E.00216"},
+  BAE:{t:"Bae DS, Kadiyala RK, Waters PM. Acute compartment syndrome in children: contemporary diagnosis, treatment, and outcome. J Pediatr Orthop 2001;21(5):680-8",u:"https://pubmed.ncbi.nlm.nih.gov/11521042/"},
+  SKAGGS:{t:"Skaggs DL et al. Lateral-entry pin fixation in the management of supracondylar fractures in children. J Bone Joint Surg Am 2004;86(4):702-7",u:"https://doi.org/10.2106/00004623-200404000-00006"},
+  BABAL:{t:"Babal JC, Mehlman CT, Klein G. Nerve injuries associated with pediatric supracondylar humeral fractures: a meta-analysis. J Pediatr Orthop 2010;30(3):253-63",u:"https://doi.org/10.1097/BPO.0b013e3181d213a6"},
+  PONSETI:{t:"Ponseti IV. Treatment of congenital club foot. J Bone Joint Surg Am 1992;74(3):448-54",u:"https://pubmed.ncbi.nlm.nih.gov/1548277/"},
+  PATEL:{t:"Patel B, Reed M, Patel S. Gender-specific pattern differences of the ossification centers in the pediatric elbow. Pediatr Radiol 2009;39(3):226-31",u:"https://doi.org/10.1007/s00247-008-1078-4"},
+  PECK:{t:"Peck DM, Voss LM, Voss TT. Slipped capital femoral epiphysis: diagnosis and management. Am Fam Physician 2017;95(12):779-84",u:"https://pubmed.ncbi.nlm.nih.gov/28671425/"},
+  SHAW:{t:"Shaw BA, Segal LS; AAP Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138(6):e20163107",u:"https://doi.org/10.1542/peds.2016-3107"},
+  AAOS_SCH:{t:"Howard A et al. The treatment of pediatric supracondylar humerus fractures (AAOS guideline summary). J Am Acad Orthop Surg 2012;20(5):320-7",u:"https://doi.org/10.5435/JAAOS-20-05-320"},
+  MUBARAK:{t:"Mubarak SJ et al. Volkmann contracture and compartment syndromes after femur fractures in children treated with 90/90 spica casts. J Pediatr Orthop 2006;26(5):567-72",u:"https://doi.org/10.1097/01.bpo.0000230329.06460.f7"},
+  BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
+  BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
+  BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},
+  BOASTLIST:{t:"BOA. Clinical BOASts index, incl. The Management of Children with Acute Musculoskeletal Infection (May 2022)",u:"https://www.boa.ac.uk/standards-guidance/boasts/trauma-boasts.html"}
+};
+const Shell = {
+  slug:"",muted:false,ctx:null,
+  store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  init(slug,title){
+    this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    const top=document.createElement("div");
+    top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+    document.body.prepend(top);
+    document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
+    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+  },
+  best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
+  record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
+  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
+    o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
+  toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
+    const done=()=>this.toast("Result copied — paste into your group chat");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
+  waFallback(full){window.open("https://wa.me/?text="+encodeURIComponent(full),"_blank","noopener")},
+  shareButtons(text){return '<button class="btn" onclick=\'Shell.share('+JSON.stringify(text).replace(/'/g,"&#39;")+')\'>Copy result</button>'+
+    '<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text+"\nhttps://www.orthosg.org/games/"+this.slug+".html")+'">WhatsApp</a>'},
+  sources(keys,extra){const d=document.createElement("details");d.className="src";
+    d.innerHTML='<summary>Sources & teaching notes</summary><ol>'+keys.map(k=>'<li><a href="'+SRC[k].u+'" target="_blank" rel="noopener">'+SRC[k].t+'</a></li>').join("")+'</ol>'+
+      '<p class="disc">Synthetic, simplified scenarios for pattern-recognition practice. Not a substitute for local protocols or senior review. No patient data is collected; scores stay on this device.'+(extra?" "+extra:"")+'</p>';
+    document.querySelector("main").appendChild(d)},
+  cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
+};
+
+const LIMBS=[
+ {d:"Above-elbow cast · supracondylar fracture, wired today",dig:"fingers",ext:"finger"},
+ {d:"Above-elbow backslab · forearm both-bone fracture",dig:"fingers",ext:"finger"},
+ {d:"Long-leg cast · tibial shaft fracture",dig:"toes",ext:"toe"},
+ {d:"Below-knee cast · distal tibial fracture",dig:"toes",ext:"toe"},
+ {d:"Hip spica · femoral shaft fracture",dig:"toes",ext:"toe"}];
+const CUES={
+ 0:[l=>"Pain 2/10, settled with regular paracetamol",l=>"Asleep between obs; eating and drinking",l=>"Mild swelling at cast edge; cast not tight",l=>"Passive "+l.ext+" stretch comfortable",l=>"Warm, pink "+l.dig+", brisk capillary refill",l=>"Parent says “much calmer than in A&E”"],
+ 1:[l=>"Pain climbing; needed two extra analgesia doses this shift",l=>"Cast feels tight; swollen "+l.dig+" at cast edge",l=>"Hard to settle, crying through distraction",l=>"Passive "+l.ext+" stretch: winces, equivocal",l=>"Pulse present, capillary refill normal",l=>"Cast intact — not yet released"],
+ 2:[l=>"Cast already split to skin and limb elevated 30 min ago",l=>"Pain still out of proportion despite that",l=>"Screams with passive "+l.ext+" extension",l=>"Analgesia requirement still rising",l=>"Pulse still present — do not be reassured"]};
+const WHY=[
+ "Comfortable child, settled pain, painless passive stretch: routine elevation and neurovascular obs.",
+ "Escalating analgesia need is the earliest reliable warning in children (Bae). BOAST 10: release dressings to skin, elevate, re-evaluate within 30 minutes.",
+ "Signs persist after release and elevation: this is compartment syndrome. BOAST 10: immediate surgical decompression. Pulses are normally present."];
+const LABEL=["Routine","Release & re-check","Decompress"];
+let state;
+function pick(a,n){a=a.slice();const o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return o}
+function newCase(){
+  const r=Math.random(),w=state.wave,t=r<.42?0:r<.75?1:2,l=LIMBS[Math.floor(Math.random()*LIMBS.length)];
+  let cues=pick(CUES[t],t===2?4:3).map(f=>f(l));
+  if(t===2&&!cues.some(c=>c.startsWith("Cast already")))cues[0]=CUES[2][0](l);
+  if(t===1&&w>2&&Math.random()<.5)cues[cues.length-1]="Pulse present, capillary refill normal"; // decoy reassurance
+  const age=3+Math.floor(Math.random()*11);
+  return{t,l,age,cues,x:0,dur:Math.max(4.2,9-w*.9)}}
+function show(c){
+  const belt=document.getElementById("belt");belt.innerHTML="";
+  const el=document.createElement("div");el.className="case";
+  el.innerHTML='<span class="tag">'+c.age+'-year-old · bed '+(1+Math.floor(Math.random()*24))+'</span><h3>'+c.l.d+'</h3><ul>'+pick(c.cues,c.cues.length).map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+  belt.appendChild(el);c.el=el;c.t0=performance.now()}
+function hud(){score.textContent=state.score;wave.textContent=state.wave;mult.textContent=state.mult;hearts.textContent="♥".repeat(state.hearts)+"♡".repeat(3-state.hearts);time.textContent=Math.max(0,Math.ceil(state.left))}
+function decide(a){
+  if(!state||!state.on||!state.cur||state.pause)return;const c=state.cur,fb=document.getElementById("fb");
+  let res;
+  if(a===c.t){state.score+=10*state.mult;state.mult=Math.min(5,state.mult+1);state.correct++;res="✅";fb.className="fb good";fb.textContent="Correct — "+WHY[c.t];Shell.beep("good")}
+  else if(a<c.t&&a===0){res="💀";state.log.push(res);return over("Missed compartment syndrome. "+WHY[c.t])}
+  else if(c.t===2&&a===1){state.hearts--;state.mult=1;res="⚠️";fb.className="fb bad";fb.textContent="Delay: "+WHY[2];Shell.beep("bad");if(state.hearts<=0){state.log.push(res);return over("Repeated delays to decompression. "+WHY[2])}}
+  else{state.mult=1;res="🟡";fb.className="fb bad";fb.textContent="Over-called ("+LABEL[a]+"). "+WHY[c.t];Shell.beep("bad")}
+  state.log.push(res);state.done++;if(state.done%5===0)state.wave++;
+  state.cur=null;state.pause=true;setTimeout(()=>{state.pause=false},a===c.t?350:1600)}
+document.querySelectorAll(".choices .btn").forEach(b=>b.onclick=()=>decide(+b.dataset.a));
+document.addEventListener("keydown",e=>{if(["1","2","3"].includes(e.key))decide(+e.key-1)});
+function loop(now){
+  if(!state.on)return;const dt=(now-(state.last||now))/1000;state.last=now;
+  if(!state.pause){state.left-=dt;
+    if(state.left<=0){hud();return over(null)}
+    if(!state.cur){state.cur=newCase();show(state.cur)}
+    const c=state.cur,p=(now-c.t0)/1000/c.dur,beltW=belt.clientWidth,w=c.el.offsetWidth;
+    c.el.style.left=(beltW-w-10-(beltW-10)*Math.min(p,1))+"px";
+    if(p>=1){if(c.t>0){state.log.push("💀");return over("A child left the belt unassessed. "+WHY[c.t])}
+      state.log.push("⏱️");state.mult=1;state.cur=null;fb.className="fb";fb.textContent="Too slow — routine case missed its obs."}}
+  hud();requestAnimationFrame(loop)}
+function begin(){intro.style.display="none";end.innerHTML="";fb.textContent="";
+  state={on:true,score:0,wave:1,mult:1,hearts:3,left:90,cur:null,log:[],done:0,correct:0,pause:false};hud();requestAnimationFrame(loop)}
+function over(reason){
+  state.on=false;const won=!reason;if(won)state.score+=state.hearts*15;hud();
+  Shell.beep(won?"win":"bad");const pb=Shell.record(state.score);
+  const text="Cast Patrol 🩹 "+state.score+" pts · wave "+state.wave+"\n"+state.log.slice(-20).join("");
+  end.innerHTML='<div class="panel"><h2>'+(won?"Shift survived":"Run over")+'</h2>'+(reason?'<p><b>'+reason+'</b></p>':'<p class="muted">Bonus for hearts kept.</p>')+
+   '<p class="muted">Score '+state.score+(pb?" · new personal best":"")+' · correct '+state.correct+'/'+state.log.length+'</p><p style="font-size:20px">'+state.log.join("")+'</p>'+
+   Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Play again</button></div>';
+  belt.innerHTML=""}
+go.onclick=begin;
+Shell.init("cast-patrol","Cast Patrol");
+Shell.sources(["BAE","BOAST10","MUBARAK"],"Routing labels are simplified for play; local escalation pathways apply.");
+</script></body></html>
