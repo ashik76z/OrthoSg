@@ -1,0 +1,41 @@
+# Checks every pull request that touches the literature digest or the home page.
+# Free: GitHub-hosted runner, public PubMed and Crossref APIs. No secrets required
+# (an optional NCBI_API_KEY secret only raises PubMed's rate limit).
+name: Literature checks
+on:
+  pull_request:
+    paths: ["content/literature/**", "tools/literature/**", "literature/**", "index.html", "home.js"]
+permissions:
+  contents: read
+concurrency:
+  group: literature-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  data:
+    name: Data, rendering and PubMed match
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with: { node-version: "22" }
+      - name: Validate issues and confirm committed pages match the data
+        run: node tools/literature/build.mjs --check
+      - name: Re-check every article against PubMed and Crossref
+        env: { NCBI_API_KEY: "${{ secrets.NCBI_API_KEY }}" }
+        run: node tools/literature/verify-pubmed.mjs
+  review:
+    name: Clinical review
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Publication status
+        run: |
+          f=$(ls content/literature/[0-9][0-9][0-9][0-9]-[0-9][0-9].json | sort | tail -1)
+          status=$(node -e "console.log(require('./'+process.argv[1]).status)" "$f")
+          if [ "$status" != "published" ]; then
+            echo "::notice::$f is a draft. It will publish automatically 72 hours after this pull request opened unless you add the label 'hold' or close it. To review it yourself first, add 'clinically-reviewed'."
+          else
+            echo "$f is published."
+          fi
