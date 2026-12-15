@@ -52,7 +52,7 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
-const REVIEW_MODE = false; // set false after clinician sign-off to hide the draft banner
+const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
 const SRC = {
   KOCHER:{t:"Kocher MS et al. Differentiating between septic arthritis and transient synovitis of the hip in children. J Bone Joint Surg Am 1999;81(12):1662-70",u:"https://doi.org/10.2106/00004623-199912000-00002"},
   CAIRD:{t:"Caird MS et al. Factors distinguishing septic arthritis from transient synovitis of the hip in children: a prospective study. J Bone Joint Surg Am 2006;88(6):1251-7",u:"https://doi.org/10.2106/JBJS.E.00216"},
@@ -65,6 +65,17 @@ const SRC = {
   SHAW:{t:"Shaw BA, Segal LS; AAP Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138(6):e20163107",u:"https://doi.org/10.1542/peds.2016-3107"},
   AAOS_SCH:{t:"Howard A et al. The treatment of pediatric supracondylar humerus fractures (AAOS guideline summary). J Am Acad Orthop Surg 2012;20(5):320-7",u:"https://doi.org/10.5435/JAAOS-20-05-320"},
   MUBARAK:{t:"Mubarak SJ et al. Volkmann contracture and compartment syndromes after femur fractures in children treated with 90/90 spica casts. J Pediatr Orthop 2006;26(5):567-72",u:"https://doi.org/10.1097/01.bpo.0000230329.06460.f7"},
+  HERMAN09:{t:"Herman MJ et al. Relationship of the anterior humeral line to the capitellar ossific nucleus: variability with age. J Bone Joint Surg Am 2009;91(9):2188-93",u:"https://doi.org/10.2106/JBJS.H.01316"},
+  KUNKEL:{t:"Kunkel S et al. Limitations of the radiocapitellar line for assessment of pediatric elbow radiographs. J Pediatr Orthop 2011;31(6):628-32",u:"https://doi.org/10.1097/BPO.0b013e3182210988"},
+  RAMIREZ:{t:"Ramirez RN et al. A line drawn along the radial shaft misses the capitellum in 16% of radiographs of normal elbows. J Pediatr Orthop 2014;34(8):763-7",u:"https://doi.org/10.1097/BPO.0000000000000199"},
+  PLINT:{t:"Plint AC et al. A randomized, controlled trial of removable splinting versus casting for wrist buckle fractures in children. Pediatrics 2006;117(3):691-7",u:"https://doi.org/10.1542/peds.2005-0801"},
+  SALTER92:{t:"Salter RB. Injuries of the epiphyseal plate. Instr Course Lect 1992;41:351-9",u:"https://pubmed.ncbi.nlm.nih.gov/1588078/"},
+  HERMAN15:{t:"Herman MJ, Martinek M. The limping child. Pediatr Rev 2015;36(5):184-95",u:"https://doi.org/10.1542/pir.36-5-184"},
+  GAITDIST:{t:"StatPearls. Gait Disturbances. NCBI Bookshelf NBK560610",u:"https://www.ncbi.nlm.nih.gov/books/NBK560610/"},
+  TRENDEL:{t:"StatPearls. Trendelenburg Gait",u:"https://www.statpearls.com/point-of-care/30566"},
+  KRAUT:{t:"Krautwurst BK et al. The influence of hip abductor weakness on frontal plane motion of the trunk and pelvis in patients with cerebral palsy. Res Dev Disabil 2013;34(4):1198-203",u:"https://doi.org/10.1016/j.ridd.2012.12.018"},
+  STEWART:{t:"Stewart JD. Foot drop: where, why and what to do? Pract Neurol 2008;8(3):158-69",u:"https://doi.org/10.1136/jnnp.2008.149393"},
+  RUZ:{t:"Ruzbarsky JJ, Scher D, Dodwell E. Toe walking: causes, epidemiology, assessment, and treatment. Curr Opin Pediatr 2016;28(1):40-6",u:"https://doi.org/10.1097/MOP.0000000000000302"},
   BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
   BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
   BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},

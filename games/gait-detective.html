@@ -1,0 +1,208 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gait Detective · OrthoSG Arcade</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px monospace;letter-spacing:1px;padding:6px 3%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar a{color:var(--green);text-decoration:none;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.bar h1{font:normal clamp(22px,4vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+.bar .tools{display:flex;gap:8px;align-items:center}
+.pill{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
+main{width:min(980px,94%);margin:auto;padding:16px 0 40px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px monospace}
+.hud b{display:block;font:normal 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px Arial;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--deep)}.btn.alt{background:transparent;color:var(--green);border:1px solid #859d94}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border-radius:10px;padding:18px 20px;margin:12px 0}
+.panel h2{font:normal 26px/1.1 Georgia,serif;margin:0 0 8px}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%}
+.toast.on{opacity:1}
+details.src{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.src summary{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+details.src li{margin:6px 0}details.src a{color:var(--green)}
+.disc{font-size:12px;color:var(--muted);margin-top:10px}
+.overlay{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay .panel{max-width:520px;width:100%;background:var(--bg);max-height:90vh;overflow:auto}
+.safety{width:min(980px,94%);margin:8px auto 0;font-size:12px;color:var(--muted)}
+.bar{flex-wrap:wrap}
+@media(max-width:360px){.pill{padding:5px 7px;letter-spacing:0}.btn{padding:10px 12px}}
+
+.views{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.views figure{margin:0;background:#0d1412;border-radius:12px;overflow:hidden;position:relative}
+.views canvas{width:100%;display:block}
+@media(max-width:600px){.views{grid-template-columns:1fr 1fr}.views figure:first-child{grid-column:1/-1}.views figcaption{font-size:9px;letter-spacing:.5px}}
+.views figcaption{position:absolute;left:10px;top:8px;font:bold 11px monospace;letter-spacing:1px;color:#9fb3ad;text-transform:uppercase}
+.timer{height:8px;background:#cfd8d3;border-radius:4px;overflow:hidden;margin:10px 0}.timer b{display:block;height:100%;background:var(--green)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opts .btn{margin:0;min-height:52px;font-size:14px;line-height:1.2}
+.fb{min-height:56px;font-size:14px}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.hint{font-size:14px;color:var(--muted);min-height:20px}
+</style></head><body>
+<main>
+<div class="hud"><div><b>Walker</b><span id="rnd">1/8</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Streak</b><span id="streak">0</span></div></div>
+<div class="views"><figure><figcaption>Side view · right leg nearer</figcaption><canvas id="sag" width="480" height="300"></canvas></figure><figure><figcaption>Front view · walking towards you</figcaption><canvas id="fro" width="320" height="300"></canvas></figure></div>
+<div class="timer"><b id="bar" style="width:100%"></b></div>
+<p id="prompt"><b>Name the gait before the timer runs out.</b> <button class="pill" id="hintb">Describe it (−5)</button></p>
+<p class="hint" id="hint"></p>
+<div class="opts" id="opts"></div>
+<p class="fb" id="fb"></p>
+<div class="panel" id="intro"><h2>Gait Detective</h2><p class="muted">Eight walkers, each shown in a side view and a front view and driven by a simple joint-angle model. Name the gait while the clock runs, then pick the likely culprit for a bonus. The abnormal side is always the right leg, the one nearer you in the side view.</p><button class="btn" id="go">Start clinic</button></div>
+<div id="end"></div>
+</main>
+<script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
+const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
+const SRC = {
+  KOCHER:{t:"Kocher MS et al. Differentiating between septic arthritis and transient synovitis of the hip in children. J Bone Joint Surg Am 1999;81(12):1662-70",u:"https://doi.org/10.2106/00004623-199912000-00002"},
+  CAIRD:{t:"Caird MS et al. Factors distinguishing septic arthritis from transient synovitis of the hip in children: a prospective study. J Bone Joint Surg Am 2006;88(6):1251-7",u:"https://doi.org/10.2106/JBJS.E.00216"},
+  BAE:{t:"Bae DS, Kadiyala RK, Waters PM. Acute compartment syndrome in children: contemporary diagnosis, treatment, and outcome. J Pediatr Orthop 2001;21(5):680-8",u:"https://pubmed.ncbi.nlm.nih.gov/11521042/"},
+  SKAGGS:{t:"Skaggs DL et al. Lateral-entry pin fixation in the management of supracondylar fractures in children. J Bone Joint Surg Am 2004;86(4):702-7",u:"https://doi.org/10.2106/00004623-200404000-00006"},
+  BABAL:{t:"Babal JC, Mehlman CT, Klein G. Nerve injuries associated with pediatric supracondylar humeral fractures: a meta-analysis. J Pediatr Orthop 2010;30(3):253-63",u:"https://doi.org/10.1097/BPO.0b013e3181d213a6"},
+  PONSETI:{t:"Ponseti IV. Treatment of congenital club foot. J Bone Joint Surg Am 1992;74(3):448-54",u:"https://pubmed.ncbi.nlm.nih.gov/1548277/"},
+  PATEL:{t:"Patel B, Reed M, Patel S. Gender-specific pattern differences of the ossification centers in the pediatric elbow. Pediatr Radiol 2009;39(3):226-31",u:"https://doi.org/10.1007/s00247-008-1078-4"},
+  PECK:{t:"Peck DM, Voss LM, Voss TT. Slipped capital femoral epiphysis: diagnosis and management. Am Fam Physician 2017;95(12):779-84",u:"https://pubmed.ncbi.nlm.nih.gov/28671425/"},
+  SHAW:{t:"Shaw BA, Segal LS; AAP Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138(6):e20163107",u:"https://doi.org/10.1542/peds.2016-3107"},
+  AAOS_SCH:{t:"Howard A et al. The treatment of pediatric supracondylar humerus fractures (AAOS guideline summary). J Am Acad Orthop Surg 2012;20(5):320-7",u:"https://doi.org/10.5435/JAAOS-20-05-320"},
+  MUBARAK:{t:"Mubarak SJ et al. Volkmann contracture and compartment syndromes after femur fractures in children treated with 90/90 spica casts. J Pediatr Orthop 2006;26(5):567-72",u:"https://doi.org/10.1097/01.bpo.0000230329.06460.f7"},
+  HERMAN09:{t:"Herman MJ et al. Relationship of the anterior humeral line to the capitellar ossific nucleus: variability with age. J Bone Joint Surg Am 2009;91(9):2188-93",u:"https://doi.org/10.2106/JBJS.H.01316"},
+  KUNKEL:{t:"Kunkel S et al. Limitations of the radiocapitellar line for assessment of pediatric elbow radiographs. J Pediatr Orthop 2011;31(6):628-32",u:"https://doi.org/10.1097/BPO.0b013e3182210988"},
+  RAMIREZ:{t:"Ramirez RN et al. A line drawn along the radial shaft misses the capitellum in 16% of radiographs of normal elbows. J Pediatr Orthop 2014;34(8):763-7",u:"https://doi.org/10.1097/BPO.0000000000000199"},
+  PLINT:{t:"Plint AC et al. A randomized, controlled trial of removable splinting versus casting for wrist buckle fractures in children. Pediatrics 2006;117(3):691-7",u:"https://doi.org/10.1542/peds.2005-0801"},
+  SALTER92:{t:"Salter RB. Injuries of the epiphyseal plate. Instr Course Lect 1992;41:351-9",u:"https://pubmed.ncbi.nlm.nih.gov/1588078/"},
+  HERMAN15:{t:"Herman MJ, Martinek M. The limping child. Pediatr Rev 2015;36(5):184-95",u:"https://doi.org/10.1542/pir.36-5-184"},
+  GAITDIST:{t:"StatPearls. Gait Disturbances. NCBI Bookshelf NBK560610",u:"https://www.ncbi.nlm.nih.gov/books/NBK560610/"},
+  TRENDEL:{t:"StatPearls. Trendelenburg Gait",u:"https://www.statpearls.com/point-of-care/30566"},
+  KRAUT:{t:"Krautwurst BK et al. The influence of hip abductor weakness on frontal plane motion of the trunk and pelvis in patients with cerebral palsy. Res Dev Disabil 2013;34(4):1198-203",u:"https://doi.org/10.1016/j.ridd.2012.12.018"},
+  STEWART:{t:"Stewart JD. Foot drop: where, why and what to do? Pract Neurol 2008;8(3):158-69",u:"https://doi.org/10.1136/jnnp.2008.149393"},
+  RUZ:{t:"Ruzbarsky JJ, Scher D, Dodwell E. Toe walking: causes, epidemiology, assessment, and treatment. Curr Opin Pediatr 2016;28(1):40-6",u:"https://doi.org/10.1097/MOP.0000000000000302"},
+  BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
+  BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
+  BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},
+  BOASTLIST:{t:"BOA. Clinical BOASts index, incl. The Management of Children with Acute Musculoskeletal Infection (May 2022)",u:"https://www.boa.ac.uk/standards-guidance/boasts/trauma-boasts.html"}
+};
+const Shell = {
+  slug:"",muted:false,ctx:null,
+  store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  init(slug,title){
+    this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    const top=document.createElement("div");
+    top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+    document.body.prepend(top);
+    document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
+    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+  },
+  best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
+  record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
+  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
+    o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
+  toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
+    const done=()=>this.toast("Result copied — paste into your group chat");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
+  waFallback(full){window.open("https://wa.me/?text="+encodeURIComponent(full),"_blank","noopener")},
+  shareButtons(text){return '<button class="btn" onclick=\'Shell.share('+JSON.stringify(text).replace(/'/g,"&#39;")+')\'>Copy result</button>'+
+    '<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text+"\nhttps://www.orthosg.org/games/"+this.slug+".html")+'">WhatsApp</a>'},
+  sources(keys,extra){const d=document.createElement("details");d.className="src";
+    d.innerHTML='<summary>Sources & teaching notes</summary><ol>'+keys.map(k=>'<li><a href="'+SRC[k].u+'" target="_blank" rel="noopener">'+SRC[k].t+'</a></li>').join("")+'</ol>'+
+      '<p class="disc">Synthetic, simplified scenarios for pattern-recognition practice. Not a substitute for local protocols or senior review. No patient data is collected; scores stay on this device.'+(extra?" "+extra:"")+'</p>';
+    document.querySelector("main").appendChild(d)},
+  cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
+};
+
+const GAITS={
+ antalgic:{n:"Antalgic",c:"Pain in the limb (e.g. toddler’s fracture, septic arthritis)",d:"Hurried, short stance on the right; the child gets off the leg quickly.",x:"Antalgic gait: pain shortens stance on the affected leg. In children, trauma and infection are the commonest causes of a limp.",s:["GAITDIST","HERMAN15"]},
+ trend:{n:"Trendelenburg",c:"Hip abductor (gluteus medius) dysfunction",d:"Front view: the left side of the pelvis drops while standing on the right, and the trunk leans right.",x:"Trendelenburg gait: the contralateral pelvis drops during stance on the affected side; an ipsilateral trunk lean compensates.",s:["TRENDEL","GAITDIST","KRAUT"]},
+ steppage:{n:"High-stepping (steppage)",c:"Ankle dorsiflexor weakness, e.g. common peroneal nerve palsy",d:"Right hip and knee lift high in swing; the foot hangs and lands toe-first.",x:"Steppage gait: no heel strike because the foot drops, so the hip and knee flex more to clear it. Common peroneal neuropathy at the fibular neck is the most frequent cause.",s:["GAITDIST","STEWART"]},
+ circ:{n:"Circumduction",c:"Spastic hemiparesis, e.g. hemiplegic cerebral palsy",d:"Right knee stays stiff in swing; front view shows the leg arcing outwards.",x:"Hemiparetic gait: the stiff, paretic leg moves in a lateral arc (circumduction) to clear the ground.",s:["GAITDIST"]},
+ toe:{n:"Toe-walking",c:"Equinus: most often idiopathic, after excluding neuromuscular causes",d:"Both heels stay off the ground throughout stance.",x:"Persistent toe-walking: most cases are idiopathic, but anatomic and neuromuscular causes must be excluded first.",s:["RUZ"]}};
+const KEYS=Object.keys(GAITS),L1=62,L2=58,R=Math.PI/180;
+const g=(p,c,w)=>{let d=Math.abs(p-c);d=Math.min(d,1-d);return Math.exp(-(d*d)/(2*w*w))};
+function angles(p,type,right){ // p in [0,1): 0 = initial contact
+  let hip=12+22*Math.cos(2*Math.PI*(p-.04)),knee=3+15*g(p,.15,.07)+60*g(p,.72,.11),ank=8*g(p,.45,.12)-18*g(p,.63,.06),abd=0;
+  if(type==="toe"){ank-=24;knee+=6}
+  if(right){
+    if(type==="antalgic"){hip*=.75;knee=3+8*g(p,.15,.07)+50*g(p,.72,.11)}
+    if(type==="steppage"){const sw=g(p,.82,.12);hip+=22*sw;knee+=32*g(p,.76,.1);ank=-26*Math.max(sw,g(p,.98,.06),g(p,.68,.07))}
+    if(type==="circ"){knee=4+14*g(p,.72,.12);abd=17*g(p,.8,.11);ank-=6*g(p,.8,.15)}}
+  return{hip,knee,ank,abd}}
+function leg(H,a){const s=(a.hip-a.knee)*R,K={x:H.x+L1*Math.sin(a.hip*R),y:H.y+L1*Math.cos(a.hip*R)},A={x:K.x+L2*Math.sin(s),y:K.y+L2*Math.cos(s)},
+  f={x:Math.cos(s+a.ank*R),y:-Math.sin(s+a.ank*R)};return{K,A,heel:{x:A.x-6*f.x,y:A.y-6*f.y+3},toe:{x:A.x+20*f.x,y:A.y+20*f.y+3}}}
+let G={type:"antalgic",p:0,shift:0};
+function step(dt){const pr=G.p%1;let v=.9;if(G.type==="antalgic")v*=pr<.6?1.6:.72;G.p=(G.p+dt*v)%1;G.shift=(G.shift+dt*120)%40}
+function stancePhase(p){return p<.6?Math.sin(Math.PI*p/.6):0}
+function draw(){
+  const pr=G.p,pl=(G.p+.5)%1,ar=angles(pr,G.type,true),al=angles(pl,G.type,false);
+  // sagittal
+  let c=sag.getContext("2d");c.fillStyle="#0d1412";c.fillRect(0,0,480,300);const ground=262;
+  c.strokeStyle="#3d4a46";c.lineWidth=2;c.beginPath();c.moveTo(0,ground);c.lineTo(480,ground);c.stroke();
+  for(let x=-G.shift;x<480;x+=40){c.beginPath();c.moveTo(x,ground+6);c.lineTo(x+16,ground+6);c.stroke()}
+  const H0={x:240,y:0},lr=leg(H0,ar),ll=leg(H0,al);const low=Math.max(lr.heel.y,lr.toe.y,ll.heel.y,ll.toe.y);const H={x:240,y:ground-low};
+  const LR=leg(H,ar),LL=leg(H,al),lean=(G.type==="trend"?0:0);
+  const sh={x:H.x+4,y:H.y-72};
+  const seg=(pts,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap="round";c.lineJoin="round";c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.stroke()};
+  seg([H,LL.K,LL.A,LL.heel,LL.toe,LL.A],"#6f7f7a",6);
+  const armL=-18*Math.cos(2*Math.PI*pl)*R,armR=-18*Math.cos(2*Math.PI*pr)*R;
+  seg([sh,{x:sh.x+52*Math.sin(armR),y:sh.y+52*Math.cos(armR)}],"#6f7f7a",5);
+  seg([H,sh],"#e8eeeb",7);c.fillStyle="#e8eeeb";c.beginPath();c.arc(sh.x+3,sh.y-18,13,0,7);c.fill();
+  seg([H,LR.K,LR.A,LR.heel,LR.toe,LR.A],"#ffcf5a",7);
+  seg([sh,{x:sh.x+52*Math.sin(armL),y:sh.y+52*Math.cos(armL)}],"#e8eeeb",5);
+  // frontal
+  c=fro.getContext("2d");c.fillStyle="#0d1412";c.fillRect(0,0,320,300);c.strokeStyle="#3d4a46";c.beginPath();c.moveTo(0,ground);c.lineTo(320,ground);c.stroke();
+  const vert=(a,lg,Hy)=>Math.max(lg.heel.y,lg.toe.y)-Hy;
+  const vr=vert(ar,lr,0)*Math.cos(ar.abd*R),vl=vert(al,ll,0);
+  let tilt=0,trunk=0,hike=0;
+  if(G.type==="trend"){tilt=-10*stancePhase(pr);trunk=7*stancePhase(pr)} // left (image right) side drops; trunk leans to right side
+  if(G.type==="circ"){hike=5*g(pr,.8,.12)}
+  // image: child's right leg on image left
+  const cx=160,hw=20,t=(tilt-hike)*R;
+  const hr={x:cx-hw*Math.cos(t),y:0+hw*Math.sin(t)},hl={x:cx+hw*Math.cos(t),y:0-hw*Math.sin(t)};
+  const footR={x:hr.x-vr*Math.sin(ar.abd*R),y:hr.y+vr},footL={x:hl.x,y:hl.y+vl};
+  const off=ground-Math.max(footR.y,footL.y);[hr,hl,footR,footL].forEach(q=>q.y+=off);
+  const pc={x:(hr.x+hl.x)/2,y:(hr.y+hl.y)/2},tt=-trunk*R,top={x:pc.x+80*Math.sin(tt),y:pc.y-80*Math.cos(tt)};
+  c.lineCap="round";c.strokeStyle="#e8eeeb";c.lineWidth=7;c.beginPath();c.moveTo(pc.x,pc.y);c.lineTo(top.x,top.y);c.stroke();
+  c.fillStyle="#e8eeeb";c.beginPath();c.arc(top.x+14*Math.sin(tt),top.y-16,13,0,7);c.fill();
+  c.strokeStyle="#7fd1ff";c.lineWidth=4;c.beginPath();c.moveTo(hr.x-8,hr.y+(hr.y-hl.y)*.2);c.lineTo(hl.x+8,hl.y-(hr.y-hl.y)*.2);c.stroke();
+  c.strokeStyle="#ffcf5a";c.lineWidth=7;c.beginPath();c.moveTo(hr.x,hr.y);c.lineTo(footR.x,footR.y);c.lineTo(footR.x-12,footR.y);c.stroke();
+  c.strokeStyle="#6f7f7a";c.beginPath();c.moveTo(hl.x,hl.y);c.lineTo(footL.x,footL.y);c.lineTo(footL.x+12,footL.y);c.stroke();
+  c.fillStyle="#9fb3ad";c.font="11px monospace";c.fillText("R",hr.x-24,hr.y+4);c.fillText("pelvis",hl.x+14,hl.y+4)}
+let S;const ROUND_T=10;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setOpts(list,fn){opts.innerHTML="";list.forEach(([label,val])=>{const b=document.createElement("button");b.className="btn";b.textContent=label;b.onclick=()=>fn(val);opts.appendChild(b)})}
+function newRound(){S.stage="gait";S.left=ROUND_T;S.hinted=false;hint.textContent="";fb.textContent="";G.type=S.order[S.i];G.p=Math.random();
+  document.getElementById("prompt").firstChild.textContent="Name the gait before the timer runs out. ";hintb.style.display="";
+  setOpts(KEYS.map(k=>[GAITS[k].n,k]),pickGait);hud()}
+function hud(){rnd.textContent=Math.min(S.i+1,8)+"/8";score.textContent=S.score;streak.textContent=S.streak}
+function pickGait(k){if(S.stage!=="gait")return;const t=G.type,gt=GAITS[t];
+  if(k===t){const pts=10+Math.ceil(S.left)*2-(S.hinted?5:0);S.score+=pts;S.streak++;S.log.push("🟩");fb.className="fb good";fb.textContent="✓ "+gt.n+" (+"+pts+"). Bonus: what is the likely culprit?";Shell.beep("good");
+    S.stage="cause";hintb.style.display="none";const cs=shuffle([t].concat(shuffle(KEYS.filter(x=>x!==t)).slice(0,3)));setOpts(cs.map(x=>[GAITS[x].c,x]),pickCause)}
+  else{S.streak=0;S.log.push("🟥");S.miss.push(t);fb.className="fb bad";fb.innerHTML="✗ That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");S.stage="wait";opts.innerHTML="";setTimeout(adv,2600)}
+  hud()}
+function pickCause(k){if(S.stage!=="cause")return;const t=G.type,gt=GAITS[t];
+  if(k===t){S.score+=15;fb.className="fb good";fb.innerHTML="✓ Culprit correct (+15). "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("good")}
+  else{fb.className="fb bad";fb.innerHTML="✗ Culprit: "+gt.c+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad")}
+  S.stage="wait";opts.innerHTML="";hud();setTimeout(adv,2200)}
+function adv(){S.i++;if(S.i>=8)return over();newRound()}
+hintb.onclick=()=>{if(!S||S.stage!=="gait"||S.hinted)return;S.hinted=true;hint.textContent=GAITS[G.type].d};
+let last=0;function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;step(dt);draw();
+  if(S&&S.on&&S.stage==="gait"){S.left-=dt;bar.style.width=Math.max(0,S.left/ROUND_T*100)+"%";
+    if(S.left<=0){S.streak=0;S.log.push("⏱️");S.miss.push(G.type);const gt=GAITS[G.type];fb.className="fb bad";fb.innerHTML="Time. That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");S.stage="wait";opts.innerHTML="";Shell.beep("bad");setTimeout(adv,2600)}}
+  requestAnimationFrame(loop)}
+function begin(){intro.style.display="none";end.innerHTML="";const order=shuffle(KEYS.concat(shuffle(KEYS.slice()).slice(0,3)));
+  S={on:true,i:0,order,score:0,streak:0,log:[],miss:[]};newRound()}
+function over(){S.on=false;S.stage="done";opts.innerHTML="";const pb=Shell.record(S.score);Shell.beep("win");
+  const uniq=[...new Set(S.miss)];const text="Gait Detective 🚶 "+S.score+" pts\n"+S.log.join("");
+  end.innerHTML='<div class="panel"><h2>Clinic closed</h2><p class="muted">Score '+S.score+(pb?" · new personal best":"")+'</p><p style="font-size:20px">'+S.log.join("")+'</p>'+
+  (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Gaits to rewatch</h3><ul>'+uniq.map(k=>"<li><b>"+GAITS[k].n+"</b> — "+GAITS[k].d+"</li>").join("")+"</ul>":"")+
+  Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Next clinic</button></div>'}
+go.onclick=begin;
+Shell.init("gait-detective","Gait Detective");
+Shell.sources(["GAITDIST","HERMAN15","TRENDEL","KRAUT","STEWART","RUZ"],"Walkers are simplified joint-angle models for pattern recognition, not gait-laboratory data.");
+requestAnimationFrame(loop);
+</script></body></html>

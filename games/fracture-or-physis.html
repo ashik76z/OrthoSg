@@ -1,0 +1,197 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fracture or Physis? · OrthoSG Arcade</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px monospace;letter-spacing:1px;padding:6px 3%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar a{color:var(--green);text-decoration:none;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.bar h1{font:normal clamp(22px,4vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+.bar .tools{display:flex;gap:8px;align-items:center}
+.pill{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
+main{width:min(980px,94%);margin:auto;padding:16px 0 40px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px monospace}
+.hud b{display:block;font:normal 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px Arial;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--deep)}.btn.alt{background:transparent;color:var(--green);border:1px solid #859d94}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border-radius:10px;padding:18px 20px;margin:12px 0}
+.panel h2{font:normal 26px/1.1 Georgia,serif;margin:0 0 8px}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%}
+.toast.on{opacity:1}
+details.src{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.src summary{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+details.src li{margin:6px 0}details.src a{color:var(--green)}
+.disc{font-size:12px;color:var(--muted);margin-top:10px}
+.overlay{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay .panel{max-width:520px;width:100%;background:var(--bg);max-height:90vh;overflow:auto}
+.safety{width:min(980px,94%);margin:8px auto 0;font-size:12px;color:var(--muted)}
+.bar{flex-wrap:wrap}
+@media(max-width:360px){.pill{padding:5px 7px;letter-spacing:0}.btn{padding:10px 12px}}
+
+.film{position:relative;max-width:420px;margin:0 auto}
+.film svg{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:#050807}
+.film .lbl{position:absolute;left:10px;top:8px;font:bold 11px monospace;letter-spacing:1px;color:#9fb3ad;text-transform:uppercase}
+.timer{height:8px;background:#cfd8d3;border-radius:4px;overflow:hidden;margin:10px auto;max-width:420px}.timer b{display:block;height:100%;background:var(--green)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto}
+.ans .btn{margin:0;min-height:64px;font-size:16px}
+.ans .inj{background:#b3261e}
+.fb{max-width:420px;margin:10px auto;min-height:60px;font-size:14px}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.q{max-width:420px;margin:0 auto 8px;font-weight:bold}
+</style></head><body>
+<main>
+<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Combo ×</b><span id="mult">1</span></div><div><b>Correct</b><span id="corr">0</span></div><div><b>Time</b><span id="time">60</span>s</div></div>
+<p class="q" id="q">Normal growth or injury?</p>
+<div class="film"><span class="lbl" id="view"></span><div id="svg"></div></div>
+<div class="timer"><b id="bar" style="width:100%"></b></div>
+<div class="ans"><button class="btn" id="bn">Normal / physis<br><small>← key</small></button><button class="btn inj" id="bi">Injury<br><small>→ key</small></button></div>
+<p class="fb" id="fb"></p>
+<div class="panel" id="intro"><h2>Fracture or Physis?</h2><p class="muted">Sixty seconds of stylised paediatric elbow and wrist schematics, with the reference lines drawn in. Decide whether each one is normal growth or an injury. Streaks build a combo. A wrong call freezes play for two seconds while the trap is explained.</p><button class="btn" id="go">Start blitz</button></div>
+<div id="end"></div>
+</main>
+<script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
+const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
+const SRC = {
+  KOCHER:{t:"Kocher MS et al. Differentiating between septic arthritis and transient synovitis of the hip in children. J Bone Joint Surg Am 1999;81(12):1662-70",u:"https://doi.org/10.2106/00004623-199912000-00002"},
+  CAIRD:{t:"Caird MS et al. Factors distinguishing septic arthritis from transient synovitis of the hip in children: a prospective study. J Bone Joint Surg Am 2006;88(6):1251-7",u:"https://doi.org/10.2106/JBJS.E.00216"},
+  BAE:{t:"Bae DS, Kadiyala RK, Waters PM. Acute compartment syndrome in children: contemporary diagnosis, treatment, and outcome. J Pediatr Orthop 2001;21(5):680-8",u:"https://pubmed.ncbi.nlm.nih.gov/11521042/"},
+  SKAGGS:{t:"Skaggs DL et al. Lateral-entry pin fixation in the management of supracondylar fractures in children. J Bone Joint Surg Am 2004;86(4):702-7",u:"https://doi.org/10.2106/00004623-200404000-00006"},
+  BABAL:{t:"Babal JC, Mehlman CT, Klein G. Nerve injuries associated with pediatric supracondylar humeral fractures: a meta-analysis. J Pediatr Orthop 2010;30(3):253-63",u:"https://doi.org/10.1097/BPO.0b013e3181d213a6"},
+  PONSETI:{t:"Ponseti IV. Treatment of congenital club foot. J Bone Joint Surg Am 1992;74(3):448-54",u:"https://pubmed.ncbi.nlm.nih.gov/1548277/"},
+  PATEL:{t:"Patel B, Reed M, Patel S. Gender-specific pattern differences of the ossification centers in the pediatric elbow. Pediatr Radiol 2009;39(3):226-31",u:"https://doi.org/10.1007/s00247-008-1078-4"},
+  PECK:{t:"Peck DM, Voss LM, Voss TT. Slipped capital femoral epiphysis: diagnosis and management. Am Fam Physician 2017;95(12):779-84",u:"https://pubmed.ncbi.nlm.nih.gov/28671425/"},
+  SHAW:{t:"Shaw BA, Segal LS; AAP Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138(6):e20163107",u:"https://doi.org/10.1542/peds.2016-3107"},
+  AAOS_SCH:{t:"Howard A et al. The treatment of pediatric supracondylar humerus fractures (AAOS guideline summary). J Am Acad Orthop Surg 2012;20(5):320-7",u:"https://doi.org/10.5435/JAAOS-20-05-320"},
+  MUBARAK:{t:"Mubarak SJ et al. Volkmann contracture and compartment syndromes after femur fractures in children treated with 90/90 spica casts. J Pediatr Orthop 2006;26(5):567-72",u:"https://doi.org/10.1097/01.bpo.0000230329.06460.f7"},
+  HERMAN09:{t:"Herman MJ et al. Relationship of the anterior humeral line to the capitellar ossific nucleus: variability with age. J Bone Joint Surg Am 2009;91(9):2188-93",u:"https://doi.org/10.2106/JBJS.H.01316"},
+  KUNKEL:{t:"Kunkel S et al. Limitations of the radiocapitellar line for assessment of pediatric elbow radiographs. J Pediatr Orthop 2011;31(6):628-32",u:"https://doi.org/10.1097/BPO.0b013e3182210988"},
+  RAMIREZ:{t:"Ramirez RN et al. A line drawn along the radial shaft misses the capitellum in 16% of radiographs of normal elbows. J Pediatr Orthop 2014;34(8):763-7",u:"https://doi.org/10.1097/BPO.0000000000000199"},
+  PLINT:{t:"Plint AC et al. A randomized, controlled trial of removable splinting versus casting for wrist buckle fractures in children. Pediatrics 2006;117(3):691-7",u:"https://doi.org/10.1542/peds.2005-0801"},
+  SALTER92:{t:"Salter RB. Injuries of the epiphyseal plate. Instr Course Lect 1992;41:351-9",u:"https://pubmed.ncbi.nlm.nih.gov/1588078/"},
+  HERMAN15:{t:"Herman MJ, Martinek M. The limping child. Pediatr Rev 2015;36(5):184-95",u:"https://doi.org/10.1542/pir.36-5-184"},
+  GAITDIST:{t:"StatPearls. Gait Disturbances. NCBI Bookshelf NBK560610",u:"https://www.ncbi.nlm.nih.gov/books/NBK560610/"},
+  TRENDEL:{t:"StatPearls. Trendelenburg Gait",u:"https://www.statpearls.com/point-of-care/30566"},
+  KRAUT:{t:"Krautwurst BK et al. The influence of hip abductor weakness on frontal plane motion of the trunk and pelvis in patients with cerebral palsy. Res Dev Disabil 2013;34(4):1198-203",u:"https://doi.org/10.1016/j.ridd.2012.12.018"},
+  STEWART:{t:"Stewart JD. Foot drop: where, why and what to do? Pract Neurol 2008;8(3):158-69",u:"https://doi.org/10.1136/jnnp.2008.149393"},
+  RUZ:{t:"Ruzbarsky JJ, Scher D, Dodwell E. Toe walking: causes, epidemiology, assessment, and treatment. Curr Opin Pediatr 2016;28(1):40-6",u:"https://doi.org/10.1097/MOP.0000000000000302"},
+  BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
+  BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
+  BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},
+  BOASTLIST:{t:"BOA. Clinical BOASts index, incl. The Management of Children with Acute Musculoskeletal Infection (May 2022)",u:"https://www.boa.ac.uk/standards-guidance/boasts/trauma-boasts.html"}
+};
+const Shell = {
+  slug:"",muted:false,ctx:null,
+  store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  init(slug,title){
+    this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    const top=document.createElement("div");
+    top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+    document.body.prepend(top);
+    document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
+    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+  },
+  best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
+  record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
+  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
+    o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
+  toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
+    const done=()=>this.toast("Result copied — paste into your group chat");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
+  waFallback(full){window.open("https://wa.me/?text="+encodeURIComponent(full),"_blank","noopener")},
+  shareButtons(text){return '<button class="btn" onclick=\'Shell.share('+JSON.stringify(text).replace(/'/g,"&#39;")+')\'>Copy result</button>'+
+    '<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text+"\nhttps://www.orthosg.org/games/"+this.slug+".html")+'">WhatsApp</a>'},
+  sources(keys,extra){const d=document.createElement("details");d.className="src";
+    d.innerHTML='<summary>Sources & teaching notes</summary><ol>'+keys.map(k=>'<li><a href="'+SRC[k].u+'" target="_blank" rel="noopener">'+SRC[k].t+'</a></li>').join("")+'</ol>'+
+      '<p class="disc">Synthetic, simplified scenarios for pattern-recognition practice. Not a substitute for local protocols or senior review. No patient data is collected; scores stay on this device.'+(extra?" "+extra:"")+'</p>';
+    document.querySelector("main").appendChild(d)},
+  cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
+};
+
+const BG="#050807",SOFT="#2a3330",BONE="#b9c2bd",DIM="#8e9893",LINE="#ffcf5a";
+function svg(inner,view){return '<svg viewBox="0 0 300 300" role="img" aria-label="'+view+'">'+inner+'</svg>'}
+function elbowLat(o){ // lateral view: anterior is to the right
+  const cx=o.cx??175,cy=205,r=22;let s='<rect width="300" height="300" fill="'+BG+'"/><ellipse cx="150" cy="170" rx="120" ry="200" fill="'+SOFT+'"/>';
+  // fat pads
+  s+=o.postFat?'<path d="M178 128 L210 168 L180 178 Z" fill="#0c1110"/>':'<path d="M178 150 L186 166 L179 172 Z" fill="#141b19"/>'; // effusion lifts the anterior pad into a sail
+  if(o.postFat)s+='<path d="M118 150 L88 178 L116 184 Z" fill="#0c1110"/>';
+  // humerus
+  s+='<path d="M125 0 L175 0 L177 160 C178 182 168 192 150 196 C132 192 122 180 123 160 Z" fill="'+BONE+'"/>';
+  s+='<ellipse cx="150" cy="168" rx="14" ry="18" fill="'+DIM+'"/>';
+  if(o.crack)s+='<path d="M122 150 L140 158 L160 148 L178 156" stroke="'+BG+'" stroke-width="3" fill="none"/>';
+  // capitellum
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+BONE+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r+5)+'" fill="none" stroke="#1d2523" stroke-width="5"/>';
+  // ulna / olecranon
+  s+='<path d="M95 300 L120 230 C112 212 118 196 135 204 C150 212 150 232 142 250 L130 300 Z" fill="'+DIM+'"/>';
+  // radius
+  const bx=o.rx??cx,by=cy+r+10;s+='<path d="M'+(bx-60)+' 300 L'+(bx-40)+' 300 L'+(bx+9)+' '+(by+16)+' L'+(bx+11)+' '+by+' L'+(bx-11)+' '+by+' L'+(bx-9)+' '+(by+16)+' Z" fill="'+BONE+'"/>';
+  if(o.ahl)s+='<line x1="177" y1="20" x2="177" y2="250" stroke="'+LINE+'" stroke-width="2" stroke-dasharray="6 5"/>';
+  if(o.rcl){const ax=bx-50,ay=300,dx=bx-ax,dy=by-ay,k=1.9;s+='<line x1="'+ax+'" y1="'+ay+'" x2="'+(ax+dx*k)+'" y2="'+(ay+dy*k)+'" stroke="#7fd1ff" stroke-width="2" stroke-dasharray="6 5"/>'}
+  return svg(s,"Stylised lateral elbow radiograph")}
+function elbowAP(o){ // AP view: lateral on the left of image
+  let s='<rect width="300" height="300" fill="'+BG+'"/><ellipse cx="150" cy="160" rx="130" ry="210" fill="'+SOFT+'"/>';
+  s+='<path d="M120 0 L180 0 L182 120 C200 140 214 160 212 178 L88 178 C86 160 100 140 118 120 Z" fill="'+BONE+'"/>';
+  s+='<ellipse cx="150" cy="160" rx="16" ry="12" fill="'+DIM+'"/>';
+  const c=o.c;
+  if(c.includes("C"))s+='<ellipse cx="112" cy="196" rx="20" ry="13" fill="'+BONE+'"/>';
+  if(c.includes("T"))s+='<ellipse cx="160" cy="198" rx="11" ry="7" fill="'+BONE+'"/><ellipse cx="176" cy="199" rx="6" ry="5" fill="'+BONE+'"/>';
+  if(c.includes("I"))s+='<circle cx="'+(o.miIn?150:222)+'" cy="'+(o.miIn?214:168)+'" r="9" fill="'+BONE+'"/>';
+  if(c.includes("R"))s+='<path d="M96 300 L126 300 L124 238 L132 232 L96 232 L102 238 Z" fill="'+BONE+'"/><ellipse cx="114" cy="226" rx="16" ry="5" fill="'+BONE+'"/>';
+  s+='<path d="M150 300 L186 300 L190 236 C196 226 184 218 170 222 L150 236 Z" fill="'+DIM+'"/>';
+  s+='<text x="12" y="290" fill="#9fb3ad" font-size="11" font-family="monospace">LAT</text><text x="258" y="290" fill="#9fb3ad" font-size="11" font-family="monospace">MED</text>';
+  return svg(s,"Stylised AP elbow radiograph")}
+function wristLat(o){ // lateral wrist, dorsal to the left
+  let s='<rect width="300" height="300" fill="'+BG+'"/><ellipse cx="150" cy="150" rx="110" ry="220" fill="'+SOFT+'"/>';
+  const sh=o.slip?14:0,gap=o.slip?11:5;
+  s+='<path d="M125 300 L175 300 L178 150 C186 140 188 126 186 118 L114 118 C112 126 114 140 122 150 Z" fill="'+BONE+'"/>';
+  if(o.buckle)s+='<path d="M121 168 C108 160 108 150 118 142" stroke="'+BONE+'" stroke-width="7" fill="none"/><path d="M122 166 L132 160" stroke="'+BG+'" stroke-width="2"/>';
+  s+='<path d="M'+(112-sh)+' '+(118-gap)+' L'+(188-sh)+' '+(118-gap)+' C'+(190-sh)+' 96 '+(176-sh)+' 88 '+(150-sh)+' 88 C'+(124-sh)+' 88 '+(110-sh)+' 96 '+(112-sh)+' '+(118-gap)+' Z" fill="'+BONE+'"/>';
+  s+='<path d="M114 '+(118-gap/2)+' C140 '+(120-gap/2)+' 160 '+(116-gap/2)+' 186 '+(118-gap/2)+'" stroke="'+BG+'" stroke-width="'+gap+'" fill="none"/>';
+  s+='<ellipse cx="'+(150-sh*.6)+'" cy="62" rx="40" ry="20" fill="'+DIM+'"/>';
+  s+='<text x="12" y="290" fill="#9fb3ad" font-size="11" font-family="monospace">DORSAL</text>';
+  return svg(s,"Stylised lateral wrist radiograph")}
+const ITEMS=[
+ {v:"Lateral elbow · age 7",d:()=>elbowLat({ahl:1}),a:0,x:"Anterior humeral line through the middle third of the capitellum: the commonest normal finding.",s:["HERMAN09"]},
+ {v:"Lateral elbow · age 7",d:()=>elbowLat({ahl:1,cx:143,crack:1,postFat:1}),a:1,x:"Capitellum lies entirely posterior to the anterior humeral line, with a posterior fat pad: extension-type supracondylar fracture.",s:["HERMAN09","AAOS_SCH"]},
+ {v:"Lateral elbow · age 2",d:()=>elbowLat({ahl:1,cx:164}),a:0,x:"Trap: under 4 years the line passes through the anterior third about as often as the middle third. Not on its own a fracture.",s:["HERMAN09"]},
+ {v:"Lateral elbow · age 6 · after a fall",d:()=>elbowLat({postFat:1}),a:1,x:"Lines look normal, but a visible posterior fat pad (with a lifted anterior pad) signals an effusion: treat as an occult fracture and immobilise.",s:["AAOS_SCH"]},
+ {v:"Lateral elbow · age 8",d:()=>elbowLat({rcl:1}),a:0,x:"Radiocapitellar line drawn along the radial neck passes through the capitellum: aligned.",s:["RAMIREZ"]},
+ {v:"Lateral elbow · age 8 · ulna looks bowed",d:()=>elbowLat({rcl:1,rx:222}),a:1,x:"Radial-neck line misses the capitellum: suspect radial head dislocation (look for a Monteggia ulna). Suggestive rather than diagnostic, and the shaft line misses in ~16% of normal elbows.",s:["RAMIREZ","KUNKEL"]},
+ {v:"AP elbow · age 6",d:()=>elbowAP({c:"CRI"}),a:0,x:"Capitellum, radial head and medial (internal) epicondyle present, trochlea not yet: the expected CRITOE order.",s:["PATEL"]},
+ {v:"AP elbow · age 11 · fell on outstretched hand",d:()=>elbowAP({c:"CRIT",miIn:1}),a:1,x:"Trochlea is ossified but the medial epicondyle is not in its usual place, and an ossicle sits in the joint: suspect an avulsed, incarcerated medial epicondyle.",s:["PATEL"]},
+ {v:"Lateral wrist · age 9",d:()=>wristLat({}),a:0,x:"Smooth, uniform physeal lucency with intact metaphyseal cortices: normal growth plate.",s:["SALTER92"]},
+ {v:"Lateral wrist · age 8",d:()=>wristLat({buckle:1}),a:1,x:"Dorsal metaphyseal cortical bulge: buckle fracture. A removable splint gave better function than a cast in an RCT.",s:["PLINT"]},
+ {v:"Lateral wrist · age 12",d:()=>wristLat({slip:1}),a:1,x:"Widened physis with the epiphysis displaced dorsally: a physeal (Salter-Harris) injury.",s:["SALTER92"]},
+ {v:"AP elbow · age 10",d:()=>elbowAP({c:"CRIT"}),a:0,x:"Medial epicondyle in its normal place before the trochlea appears: normal CRITOE sequence.",s:["PATEL"]}];
+let st;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function next(){if(!st.deck.length)st.deck=shuffle(ITEMS.slice());st.cur=st.deck.pop();st.t0=performance.now();
+  document.getElementById("svg").innerHTML=st.cur.d();view.textContent=st.cur.v}
+function hud(){score.textContent=st.score;mult.textContent=st.mult;corr.textContent=st.ok;time.textContent=Math.max(0,Math.ceil(st.left))}
+function answer(a){if(!st||!st.on||st.pause)return;const c=st.cur,fb=document.getElementById("fb");
+  if(a===c.a){st.ok++;st.score+=10*st.mult;st.mult=Math.min(8,st.mult+1);st.log.push("🟩");fb.className="fb good";fb.innerHTML="✓ "+c.x;Shell.beep("good");next()}
+  else{st.mult=1;st.log.push("🟥");fb.className="fb bad";fb.innerHTML="✗ "+c.x+" "+c.s.map(Shell.cite).join(" ");Shell.beep("bad");st.pause=true;st.misses.push(c);
+    setTimeout(()=>{st.pause=false;if(st.on)next()},2000)}
+  st.n++;hud()}
+bn.onclick=()=>answer(0);bi.onclick=()=>answer(1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")answer(0);if(e.key==="ArrowRight")answer(1)});
+function loop(now){if(!st.on)return;const dt=Math.min(.1,(now-(st.last||now))/1000);st.last=now;if(!st.pause)st.left-=dt;
+  bar.style.width=Math.max(0,st.left/60*100)+"%";hud();if(st.left<=0)return over();requestAnimationFrame(loop)}
+function begin(){intro.style.display="none";end.innerHTML="";fb.textContent="";st={on:true,score:0,mult:1,ok:0,n:0,left:60,log:[],misses:[],deck:[],pause:false};next();hud();requestAnimationFrame(loop)}
+function over(){st.on=false;const pb=Shell.record(st.score);Shell.beep("win");
+  const acc=st.n?Math.round(st.ok/st.n*100):0,uniq=[...new Set(st.misses)];
+  const text="Fracture or Physis? 🦴 "+st.score+" pts · "+st.ok+"/"+st.n+" ("+acc+"%)\n"+st.log.slice(-30).join("");
+  end.innerHTML='<div class="panel"><h2>Time</h2><p class="muted">Score '+st.score+(pb?" · new personal best":"")+' · accuracy '+acc+'%</p><p style="font-size:18px">'+st.log.join("")+'</p>'+
+   (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Traps to revisit</h3><ul>'+uniq.map(c=>"<li><b>"+c.v+"</b> — "+c.x+" "+c.s.map(Shell.cite).join(" ")+"</li>").join("")+"</ul>":"")+
+   Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Play again</button></div>'}
+go.onclick=begin;
+Shell.init("fracture-or-physis","Fracture or Physis?");
+Shell.sources(["HERMAN09","AAOS_SCH","RAMIREZ","KUNKEL","PATEL","PLINT","SALTER92"],"Images are stylised schematics drawn in code, not radiographs, and are not diagnostic references.");
+</script></body></html>
