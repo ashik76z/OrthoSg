@@ -1,0 +1,185 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axis Hunter · OrthoSG Arcade</title>
+<meta name="description" content="Measure the tibiofemoral angle on synthetic standing films of children, then decide: physiological for age, or refer.">
+<script>window.ORTHOSG_REVIEW=true</script>
+<style>*{box-sizing:border-box}
+:root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px monospace;letter-spacing:1px;padding:6px 3%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar a{color:var(--green);text-decoration:none;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.bar h1{font:normal clamp(22px,4vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+.bar .tools{display:flex;gap:8px;align-items:center}
+.pill{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
+main{width:min(980px,94%);margin:auto;padding:16px 0 40px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px monospace}
+.hud b{display:block;font:normal 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px Arial;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--deep)}.btn.alt{background:transparent;color:var(--green);border:1px solid #859d94}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border-radius:10px;padding:18px 20px;margin:12px 0}
+.panel h2{font:normal 26px/1.1 Georgia,serif;margin:0 0 8px}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%}
+.toast.on{opacity:1}
+details.src{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.src summary{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+details.src li{margin:6px 0}details.src a{color:var(--green)}
+.disc{font-size:12px;color:var(--muted);margin-top:10px}
+.overlay{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay .panel{max-width:520px;width:100%;background:var(--bg);max-height:90vh;overflow:auto}
+.safety{width:min(980px,94%);margin:8px auto 0;font-size:12px;color:var(--muted)}
+.bar{flex-wrap:wrap}
+@media(max-width:360px){.pill{padding:5px 7px;letter-spacing:0}.btn{padding:10px 12px}}
+[hidden]{display:none!important}
+
+.wrapf{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:700px){.wrapf{grid-template-columns:1fr}}
+.lightbox{position:relative;background:#050807;border-radius:12px;overflow:hidden;width:fit-content;max-width:100%;margin:0 auto;touch-action:manipulation}
+.lightbox img{display:block;max-height:74vh;max-width:100%;width:auto;height:auto;user-select:none;-webkit-user-drag:none}
+.lightbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.step{font-weight:bold;min-height:24px}
+.btn.wide{width:100%;margin:6px 0}
+.fb{font-size:14px;min-height:40px}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.age{font:normal 40px/1 Georgia,serif;margin:4px 0}
+</style></head><body>
+<main>
+<div class="hud"><div><b>Child</b><span id="rnd">1/6</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Last error</b><span id="err">–</span></div></div>
+<div class="wrapf">
+<div class="lightbox"><img id="film" alt="Synthetic standing AP radiograph of a child's lower limbs"><canvas id="cv"></canvas></div>
+<div>
+<p class="muted" style="margin:0">Age</p><p class="age" id="age">–</p>
+<p class="step" id="step"></p>
+<p class="muted" style="font-size:14px">The <b>right</b> leg is on the left of the image (R marker). Tap twice along the middle of the right femoral shaft, then twice along the tibial shaft.</p>
+<button class="btn alt wide" id="undo">Undo tap</button>
+<div id="dec" hidden><button class="btn wide" data-d="0">Physiological for age: reassure and review</button><button class="btn wide" style="background:#b3261e" data-d="1">Not physiological: refer</button></div>
+<button class="btn wide" id="nextb" hidden>Next child</button>
+<p class="fb" id="fb"></p>
+</div></div>
+<div class="panel" id="intro"><h2>Axis Hunter</h2><p class="muted">Six synthetic standing films of children aged 1 to 7. Draw the femoral and tibial shaft axes to measure the tibiofemoral angle, then decide whether this alignment is normal for the child's age. Knees bow in infancy, pass through straight, and go into knock-knee before settling.</p><button class="btn" id="go">Start clinic</button> <button class="btn alt" id="wk">Weekly set</button></div>
+<div id="end"></div>
+</main>
+<script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
+const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
+const SRC = {
+  KOCHER:{t:"Kocher MS et al. Differentiating between septic arthritis and transient synovitis of the hip in children. J Bone Joint Surg Am 1999;81(12):1662-70",u:"https://doi.org/10.2106/00004623-199912000-00002"},
+  CAIRD:{t:"Caird MS et al. Factors distinguishing septic arthritis from transient synovitis of the hip in children: a prospective study. J Bone Joint Surg Am 2006;88(6):1251-7",u:"https://doi.org/10.2106/JBJS.E.00216"},
+  BAE:{t:"Bae DS, Kadiyala RK, Waters PM. Acute compartment syndrome in children: contemporary diagnosis, treatment, and outcome. J Pediatr Orthop 2001;21(5):680-8",u:"https://pubmed.ncbi.nlm.nih.gov/11521042/"},
+  SKAGGS:{t:"Skaggs DL et al. Lateral-entry pin fixation in the management of supracondylar fractures in children. J Bone Joint Surg Am 2004;86(4):702-7",u:"https://doi.org/10.2106/00004623-200404000-00006"},
+  BABAL:{t:"Babal JC, Mehlman CT, Klein G. Nerve injuries associated with pediatric supracondylar humeral fractures: a meta-analysis. J Pediatr Orthop 2010;30(3):253-63",u:"https://doi.org/10.1097/BPO.0b013e3181d213a6"},
+  PONSETI:{t:"Ponseti IV. Treatment of congenital club foot. J Bone Joint Surg Am 1992;74(3):448-54",u:"https://pubmed.ncbi.nlm.nih.gov/1548277/"},
+  PATEL:{t:"Patel B, Reed M, Patel S. Gender-specific pattern differences of the ossification centers in the pediatric elbow. Pediatr Radiol 2009;39(3):226-31",u:"https://doi.org/10.1007/s00247-008-1078-4"},
+  PECK:{t:"Peck DM, Voss LM, Voss TT. Slipped capital femoral epiphysis: diagnosis and management. Am Fam Physician 2017;95(12):779-84",u:"https://pubmed.ncbi.nlm.nih.gov/28671425/"},
+  SHAW:{t:"Shaw BA, Segal LS; AAP Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138(6):e20163107",u:"https://doi.org/10.1542/peds.2016-3107"},
+  AAOS_SCH:{t:"Howard A et al. The treatment of pediatric supracondylar humerus fractures (AAOS guideline summary). J Am Acad Orthop Surg 2012;20(5):320-7",u:"https://doi.org/10.5435/JAAOS-20-05-320"},
+  MUBARAK:{t:"Mubarak SJ et al. Volkmann contracture and compartment syndromes after femur fractures in children treated with 90/90 spica casts. J Pediatr Orthop 2006;26(5):567-72",u:"https://doi.org/10.1097/01.bpo.0000230329.06460.f7"},
+  HERMAN09:{t:"Herman MJ et al. Relationship of the anterior humeral line to the capitellar ossific nucleus: variability with age. J Bone Joint Surg Am 2009;91(9):2188-93",u:"https://doi.org/10.2106/JBJS.H.01316"},
+  KUNKEL:{t:"Kunkel S et al. Limitations of the radiocapitellar line for assessment of pediatric elbow radiographs. J Pediatr Orthop 2011;31(6):628-32",u:"https://doi.org/10.1097/BPO.0b013e3182210988"},
+  RAMIREZ:{t:"Ramirez RN et al. A line drawn along the radial shaft misses the capitellum in 16% of radiographs of normal elbows. J Pediatr Orthop 2014;34(8):763-7",u:"https://doi.org/10.1097/BPO.0000000000000199"},
+  PLINT:{t:"Plint AC et al. A randomized, controlled trial of removable splinting versus casting for wrist buckle fractures in children. Pediatrics 2006;117(3):691-7",u:"https://doi.org/10.1542/peds.2005-0801"},
+  SALTER92:{t:"Salter RB. Injuries of the epiphyseal plate. Instr Course Lect 1992;41:351-9",u:"https://pubmed.ncbi.nlm.nih.gov/1588078/"},
+  HERMAN15:{t:"Herman MJ, Martinek M. The limping child. Pediatr Rev 2015;36(5):184-95",u:"https://doi.org/10.1542/pir.36-5-184"},
+  GAITDIST:{t:"StatPearls. Gait Disturbances. NCBI Bookshelf NBK560610",u:"https://www.ncbi.nlm.nih.gov/books/NBK560610/"},
+  TRENDEL:{t:"StatPearls. Trendelenburg Gait",u:"https://www.statpearls.com/point-of-care/30566"},
+  KRAUT:{t:"Krautwurst BK et al. The influence of hip abductor weakness on frontal plane motion of the trunk and pelvis in patients with cerebral palsy. Res Dev Disabil 2013;34(4):1198-203",u:"https://doi.org/10.1016/j.ridd.2012.12.018"},
+  STEWART:{t:"Stewart JD. Foot drop: where, why and what to do? Pract Neurol 2008;8(3):158-69",u:"https://doi.org/10.1136/jnnp.2008.149393"},
+  RUZ:{t:"Ruzbarsky JJ, Scher D, Dodwell E. Toe walking: causes, epidemiology, assessment, and treatment. Curr Opin Pediatr 2016;28(1):40-6",u:"https://doi.org/10.1097/MOP.0000000000000302"},
+  COBBDEF:{t:"Reamy BV, Slakey JB. Adolescent idiopathic scoliosis: review and current concepts. Am Fam Physician 2001;64(1):111-6",u:"https://www.aafp.org/pubs/afp/issues/2001/0701/p111.html"},
+  MORRISSY:{t:"Morrissy RT et al. Measurement of the Cobb angle on radiographs of patients who have scoliosis: evaluation of intrinsic error. J Bone Joint Surg Am 1990;72(3):320-7",u:"https://pubmed.ncbi.nlm.nih.gov/2312527/"},
+  HEATH:{t:"Heath CH, Staheli LT. Normal limits of knee angle in white children: genu varum and genu valgum. J Pediatr Orthop 1993;13(2):259-62",u:"https://pubmed.ncbi.nlm.nih.gov/8459023/"},
+  SALENIUS:{t:"Salenius P, Vankka E. The development of the tibiofemoral angle in children. J Bone Joint Surg Am 1975;57(2):259-61",u:"https://pubmed.ncbi.nlm.nih.gov/1112851/"},
+  VALGUM:{t:"StatPearls. Genu Valgum. NCBI Bookshelf NBK559244",u:"https://www.ncbi.nlm.nih.gov/books/NBK559244/"},
+  MERCHANT:{t:"Merchant R et al. Principles of bracing in the early management of developmental dysplasia of the hip. Indian J Orthop 2021;55(6):1417-27",u:"https://doi.org/10.1007/s43465-021-00525-z"},
+  MUBARAK81:{t:"Mubarak S et al. Pitfalls in the use of the Pavlik harness for treatment of congenital dysplasia, subluxation, and dislocation of the hip. J Bone Joint Surg Am 1981;63(8):1239-48",u:"https://pubmed.ncbi.nlm.nih.gov/7287794/"},
+  MULPURI:{t:"Mulpuri K et al. Detection and nonoperative management of pediatric developmental dysplasia of the hip in infants up to six months of age (AAOS guideline). J Am Acad Orthop Surg 2015;23(3):202-5",u:"https://doi.org/10.5435/JAAOS-D-15-00006"},
+  DIETZ:{t:"Dietz FR, Noonan K. Treatment of clubfoot using the Ponseti method. JBJS Essent Surg Tech 2016;6(3):e28",u:"https://doi.org/10.2106/JBJS.ST.14.00112"},
+  RADLER:{t:"Radler C. The Ponseti method for the treatment of congenital club foot: review of the current literature and treatment recommendations. Int Orthop 2013;37(9):1747-53",u:"https://doi.org/10.1007/s00264-013-2031-1"},
+  ATALAR:{t:"Atalar H et al. Indicators of successful use of the Pavlik harness in infants with developmental dysplasia of the hip. Int Orthop 2007;31(2):145-50",u:"https://doi.org/10.1007/s00264-006-0097-8"},
+  BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
+  BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
+  BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},
+  BOASTLIST:{t:"BOA. Clinical BOASts index, incl. The Management of Children with Acute Musculoskeletal Infection (May 2022)",u:"https://www.boa.ac.uk/standards-guidance/boasts/trauma-boasts.html"}
+};
+const Shell = {
+  slug:"",muted:false,ctx:null,
+  store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  init(slug,title){
+    this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    const top=document.createElement("div");
+    top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+    document.body.prepend(top);
+    document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
+    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+  },
+  best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
+  record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
+  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
+    o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
+  toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
+    const done=()=>this.toast("Result copied — paste into your group chat");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
+  waFallback(full){window.open("https://wa.me/?text="+encodeURIComponent(full),"_blank","noopener")},
+  shareButtons(text){return '<button class="btn" onclick=\'Shell.share('+JSON.stringify(text).replace(/'/g,"&#39;")+')\'>Copy result</button>'+
+    '<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text+"\nhttps://www.orthosg.org/games/"+this.slug+".html")+'">WhatsApp</a>'},
+  sources(keys,extra){const d=document.createElement("details");d.className="src";
+    d.innerHTML='<summary>Sources & teaching notes</summary><ol>'+keys.map(k=>'<li><a href="'+SRC[k].u+'" target="_blank" rel="noopener">'+SRC[k].t+'</a></li>').join("")+'</ol>'+
+      '<p class="disc">Synthetic, simplified scenarios for pattern-recognition practice. Not a substitute for local protocols or senior review. No patient data is collected; scores stay on this device.'+(extra?" "+extra:"")+'</p>';
+    document.querySelector("main").appendChild(d)},
+  cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
+};
+
+const img=document.getElementById("film"),cv=document.getElementById("cv"),g=cv.getContext("2d");
+const ASSET="/games/assets/films/";let DATA=null,S=null;
+// Reference decisions for each synthetic film (index in films.json legs[]), with teaching notes.
+const CASES={0:{d:0,x:"Symmetric bowing at age 1: children are most bow-legged around 6 months and reach roughly neutral by 18 months.",s:["HEATH"]},
+ 1:{d:0,x:"Near-neutral alignment at 18 months is the expected point of the normal sequence.",s:["HEATH"]},
+ 2:{d:0,x:"Mild symmetric knock-knee at age 3 lies within normal limits (up to about 12° between ages 2 and 11).",s:["HEATH","VALGUM"]},
+ 3:{d:0,x:"Knock-knee peaks around ages 3–4; 10° is within normal limits.",s:["HEATH","VALGUM"]},
+ 4:{d:1,x:"Bow legs persisting after age 2 are abnormal: think Blount disease, rickets or skeletal dysplasia.",s:["HEATH"]},
+ 5:{d:1,x:"18° of valgus exceeds the ~12° upper limit for age 2–11.",s:["HEATH"]},
+ 6:{d:1,x:"Asymmetric bowing at 2½ years: unilateral or asymmetric deformity and bowing after age 2 both warrant referral.",s:["HEATH"]},
+ 7:{d:0,x:"Mild symmetric valgus at age 7 is the expected settled alignment.",s:["VALGUM"]},
+ 8:{d:1,x:"Asymmetric knock-knee with one side beyond ~12°: not physiological.",s:["HEATH","VALGUM"]},
+ 9:{d:1,x:"Any persisting bow legs at age 4 are outside the normal sequence.",s:["HEATH"]}};
+async function load(){if(DATA)return DATA;DATA=await (await fetch(ASSET+"films.json")).json();return DATA}
+function rngS(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(n,r){const a=[...Array(DATA.legs.length).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function sgtWeek(){return Math.floor(((Date.now()+8*3600e3)/864e5+3)/7)}
+function toFilm(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+const ang=(a,b)=>Math.atan2(b.x-a.x,b.y-a.y);
+function measure(p){// signed TFA for the right leg: + valgus, − varus (image coordinates, right leg on image left)
+  return -((ang(p[2],p[3])-ang(p[0],p[1]))*180/Math.PI)}
+function line(a,b,col,ext){const dx=b.x-a.x,dy=b.y-a.y;g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(a.x-dx*ext,a.y-dy*ext);g.lineTo(b.x+dx*ext,b.y+dy*ext);g.stroke()}
+function draw(){g.clearRect(0,0,cv.width,cv.height);if(!S||!S.f)return;
+  S.p.forEach(q=>{g.fillStyle="#ffcf5a";g.beginPath();g.arc(q.x,q.y,9,0,7);g.fill()});
+  if(S.p.length>=2)line(S.p[0],S.p[1],"#ffcf5a",.35);if(S.p.length===4)line(S.p[2],S.p[3],"#ffcf5a",.35);
+  if(S.reveal){const t=S.f.legs.R,P=a=>({x:a[0],y:a[1]});line(P(t.femAxis[0]),P(t.femAxis[1]),"#45d6c8",.2);line(P(t.tibAxis[0]),P(t.tibAxis[1]),"#45d6c8",.2)}}
+const STEPS=["Tap the proximal right femoral shaft.","Tap the distal right femoral shaft.","Tap the proximal right tibial shaft.","Tap the distal right tibial shaft."];
+cv.addEventListener("pointerdown",e=>{if(!S||!S.on||S.p.length>=4||S.reveal)return;S.p.push(toFilm(e));Shell.beep("tick");
+  if(S.p.length<4)step.textContent=STEPS[S.p.length];else{S.meas=measure(S.p);step.textContent="Right TFA "+Math.abs(S.meas).toFixed(1)+"° "+(S.meas>=0?"valgus":"varus")+". Your decision?";dec.hidden=false}draw()});
+undo.onclick=()=>{if(!S||S.reveal)return;S.p.pop();dec.hidden=true;step.textContent=STEPS[S.p.length];draw()};
+dec.querySelectorAll("button").forEach(b=>b.onclick=()=>decide(+b.dataset.d));
+function decide(d){if(S.reveal||S.p.length<4)return;const t=S.f.legs.R.drawnTfa,e=Math.abs(S.meas-t),c=CASES[S.idx],ok=d===c.d;
+  let pts=Math.max(0,Math.round(50-e*7));if(e<=3)pts+=10;if(ok)pts+=40;S.score+=pts;S.errs.push(e);S.log.push(ok&&e<=3?"🎯":ok?"🟨":"🟥");
+  S.reveal=true;dec.hidden=true;nextb.hidden=false;err.textContent=e.toFixed(1)+"°";score.textContent=S.score;
+  fb.className="fb "+(ok?"good":"bad");fb.innerHTML=(ok?"✓ ":"✗ ")+"True right TFA "+Math.abs(t).toFixed(1)+"° "+(t>=0?"valgus":"varus")+(S.f.legs.L.drawnTfa!==t?" (left "+Math.abs(S.f.legs.L.drawnTfa).toFixed(1)+"° "+(S.f.legs.L.drawnTfa>=0?"valgus":"varus")+")":"")+". "+c.x+" "+c.s.map(Shell.cite).join(" ");
+  Shell.beep(ok?"good":"bad");draw()}
+nextb.onclick=()=>{S.i++;if(S.i>=S.set.length)return over();show()};
+function show(){S.idx=S.set[S.i];S.f=DATA.legs[S.idx];S.p=[];S.reveal=false;dec.hidden=true;nextb.hidden=true;fb.textContent="";step.textContent=STEPS[0];
+  age.textContent=S.f.age+(S.f.age===1?" year":" years");rnd.textContent=(S.i+1)+"/"+S.set.length;cv.width=S.f.w;cv.height=S.f.h;img.src=ASSET+S.f.img;draw()}
+async function begin(weekly){intro.style.display="none";end.innerHTML="";await load();const r=weekly?rngS(sgtWeek()*173+3):Math.random;
+  S={on:true,weekly,i:0,set:pick(6,r),score:0,errs:[],log:[]};score.textContent=0;show()}
+function over(){S.on=false;const mean=S.errs.reduce((a,b)=>a+b,0)/S.errs.length,pb=Shell.record(S.score);Shell.beep("win");
+  const text="Axis Hunter "+(S.weekly?"· week "+sgtWeek()+" ":"")+"🦵 "+S.score+" pts · mean error "+mean.toFixed(1)+"°\n"+S.log.join("");
+  end.innerHTML='<div class="panel"><h2>Clinic closed</h2><p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · mean angle error '+mean.toFixed(1)+'°</p><p style="font-size:22px">'+S.log.join("")+'</p>'+Shell.shareButtons(text)+'<button class="btn alt" onclick="begin(false)">New clinic</button></div>';end.scrollIntoView({behavior:"smooth"})}
+go.onclick=()=>begin(false);wk.onclick=()=>begin(true);
+Shell.init("axis-hunter","Axis Hunter");
+Shell.sources(["HEATH","SALENIUS","VALGUM"],"Films are synthetic with known ground truth. Heath & Staheli's limits come from clinical knee-angle measurement, not radiographs; treat thresholds here as a teaching approximation.");
+if(new URLSearchParams(location.search).get("mode")==="weekly")begin(true);
+</script></body></html>
