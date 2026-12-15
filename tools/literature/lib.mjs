@@ -288,7 +288,7 @@ document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,canv
 `;
 
 const sha = (s) => "sha256-" + createHash("sha256").update(s).digest("base64");
-const csp = `default-src 'none'; img-src 'self' data:; style-src '${sha(css)}'; script-src '${sha(js)}'; base-uri 'none'; form-action 'none'`;
+const csp = `default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src '${sha(css)}'; script-src '${sha(js)}' 'self'; base-uri 'none'; form-action 'none'`;
 const m = cur.audit_metadata;
 const range = `${fmtDate(m.window_from)} and ${fmtDate(m.window_to)}`;
 const levelSummary = [0,1,2,3,4].map((i) => `Level ${TIERNAME[i]}: ${arts.filter((a) => TIER[a.level_of_evidence] === i).length}`).join(". ");
@@ -305,6 +305,7 @@ return (`<!doctype html>
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${sample ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<style>${css}</style>
+<script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
 ${sample ? '<p class="draft">Draft issue. Not published.</p>' : ""}
