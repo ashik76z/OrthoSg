@@ -67,7 +67,10 @@ remove it and record it under `dropped_count`. If fewer than 3 remain, stop: ope
 ## 7. Pull request
 1. Branch `literature/YYYY-MM`. Commit `content/literature/YYYY-MM.json` and the generated files
    (`literature/`, `index.html`, `home.js`). Push with `-c push.negotiate=true`.
-2. Open a pull request to `main` titled `Literature digest: <Month YYYY> (needs clinical review)`, with labels
+2. Open a pull request with the REST API (GraphQL and `gh pr create` are blocked in Claude sessions):
+   `gh api repos/ashik76z/OrthoSg/pulls -f title=... -f head=literature/YYYY-MM -f base=main -f body=...`,
+   then add labels with `gh api repos/ashik76z/OrthoSg/issues/<number>/labels -f 'labels[]=literature-digest' -f 'labels[]=needs-clinical-review'`.
+   Title the pull request `Literature digest: <Month YYYY> (needs clinical review)`, with labels
    `literature-digest` and `needs-clinical-review`. Body:
    - a table: title, design, level (and source), PMID link, DOI link;
    - candidates fetched, selected, dropped and why;
