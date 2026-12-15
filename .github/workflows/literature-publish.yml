@@ -1,0 +1,40 @@
+# Sign-off: when the repository owner adds the label "clinically-reviewed" to a literature pull request,
+# this marks the issue as reviewed, rebuilds the pages, re-runs every check and commits to the same branch.
+# The owner then merges. Nothing is published without that label.
+name: Literature sign-off
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: >-
+      github.event.label.name == 'clinically-reviewed' &&
+      github.event.sender.login == github.repository_owner &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'literature/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: { ref: "${{ github.event.pull_request.head.ref }}" }
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with: { node-version: "22" }
+      - name: Mark reviewed and rebuild
+        env: { BRANCH: "${{ github.event.pull_request.head.ref }}" }
+        run: |
+          month="${BRANCH#literature/}"
+          echo "$month" | grep -Eq '^[0-9]{4}-(0[1-9]|1[0-2])$' || { echo "::error::branch must be literature/YYYY-MM"; exit 1; }
+          node tools/literature/build.mjs --publish "$month"
+          node tools/literature/build.mjs --check
+      - name: Re-check against PubMed and Crossref
+        env: { NCBI_API_KEY: "${{ secrets.NCBI_API_KEY }}" }
+        run: node tools/literature/verify-pubmed.mjs
+      - name: Commit sign-off
+        run: |
+          git config user.name "orthosg-literature-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/literature literature index.html home.js
+          git commit -m "Literature: clinical sign-off for ${GITHUB_HEAD_REF#literature/}"
+          git push
