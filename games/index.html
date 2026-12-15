@@ -1,5 +1,6 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoSG Arcade · Paediatric orthopaedic micro-games</title>
+<meta name="description" content="Short paediatric orthopaedic pattern-recognition games, with a featured game and seeded challenge every week. Free, no log-in.">
 <style>*{box-sizing:border-box}
 :root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -30,19 +31,32 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .safety{width:min(980px,94%);margin:8px auto 0;font-size:12px;color:var(--muted)}
 .bar{flex-wrap:wrap}
 @media(max-width:360px){.pill{padding:5px 7px;letter-spacing:0}.btn{padding:10px 12px}}
+[hidden]{display:none!important}
 
-.hero{padding:26px 0 8px}.hero h2{font:normal clamp(34px,6vw,60px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:0 0 10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
-.card{display:block;background:var(--card);border-radius:12px;padding:18px;text-decoration:none;color:inherit;border:1px solid transparent;transition:transform .12s}
-.card:hover{transform:translateY(-3px);border-color:#859d94}
-.card .ico{font-size:34px}.card h3{font:normal 24px/1.1 Georgia,serif;margin:8px 0 4px}
-.card p{margin:0;color:var(--muted);font-size:14px}.card small{display:block;margin-top:10px;font:bold 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
-.card.soon{opacity:.55;pointer-events:none}
-</style><script src="/_vercel/insights/script.js" defer></script>
-</head><body>
+.week{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:26px 0 18px;border-bottom:1px solid var(--line);align-items:center}
+@media(max-width:760px){.week{grid-template-columns:1fr}}
+.week small{font:bold 12px monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+.week h2{font:normal clamp(36px,6vw,58px)/1 Georgia,serif;letter-spacing:-.04em;margin:8px 0 10px}
+.week p{color:var(--muted);margin:0 0 14px;max-width:46ch}
+.week svg{width:100%;max-width:300px;height:auto;justify-self:center;color:var(--green)}
+.gauntlet{margin:18px 0 6px;font-size:15px}
+.gauntlet ol{margin:6px 0 0;padding-left:20px}.gauntlet a{color:var(--green);font-weight:bold}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{border-bottom:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:44px 56px 1fr auto;gap:14px;align-items:center;padding:14px 4px;text-decoration:none;color:inherit;min-height:44px}
+.list a:hover h3,.list a:focus-visible h3{color:var(--green)}
+.list .n{font:bold 13px monospace;color:var(--muted)}
+.list svg{width:48px;height:48px;color:var(--ink)}
+.list h3{font:normal 24px/1.1 Georgia,serif;margin:0 0 3px;letter-spacing:-.02em}
+.list p{margin:0;color:var(--muted);font-size:14px}
+.list .t{font:bold 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green);text-align:right}
+.rv{color:var(--accent)}
+@media(max-width:560px){.list a{grid-template-columns:48px 1fr}.list .n,.list .t{display:none}.list svg{width:40px;height:40px}}
+</style></head><body>
 <main>
-<section class="hero"><h2>Ninety seconds.<br>One clinical pattern.</h2><p class="muted">Arcade micro-games for paediatric orthopaedic pattern recognition. Free, offline-friendly, no log-in. Scores stay on your device.</p></section>
-<div class="cards" id="cards"></div>
+<section class="week" id="week"></section>
+<ul class="list" id="list"></ul>
+<p class="disc">The featured game and weekly sets change on Mondays, Singapore time. Scores stay on your device. Games marked "in review" have not yet had clinical sign-off.</p>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
 const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
@@ -69,6 +83,17 @@ const SRC = {
   KRAUT:{t:"Krautwurst BK et al. The influence of hip abductor weakness on frontal plane motion of the trunk and pelvis in patients with cerebral palsy. Res Dev Disabil 2013;34(4):1198-203",u:"https://doi.org/10.1016/j.ridd.2012.12.018"},
   STEWART:{t:"Stewart JD. Foot drop: where, why and what to do? Pract Neurol 2008;8(3):158-69",u:"https://doi.org/10.1136/jnnp.2008.149393"},
   RUZ:{t:"Ruzbarsky JJ, Scher D, Dodwell E. Toe walking: causes, epidemiology, assessment, and treatment. Curr Opin Pediatr 2016;28(1):40-6",u:"https://doi.org/10.1097/MOP.0000000000000302"},
+  COBBDEF:{t:"Reamy BV, Slakey JB. Adolescent idiopathic scoliosis: review and current concepts. Am Fam Physician 2001;64(1):111-6",u:"https://www.aafp.org/pubs/afp/issues/2001/0701/p111.html"},
+  MORRISSY:{t:"Morrissy RT et al. Measurement of the Cobb angle on radiographs of patients who have scoliosis: evaluation of intrinsic error. J Bone Joint Surg Am 1990;72(3):320-7",u:"https://pubmed.ncbi.nlm.nih.gov/2312527/"},
+  HEATH:{t:"Heath CH, Staheli LT. Normal limits of knee angle in white children: genu varum and genu valgum. J Pediatr Orthop 1993;13(2):259-62",u:"https://pubmed.ncbi.nlm.nih.gov/8459023/"},
+  SALENIUS:{t:"Salenius P, Vankka E. The development of the tibiofemoral angle in children. J Bone Joint Surg Am 1975;57(2):259-61",u:"https://pubmed.ncbi.nlm.nih.gov/1112851/"},
+  VALGUM:{t:"StatPearls. Genu Valgum. NCBI Bookshelf NBK559244",u:"https://www.ncbi.nlm.nih.gov/books/NBK559244/"},
+  MERCHANT:{t:"Merchant R et al. Principles of bracing in the early management of developmental dysplasia of the hip. Indian J Orthop 2021;55(6):1417-27",u:"https://doi.org/10.1007/s43465-021-00525-z"},
+  MUBARAK81:{t:"Mubarak S et al. Pitfalls in the use of the Pavlik harness for treatment of congenital dysplasia, subluxation, and dislocation of the hip. J Bone Joint Surg Am 1981;63(8):1239-48",u:"https://pubmed.ncbi.nlm.nih.gov/7287794/"},
+  MULPURI:{t:"Mulpuri K et al. Detection and nonoperative management of pediatric developmental dysplasia of the hip in infants up to six months of age (AAOS guideline). J Am Acad Orthop Surg 2015;23(3):202-5",u:"https://doi.org/10.5435/JAAOS-D-15-00006"},
+  DIETZ:{t:"Dietz FR, Noonan K. Treatment of clubfoot using the Ponseti method. JBJS Essent Surg Tech 2016;6(3):e28",u:"https://doi.org/10.2106/JBJS.ST.14.00112"},
+  RADLER:{t:"Radler C. The Ponseti method for the treatment of congenital club foot: review of the current literature and treatment recommendations. Int Orthop 2013;37(9):1747-53",u:"https://doi.org/10.1007/s00264-013-2031-1"},
+  ATALAR:{t:"Atalar H et al. Indicators of successful use of the Pavlik harness in infants with developmental dysplasia of the hip. Int Orthop 2007;31(2):145-50",u:"https://doi.org/10.1007/s00264-006-0097-8"},
   BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
   BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
   BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},
@@ -107,17 +132,36 @@ const Shell = {
   cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
 };
 
+// Single registry for the arcade. review:true = tagged "in review" and never featured.
+const I={
+ grid:'<rect x="6" y="6" width="16" height="16"/><rect x="26" y="6" width="16" height="16"/><rect x="6" y="26" width="16" height="16"/><rect x="26" y="26" width="16" height="16"/>',
+ cast:'<path d="M14 6v22a10 10 0 0 0 20 0V6"/><path d="M14 14h20M14 22h20"/><path d="M20 40v4M28 40v4"/>',
+ carm:'<path d="M10 40V18a14 14 0 0 1 28 0v22"/><circle cx="24" cy="30" r="4"/><path d="M24 4v6"/>',
+ pager:'<rect x="10" y="8" width="28" height="34" rx="3"/><path d="M15 15h18v9H15z"/><path d="M16 32h4M22 32h4M28 32h4"/>',
+ physis:'<path d="M16 4v20M32 4v20"/><path d="M12 30c6-4 18-4 24 0"/><path d="M14 36c6 4 14 4 20 0"/><path d="M16 36v8M32 36v8"/>',
+ gait:'<circle cx="24" cy="7" r="4"/><path d="M24 11v14M24 25l-8 17M24 25l9 8 2 9M24 15l-9 7M24 15l8 7"/>',
+ spine:'<path d="M24 4c-9 9 9 15 0 22s9 13 0 18"/><path d="M14 13l18-4M13 33l20 3"/>',
+ legs:'<path d="M18 4l4 20-4 20M30 4l-4 20 4 20"/><path d="M14 24h20" stroke-dasharray="2 3"/>',
+ foot:'<path d="M14 6v18c0 6 2 10 8 12l14 4c4 1 6-2 4-5l-8-6c-4-3-6-6-6-12V6"/>',
+ harness:'<circle cx="24" cy="8" r="5"/><path d="M14 18h20v10H14z"/><path d="M18 28l-6 12M30 28l6 12"/><path d="M16 20l-4 18M32 20l4 18"/>'};
 const GAMES=[
- {s:"ortho-connections",i:"🧩",n:"Ortho Connections",d:"Daily 4×4 grid. Find four clinical groups of four.",tag:"Daily · grouping & recall"},
- {s:"cast-patrol",i:"🩹",n:"Cast Patrol",d:"Triage plastered limbs before they leave the belt. Miss a compartment syndrome and it’s over.",tag:"Triage · compartment syndrome"},
- {s:"c-arm-sniper",i:"📸",n:"C-Arm Sniper",d:"Pin supracondylar fractures with lateral K-wires. Every fluoro shot costs.",tag:"Precision · K-wire technique"},
- {s:"night-float",i:"📟",n:"Night Float",d:"Survive two minutes of on-call bleeps. Prioritise or perish.",tag:"Strategy · on-call priorities"},
- // Add existing games here, e.g. {s:"rat-sharpshooting",i:"🎯",n:"Rat Sharpshooting",d:"…",tag:"Reflex"},
- {s:"fracture-or-physis",i:"🦴",n:"Fracture or Physis?",d:"Sixty seconds of elbow and wrist schematics. Normal growth or injury?",tag:"Blitz · paediatric radiograph traps"},
- {s:"gait-detective",i:"🚶",n:"Gait Detective",d:"Name the gait from side and front views, then pick the culprit.",tag:"Recognition · clinical gait"}];
-Shell.init("index","OrthoSG Arcade");
-document.querySelector(".bar a").style.visibility="hidden";
-document.getElementById("pb").remove();
-cards.innerHTML=GAMES.map(x=>{const b=x.soon?null:Shell.store("orthosg-best-"+x.s);
-  return '<a class="card'+(x.soon?" soon":"")+'" href="'+(x.soon?"#":"/games/"+x.s+".html")+'"><div class="ico">'+x.i+'</div><h3>'+x.n+'</h3><p>'+x.d+'</p><small>'+x.tag+(b!==null&&b!==undefined?" · best "+b:"")+'</small></a>'}).join("");
+ {s:"ortho-connections",i:"grid",n:"Ortho Connections",d:"Daily 4×4 grid. Four clinical groups of four.",t:"Daily · recall"},
+ {s:"cast-patrol",i:"cast",n:"Cast Patrol",d:"Route casted limbs before they leave the belt. Miss a compartment syndrome and the shift ends.",t:"Triage"},
+ {s:"c-arm-sniper",i:"carm",n:"C-Arm Sniper",d:"Lateral-entry K-wires for supracondylar fractures. Every fluoro shot costs.",t:"Precision"},
+ {s:"night-float",i:"pager",n:"Night Float",d:"Two minutes of on-call bleeps. Prioritise or lose your registrar.",t:"Strategy"},
+ {s:"fracture-or-physis",i:"physis",n:"Fracture or Physis?",d:"Sixty seconds of elbow and wrist traps: growth or injury?",t:"Blitz"},
+ {s:"gait-detective",i:"gait",n:"Gait Detective",d:"Name the gait from side and front views, then the culprit.",t:"Recognition"},
+ {s:"cobb-angle-sniper",i:"spine",n:"Cobb Angle Sniper",d:"Choose the end vertebrae on synthetic scoliosis films and measure against expert variability.",t:"Measurement",weekly:true},
+ {s:"axis-hunter",i:"legs",n:"Axis Hunter",d:"Measure the tibiofemoral angle, then decide: normal for age, or refer.",t:"Measurement",weekly:true},
+ {s:"ponseti-sculptor",i:"foot",n:"Ponseti Sculptor",d:"Correct a 3D clubfoot cast by cast, in the right order, around the right fulcrum.",t:"3D · sequence"},
+ {s:"pavlik-fitter",i:"harness",n:"Pavlik Fitter",d:"Tune harness straps on a kicking 3D infant and hold both hips in the safe zone.",t:"3D · control"}];
+const svg=k=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
+function sgtWeek(){return Math.floor(((Date.now()+8*3600e3)/864e5+3)/7)}   // rolls over Monday 00:00 SGT
+function mondayOf(w){return new Date((w*7-3)*864e5-8*3600e3)}
+Shell.init("index","OrthoSG Arcade");document.querySelector(".bar a").style.visibility="hidden";document.getElementById("pb").remove();
+const w=sgtWeek(),live=GAMES.filter(g=>!g.review),feat=live[w%live.length],weekly=GAMES.filter(g=>g.weekly);
+const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Singapore"});
+document.getElementById("week").innerHTML='<div><small>Week of '+fmt(mondayOf(w))+' · featured</small><h2>'+feat.n+'</h2><p>'+feat.d+'</p><a class="btn" href="/games/'+feat.s+'.html">Play this week’s game</a>'+
+ '<div class="gauntlet"><b>Weekly set</b>: everyone gets the same films this week, so scores compare fairly.<ol>'+weekly.map(g=>'<li><a href="/games/'+g.s+'.html?mode=weekly">'+g.n+'</a>'+(g.review?' <span class="rv">(in review)</span>':'')+'</li>').join("")+'<li><a href="/games/ortho-connections.html">Ortho Connections</a>: today’s grid</li></ol></div></div>'+svg(feat.i);
+document.getElementById("list").innerHTML=GAMES.map((g,k)=>{const b=Shell.store("orthosg-best-"+g.s);return '<li><a href="/games/'+g.s+'.html"><span class="n">'+String(k+1).padStart(2,"0")+'</span>'+svg(g.i)+'<span><h3>'+g.n+'</h3><p>'+g.d+'</p></span><span class="t">'+g.t+(g.review?'<br><span class="rv">in review</span>':'')+(b!==null&&b!==undefined?'<br>best '+b:'')+'</span></a></li>'}).join("");
 </script></body></html>
