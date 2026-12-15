@@ -151,10 +151,10 @@ const GAMES=[
  {s:"night-float",i:"pager",n:"Night Float",d:"Two minutes of on-call bleeps. Prioritise or lose your registrar.",t:"Strategy"},
  {s:"fracture-or-physis",i:"physis",n:"Fracture or Physis?",d:"Sixty seconds of elbow and wrist traps: growth or injury?",t:"Blitz"},
  {s:"gait-detective",i:"gait",n:"Gait Detective",d:"Name the gait from side and front views, then the culprit.",t:"Recognition"},
- {s:"cobb-angle-sniper",i:"spine",n:"Cobb Angle Sniper",d:"Choose the end vertebrae on synthetic scoliosis films and measure against expert variability.",t:"Measurement",weekly:true,review:true},
- {s:"axis-hunter",i:"legs",n:"Axis Hunter",d:"Measure the tibiofemoral angle, then decide: normal for age, or refer.",t:"Measurement",weekly:true,review:true},
- {s:"ponseti-sculptor",i:"foot",n:"Ponseti Sculptor",d:"Correct a 3D clubfoot cast by cast, in the right order, around the right fulcrum.",t:"3D · sequence",review:true},
- {s:"pavlik-fitter",i:"harness",n:"Pavlik Fitter",d:"Tune harness straps on a kicking 3D infant and hold both hips in the safe zone.",t:"3D · control",review:true}];
+ {s:"cobb-angle-sniper",i:"spine",n:"Cobb Angle Sniper",d:"Choose the end vertebrae on synthetic scoliosis films and measure against expert variability.",t:"Measurement",weekly:true},
+ {s:"axis-hunter",i:"legs",n:"Axis Hunter",d:"Measure the tibiofemoral angle, then decide: normal for age, or refer.",t:"Measurement",weekly:true},
+ {s:"ponseti-sculptor",i:"foot",n:"Ponseti Sculptor",d:"Correct a 3D clubfoot cast by cast, in the right order, around the right fulcrum.",t:"3D · sequence"},
+ {s:"pavlik-fitter",i:"harness",n:"Pavlik Fitter",d:"Tune harness straps on a kicking 3D infant and hold both hips in the safe zone.",t:"3D · control"}];
 const svg=k=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
 function sgtWeek(){return Math.floor(((Date.now()+8*3600e3)/864e5+3)/7)}   // rolls over Monday 00:00 SGT
 function mondayOf(w){return new Date((w*7-3)*864e5-8*3600e3)}
