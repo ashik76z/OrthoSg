@@ -1,0 +1,60 @@
+# Silent monthly publishing. Once a day this looks for open literature pull requests
+# (branch literature/YYYY-MM, opened from this repository) that are older than the hold window
+# in content/literature/config.json (72 hours) and do not carry the label "hold".
+# For each, it re-runs every check, marks the issue as published after automated checks
+# (the page says it was not individually reviewed by a clinician), and squash-merges.
+# To stop an issue: add the label "hold" or close the pull request. To review it yourself
+# before then: add the label "clinically-reviewed" (see literature-publish.yml).
+name: Literature auto-publish
+on:
+  schedule:
+    - cron: "23 2 * * *"   # 10:23 SGT daily
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: literature-autopublish
+  cancel-in-progress: false
+jobs:
+  autopublish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with: { node-version: "22" }
+      - name: Publish pull requests whose hold window has passed
+        run: |
+          set -euo pipefail
+          hours=$(node -e "const c=require('./content/literature/config.json');console.log(c.publish_mode==='auto_after_hold_window'?c.hold_window_hours:-1)")
+          hold=$(node -e "console.log(require('./content/literature/config.json').hold_label||'hold')")
+          if [ "$hours" -lt 0 ]; then echo "Auto-publish is switched off in config.json."; exit 0; fi
+          cutoff=$(date -u -d "-${hours} hours" +%Y-%m-%dT%H:%M:%SZ)
+          gh pr list --state open --base main --limit 20 \
+            --json number,headRefName,createdAt,isCrossRepository,labels \
+            --jq ".[] | select((.headRefName|test(\"^literature/[0-9]{4}-(0[1-9]|1[0-2])$\")) and (.isCrossRepository|not) and (.createdAt < \"$cutoff\") and ([.labels[].name]|index(\"$hold\")|not)) | \"\(.number) \(.headRefName)\"" > due.txt
+          if [ ! -s due.txt ]; then echo "Nothing due."; exit 0; fi
+          git config user.name "orthosg-literature-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while read -r num branch; do
+            month="${branch#literature/}"
+            echo "::group::PR #$num ($month)"
+            git checkout -B "$branch" "origin/$branch"
+            if node -e "process.exit(require('./content/literature/$month.json').status==='published'?0:1)"; then
+              echo "Already signed off by the owner."
+            else
+              node tools/literature/build.mjs --publish "$month" --automated
+            fi
+            node tools/literature/build.mjs --check
+            node tools/literature/verify-pubmed.mjs "$month"
+            git add content/literature literature index.html home.js
+            git diff --cached --quiet || git commit -m "Literature: publish $month after automated checks"
+            git push origin "$branch"
+            gh pr merge "$num" --squash --delete-branch --subject "Literature digest: $month"
+            echo "::endgroup::"
+          done < due.txt

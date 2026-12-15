@@ -30,12 +30,12 @@ jobs:
     timeout-minutes: 2
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Newest issue must be signed off before merging
+      - name: Publication status
         run: |
           f=$(ls content/literature/[0-9][0-9][0-9][0-9]-[0-9][0-9].json | sort | tail -1)
           status=$(node -e "console.log(require('./'+process.argv[1]).status)" "$f")
           if [ "$status" != "published" ]; then
-            echo "::error::$f is a draft. After reviewing the preview, add the label 'clinically-reviewed' to this pull request."
-            exit 1
+            echo "::notice::$f is a draft. It will publish automatically 72 hours after this pull request opened unless you add the label 'hold' or close it. To review it yourself first, add 'clinically-reviewed'."
+          else
+            echo "$f is published."
           fi
-          echo "$f is signed off."

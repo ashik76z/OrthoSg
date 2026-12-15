@@ -2,7 +2,7 @@
   "issue_month": "2026-12",
   "generated_at": "2026-12-15T17:30:00+08:00",
   "reviewed_by": null,
-  "status": "draft",
+  "status": "published",
   "audit_metadata": {
     "source": "PubMed",
     "candidates_fetched": 26,
@@ -173,5 +173,6 @@
       "home_finding": "Osseous trochlear shape and patellar height were measured reliably; the authors call for paediatric validation."
     }
   ],
-  "reviewed_at": null
+  "reviewed_at": "2026-12-15T09:23:48.895Z",
+  "review_type": "automated"
 }

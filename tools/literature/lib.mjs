@@ -19,7 +19,12 @@ export function check(issue) {
   const e = [];
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(issue.issue_month)) e.push("issue_month");
   if (!["draft", "published"].includes(issue.status)) e.push(`status ${issue.status}`);
-  if (issue.status === "published" && !(issue.reviewed_by && issue.reviewed_at)) e.push("a published issue needs reviewed_by and reviewed_at");
+  if (issue.status === "published") {
+    if (!["clinician", "automated"].includes(issue.review_type)) e.push("a published issue needs review_type clinician or automated");
+    if (!issue.reviewed_at) e.push("a published issue needs reviewed_at");
+    if (issue.review_type === "clinician" && !issue.reviewed_by) e.push("a clinician-reviewed issue needs reviewed_by");
+    if (issue.review_type === "automated" && issue.reviewed_by) e.push("an automated issue must not name a reviewer");
+  }
   const am = issue.audit_metadata ?? {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(am.window_from ?? "") || !/^\d{4}-\d{2}-\d{2}$/.test(am.window_to ?? "") || am.window_from > am.window_to) e.push("audit_metadata window_from/window_to");
   const arts = issue.articles ?? [];
@@ -302,13 +307,13 @@ return (`<!doctype html>
 ${sample ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<style>${css}</style>
 </head>
 <body>
-${sample ? '<p class="draft">Draft issue awaiting clinical review. Not published.</p>' : ""}
+${sample ? '<p class="draft">Draft issue. Not published.</p>' : ""}
 <div class="w site"><a class="brand" href="/">ortho<span>SG</span></a><nav aria-label="Site"><a href="/research">Research</a><a href="/fellowship">Fellowship</a><a href="/games">Arcade</a></nav></div>
 <main>
 <section class="w hero">
   <div>
     <h1>Paediatric orthopaedic literature <span class="issue">${esc(fmtMonth(cur.issue_month))}</span></h1>
-    <p class="lede">${arts.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(range)}, chosen for study design and relevance to clinic. For healthcare professionals. Each summary is based on the abstract only.</p>
+    <p class="lede">${arts.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(range)}, chosen for study design and relevance to clinic. For healthcare professionals. Each summary is based on the abstract only${cur.review_type === "automated" ? ", written with AI assistance and checked automatically against PubMed, not reviewed individually by a clinician" : ""}.</p>
   </div>
   <div>
     <div class="stage"><canvas id="pyr" tabindex="0" role="img" aria-label="Evidence pyramid for this issue. ${esc(levelSummary)}. Arrow keys turn it."></canvas><div class="tip" id="tip" aria-hidden="true"></div></div>
@@ -333,7 +338,7 @@ ${sample ? '<p class="draft">Draft issue awaiting clinical review. Not published
       <li>PubMed was searched for papers added between ${esc(range)} in core paediatric orthopaedic journals.</li>
       <li>Papers were ranked by study design and clinical relevance. Summaries draw only on each abstract.</li>
       <li>Each PMID, DOI and title was matched against its PubMed record. Papers that failed were removed (${m.dropped_count} this month).</li>
-      <li>${cur.status === "published" ? `Reviewed by ${esc(cur.reviewed_by)} on ${esc(fmtDate(cur.reviewed_at.slice(0, 10)))} before publication.` : "Awaiting review by a paediatric orthopaedic surgeon before publication."}</li>
+      <li>${cur.status !== "published" ? "Awaiting publication." : cur.review_type === "clinician" ? `Reviewed by ${esc(cur.reviewed_by)} on ${esc(fmtDate(cur.reviewed_at.slice(0, 10)))} before publication.` : `Published on ${esc(fmtDate(cur.reviewed_at.slice(0, 10)))} after the automated checks above. Not individually reviewed by a clinician.`}</li>
     </ol>
     ${issues.filter((x) => x !== cur && x.status === "published").length ? `<h2>Past issues</h2><ul>${issues.filter((x) => x !== cur && x.status === "published").map((x) => `<li><a href="/literature/${esc(x.issue_month)}">${esc(fmtMonth(x.issue_month))}</a>, ${x.articles.length} papers</li>`).join("")}</ul>` : ""}
     <p>Bibliographic data from <a href="https://pubmed.ncbi.nlm.nih.gov/" rel="noopener noreferrer">PubMed</a>, US National Library of Medicine. No patient data. Generated ${esc(fmtDate(cur.generated_at.slice(0, 10)))}.</p>

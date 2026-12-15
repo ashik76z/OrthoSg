@@ -3,8 +3,10 @@
 Run on the 3rd of each month by a Claude scheduled task (no paid API). The run prepares a pull request.
 It never merges, never pushes to `main` and never changes `tools/` or `.github/`.
 
-Publication needs a human: the repository owner reviews the Vercel preview, adds the label
-`clinically-reviewed` (which runs `literature-publish.yml`), then merges.
+Publication is silent by default (`publish_mode` in `content/literature/config.json`): `literature-autopublish.yml`
+re-runs every check and merges the pull request 72 hours after it opens, unless the owner adds the label `hold`
+or closes it. Such issues are labelled on the page as checked automatically, not reviewed by a clinician.
+If the owner adds `clinically-reviewed` first (`literature-publish.yml`), the issue is marked as reviewed instead.
 
 ## 1. Set up
 1. Attach `ashik76z/OrthoSg` with push access and clone it. Work on `main`.
@@ -70,9 +72,9 @@ remove it and record it under `dropped_count`. If fewer than 3 remain, stop: ope
    - a table: title, design, level (and source), PMID link, DOI link;
    - candidates fetched, selected, dropped and why;
    - any `flags`;
-   - "To publish: open the Vercel preview, read each card against the abstract, then add the label
-     `clinically-reviewed` and merge. To reject: close the pull request."
-3. Do not merge.
+   - "This publishes automatically 72 hours after opening (daily run at 10:23 SGT). To stop it, add the label
+     `hold` or close this pull request. To publish it as clinician-reviewed, add `clinically-reviewed`."
+3. Do not merge. Also create the labels if missing: `literature-digest`, `needs-clinical-review`, `hold`, `clinically-reviewed`.
 
 ## 8. Report
 Send the owner a short message: month, number of papers, pull request link, any flags or drops.

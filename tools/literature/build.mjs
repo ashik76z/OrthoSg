@@ -1,7 +1,8 @@
 // Builds every literature page and the home-page literature blocks from content/literature/*.json.
 //   node tools/literature/build.mjs                  write all outputs
 //   node tools/literature/build.mjs --check          fail if committed outputs differ from the data (CI)
-//   node tools/literature/build.mjs --publish 2027-01  mark an issue clinically reviewed, then write outputs
+//   node tools/literature/build.mjs --publish 2027-01               mark an issue reviewed by the owner (label "clinically-reviewed")
+//   node tools/literature/build.mjs --publish 2027-01 --automated   publish after automated checks only (hold window passed)
 // Zero dependencies (Node 20+). Fails closed: any invalid issue blocks every output.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -24,8 +25,10 @@ for (const { f, d } of issues) if (`${d.issue_month}.json` !== f) fail(`${f}: is
 
 if (PUBLISH) {
   const it = issues.find((x) => x.d.issue_month === PUBLISH) ?? fail(`no issue ${PUBLISH}`);
+  const automated = args.includes("--automated");
   it.d.status = "published";
-  it.d.reviewed_by = config.reviewer_label;
+  it.d.review_type = automated ? "automated" : "clinician";
+  it.d.reviewed_by = automated ? null : config.reviewer_label;
   it.d.reviewed_at = new Date().toISOString();
   writeFileSync(join(DATA, it.f), JSON.stringify(it.d, null, 2) + "\n");
 }
@@ -56,7 +59,7 @@ const fmtMonth = (ym) => `${MONTH[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
 const fmtDay = (d) => `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]}`;
 const arts = [...latest.articles].sort((a, b) => TIER[a.level_of_evidence] - TIER[b.level_of_evidence]);
 const m = latest.audit_metadata;
-const draftNote = latest.status === "published" ? "" : " Draft: awaiting clinical review.";
+const draftNote = latest.status !== "published" ? " Draft." : latest.review_type === "automated" ? " Summaries written with AI assistance and checked automatically; not individually reviewed by a clinician." : "";
 
 const litBlock = `  <div class="wrap lit-grid">
     <div class="lit-intro">
