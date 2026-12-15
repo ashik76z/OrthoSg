@@ -1,0 +1,194 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C-Arm Sniper · OrthoSG Arcade</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px monospace;letter-spacing:1px;padding:6px 3%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar a{color:var(--green);text-decoration:none;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.bar h1{font:normal clamp(22px,4vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+.bar .tools{display:flex;gap:8px;align-items:center}
+.pill{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
+main{width:min(980px,94%);margin:auto;padding:16px 0 40px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px monospace}
+.hud b{display:block;font:normal 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px Arial;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--deep)}.btn.alt{background:transparent;color:var(--green);border:1px solid #859d94}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border-radius:10px;padding:18px 20px;margin:12px 0}
+.panel h2{font:normal 26px/1.1 Georgia,serif;margin:0 0 8px}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%}
+.toast.on{opacity:1}
+details.src{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.src summary{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+details.src li{margin:6px 0}details.src a{color:var(--green)}
+.disc{font-size:12px;color:var(--muted);margin-top:10px}
+.overlay{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay .panel{max-width:520px;width:100%;background:var(--bg);max-height:90vh;overflow:auto}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:start}
+@media(max-width:720px){.stage{grid-template-columns:1fr}}
+canvas{width:100%;max-width:560px;aspect-ratio:1;background:#0b0f0e;border-radius:12px;touch-action:none;display:block}
+.ctl label{display:block;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-top:10px}
+.ctl input{width:100%}
+.ctl .btn{width:100%;margin:6px 0}
+.log{font-size:13px;margin-top:8px}.log div{margin:3px 0}
+.flash{animation:fl .5s}@keyframes fl{0%{filter:brightness(2.2)}100%{filter:none}}
+</style></head><body>
+<main>
+<div class="hud"><div><b>Case</b><span id="case">1/3</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Fluoro shots</b><span id="shots">0</span></div><div><b>Wires</b><span id="wires">0/3</span></div><div><b>Time</b><span id="time">90</span>s</div></div>
+<div class="stage">
+<canvas id="cv" width="600" height="600" aria-label="Stylised AP fluoroscopy of a paediatric distal humerus"></canvas>
+<div class="ctl">
+<label for="entry">Entry point on lateral condyle</label><input type="range" id="entry" min="0" max="100" value="45">
+<label for="ang">Wire angle (°)</label><input type="range" id="ang" min="15" max="80" value="48"><div class="muted" id="angv"></div>
+<p class="muted" style="font-size:13px">Or drag on the image to aim. The planned track shows only on a fluoro shot. Each shot adds dose.</p>
+<button class="btn" id="shot">📸 Fluoro shot</button>
+<button class="btn" id="drive" style="background:#b3261e">Drive K-wire</button>
+<button class="btn alt" id="accept">Accept construct</button>
+<div class="log" id="log"></div>
+</div></div>
+<div class="panel" id="intro"><h2>C-Arm Sniper</h2><p class="muted">Pin three displaced supracondylar fractures with lateral-entry K-wires in 90 seconds. Cross the fracture, engage the proximal cortex, spread your wires widely at the fracture line, and keep clear of the joint and the ulnar nerve. Plan first: every fluoro shot costs points.</p><button class="btn" id="go">Scrub in</button></div>
+<div id="end"></div>
+</main>
+<script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
+const REVIEW_MODE = false; // set false after clinician sign-off to hide the draft banner
+const SRC = {
+  KOCHER:{t:"Kocher MS et al. Differentiating between septic arthritis and transient synovitis of the hip in children. J Bone Joint Surg Am 1999;81(12):1662-70",u:"https://doi.org/10.2106/00004623-199912000-00002"},
+  CAIRD:{t:"Caird MS et al. Factors distinguishing septic arthritis from transient synovitis of the hip in children: a prospective study. J Bone Joint Surg Am 2006;88(6):1251-7",u:"https://doi.org/10.2106/JBJS.E.00216"},
+  BAE:{t:"Bae DS, Kadiyala RK, Waters PM. Acute compartment syndrome in children: contemporary diagnosis, treatment, and outcome. J Pediatr Orthop 2001;21(5):680-8",u:"https://pubmed.ncbi.nlm.nih.gov/11521042/"},
+  SKAGGS:{t:"Skaggs DL et al. Lateral-entry pin fixation in the management of supracondylar fractures in children. J Bone Joint Surg Am 2004;86(4):702-7",u:"https://doi.org/10.2106/00004623-200404000-00006"},
+  BABAL:{t:"Babal JC, Mehlman CT, Klein G. Nerve injuries associated with pediatric supracondylar humeral fractures: a meta-analysis. J Pediatr Orthop 2010;30(3):253-63",u:"https://doi.org/10.1097/BPO.0b013e3181d213a6"},
+  PONSETI:{t:"Ponseti IV. Treatment of congenital club foot. J Bone Joint Surg Am 1992;74(3):448-54",u:"https://pubmed.ncbi.nlm.nih.gov/1548277/"},
+  PATEL:{t:"Patel B, Reed M, Patel S. Gender-specific pattern differences of the ossification centers in the pediatric elbow. Pediatr Radiol 2009;39(3):226-31",u:"https://doi.org/10.1007/s00247-008-1078-4"},
+  PECK:{t:"Peck DM, Voss LM, Voss TT. Slipped capital femoral epiphysis: diagnosis and management. Am Fam Physician 2017;95(12):779-84",u:"https://pubmed.ncbi.nlm.nih.gov/28671425/"},
+  SHAW:{t:"Shaw BA, Segal LS; AAP Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138(6):e20163107",u:"https://doi.org/10.1542/peds.2016-3107"},
+  AAOS_SCH:{t:"Howard A et al. The treatment of pediatric supracondylar humerus fractures (AAOS guideline summary). J Am Acad Orthop Surg 2012;20(5):320-7",u:"https://doi.org/10.5435/JAAOS-20-05-320"},
+  MUBARAK:{t:"Mubarak SJ et al. Volkmann contracture and compartment syndromes after femur fractures in children treated with 90/90 spica casts. J Pediatr Orthop 2006;26(5):567-72",u:"https://doi.org/10.1097/01.bpo.0000230329.06460.f7"},
+  BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
+  BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
+  BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},
+  BOASTLIST:{t:"BOA. Clinical BOASts index, incl. The Management of Children with Acute Musculoskeletal Infection (May 2022)",u:"https://www.boa.ac.uk/standards-guidance/boasts/trauma-boasts.html"}
+};
+const Shell = {
+  slug:"",muted:false,ctx:null,
+  store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  init(slug,title){
+    this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    const top=document.createElement("div");
+    top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div>';
+    document.body.prepend(top);
+    document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
+    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+  },
+  best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
+  record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
+  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
+    o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
+  toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
+    const done=()=>this.toast("Result copied — paste into your group chat");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
+  waFallback(full){window.open("https://wa.me/?text="+encodeURIComponent(full),"_blank","noopener")},
+  shareButtons(text){return '<button class="btn" onclick=\'Shell.share('+JSON.stringify(text).replace(/'/g,"&#39;")+')\'>Copy result</button>'+
+    '<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text+"\nhttps://www.orthosg.org/games/"+this.slug+".html")+'">WhatsApp</a>'},
+  sources(keys,extra){const d=document.createElement("details");d.className="src";
+    d.innerHTML='<summary>Sources & teaching notes</summary><ol>'+keys.map(k=>'<li><a href="'+SRC[k].u+'" target="_blank" rel="noopener">'+SRC[k].t+'</a></li>').join("")+'</ol>'+
+      '<p class="disc">Synthetic, simplified scenarios for pattern-recognition practice. Not a substitute for local protocols or senior review. No patient data is collected; scores stay on this device.'+(extra?" "+extra:"")+'</p>';
+    document.querySelector("main").appendChild(d)},
+  cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
+};
+
+const cv=document.getElementById("cv"),g=cv.getContext("2d");
+const CASES=[{tilt:.04,fy:385,name:"Extension-type, transverse"},{tilt:-.08,fy:380,name:"Oblique, lateral high"},{tilt:.12,fy:392,name:"Oblique, medial high"}];
+let S=null;
+// Bone outline (AP, lateral on the left). Points clockwise.
+const BONE=[[258,0],[342,0],[344,290],[372,340],[410,385],[438,412],[440,432],[420,446],[408,470],[360,486],[300,478],[248,486],[206,474],[192,452],[188,420],[200,372],[240,320],[256,290]];
+const FOSSA={x:300,y:402,rx:30,ry:24},ULNAR={x:438,y:432,r:24};
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function fracY(x){return S.c.fy+(x-300)*S.c.tilt}
+function entryPt(){const t=+entry.value/100;return{x:192+(-2)*t+ (t>.7?(t-.7)*10:0),y:398+t*72,t}}
+function trace(e,deg){ // returns path end and diagnostics
+  const a=deg*Math.PI/180,dx=Math.cos(a),dy=-Math.sin(a);let x=e.x+dx*2,y=e.y+dy*2,inside=false,wasIn=false,crossX=null,exit=null,len=0;
+  for(let i=0;i<900;i++){x+=dx;y+=dy;len++;const nowIn=inPoly(x,y,BONE);
+    if(nowIn){wasIn=true}
+    if(crossX===null&&y<fracY(x)&&wasIn)crossX=x;
+    if(wasIn&&!nowIn){exit={x,y};break}
+    if(x>600||y<0)break}
+  const tip=exit?{x:exit.x+dx*10,y:exit.y+dy*10}:{x,y};
+  return{e,tip,exit,crossX:exit&&crossX!==null&&exit.y<fracY(exit.x)?crossX:null,deg,proximal:!!(exit&&exit.y<fracY(exit.x)),
+    ulnar:Math.hypot(tip.x-ULNAR.x,tip.y-ULNAR.y)<ULNAR.r||(exit&&Math.hypot(exit.x-ULNAR.x,exit.y-ULNAR.y)<ULNAR.r),articular:e.t>.82,
+    medial:!!(exit&&exit.x>330)}}
+function draw(preview){
+  g.fillStyle="#0b0f0e";g.fillRect(0,0,600,600);
+  const grd=g.createRadialGradient(300,300,60,300,300,330);grd.addColorStop(0,"#2b3331");grd.addColorStop(1,"#070908");
+  g.save();g.beginPath();g.arc(300,300,290,0,7);g.clip();g.fillStyle=grd;g.fillRect(0,0,600,600);
+  // soft tissue
+  g.fillStyle="#3a4441";g.beginPath();g.ellipse(305,330,190,300,0,0,7);g.fill();
+  // bone
+  g.fillStyle="#a7b0ab";g.beginPath();BONE.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();
+  g.fillStyle="#8d9792";g.beginPath();g.ellipse(FOSSA.x,FOSSA.y,FOSSA.rx,FOSSA.ry,0,0,7);g.fill();
+  // physis
+  g.strokeStyle="#5d6864";g.lineWidth=3;g.beginPath();g.moveTo(200,456);g.quadraticCurveTo(300,446,404,462);g.stroke();
+  // forearm bones (faint)
+  g.fillStyle="#9aa39f";g.fillRect(222,500,48,110);g.fillRect(320,496,52,114);
+  // fracture
+  g.strokeStyle="#0b0f0e";g.lineWidth=4;g.beginPath();for(let x=180;x<=450;x+=6){const y=fracY(x)+((x/6)%2?2:-2);x===180?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+  // wires
+  S.wires.forEach(w=>{g.strokeStyle="#ffffff";g.shadowColor="#000";g.shadowBlur=3;g.lineWidth=4;g.beginPath();g.moveTo(w.e.x-26*Math.cos(w.deg*Math.PI/180),w.e.y+26*Math.sin(w.deg*Math.PI/180));g.lineTo(w.tip.x,w.tip.y);g.stroke();g.shadowBlur=0});
+  if(preview){const w=trace(entryPt(),+ang.value);g.setLineDash([8,6]);g.strokeStyle="#ffcf5a";g.lineWidth=2;g.beginPath();g.moveTo(w.e.x,w.e.y);g.lineTo(w.tip.x,w.tip.y);g.stroke();g.setLineDash([])}
+  // danger zone hint
+  g.strokeStyle="#d35e3788";g.lineWidth=2;g.setLineDash([4,4]);g.beginPath();g.arc(ULNAR.x,ULNAR.y,ULNAR.r,0,7);g.stroke();g.setLineDash([]);
+  g.restore();
+  // entry marker and labels (always visible: it's your hand position)
+  const e=entryPt();g.fillStyle="#ffcf5a";g.beginPath();g.arc(e.x-30,e.y,7,0,7);g.fill();
+  g.strokeStyle="#ffcf5a";g.lineWidth=2;g.beginPath();g.moveTo(e.x-30,e.y);g.lineTo(e.x-30+24*Math.cos(+ang.value*Math.PI/180),e.y-24*Math.sin(+ang.value*Math.PI/180));g.stroke();
+  g.fillStyle="#9fb3ad";g.font="bold 14px monospace";g.fillText("LATERAL",18,300);g.fillText("MEDIAL",516,300);g.fillText("AP · "+S.c.name,18,580);
+  g.fillStyle="#d35e37";g.font="11px monospace";g.fillText("ulnar n.",ULNAR.x-18,ULNAR.y+40)}
+function log(m,cls){const d=document.createElement("div");d.innerHTML=m;if(cls)d.style.color=cls;document.getElementById("log").prepend(d)}
+function hud(){caseEl.textContent=(S.i+1)+"/3";score.textContent=S.score;shots.textContent=S.shots;wires.textContent=S.wires.length+"/3";time.textContent=Math.max(0,Math.ceil(S.left))}
+const caseEl=document.getElementById("case");
+function shot(){if(!S||!S.on)return;S.shots++;S.caseShots++;Shell.beep("zap");cv.classList.remove("flash");void cv.offsetWidth;cv.classList.add("flash");S.preview=performance.now()+1300;hud()}
+function drive(){if(!S||!S.on||S.wires.length>=3)return;const w=trace(entryPt(),+ang.value);S.wires.push(w);S.shots++;S.caseShots++;Shell.beep("tick");
+  const notes=[];if(!w.exit)notes.push("no far cortex");else if(!w.proximal)notes.push("exits distal to fracture — no proximal hold");
+  if(w.ulnar)notes.push("⚠ ulnar nerve zone");if(w.articular)notes.push("entered through articular cartilage");
+  log("Wire "+S.wires.length+": "+(notes.length?notes.join(", "):"crosses fracture, engages proximal cortex"),notes.length?"#b3261e":"#1f8a5b");
+  hud();if(S.wires.length===3)setTimeout(accept,500)}
+function accept(){if(!S||!S.on)return;if(S.wires.length<2){Shell.toast("BOAST 11: at least two K-wires engaging the proximal cortex");return}
+  let pts=0;const good=S.wires.filter(w=>w.proximal&&!w.ulnar);
+  S.wires.forEach(w=>{if(w.proximal)pts+=30;if(w.ulnar)pts-=50;if(w.articular)pts-=20});
+  const xs=good.map(w=>w.crossX).filter(x=>x!==null),fw=440-188,spread=xs.length>1?(Math.max(...xs)-Math.min(...xs))/fw:0;
+  const lines=[];
+  if(good.length<2){lines.push("Unstable construct: fewer than two good wires");pts-=20}
+  else{if(spread>=.35){pts+=40;lines.push("Wide spread at fracture ("+Math.round(spread*100)+"% of width) ✓")}else lines.push("Wires bunched at fracture ("+Math.round(spread*100)+"%) — maximise separation");
+    if(good.some(w=>w.medial)){pts+=20;lines.push("Medial column engaged ✓")}else lines.push("Medial column not engaged")}
+  const dose=Math.max(0,S.caseShots-S.wires.length-1)*5;pts-=dose;if(dose)lines.push("Extra screening: −"+dose);
+  S.score+=Math.max(0,pts);S.results.push({pts:Math.max(0,pts),good:good.length,spread});
+  log("<b>Case "+(S.i+1)+": +"+Math.max(0,pts)+"</b> · "+lines.join(" · "));Shell.beep(pts>=100?"win":"good");
+  if(S.i===2)return finish();S.i++;S.c=CASES[S.i];S.wires=[];S.caseShots=0;hud()}
+function finish(){S.on=false;const pb=Shell.record(S.score);
+  const em=S.results.map(r=>r.pts>=120?"🎯":r.pts>=70?"🦴":"💥").join("");
+  const text="C-Arm Sniper 📸 "+S.score+" pts · "+S.shots+" shots\n"+em;
+  end.innerHTML='<div class="panel"><h2>Construct review</h2><p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · '+S.shots+' fluoro shots</p><p style="font-size:22px">'+em+'</p>'+
+  '<p class="muted" style="font-size:14px">Lateral-entry wires spread widely at the fracture and engaging both columns proximally are the core technique points; medial wires raise ulnar nerve risk and need a documented protective technique. Screen only as needed.</p>'+Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Next list</button></div>'}
+function begin(){intro.style.display="none";end.innerHTML="";document.getElementById("log").innerHTML="";
+  S={on:true,i:0,c:CASES[0],wires:[],shots:0,caseShots:0,score:0,left:90,results:[],preview:0};hud();requestAnimationFrame(loop)}
+function loop(now){if(!S.on){draw(false);return}const dt=(now-(S.last||now))/1000;S.last=now;S.left-=dt;
+  if(S.left<=0){log("Time up — list overran");if(S.wires.length>=2)accept();S.on=false;finish();return}
+  angv.textContent=ang.value+"° from horizontal";draw(now<S.preview);hud();requestAnimationFrame(loop)}
+function aimFrom(ev){if(!S||!S.on)return;const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*600/r.width,y=(ev.clientY-r.top)*600/r.height,e=entryPt();
+  const d=Math.round(Math.atan2(e.y-y,x-e.x)*180/Math.PI);ang.value=Math.max(15,Math.min(80,d))}
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);aimFrom(e)});cv.addEventListener("pointermove",e=>{if(e.buttons)aimFrom(e)});
+document.getElementById("shot").onclick=shot;document.getElementById("drive").onclick=drive;document.getElementById("accept").onclick=accept;
+document.addEventListener("keydown",e=>{if(e.key==="f")shot();if(e.key===" "){e.preventDefault();drive()}});
+go.onclick=begin;
+Shell.init("c-arm-sniper","C-Arm Sniper");
+S={on:false,i:0,c:CASES[0],wires:[],shots:0,caseShots:0,score:0,left:90,results:[]};draw(false);
+Shell.sources(["SKAGGS","BOAST11","BABAL","AAOS_SCH"],"Geometry is stylised; the dose counter is a teaching proxy, not a dosimetry model.");
+</script></body></html>

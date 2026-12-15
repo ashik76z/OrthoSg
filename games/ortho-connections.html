@@ -1,0 +1,165 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ortho Connections · OrthoSG Arcade</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px monospace;letter-spacing:1px;padding:6px 3%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar a{color:var(--green);text-decoration:none;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.bar h1{font:normal clamp(22px,4vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+.bar .tools{display:flex;gap:8px;align-items:center}
+.pill{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
+main{width:min(980px,94%);margin:auto;padding:16px 0 40px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px monospace}
+.hud b{display:block;font:normal 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px Arial;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--deep)}.btn.alt{background:transparent;color:var(--green);border:1px solid #859d94}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border-radius:10px;padding:18px 20px;margin:12px 0}
+.panel h2{font:normal 26px/1.1 Georgia,serif;margin:0 0 8px}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%}
+.toast.on{opacity:1}
+details.src{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.src summary{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+details.src li{margin:6px 0}details.src a{color:var(--green)}
+.disc{font-size:12px;color:var(--muted);margin-top:10px}
+.overlay{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay .panel{max-width:520px;width:100%;background:var(--bg);max-height:90vh;overflow:auto}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.tile{min-height:68px;border:0;border-radius:8px;background:#dfe6df;color:var(--ink);font:bold clamp(11px,2.6vw,15px)/1.2 Arial;padding:6px;cursor:pointer;touch-action:manipulation;transition:transform .08s}
+.tile.sel{background:#3c5a54;color:#fff;transform:scale(.97)}
+.solved{border-radius:8px;padding:10px 12px;margin:8px 0;text-align:center}
+.solved h3{margin:0;font:bold 14px monospace;letter-spacing:1px;text-transform:uppercase}
+.solved p{margin:4px 0 0;font-size:14px}
+.solved small{display:block;margin-top:6px;font-size:12px;opacity:.85;text-align:left}
+.solved small a{color:inherit}
+.c0{background:#f2d675}.c1{background:#9fd08a}.c2{background:#9bbce8}.c3{background:#c7a3dc}
+.dots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green);margin-right:6px}
+.dots span.gone{background:#cfd8d3}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style></head><body>
+<main>
+<p class="muted" id="sub"></p>
+<div id="solved"></div>
+<div class="grid" id="grid"></div>
+<p class="dots" id="dots">Mistakes left: </p>
+<div><button class="btn" id="submit" disabled>Submit</button><button class="btn alt" id="shuf">Shuffle</button><button class="btn alt" id="clear">Deselect</button><button class="btn alt" id="prac">Practice puzzle</button></div>
+<div id="end"></div>
+<div class="panel" style="margin-top:18px"><h2>How to play</h2><p class="muted">Find four groups of four that share a clinical link. Pick four tiles and submit. Four mistakes ends the puzzle. Watch for decoys: “Radial” and “Radial head” rarely sit together. A new daily puzzle unlocks at midnight SGT.</p></div>
+</main>
+<script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
+const REVIEW_MODE = false; // set false after clinician sign-off to hide the draft banner
+const SRC = {
+  KOCHER:{t:"Kocher MS et al. Differentiating between septic arthritis and transient synovitis of the hip in children. J Bone Joint Surg Am 1999;81(12):1662-70",u:"https://doi.org/10.2106/00004623-199912000-00002"},
+  CAIRD:{t:"Caird MS et al. Factors distinguishing septic arthritis from transient synovitis of the hip in children: a prospective study. J Bone Joint Surg Am 2006;88(6):1251-7",u:"https://doi.org/10.2106/JBJS.E.00216"},
+  BAE:{t:"Bae DS, Kadiyala RK, Waters PM. Acute compartment syndrome in children: contemporary diagnosis, treatment, and outcome. J Pediatr Orthop 2001;21(5):680-8",u:"https://pubmed.ncbi.nlm.nih.gov/11521042/"},
+  SKAGGS:{t:"Skaggs DL et al. Lateral-entry pin fixation in the management of supracondylar fractures in children. J Bone Joint Surg Am 2004;86(4):702-7",u:"https://doi.org/10.2106/00004623-200404000-00006"},
+  BABAL:{t:"Babal JC, Mehlman CT, Klein G. Nerve injuries associated with pediatric supracondylar humeral fractures: a meta-analysis. J Pediatr Orthop 2010;30(3):253-63",u:"https://doi.org/10.1097/BPO.0b013e3181d213a6"},
+  PONSETI:{t:"Ponseti IV. Treatment of congenital club foot. J Bone Joint Surg Am 1992;74(3):448-54",u:"https://pubmed.ncbi.nlm.nih.gov/1548277/"},
+  PATEL:{t:"Patel B, Reed M, Patel S. Gender-specific pattern differences of the ossification centers in the pediatric elbow. Pediatr Radiol 2009;39(3):226-31",u:"https://doi.org/10.1007/s00247-008-1078-4"},
+  PECK:{t:"Peck DM, Voss LM, Voss TT. Slipped capital femoral epiphysis: diagnosis and management. Am Fam Physician 2017;95(12):779-84",u:"https://pubmed.ncbi.nlm.nih.gov/28671425/"},
+  SHAW:{t:"Shaw BA, Segal LS; AAP Section on Orthopaedics. Evaluation and referral for developmental dysplasia of the hip in infants. Pediatrics 2016;138(6):e20163107",u:"https://doi.org/10.1542/peds.2016-3107"},
+  AAOS_SCH:{t:"Howard A et al. The treatment of pediatric supracondylar humerus fractures (AAOS guideline summary). J Am Acad Orthop Surg 2012;20(5):320-7",u:"https://doi.org/10.5435/JAAOS-20-05-320"},
+  MUBARAK:{t:"Mubarak SJ et al. Volkmann contracture and compartment syndromes after femur fractures in children treated with 90/90 spica casts. J Pediatr Orthop 2006;26(5):567-72",u:"https://doi.org/10.1097/01.bpo.0000230329.06460.f7"},
+  BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
+  BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
+  BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},
+  BOASTLIST:{t:"BOA. Clinical BOASts index, incl. The Management of Children with Acute Musculoskeletal Infection (May 2022)",u:"https://www.boa.ac.uk/standards-guidance/boasts/trauma-boasts.html"}
+};
+const Shell = {
+  slug:"",muted:false,ctx:null,
+  store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  init(slug,title){
+    this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    const top=document.createElement("div");
+    top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div>';
+    document.body.prepend(top);
+    document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
+    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+  },
+  best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
+  record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
+  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
+    o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
+  toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
+    const done=()=>this.toast("Result copied — paste into your group chat");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
+  waFallback(full){window.open("https://wa.me/?text="+encodeURIComponent(full),"_blank","noopener")},
+  shareButtons(text){return '<button class="btn" onclick=\'Shell.share('+JSON.stringify(text).replace(/'/g,"&#39;")+')\'>Copy result</button>'+
+    '<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text+"\nhttps://www.orthosg.org/games/"+this.slug+".html")+'">WhatsApp</a>'},
+  sources(keys,extra){const d=document.createElement("details");d.className="src";
+    d.innerHTML='<summary>Sources & teaching notes</summary><ol>'+keys.map(k=>'<li><a href="'+SRC[k].u+'" target="_blank" rel="noopener">'+SRC[k].t+'</a></li>').join("")+'</ol>'+
+      '<p class="disc">Synthetic, simplified scenarios for pattern-recognition practice. Not a substitute for local protocols or senior review. No patient data is collected; scores stay on this device.'+(extra?" "+extra:"")+'</p>';
+    document.querySelector("main").appendChild(d)},
+  cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
+};
+
+const POOL=[
+{n:"Elbow ossification centres (CRITOE)",w:["Capitellum","Radial head","Trochlea","Olecranon"],s:["PATEL"],x:"CRITOE: Capitellum, Radial head, Internal (medial) epicondyle, Trochlea, Olecranon, External (lateral) epicondyle. The order is reliable; ages vary widely and are earlier in girls."},
+{n:"Clubfoot deformity (CAVE)",w:["Cavus","Adductus","Varus","Equinus"],s:["PONSETI"],x:"Ponseti order of correction: cavus first, then adductus and heel varus together, equinus last."},
+{n:"Kocher predictors of septic hip",w:["Fever","Non-weight-bearing","ESR ≥ 40 mm/h","WCC > 12 ×10⁹/L"],s:["KOCHER","CAIRD"],x:"Predicted probability of septic arthritis climbs steeply with each predictor (3.0% with one, 93.1% with three in the derivation cohort). Caird later added CRP > 20 mg/L."},
+{n:"Infant hip examination for DDH",w:["Ortolani","Barlow","Galeazzi","Limited abduction"],s:["SHAW"],x:"Ortolani reduces and Barlow provokes an unstable hip in the newborn; limited abduction and a Galeazzi sign become more useful as the infant grows."},
+{n:"Classic Ps: late and unreliable in children",w:["Pallor","Paraesthesia","Paralysis","Pulselessness"],s:["BAE","BOAST10"],x:"In Bae’s series the classic signs were unreliable; a rising analgesia requirement was the more sensitive warning. Pulses are normally present in compartment syndrome."},
+{n:"SCFE associations",w:["Obesity","Hypothyroidism","Growth hormone","Hypogonadism"],s:["PECK"],x:"Obesity and the adolescent growth spurt dominate; screen for endocrine causes in atypical age or weight."},
+{n:"SCFE: what treatment aims to prevent",w:["Avascular necrosis","Chondrolysis","Impingement (FAI)","Slip progression"],s:["PECK"],x:"Stable SCFE is usually fixed in situ with a screw to stop progression."},
+{n:"SCFE imaging",w:["AP pelvis","Frog-leg lateral","Cross-table lateral","Image both hips"],s:["PECK"],x:"AP plus frog-leg for a stable slip; AP plus cross-table lateral for an unstable slip. Always image both hips."},
+{n:"Nerves to document in supracondylar fractures",w:["Anterior interosseous","Ulnar","Median","Radial"],s:["BOAST11","BABAL"],x:"AIN palsy predominates in extension-type injuries; ulnar palsy in flexion-type injuries and with medial wires."},
+{n:"Open fracture before theatre (BOAST 4)",w:["IV antibiotics","Photograph wound","Saline-soaked gauze","Realign & splint"],s:["BOAST4"],x:"Antibiotics ideally within 1 hour of injury. Handle the wound only to remove gross contamination and photograph it; no mini-washouts outside theatre."},
+{n:"Suspected compartment syndrome: first moves",w:["Release to skin","Elevate limb","Re-check ≤ 30 min","Immediate decompression"],s:["BOAST10"],x:"Release circumferential dressings to skin, elevate, re-evaluate within 30 minutes; once diagnosed, decompress immediately."},
+{n:"Lateral-entry pinning technique",w:["Max spread at fracture","Engage both columns","Bone in both fragments","Low bar for 3rd pin"],s:["SKAGGS","BOAST11"],x:"Skaggs’ four technical points. BOAST 11: at least two K-wires engaging the cortex proximal to the fracture; 2 mm wires where possible."}
+];
+const EMO=["🟨","🟩","🟦","🟪"],EPOCH=Date.UTC(2026,11,15);
+function sgtDay(){return Math.floor((Date.now()+8*3600e3-EPOCH)/864e5)}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let G,tiles,sel,mistakes,solved,history,daily,num;
+function start(isDaily,seed){
+  daily=isDaily;num=sgtDay()+1;const r=rng(seed);
+  G=shuffle(POOL.map((g,i)=>i),r).slice(0,4).map((i,k)=>({...POOL[i],c:k}));
+  tiles=shuffle(G.flatMap(g=>g.w.map(w=>({w,g:g.c}))),r);sel=[];mistakes=0;solved=[];history=[];
+  document.getElementById("sub").textContent=daily?"Daily puzzle #"+num+" · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Singapore"}):"Practice puzzle (not scored)";
+  document.getElementById("end").innerHTML="";document.getElementById("solved").innerHTML="";
+  if(daily){const prev=Shell.store("orthosg-conn-"+num);if(prev){const p=JSON.parse(prev);history=p.h;mistakes=p.m;G.forEach(g=>showSolved(g));tiles=[];render();finish(p.win,true);return}}
+  render()}
+function render(){
+  const grid=document.getElementById("grid");grid.innerHTML="";
+  tiles.forEach(t=>{const b=document.createElement("button");b.className="tile"+(sel.includes(t)?" sel":"");b.textContent=t.w;
+    b.onclick=()=>{if(sel.includes(t))sel=sel.filter(x=>x!==t);else if(sel.length<4)sel.push(t);Shell.beep("tick");render()};grid.appendChild(b)});
+  document.getElementById("dots").innerHTML="Mistakes left: "+[0,1,2,3].map(i=>'<span class="'+(i<4-mistakes?"":"gone")+'"></span>').join("");
+  document.getElementById("submit").disabled=sel.length!==4;}
+function showSolved(g){const d=document.createElement("div");d.className="solved c"+g.c;
+  d.innerHTML="<h3>"+g.n+"</h3><p>"+g.w.join(" · ")+"</p><small>"+g.x+" "+g.s.map(k=>Shell.cite(k)).join(" ")+"</small>";
+  document.getElementById("solved").appendChild(d)}
+document.getElementById("submit").onclick=()=>{
+  if(sel.length!==4)return;const gs=sel.map(t=>t.g);history.push(gs.map(i=>EMO[i]).join(""));
+  const same=gs.every(x=>x===gs[0]);
+  if(same){const g=G[gs[0]];solved.push(g);tiles=tiles.filter(t=>!sel.includes(t));sel=[];showSolved(g);Shell.beep("good");
+    if(solved.length===4)finish(true);render();return}
+  const counts={};gs.forEach(x=>counts[x]=(counts[x]||0)+1);
+  mistakes++;Shell.beep("bad");Shell.toast(Math.max(...Object.values(counts))===3?"One away…":"Not a group");
+  const grid=document.getElementById("grid");grid.classList.add("shake");setTimeout(()=>grid.classList.remove("shake"),300);
+  if(mistakes>=4){G.filter(g=>!solved.includes(g)).forEach(showSolved);tiles=[];sel=[];render();finish(false);return}
+  render()};
+document.getElementById("shuf").onclick=()=>{shuffle(tiles,Math.random);render()};
+document.getElementById("clear").onclick=()=>{sel=[];render()};
+document.getElementById("prac").onclick=()=>start(false,Math.floor(Math.random()*1e9));
+function finish(win,replay){
+  if(daily&&!replay){Shell.store("orthosg-conn-"+num,JSON.stringify({h:history,m:mistakes,win}));
+    if(win)Shell.record(mistakes,true);
+    const st=+(Shell.store("orthosg-conn-streak")||0),last=+(Shell.store("orthosg-conn-last")||-9);
+    Shell.store("orthosg-conn-streak",win?(last===num-1?st+1:1):0);Shell.store("orthosg-conn-last",num)}
+  if(win&&!replay)Shell.beep("win");
+  const text="Ortho Connections"+(daily?" #"+num:" (practice)")+"\n"+history.join("\n")+"\n"+(win?"Solved, "+mistakes+" mistake"+(mistakes===1?"":"s"):"Out of guesses");
+  document.getElementById("end").innerHTML='<div class="panel"><h2>'+(win?"Solved":"Puzzle over")+'</h2><p class="muted">'+(daily?"Streak: "+(Shell.store("orthosg-conn-streak")||0)+" · come back tomorrow for #"+(num+1):"Practice round")+'</p><pre style="font-size:20px;line-height:1.15">'+history.join("\n")+'</pre>'+Shell.shareButtons(text)+'</div>'}
+Shell.init("ortho-connections","Ortho Connections");
+Shell.sources(["PATEL","PONSETI","KOCHER","CAIRD","SHAW","BAE","PECK","BOAST11","BABAL","BOAST4","BOAST10","SKAGGS"]);
+start(true,sgtDay()*7919+17);
+</script></body></html>
