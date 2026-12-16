@@ -390,53 +390,80 @@ function renderDetail(focus = true) {
 }
 
 /* ---------- Pathways ---------- */
-const STEPS = [
-  ['Sharpen the question', 'ABCD', ['C1', 'C2', 'D1']],
-  ['Plan and get approval', 'HIK', ['H1', 'I1']],
+/* ---------- Hub: one page, study type → time sliders → prompts ---------- */
+// Assumes IRB approval or waiver is in place (owner decision 16 Dec 2026), so no approval-wait phase.
+const HUB = { type: 'scoping', ai: 'chatgpt', months: 6, hours: 6, start: nextMonday() };
+const HUB_STEPS = [
+  ['Find a gap and sharpen your question', 'ABCDE', ['E5', 'D3', 'C1', 'C2']],
+  ['Plan the study', 'HIK', ['H1', 'K1']],
   ['Collect or find the data', 'EFGJ', ['J1']],
   ['Analyse', 'LMO', ['L1', 'M1']],
-  ['Write it up', 'NPW', ['N2', 'P1']],
-  ['Submit or present', 'QRST', ['R1', 'T1']]
+  ['Write it up', 'NPW', ['N1', 'N2', 'P1']],
+  ['Submit and present', 'QRST', ['Q1', 'R1', 'T1']]
 ];
-function stepPrompts(p) {
-  return STEPS.map(([name, cats, dflt]) => {
-    const own = p.prompts.filter((id) => cats.includes(id[0]));
-    return { name, ids: [...new Set([...own, ...dflt.filter(() => own.length < 2)])].slice(0, 3) };
+const SKIP = new Set(['I1', 'A3', 'U3']); // approvals and authorship talks are not part of the quick path
+function hubSteps(p) {
+  const used = new Set();
+  return HUB_STEPS.map(([name, cats, dflt], i) => {
+    const own = p.prompts.filter((id) => cats.includes(id[0]) && !SKIP.has(id) && !(i === 0 && id[0] === 'E' && id !== 'E5'));
+    const main = [...new Set([...(i === 0 ? dflt : []), ...own, ...(i === 0 ? [] : dflt)])].filter((id) => !used.has(id)).slice(0, 5);
+    main.forEach((id) => used.add(id));
+    const more = PROMPTS.filter((x) => cats.includes(x.cat) && !used.has(x.id) && !SKIP.has(x.id) && (x.paths === '*' || x.paths.includes(p.id)) && (i !== 0 || x.cat !== 'E' || x.id === 'E5')).map((x) => x.id);
+    more.forEach((id) => used.add(id));
+    return { name, main, more };
   });
 }
-function renderPathways() {
-  $('#pathlist').innerHTML = GROUPS.map((g) => `<section class="pgroup"><h3 class="sub">${esc(g)}</h3><ul class="pcards">${PATHWAYS.filter((p) => p.group === g).map((p) => `<li><a href="#pathway/${p.id}"><strong>${esc(p.name)}</strong><span>${esc(p.questions)}</span><em>${esc(p.student)}</em></a></li>`).join('')}</ul></section>`).join('')
-    + `<details class="excl"><summary>Other study types not covered here</summary><ul>${EXCLUDED_ADVANCED.map((x) => `<li><b>${esc(x.name)}.</b> ${esc(x.reason)}</li>`).join('')}</ul></details>`;
+function renderHub() {
+  $('#typePick').innerHTML = PATHWAYS.map((p) => `<label class="tp"><input type="radio" name="hubtype" value="${p.id}"${p.id === HUB.type ? ' checked' : ''}><span><b>${esc(p.name)}</b><i>${esc(p.student)}</i></span></label>`).join('');
+  $('#typePick').onchange = (e) => { if (e.target.name === 'hubtype') { HUB.type = e.target.value; drawHub(); if (location.hash !== `#pathway/${HUB.type}`) history.replaceState(null, '', `#pathway/${HUB.type}`); } };
+  $$('input[name=hubai]').forEach((r) => { r.onchange = () => { HUB.ai = r.value; ST.platform = r.value; toast(`Prompts will be formatted for ${r.value === 'universal' ? 'any AI' : PLATFORMS[r.value]}`); }; });
+  drawHub();
 }
-function showPathway(id) {
-  const p = PW[id]; const box = $('#pathdetail'); const list = $('#pathlist');
-  if (!p) { box.innerHTML = ''; list.hidden = false; return; }
-  list.hidden = true;
-  const li = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  const row = (h, body) => `<div class="pd-row"><h4>${h}</h4><div>${body}</div></div>`;
-  const steps = stepPrompts(p);
-  box.innerHTML = `<p class="back"><a href="#pathways">← All study types</a></p><article class="pathway"><p class="kicker">${esc(KINDS[p.kind])}</p><h3>${esc(p.name)}</h3><p class="dek">${esc(p.def)}</p>
-   <p class="pex"><b>Example:</b> ${esc(p.example)}</p>
-   <div class="fit"><div><h4>Good choice when</h4><p>${esc(p.choose)}</p></div><div><h4>Think again if</h4><p>${esc(p.avoid)}</p></div></div>
-   <h4 class="sub">Your six steps</h4>
-   <ol class="steps">${steps.map((s, i) => `<li><span class="sn">${i + 1}</span><div><b>${esc(s.name)}</b><span class="sdate" data-step="${i}"></span><div class="chips">${s.ids.map((pid) => `<a class="chip" href="#prompt/${pid}">${esc(P[pid].title)}</a>`).join('')}</div></div></li>`).join('')}</ol>
-   <div class="miniplan"><h4 class="sub">Put dates on it</h4><div class="row"><label class="fld"><span>Start</span><input type="date" id="mp-start" value="${nextMonday()}"></label><label class="fld"><span>Hours a week</span><input type="number" id="mp-hours" min="1" max="40" value="6"></label><label class="fld"><span>Approval wait (weeks, ask your supervisor)</span><input type="number" id="mp-wait" min="0" max="52" value="0"></label></div><p class="verdict" id="mp-out"></p></div>
-   <p class="na-next"><strong>Do this first:</strong> ${esc(p.next)}</p>
-   <details class="why"><summary>Questions to ask your supervisor</summary>${li(p.supervisor)}${li(p.governance)}</details>
-   <details class="why"><summary>Method details (biases, sample size, statistics, reporting)</summary>
-   ${row('Essentials', li(p.essentials))}${row('Data', esc(p.data))}${row('Sample size', esc(p.sampleSize))}${row('Biases to watch', li(p.biases))}${row('Statistics', esc(p.stats))}
-   ${row('Reporting guideline', `<ul>${p.guidelines.map((g) => `<li><a href="${esc(G[g].link)}" rel="noopener" target="_blank">${esc(G[g].acr)}</a>${G[g].status === 'verified' ? '' : ' · <i>verify before citing</i>'}</li>`).join('') || '<li>None specific; ask your supervisor.</li>'}</ul>`)}
-   ${row('Common reasons projects fail', li(p.failures))}${p.sub ? row('Variants', `<ul>${p.sub.map((s) => `<li><b>${esc(s.name)}.</b> ${esc(s.note)}</li>`).join('')}</ul>`) : ''}</details></article>`;
-  const MAP = ['q', 'p', 'd', 'a', 'x'];
-  const draw = () => {
-    const r = T.plan({ path: p.id, months: 6, hours: Number($('#mp-hours').value) || 6, start: new Date(`${$('#mp-start').value}T00:00:00Z`), wait: Number($('#mp-wait').value) || 0 });
-    if (!r) return; const ph = Object.fromEntries(r.phases.map((x) => [x.k, x]));
-    const spans = [[ph.q], [ph.p, ph.w], [ph.d], [ph.a], [ph.x], [ph.x]];
-    $$('.sdate', box).forEach((s, i) => { const seg = spans[i].filter((x) => x.weeks > 0); s.textContent = i === 5 ? `from ${ph.x.end}` : seg.length ? `${seg[0].start} – ${seg[seg.length - 1].end}` : ''; });
-    $('#mp-out').className = `verdict ${r.verdict}`;
-    $('#mp-out').textContent = `About ${Math.round(r.totalWeeks)} weeks of work at this pace. ${{ fits: 'That fits within 6 months with some slack.', tight: 'That is tight for 6 months.', exceeds: 'That is longer than 6 months: narrow the question or add hours.' }[r.verdict]} Estimates are rough; agree real dates with your supervisor.`;
+function drawHub() {
+  const p = PW[HUB.type]; const box = $('#hubPanel'); const steps = hubSteps(p);
+  const row = (id) => `<li class="pr"><div><b>${esc(P[id].title)}</b><span>${esc(P[id].purpose)}</span></div><div class="pr-act"><button type="button" class="btn sm" data-cp="${id}">Copy</button><a class="linkbtn" href="#prompt/${id}">Fill in first</a></div></li>`;
+  box.innerHTML = `<h2 class="hub-h"><span class="hn">2</span> Plan your time</h2>
+   <div class="dash">
+     <div class="sliders">
+       <label class="sl"><span>Months available <output id="o-m">${HUB.months}</output></span><input type="range" id="s-m" min="3" max="12" step="1" value="${HUB.months}"></label>
+       <label class="sl"><span>Hours a week <output id="o-h">${HUB.hours}</output></span><input type="range" id="s-h" min="2" max="20" step="1" value="${HUB.hours}"></label>
+       <label class="sl"><span>Start date</span><input type="date" id="s-d" value="${HUB.start}"></label>
+     </div>
+     <div class="kpis"><div><small>Finish around</small><strong id="k-end"></strong></div><div><small>Work needed</small><strong id="k-wk"></strong></div><div><small>Time you have</small><strong id="k-av"></strong></div></div>
+     <p class="verdict" id="k-v"></p>
+     <div class="tl" id="k-tl"></div>
+     <p class="fine">Rough estimates for a ${esc(p.name.toLowerCase())}, assuming approval or waiver is in place. Agree real dates with your supervisor.</p>
+   </div>
+   <h2 class="hub-h"><span class="hn">3</span> Copy your prompts</h2>
+   <p class="fine">Copy pastes a ready prompt for ${'<span id="aiName"></span>'}; fill in the [TO FILL] parts in the chat. Or press “Fill in first” to type your details here.</p>
+   <ol class="hsteps">${steps.map((s, i) => `<li><h3><span class="sn">${i + 1}</span>${esc(s.name)} <small class="sdate" data-step="${i}"></small></h3><ul class="prl">${s.main.map(row).join('')}</ul>${s.more.length ? `<details class="morep"><summary>${s.more.length} more prompt${s.more.length > 1 ? 's' : ''} for this step</summary><ul class="prl">${s.more.map(row).join('')}</ul></details>` : ''}</li>`).join('')}</ol>
+   <details class="why about"><summary>About ${esc(p.name.toLowerCase())}</summary><p>${esc(p.def)}</p><p class="pex"><b>Example:</b> ${esc(p.example)}</p>
+     <div class="fit"><div><h4>Good choice when</h4><p>${esc(p.choose)}</p></div><div><h4>Think again if</h4><p>${esc(p.avoid)}</p></div></div>
+     <h4 class="sub">Ask your supervisor</h4><ul>${p.supervisor.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+     <h4 class="sub">Watch out for</h4><ul>${[...p.biases, ...p.failures].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+     <h4 class="sub">Reporting guideline</h4><p>${p.guidelines.map((g) => `<a href="${esc(G[g].link)}" rel="noopener" target="_blank">${esc(G[g].acr)}</a>`).join(' · ') || 'Ask your supervisor.'}</p></details>`;
+  $('#aiName').textContent = HUB.ai === 'universal' ? 'any AI' : PLATFORMS[HUB.ai];
+  const upd = () => {
+    HUB.months = +$('#s-m').value; HUB.hours = +$('#s-h').value; HUB.start = $('#s-d').value || HUB.start;
+    $('#o-m').textContent = HUB.months; $('#o-h').textContent = HUB.hours;
+    const r = T.plan({ path: p.id, months: HUB.months, hours: HUB.hours, start: new Date(`${HUB.start}T00:00:00Z`), wait: 0 });
+    const ph = Object.fromEntries(r.phases.map((x) => [x.k, x]));
+    const seq = [ph.q, ph.p, ph.d, ph.a, ph.x];
+    const total = Math.max(r.totalWeeks, r.availableWeeks) || 1;
+    $('#k-end').textContent = ph.x.end; $('#k-wk').textContent = `${Math.round(r.totalWeeks)} weeks`; $('#k-av').textContent = `${Math.round(r.availableWeeks)} weeks`;
+    $('#k-v').className = `verdict ${r.verdict}`;
+    $('#k-v').textContent = { fits: 'This fits your time, with some room for delays.', tight: 'This is tight. Add a few hours a week or narrow the question.', exceeds: 'This will not fit. Add hours, add months, or narrow the question.' }[r.verdict];
+    $('#k-tl').innerHTML = seq.map((x, i) => `<div class="tlr"><span class="tll">${esc(HUB_STEPS[i][0].split(' ').slice(0, 3).join(' '))}</span><span class="tlt"><span class="tlb s${i}" style="left:${(x.startW / total) * 100}%;width:${Math.max(1, (x.weeks / total) * 100)}%"></span></span><span class="tld">${esc(x.start)} – ${esc(x.end)}</span></div>`).join('')
+      + `<div class="tlr tla" aria-hidden="true"><span></span><span class="tlt"><span class="tle" style="left:${(r.availableWeeks / total) * 100}%">your time ends</span></span><span></span></div>`;
+    $$('.sdate', box).forEach((el, i) => { el.textContent = i < 5 ? `${seq[i].start} – ${seq[i].end}` : `after ${ph.x.end}`; });
   };
-  box.querySelector('.miniplan').oninput = draw; draw();
+  box.querySelector('.dash').oninput = upd; upd();
+  box.onclick = (e) => {
+    const b = e.target.closest('[data-cp]'); if (!b) return;
+    const pr = P[b.dataset.cp]; const name = HUB.ai === 'universal' ? 'your AI tool' : PLATFORMS[HUB.ai];
+    guardedCopy(compose(pr, { platform: HUB.ai, level: 'guided', mode: pr.def, blank: true }), {}, `Copied. Paste into ${name} and fill in the [TO FILL] parts.`);
+    b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+  };
 }
 
 /* ---------- Examples, standards, FAQ ---------- */
@@ -481,7 +508,7 @@ function legacyCheck() {
 }
 
 /* ---------- router ---------- */
-const TITLES = { home: 'OrthoSG Research Studio · From idea to publication', idea: 'From idea to question', prompts: 'Prompts', pathways: 'Study types', integrity: 'Safe AI use', toolkit: 'Toolkit', faq: 'Questions students ask' };
+const TITLES = { home: 'OrthoSG Research Studio · Your research project, step by step', idea: 'From idea to question', prompts: 'Prompts', pathways: 'Study types', integrity: 'Safe AI use', toolkit: 'Toolkit', faq: 'Questions students ask' };
 // Old v2.4 and v3 draft addresses → where that content now lives (view, toolkit drawer to open).
 const LEGACY_VIEW = { safety: ['integrity'], start: ['idea'], design: ['idea'], plan: ['toolkit', 'k-plan'], evidence: ['toolkit', 'k-matrix'], analyse: ['toolkit', 'k-stats'], write: ['toolkit', 'k-reviewer'], submit: ['toolkit', 'k-ready'], examples: ['toolkit', 'k-examples'], standards: ['toolkit', 'k-standards'] };
 let first = true;
@@ -491,18 +518,18 @@ function route() {
   if (LEGACY_VIEW[h]) { [h, drawer] = LEGACY_VIEW[h]; }
   if (/^prompt\/[A-W]\d$/.test(h) && P[h.split('/')[1]]) { view = 'prompts'; arg = h.split('/')[1]; }
   else if (/^prompts\/stage\/[1-8]$/.test(h)) { view = 'prompts'; }
-  else if (/^pathway\/[a-z]+$/.test(h) && PW[h.split('/')[1]]) { view = 'pathways'; arg = h.split('/')[1]; }
+  else if (/^pathway\/[a-z]+$/.test(h) && PW[h.split('/')[1]]) { view = 'home'; if (HUB.type !== h.split('/')[1]) { HUB.type = h.split('/')[1]; const r = $(`input[name=hubtype][value="${HUB.type}"]`); if (r) r.checked = true; drawHub(); } if (!first) { $('#hubPanel').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } first = false; $$('.view').forEach((v) => v.classList.toggle('on', v.id === 'home')); document.title = `${PW[HUB.type].name} · OrthoSG Research`; return; }
+  else if (h === 'pathways') { view = 'home'; }
   else if (/^ex-[a-z]+$/.test(h)) { view = 'toolkit'; drawer = 'k-examples'; arg = h; }
   else if (document.getElementById(h)?.classList.contains('view')) view = h;
   $$('.view').forEach((v) => v.classList.toggle('on', v.id === view));
   $$('.rs-rail a').forEach((a) => { const t = a.getAttribute('href').slice(1); if (t === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (view === 'prompts') { if (arg) ST.id = arg; renderDetail(!!arg && !first); }
-  if (view === 'pathways') showPathway(arg);
   if (drawer) { const d = document.getElementById(drawer); if (d) d.open = true; }
   if (view === 'toolkit' && arg) { const d = document.getElementById(arg); if (d) d.open = true; }
   document.title = `${view === 'prompts' && arg ? `${P[arg].title} · Prompts` : view === 'pathways' && arg ? PW[arg].name : TITLES[view] || TITLES.home}${view === 'home' ? '' : ' · OrthoSG Research'}`;
   if (!first) {
-    const target = (view === 'pathways' && arg) ? $('#pathdetail') : (view === 'prompts' && arg) ? $('#pdetail') : drawer ? document.getElementById(drawer) : $(`#${view} h1, #${view} h2`);
+    const target = (view === 'prompts' && arg) ? $('#pdetail') : drawer ? document.getElementById(drawer) : $(`#${view} h1, #${view} h2`);
     if (target) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); if (arg || drawer) target.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); else window.scrollTo({ top: 0, behavior: 'auto' }); }
   }
   first = false;
@@ -512,7 +539,7 @@ function route() {
 function boot() {
   ST.level = 'guided';
   renderQB(); renderNav(); renderPlanner(); renderMeeting(); renderMatrix(); renderStats(); renderReviewer(); renderReadiness(); renderChecks();
-  renderScenarios(); renderPaste(); renderLog(); renderGov(); renderStudio(); renderPathways(); renderExamples(); renderStandards(); renderFaq();
+  renderScenarios(); renderPaste(); renderLog(); renderGov(); renderStudio(); renderHub(); renderExamples(); renderStandards(); renderFaq();
   $$('.static-list').forEach((x) => x.remove());
   addEventListener('hashchange', route); route(); legacyCheck();
   document.documentElement.classList.add('ready');
