@@ -1,6 +1,6 @@
 # OrthoSG public website
 
-This repository contains the sole canonical OrthoSG public website at <https://ortho-sg.vercel.app/>.
+This repository contains the sole canonical OrthoSG public website at <https://www.orthosg.org/>.
 
 It is a static HTML, CSS and JavaScript site with no build step, package dependencies, tracking or internal data collection. The homepage links directly to the OrthoSG custom GPT, the Google feedback form and OpenAI Voice documentation.
 
