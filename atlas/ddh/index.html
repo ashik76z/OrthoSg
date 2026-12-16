@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDH radiographic lines and the IHDI grade · OrthoSG Atlas</title>
+<meta name="description" content="Drag the femur and watch the IHDI grade change. Hilgenreiner's, Perkin's and the diagonal line, Shenton's line, and why IHDI works before the femoral head ossifies.">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="canonical" href="https://www.orthosg.org/atlas/ddh">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OrthoSG">
+<meta property="og:title" content="DDH radiographic lines and the IHDI grade · OrthoSG Atlas">
+<meta property="og:description" content="Drag the femur and watch the IHDI grade change.">
+<meta property="og:url" content="https://www.orthosg.org/atlas/ddh">
+<meta property="og:image" content="https://www.orthosg.org/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/atlas/atlas.css">
+<style>
+  .ln{stroke-width:2;fill:none}
+  .lnH{stroke:#2fb3a7}.lnP{stroke:#7aa7ff}.lnD{stroke:#e9eef2;stroke-dasharray:6 5}
+  .llbl{font:600 12px var(--sans)}
+  .zone{transition:fill-opacity .2s}
+  .shen{fill:none;stroke:#d99025;stroke-width:2.5;stroke-dasharray:3 4}
+  #femur{cursor:grab;touch-action:none}#femur:active{cursor:grabbing}
+  #femur:focus{outline:none}#femur:focus-visible .hring{stroke:#7aa7ff;stroke-width:3}
+  .hring{fill:none;stroke:#fff;stroke-width:2}
+  .tname{font:400 clamp(40px,5vw,60px)/1 var(--serif);margin:0;letter-spacing:-.02em}
+  .tdesc{margin:0;color:#c9d4de;font-size:16px}
+  .snap{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .snap button{border:1px solid #33465f;background:none;color:#e9eef2;border-radius:10px;min-height:48px;font:400 22px/1 var(--serif)}
+  .snap button[aria-pressed="true"]{background:#e9eef2;color:var(--midnight);border-color:#e9eef2}
+  .toggle{display:flex;align-items:center;gap:10px;font-size:14px;color:#b9c6d3}
+  .toggle input{width:20px;height:20px;accent-color:var(--amber)}
+</style>
+<script src="/_vercel/insights/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <nav aria-label="Main">
+      <a href="/#finals">Finals</a>
+      <a href="/atlas" aria-current="page">Atlas</a>
+      <a href="/literature">Literature</a>
+      <a href="/research">Research</a>
+      <a href="/games">Arcade</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <header class="head">
+    <div>
+      <a class="kicker" href="/atlas" style="text-decoration:none">Atlas · Developmental dysplasia of the hip</a>
+      <h1>Three lines and a point</h1>
+      <p class="dek">The IHDI grade needs no ossific nucleus, just the top of the femoral metaphysis. Drag the femur out of the socket and watch the grade climb.</p>
+    </div>
+    <dl class="meta">
+      <dt>Reading time</dt><dd>5 minutes</dd>
+      <dt>Level</dt><dd>Medical student to junior resident</dd>
+      <dt>Evidence</dt><dd>Original IHDI reliability study and three comparison studies</dd>
+    </dl>
+  </header>
+</div>
+
+<section class="stage" aria-labelledby="stage-h">
+  <h2 id="stage-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Interactive IHDI grading</h2>
+  <div class="wrap stage-in">
+    <div class="figure">
+      <svg id="pel" viewBox="20 40 400 340" role="img" aria-labelledby="d-t d-d">
+        <title id="d-t">Schematic AP view of one infant hip</title>
+        <desc id="d-d">Pelvis on the left, femur on the right. Hilgenreiner's line runs horizontally through the top of the triradiate cartilage. Perkin's line drops vertically from the outer edge of the acetabular roof. The diagonal line runs at 45 degrees down and out from where they meet. The white ring marks the H-point, the midpoint of the top of the femoral metaphysis.</desc>
+        <defs>
+          <linearGradient id="bn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aebbc8"/><stop offset=".5" stop-color="#dbe2e8"/><stop offset="1" stop-color="#aebbc8"/></linearGradient>
+          <linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/></linearGradient>
+          <linearGradient id="fdn" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="ml"><rect x="0" y="0" width="460" height="420" fill="url(#fl)"/></mask>
+          <mask id="mdn"><rect x="0" y="0" width="460" height="420" fill="url(#fdn)"/></mask>
+        </defs>
+        <text class="zlbl" x="30" y="62" style="font:600 12px var(--sans);letter-spacing:.12em;fill:#8a9cb0">MEDIAL</text>
+        <text x="410" y="62" text-anchor="end" style="font:600 12px var(--sans);letter-spacing:.12em;fill:#8a9cb0">LATERAL</text>
+        <!-- grade zones (lateral to P-line) -->
+        <path id="z2" class="zone" d="M232,170 L232,380 L420,380 Z" fill="#7aa7ff" fill-opacity="0"/>
+        <path id="z3" class="zone" d="M232,170 L420,358 L420,170 Z" fill="#d99025" fill-opacity="0"/>
+        <path id="z4" class="zone" d="M20,170 L420,170 L420,40 L20,40 Z" fill="#d0675c" fill-opacity="0"/>
+        <!-- pelvis: right hemipelvis, AP, infant. Medial (symphysis) at left -->
+        <g mask="url(#ml)">
+          <!-- ilium: crest, ASIS, AIIS, acetabular roof, pelvic brim -->
+          <path fill="url(#bn)" d="M36,74 C80,54 150,42 210,44 C258,46 292,60 304,78 C308,88 300,96 292,100 C280,108 270,114 268,122 C276,128 278,138 270,144 C258,150 246,150 238,150 C214,152 186,158 164,170 L150,170 C130,156 100,138 70,126 C54,120 40,118 32,116 C28,104 30,88 36,74 Z"/>
+          <path d="M38,80 C34,92 33,104 34,114" fill="none" stroke="#7d8fa1" stroke-width="1.5"/>
+          <path d="M60,98 C110,80 190,76 262,92" fill="none" stroke="#9fb0c0" stroke-opacity=".45" stroke-width="1.2"/>
+          <!-- pubis and ischium around the obturator foramen -->
+          <path fill="url(#bn)" fill-rule="evenodd" d="M150,182 L164,182 C176,186 186,200 188,220 C190,244 186,268 178,286 C170,306 156,320 136,326 C118,330 104,326 98,318 L94,318 C84,312 70,306 52,302 C40,300 28,298 20,298 L20,232 C36,232 56,228 76,220 C104,206 132,192 150,182 Z
+            M80,240 C100,218 146,208 172,216 C182,228 178,254 168,272 C152,294 112,302 90,290 C70,278 66,256 80,240 Z"/>
+          <!-- ischiopubic synchondrosis -->
+          <path d="M96,316 L100,322" stroke="#0b1628" stroke-width="5" stroke-linecap="round"/>
+          <!-- teardrop (medial acetabular wall) -->
+          <path d="M162,186 C156,196 156,212 164,220 C170,212 170,196 166,186" fill="none" stroke="#7d8fa1" stroke-width="1.5"/>
+        </g>
+        <!-- triradiate cartilage -->
+        <path d="M144,170 L166,170 L170,182 L146,182 Z" fill="#2b4a5e"/>
+        <!-- Shenton: superior border of obturator foramen (fixed part) -->
+        <path class="shen" d="M80,240 C100,218 150,206 179,214"/>
+        <!-- femur (draggable) -->
+        <g id="femur" tabindex="0" role="application" aria-roledescription="draggable femur" aria-label="Femur. Use arrow keys to move the H-point.">
+          <g id="fem">
+            <circle cx="-4" cy="-24" r="27" fill="#6f8399" fill-opacity=".16" stroke="#6f8399" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle id="nuc" cx="-4" cy="-26" r="8" fill="#d99025" opacity="0"/>
+            <path mask="url(#mdn)" fill="url(#bn)" d="M-26,-3 L26,5 C32,16 30,32 24,44 C19,62 17,100 17,160 L-14,160 C-14,110 -14,82 -16,68 C-25,62 -29,50 -23,41 C-23,26 -25,10 -26,-3 Z"/>
+            <path class="shen" d="M-26,-1 C-24,14 -23,28 -23,41"/>
+            <circle class="hring" cx="0" cy="3" r="7"/>
+            <circle cx="0" cy="3" r="2.5" fill="#fff"/>
+            <circle cx="0" cy="3" r="26" fill="transparent"/>
+          </g>
+        </g>
+        <!-- lines -->
+        <line class="ln lnH" x1="20" y1="170" x2="420" y2="170"/>
+        <line class="ln lnP" x1="232" y1="60" x2="232" y2="380"/>
+        <line class="ln lnD" x1="232" y1="170" x2="420" y2="358"/>
+        <text class="llbl" x="26" y="164" fill="#2fb3a7">H-line</text>
+        <text class="llbl" x="238" y="76" fill="#7aa7ff">P-line</text>
+        <text class="llbl" x="356" y="276" fill="#e9eef2">D-line</text>
+      </svg>
+      <p class="figcap">Original schematic, not a radiograph. Drag the white ring, or focus it and use the arrow keys. Dashed amber: Shenton's line.</p>
+    </div>
+
+    <div class="panel">
+      <p class="tname" id="tname" aria-live="polite">Grade I</p>
+      <div class="snap" role="group" aria-label="Jump to a grade">
+        <button type="button" data-g="1" aria-label="Grade I">I</button>
+        <button type="button" data-g="2" aria-label="Grade II">II</button>
+        <button type="button" data-g="3" aria-label="Grade III">III</button>
+        <button type="button" data-g="4" aria-label="Grade IV">IV</button>
+      </div>
+      <p class="tdesc" id="tdesc"></p>
+      <label class="toggle"><input type="checkbox" id="nucT"> Show an ossific nucleus</label>
+      <p class="note">The IHDI grade is read from the H-point, not the ossific nucleus, which is often late and off-centre in DDH. A point exactly on a line takes the lower grade.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap body">
+  <article class="prose">
+    <h2>The lines</h2>
+    <ul>
+      <li><strong>Hilgenreiner's line (H-line)</strong>: horizontal, through the top of both triradiate cartilages.</li>
+      <li><strong>Perkin's line (P-line)</strong>: perpendicular to the H-line, from the superolateral edge of the bony acetabulum.</li>
+      <li><strong>Diagonal line (D-line)</strong>: at 45 degrees from where the H-line and P-line meet.</li>
+      <li><strong>H-point</strong>: the midpoint of the top edge of the ossified proximal femoral metaphysis.</li>
+    </ul>
+
+    <h2>The four grades</h2>
+    <ul>
+      <li><strong>I</strong>: H-point at or medial to the P-line.</li>
+      <li><strong>II</strong>: lateral to the P-line, at or medial to the D-line.</li>
+      <li><strong>III</strong>: lateral to the D-line, at or below the H-line.</li>
+      <li><strong>IV</strong>: above the H-line.</li>
+    </ul>
+
+    <h2>Why use IHDI rather than Tönnis?</h2>
+    <p>Tönnis grades the hip by the position of the ossific nucleus, so it cannot be used until the nucleus appears, and the nucleus is often late and eccentric in a dysplastic hip. In the original IHDI study, eight raters graded 40 hips in children aged 3 to 32 months. Every hip could be graded by IHDI, but 10 of the 40 could not be graded by Tönnis. Agreement between raters was very high for IHDI (ICC 0.90 and 0.95) and moderate for Tönnis (about 0.6), with no difference between consultants and residents.</p>
+    <p>A Swedish registry study of 97 dislocated hips found similar agreement between observers for the two systems, but IHDI spread the hips more evenly across grades. In a Turkish series of 406 hips treated by closed reduction, both systems were useful, with IHDI giving a better distribution between groups.</p>
+
+    <div class="callout">
+      <p><strong>Under six months, ultrasound comes first.</strong></p>
+      <p>The femoral head is cartilage in young infants. Radiographs take over once the head begins to ossify. Check the film is a true AP with the pelvis level before drawing any line.</p>
+    </div>
+
+    <h2>Shenton's line</h2>
+    <p>The arc along the top of the obturator foramen should continue smoothly into the inferior border of the femoral neck. Drag the femur upwards and outwards and watch the two halves separate. A broken Shenton's line supports subluxation or dislocation, but a rotated pelvis can break it too.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>Drawing Perkin's line from the wrong point: it starts at the superolateral edge of the bony acetabulum.</li>
+      <li>Grading from the ossific nucleus when it is eccentric or absent.</li>
+      <li>Reading a rotated or tilted pelvis.</li>
+      <li>Forgetting the other hip. Bilateral DDH can make a film look symmetrical.</li>
+    </ul>
+
+    <h2 id="check">Check yourself</h2>
+    <div id="quiz"></div>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Narayanan U, Mulpuri K, Sankar WN, Clarke NMP, Hosalkar H, Price CT; International Hip Dysplasia Institute. Reliability of a new radiographic classification for developmental dysplasia of the hip. <em>J Pediatr Orthop</em>. 2015;35(5):478-84. <a href="https://doi.org/10.1097/BPO.0000000000000318" rel="noopener">doi:10.1097/BPO.0000000000000318</a></li>
+      <li>Sand A, Tiderius CJ, Düppe H, Wenger D. The International Hip Dysplasia Institute (IHDI) classification is more informative than the Tönnis classification. <em>Acta Radiol</em>. 2023;64(3):1103-8. <a href="https://doi.org/10.1177/02841851221110447" rel="noopener">doi:10.1177/02841851221110447</a></li>
+      <li>Yilar S, Topal M. Tönnis and the novel IHDI radiographic classification systems for the developmental dysplasia of the hip (DDH): evaluation of 406 hips with DDH. <em>Acta Orthop Belg</em>. 2023;89(1):21-7. <a href="https://doi.org/10.52628/89.1.7647" rel="noopener">doi:10.52628/89.1.7647</a></li>
+      <li>Novais EN, Pan Z, Autruong PT, Meyers ML, Chang FM. Normal percentile reference curves and correlation of acetabular index and acetabular depth ratio in children. <em>J Pediatr Orthop</em>. 2018;38(3):163-9. <a href="https://doi.org/10.1097/BPO.0000000000000791" rel="noopener">doi:10.1097/BPO.0000000000000791</a></li>
+    </ol>
+    <p style="font-size:14px;color:var(--muted)">Approved for publication by A/Prof Mohd Ashik, 16 Dec 2026. Content checked against sources 16 Dec 2026.</p>
+  </article>
+
+  <aside class="aside" aria-label="Related">
+    <h3>Practise this</h3>
+    <a href="/games/pavlik-fitter.html">Pavlik Fitter<span>Arcade · harness positioning</span></a>
+    <a href="/atlas/gartland">Gartland classification<span>Atlas · where the line falls</span></a>
+    <a href="/atlas">All Atlas topics<span>Paediatric orthopaedics, visually</span></a>
+  </aside>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+    <p>&copy; 2026 OrthoSG · <a href="/about.html">About and evidence</a></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const svg=$("#pel"),fem=$("#fem"),femur=$("#femur");
+const PX=232,HY=170;
+const SNAP={1:[205,215],2:[262,232],3:[300,196],4:[300,140]};
+const D={1:"H-point at or medial to Perkin's line. The femoral metaphysis sits under the acetabulum.",
+ 2:"Lateral to Perkin's line but at or medial to the diagonal line. Subluxed.",
+ 3:"Lateral to the diagonal line, still at or below Hilgenreiner's line. Dislocated.",
+ 4:"Above Hilgenreiner's line. High dislocation."};
+let hx=205,hy=215;
+function grade(x,y){ if(y<HY)return 4; if(x<=PX)return 1; return (x-PX)<=(y-HY)?2:3; }
+function clamp(x,y){ x=Math.max(170,Math.min(370,x)); y=Math.max(110,Math.min(300,y)); if(x<PX-4&&y<HY+40)y=HY+40; return [x,y]; }
+function render(){
+  fem.setAttribute("transform",`translate(${hx} ${hy})`);
+  const g=grade(hx,hy),R=["","I","II","III","IV"][g];
+  $("#tname").textContent="Grade "+R;$("#tdesc").textContent=D[g];
+  ["z2","z3","z4"].forEach((z,i)=>$("#"+z).setAttribute("fill-opacity",g===i+2?".16":"0"));
+  $$(".snap button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.g===g)));
+  femur.setAttribute("aria-label",`Femur, IHDI grade ${R}. Use arrow keys to move the H-point.`);
+  history.replaceState(null,"",`?x=${Math.round(hx)}&y=${Math.round(hy)}`+location.hash);
+}
+function toSvg(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+let drag=null;
+femur.addEventListener("pointerdown",e=>{const p=toSvg(e);drag=[p.x-hx,p.y-hy];femur.setPointerCapture(e.pointerId);e.preventDefault();});
+femur.addEventListener("pointermove",e=>{if(!drag)return;const p=toSvg(e);[hx,hy]=clamp(p.x-drag[0],p.y-drag[1]);render();});
+femur.addEventListener("pointerup",()=>drag=null);femur.addEventListener("pointercancel",()=>drag=null);
+femur.addEventListener("keydown",e=>{const k={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(!k)return;e.preventDefault();[hx,hy]=clamp(hx+k[0],hy+k[1]);render();});
+$$(".snap button").forEach(b=>b.addEventListener("click",()=>{[hx,hy]=SNAP[b.dataset.g];render();}));
+$("#nucT").addEventListener("change",e=>$("#nuc").setAttribute("opacity",e.target.checked?"1":"0"));
+const q=new URLSearchParams(location.search),qx=+q.get("x"),qy=+q.get("y");
+if(qx&&qy)[hx,hy]=clamp(qx,qy);
+render();
+
+const Q=[
+ {s:"The H-point lies lateral to Perkin's line, below Hilgenreiner's line, and medial to the diagonal line. IHDI grade?",o:["Grade I","Grade II","Grade III","Grade IV"],a:1,
+  w:"Lateral to P but at or medial to D, and not above H, is grade II."},
+ {s:"A 5-month-old has no ossific nucleus on either side. Which classification can still grade the hip on a radiograph?",o:["Tönnis","IHDI","Neither","Both, using the expected nucleus position"],a:1,
+  w:"IHDI uses the top of the femoral metaphysis, which is visible without an ossific nucleus. Tönnis needs the nucleus. In the original study 10 of 40 hips could not be graded by Tönnis."},
+ {s:"The H-point sits exactly on the diagonal line. What grade do you record?",o:["Grade II","Grade III","Ungradeable","Grade IV"],a:0,
+  w:"The IHDI authors agreed that a point on a line takes the lower grade, so grade II."}
+];
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="q"><p class="stem">${i+1}. ${q.s}</p><div class="opts" role="group" aria-label="Answers to question ${i+1}">${q.o.map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join("")}</div><p class="why" id="why${i}" hidden></p></div>`).join("");
+$("#quiz").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-q]");if(!b)return;const i=+b.dataset.q,q=Q[i],j=+b.dataset.o;
+  $$(`button[data-q="${i}"]`).forEach(x=>{const k=+x.dataset.o;x.dataset.state=k===q.a?"right":(k===j?"wrong":"");});
+  const w=$("#why"+i);w.hidden=false;w.textContent=(j===q.a?"Correct. ":"Not quite. ")+q.w;w.setAttribute("role","status");
+});
+})();
+</script>
+</body>
+</html>
