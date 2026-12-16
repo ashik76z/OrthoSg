@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'sha256-WZoZiX9kIfBkmI5UUoJ/xPO/OQLbMkEHfDcZkAnWjs4='; script-src 'sha256-LspVenCFKzzpgzCIU4FWsFLlZkMlO0CezQDIQPDkKm0=' 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'sha256-WZoZiX9kIfBkmI5UUoJ/xPO/OQLbMkEHfDcZkAnWjs4=' 'self'; font-src 'self'; script-src 'sha256-LspVenCFKzzpgzCIU4FWsFLlZkMlO0CezQDIQPDkKm0=' 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Paediatric orthopaedic literature, December 2026 · OrthoSG</title>
 <meta name="description" content="New paediatric orthopaedic papers from PubMed, each with study design, level of evidence, PICO and limitations. For healthcare professionals.">
@@ -88,12 +88,22 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip{transition:none}.paper.hit .body{animation:none;outline:3px solid var(--accent)}.dock{transition:none}}
 @media print{.draft,.site,.tools,.stage,.stagecap,.dock,.triage,.copycite,.reveal{display:none}.hero{display:block}.paper{break-inside:avoid}.appraise{display:block}.hide-sum .finding{display:block}}
 </style>
+<link rel="stylesheet" href="/shell.css">
+<script src="/shell.js" defer></script>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
 
-<div class="w site"><a class="brand" href="/">ortho<span>SG</span></a><nav aria-label="Site"><a href="/#finals">Finals</a><a href="/atlas">Atlas</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav></div>
-<main>
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/atlas">Atlas</a><a href="/#finals">Finals</a><a href="/literature" aria-current="page">Literature</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav>
+  </div>
+</header>
+<main id="main">
 <section class="w hero">
   <div>
     <h1>Paediatric orthopaedic literature <span class="issue">December 2026</span></h1>

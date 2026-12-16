@@ -288,7 +288,7 @@ document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,canv
 `;
 
 const sha = (s) => "sha256-" + createHash("sha256").update(s).digest("base64");
-const csp = `default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src '${sha(css)}'; script-src '${sha(js)}' 'self'; base-uri 'none'; form-action 'none'`;
+const csp = `default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src '${sha(css)}' 'self'; font-src 'self'; script-src '${sha(js)}' 'self'; base-uri 'none'; form-action 'none'`;
 const m = cur.audit_metadata;
 const range = `${fmtDate(m.window_from)} and ${fmtDate(m.window_to)}`;
 const levelSummary = [0,1,2,3,4].map((i) => `Level ${TIERNAME[i]}: ${arts.filter((a) => TIER[a.level_of_evidence] === i).length}`).join(". ");
@@ -305,12 +305,22 @@ return (`<!doctype html>
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${sample ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<style>${css}</style>
+<link rel="stylesheet" href="/shell.css">
+<script src="/shell.js" defer></script>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
 ${sample ? '<p class="draft">Draft issue. Not published.</p>' : ""}
-<div class="w site"><a class="brand" href="/">ortho<span>SG</span></a><nav aria-label="Site"><a href="/#finals">Finals</a><a href="/atlas">Atlas</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav></div>
-<main>
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/atlas">Atlas</a><a href="/#finals">Finals</a><a href="/literature" aria-current="page">Literature</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav>
+  </div>
+</header>
+<main id="main">
 <section class="w hero">
   <div>
     <h1>Paediatric orthopaedic literature <span class="issue">${esc(fmtMonth(cur.issue_month))}</span></h1>

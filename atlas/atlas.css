@@ -66,7 +66,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 .prose ol,.prose ul{padding-left:20px}
 .callout{border-left:3px solid var(--amber);padding:4px 0 4px 18px;margin:22px 0}
 .callout p{margin:6px 0}
-.aside{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;align-self:start;position:sticky;top:84px}
+.aside{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;align-self:start;position:sticky;top:calc(var(--osg-h,84px) + 16px)}
 .aside h3{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
 .aside a{display:block;text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--line)}.aside a:hover{color:var(--teal-ink)}
 .aside a span{display:block;font-size:13px;color:var(--muted)}
