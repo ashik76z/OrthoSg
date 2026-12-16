@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ortho-sg.vercel.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://ortho-sg.vercel.app/about.html</loc><priority>0.6</priority></url>
-  <url><loc>https://ortho-sg.vercel.app/research/</loc><priority>0.6</priority></url>
-  <url><loc>https://ortho-sg.vercel.app/fellowship/</loc><priority>0.6</priority></url>
-  <url><loc>https://ortho-sg.vercel.app/games/</loc><priority>0.6</priority></url>
-  <url><loc>https://ortho-sg.vercel.app/literature</loc><priority>0.7</priority></url>
+  <url><loc>https://www.orthosg.org/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.orthosg.org/literature</loc><priority>0.8</priority></url>
+  <url><loc>https://www.orthosg.org/literature/2026-12</loc><priority>0.6</priority></url>
+  <url><loc>https://www.orthosg.org/research</loc><priority>0.7</priority></url>
+  <url><loc>https://www.orthosg.org/games</loc><priority>0.7</priority></url>
+  <url><loc>https://www.orthosg.org/about.html</loc><priority>0.4</priority></url>
+  <url><loc>https://www.orthosg.org/games/axis-hunter.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/c-arm-sniper.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/cast-patrol.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/cobb-angle-sniper.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/fracture-or-physis.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/gait-detective.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/night-float.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/ortho-connections.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/pavlik-fitter.html</loc><priority>0.5</priority></url>
+  <url><loc>https://www.orthosg.org/games/ponseti-sculptor.html</loc><priority>0.5</priority></url>
 </urlset>

@@ -189,7 +189,7 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:880px){.hero{grid-template-columns:1fr;gap:10px;padding:30px 0 10px}.stage{order:-1;aspect-ratio:1/0.8;max-width:520px;width:100%;margin:0 auto}
 .paper{grid-template-columns:1fr;padding:28px 0}.rail{display:none}.pico{grid-template-columns:1fr}.switch{margin-left:0}
-.glance a{grid-template-columns:40px 1fr;grid-template-areas:"c t" "c m"}.rs{display:none}.site nav{gap:14px;font-size:14px}.dock{left:12px;right:12px;justify-content:space-between}}
+.glance a{grid-template-columns:40px 1fr;grid-template-areas:"c t" "c m"}.rs{display:none}.site nav{gap:14px;font-size:14px;overflow-x:auto;scrollbar-width:none}.site nav a{white-space:nowrap}.dock{left:12px;right:12px;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip{transition:none}.paper.hit .body{animation:none;outline:3px solid var(--accent)}.dock{transition:none}}
 @media print{.draft,.site,.tools,.stage,.stagecap,.dock,.triage,.copycite,.reveal{display:none}.hero{display:block}.paper{break-inside:avoid}.appraise{display:block}.hide-sum .finding{display:block}}
 `;
@@ -309,7 +309,7 @@ ${sample ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<style>${css
 </head>
 <body>
 ${sample ? '<p class="draft">Draft issue. Not published.</p>' : ""}
-<div class="w site"><a class="brand" href="/">ortho<span>SG</span></a><nav aria-label="Site"><a href="/research">Research</a><a href="/fellowship">Fellowship</a><a href="/games">Arcade</a></nav></div>
+<div class="w site"><a class="brand" href="/">ortho<span>SG</span></a><nav aria-label="Site"><a href="/#finals">Finals</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav></div>
 <main>
 <section class="w hero">
   <div>
