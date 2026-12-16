@@ -309,7 +309,7 @@ ${sample ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<style>${css
 </head>
 <body>
 ${sample ? '<p class="draft">Draft issue. Not published.</p>' : ""}
-<div class="w site"><a class="brand" href="/">ortho<span>SG</span></a><nav aria-label="Site"><a href="/#finals">Finals</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav></div>
+<div class="w site"><a class="brand" href="/">ortho<span>SG</span></a><nav aria-label="Site"><a href="/#finals">Finals</a><a href="/atlas">Atlas</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav></div>
 <main>
 <section class="w hero">
   <div>

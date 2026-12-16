@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elbow ossification centres by age · OrthoSG Atlas</title>
+<meta name="description" content="Drag through childhood and watch the six elbow ossification centres appear, with ages from a 1,577-child cohort. Why CRITOE is only approximately right, and the one rule that catches an entrapped medial epicondyle.">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="canonical" href="https://www.orthosg.org/atlas/elbow-ossification">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OrthoSG">
+<meta property="og:title" content="Elbow ossification centres by age · OrthoSG Atlas">
+<meta property="og:description" content="Drag through childhood and watch the six elbow ossification centres appear.">
+<meta property="og:url" content="https://www.orthosg.org/atlas/elbow-ossification">
+<meta property="og:image" content="https://www.orthosg.org/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/atlas/atlas.css">
+<style>
+  .nuc{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .nuc[data-on="false"]{transform:scale(0);opacity:0}
+  .lbl{font:600 13px var(--sans);fill:#b9c6d3;transition:fill .25s}
+  .lbl[data-on="true"]{fill:#fff}
+  .lead{stroke:#4a5f78;stroke-width:1}
+  .side{font:600 11px var(--sans);letter-spacing:.14em;fill:#6f8399}
+  svg.nolabels .lbl,svg.nolabels .lead{display:none}
+  .agelbl{font-size:14px;color:#b9c6d3}
+  @media (max-width:520px){.agelbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+  .toggle{display:flex;align-items:center;gap:10px;font-size:14px;color:#b9c6d3}
+  .toggle input{width:20px;height:20px;accent-color:var(--amber)}
+</style>
+<script src="/_vercel/insights/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <nav aria-label="Main">
+      <a href="/#finals">Finals</a>
+      <a href="/atlas" aria-current="page">Atlas</a>
+      <a href="/literature">Literature</a>
+      <a href="/research">Research</a>
+      <a href="/games">Arcade</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <header class="head">
+    <div>
+      <a class="kicker" href="/atlas" style="text-decoration:none">Atlas · Paediatric elbow</a>
+      <h1>Six centres, sixteen years</h1>
+      <p class="dek">Drag through childhood and watch the elbow ossify. Knowing which centres should already be visible is how you tell a normal gap from a displaced fragment.</p>
+    </div>
+    <dl class="meta">
+      <dt>Reading time</dt><dd>4 minutes</dd>
+      <dt>Level</dt><dd>Medical student to junior resident</dd>
+      <dt>Evidence</dt><dd>Three radiographic cohort studies</dd>
+    </dl>
+  </header>
+</div>
+
+<section class="stage" aria-labelledby="stage-h">
+  <h2 id="stage-h" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Interactive elbow ossification by age</h2>
+  <div class="wrap stage-in">
+    <div class="figure">
+      <svg id="elbow" viewBox="0 92 400 408" role="img" aria-labelledby="fig-t fig-d">
+        <title id="fig-t">Schematic anteroposterior view of a right child's elbow</title>
+        <desc id="fig-d">Distal humerus above, radius on the lateral side and ulna on the medial side. Dashed outlines show unossified cartilage. Filled amber shapes show ossification centres visible at the selected age.</desc>
+        <text class="side" x="20" y="116">LATERAL</text>
+        <text class="side" x="380" y="116" text-anchor="end">MEDIAL</text>
+        <defs>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".34" stop-color="#fff"/>
+            <stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="m"><rect y="92" width="400" height="408" fill="url(#fade)"/></mask>
+          <linearGradient id="bone" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#aebbc8"/><stop offset=".5" stop-color="#dbe2e8"/><stop offset="1" stop-color="#aebbc8"/>
+          </linearGradient>
+        </defs>
+        <!-- primary bone -->
+        <g mask="url(#m)" fill="url(#bone)">
+          <path d="M174,0 L226,0 C227,60 229,120 236,158 C244,192 270,208 290,222 C302,230 306,244 300,254 C296,262 288,264 280,262 C262,262 246,270 232,274 C220,278 212,276 204,272 C190,268 172,272 156,274 C142,276 130,274 125,266 C119,256 126,242 136,226 C150,204 164,186 168,158 C172,120 173,60 174,0 Z"/>
+          <path d="M156,368 C162,365 182,365 188,368 C186,378 183,386 184,396 C190,404 192,414 190,428 L189,500 L161,500 L161,430 C158,416 160,404 164,396 C163,386 160,378 156,368 Z"/>
+          <path d="M214,336 C226,346 256,350 276,342 C284,338 292,336 296,340 C298,352 290,362 282,374 C272,390 266,410 263,436 L260,500 L232,500 L233,438 C232,410 226,388 220,372 C214,358 210,346 214,336 Z"/>
+        </g>
+        <!-- olecranon and coronoid fossae: thin bone -->
+        <path d="M232,214 C244,206 266,208 274,220 C280,232 270,246 252,248 C238,249 226,240 226,228 C226,222 228,217 232,214 Z" fill="#0b1628" fill-opacity=".22"/>
+        <!-- cartilage anlagen -->
+        <g fill="#6f8399" fill-opacity=".14" stroke="#6f8399" stroke-width="1.5" stroke-dasharray="4 4">
+          <path d="M128,278 C122,300 138,330 172,332 C196,334 208,320 220,322 C232,336 260,340 280,328 C294,318 296,292 286,270 C268,268 248,274 232,279 C220,283 210,281 202,277 C188,273 172,277 156,279 C144,280 134,280 128,278 Z"/>
+          <ellipse cx="306" cy="244" rx="20" ry="17"/>
+          <ellipse cx="124" cy="270" rx="9" ry="13"/>
+          <ellipse cx="172" cy="354" rx="30" ry="12"/>
+          <ellipse cx="252" cy="228" rx="22" ry="10" stroke-opacity=".7"/>
+        </g>
+        <!-- ossification nuclei -->
+        <g fill="#d99025">
+          <ellipse class="nuc" data-c="cap" cx="174" cy="302" rx="27" ry="20"/>
+          <ellipse class="nuc" data-c="rad" cx="172" cy="354" rx="19" ry="6"/>
+          <ellipse class="nuc" data-c="med" cx="306" cy="244" rx="12" ry="10"/>
+          <ellipse class="nuc" data-c="olec" cx="252" cy="228" rx="13" ry="5" fill-opacity=".8"/>
+          <g class="nuc" data-c="tro"><ellipse cx="244" cy="310" rx="10" ry="9"/><ellipse cx="264" cy="314" rx="8" ry="7"/></g>
+          <ellipse class="nuc" data-c="lat" cx="123" cy="272" rx="5" ry="8"/>
+        </g>
+        <!-- labels -->
+        <g>
+          <line class="lead" x1="150" y1="302" x2="60" y2="330"/><text class="lbl" data-c="cap" x="20" y="346">Capitellum</text>
+          <line class="lead" x1="144" y1="356" x2="60" y2="392"/><text class="lbl" data-c="rad" x="20" y="408">Radial head</text>
+          <line class="lead" x1="116" y1="262" x2="60" y2="230"/><text class="lbl" data-c="lat" x="20" y="222">Lateral epicondyle</text>
+          <line class="lead" x1="318" y1="232" x2="342" y2="200"/><text class="lbl" data-c="med" x="380" y="192" text-anchor="end">Medial epicondyle</text>
+          <line class="lead" x1="274" y1="320" x2="336" y2="372"/><text class="lbl" data-c="tro" x="380" y="388" text-anchor="end">Trochlea</text>
+          <line class="lead" x1="252" y1="218" x2="268" y2="150"/><text class="lbl" data-c="olec" x="300" y="142" text-anchor="middle">Olecranon (behind)</text>
+        </g>
+      </svg>
+      <p class="figcap">Original schematic, not a radiograph and not to scale. The olecranon sits behind the humerus on this view and is clearer on the lateral.</p>
+    </div>
+
+    <div class="panel">
+      <div class="agebig" aria-live="polite" id="ageout">Age 6<small id="sexout">girls</small></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Sex">
+          <button type="button" data-sex="f" aria-pressed="true">Girls</button>
+          <button type="button" data-sex="m" aria-pressed="false">Boys</button>
+        </div>
+        <label for="age" class="agelbl">Drag to change age (years)</label>
+        <input class="range" id="age" type="range" min="0" max="16" step="1" value="6" aria-describedby="rule">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>4</span><span>8</span><span>12</span><span>16</span></div>
+        <label class="toggle"><input type="checkbox" id="hide"> Hide labels and test yourself</label>
+      </div>
+      <ul class="centres" id="list"></ul>
+      <p class="note" id="rule">A centre is shown once at least half of the cohort had it on radiograph at that age (Cheng et al., 1998). Ages for boys are approximate: the paper reports an average two-year delay after the capitellum.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap body">
+  <article class="prose">
+    <h2>Why this matters</h2>
+    <p>A child's elbow is mostly cartilage, and cartilage does not show on a radiograph. Each ossification centre appears at a fairly predictable age. If you know which centres should be visible for the child in front of you, you can tell a normal gap from a displaced fragment.</p>
+
+    <h2>CRITOE is close, not exact</h2>
+    <p>The mnemonic gives the order Capitellum, Radial head, Internal (medial) epicondyle, Trochlea, Olecranon, External (lateral) epicondyle. In the largest cohort, 1,577 children in Hong Kong, the olecranon and trochlea appeared at the same median age, and the paper lists the olecranon first. A Canadian series found no significant difference between the two. A Brazilian series found the olecranon tended to come first.</p>
+    <p>Do not fail a viva over the order of the trochlea and olecranon. The order that matters clinically is the next one.</p>
+
+    <div class="callout">
+      <p><strong>The safety rule: medial epicondyle before trochlea.</strong></p>
+      <p>If you can see a trochlear ossification centre but no medial epicondyle in its usual place, assume the medial epicondyle has been avulsed and may be trapped in the joint until proven otherwise. Compare with the other elbow.</p>
+    </div>
+
+    <h2>Girls ossify earlier</h2>
+    <p>All centres except the capitellum appear earlier in girls. Use the toggle above: at age 6, half of girls show three centres, while boys typically show only the capitellum.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>Calling a normal fragmented trochlea a fracture. The trochlea often ossifies from more than one focus.</li>
+      <li>Missing an entrapped medial epicondyle because the joint "looks full".</li>
+      <li>Reading the lateral epicondyle, the last to appear, as a chip fracture in a 10 to 12 year old.</li>
+      <li>Forgetting the comparison view when you are unsure.</li>
+    </ul>
+
+    <h2 id="check">Check yourself</h2>
+    <div id="quiz"></div>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Cheng JC, Wing-Man K, Shen WY, et al. A new look at the sequential development of elbow-ossification centers in children. <em>J Pediatr Orthop</em>. 1998;18(2):161-7. <a href="https://pubmed.ncbi.nlm.nih.gov/9531396/" rel="noopener">PubMed 9531396</a></li>
+      <li>Patel B, Reed M, Patel S. Gender-specific pattern differences of the ossification centers in the pediatric elbow. <em>Pediatr Radiol</em>. 2009;39(3):226-31. <a href="https://doi.org/10.1007/s00247-008-1078-4" rel="noopener">doi:10.1007/s00247-008-1078-4</a></li>
+      <li>Miyazaki CS, Maranho DA, Agnollitto PM, Nogueira-Barbosa MH. Study of secondary ossification centers of the elbow in the Brazilian population. <em>Acta Ortop Bras</em>. 2017;25(6):279-82. <a href="https://doi.org/10.1590/1413-785220172506170954" rel="noopener">doi:10.1590/1413-785220172506170954</a></li>
+    </ol>
+    <p style="font-size:14px;color:var(--muted)">Approved for publication by A/Prof Mohd Ashik, 16 Dec 2026. Content checked against sources 16 Dec 2026.</p>
+  </article>
+
+  <aside class="aside" aria-label="Related">
+    <h3>Practise this</h3>
+    <a href="/games/fracture-or-physis.html">Fracture or Physis?<span>Arcade · tell a growth plate from a break</span></a>
+    <a href="/games/c-arm-sniper.html">C-Arm Sniper<span>Arcade · supracondylar fracture imaging</span></a>
+    <a href="/atlas">All Atlas topics<span>Paediatric orthopaedics, visually</span></a>
+  </aside>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+    <p>&copy; 2026 OrthoSG · <a href="/about.html">About and evidence</a></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const C=[
+  {id:"cap",name:"Capitellum",g:1,b:1},
+  {id:"rad",name:"Radial head",g:5,b:7},
+  {id:"med",name:"Medial epicondyle",note:"internal",g:5,b:7},
+  {id:"olec",name:"Olecranon",g:9,b:11},
+  {id:"tro",name:"Trochlea",g:9,b:11},
+  {id:"lat",name:"Lateral epicondyle",note:"external",g:10,b:12}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const svg=$("#elbow"),age=$("#age"),list=$("#list");
+const p=new URLSearchParams(location.search);
+let sex=p.get("sex")==="m"?"m":"f";
+const a0=Number(p.get("age"));if(Number.isInteger(a0)&&a0>=0&&a0<=16)age.value=a0;
+list.innerHTML=C.map(c=>`<li data-c="${c.id}"><span class="dot" aria-hidden="true"></span><span class="cname">${c.name}${c.note?`<em>${c.note}</em>`:""}</span><span class="cage" data-age></span></li>`).join("");
+function render(){
+  const a=+age.value;
+  $("#ageout").firstChild.textContent=a===0?"Birth":"Age "+a;
+  $("#sexout").textContent=sex==="f"?"girls":"boys";
+  $$(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sex===sex)));
+  for(const c of C){
+    const t=sex==="f"?c.g:c.b, on=a>=t;
+    $$(`[data-c="${c.id}"]`).forEach(el=>el.dataset.on=String(on));
+    const li=list.querySelector(`li[data-c="${c.id}"]`);
+    li.querySelector("[data-age]").textContent=(sex==="m"&&c.id!=="cap"?"≈":"")+t+" y";
+    li.setAttribute("aria-label",`${c.name}: ${on?"expected to be visible":"not yet expected"}, half of ${sex==="f"?"girls":"boys"} by ${t} years`);
+  }
+  age.setAttribute("aria-valuetext",(a===0?"birth":a+" years")+", "+(sex==="f"?"girls":"boys"));
+  const q=new URLSearchParams({age:a,sex});history.replaceState(null,"","?"+q+location.hash);
+}
+age.addEventListener("input",render);
+$$(".seg button").forEach(b=>b.addEventListener("click",()=>{sex=b.dataset.sex;render()}));
+$("#hide").addEventListener("change",e=>{svg.classList.toggle("nolabels",e.target.checked);list.style.visibility=e.target.checked?"hidden":"visible"});
+render();
+
+const Q=[
+  {s:"A 7-year-old girl falls on an outstretched hand. You see a trochlear ossification centre but no medial epicondyle in its usual place. What do you suspect?",
+   o:["Normal variant: the medial epicondyle is often absent at 7","Avulsed medial epicondyle, possibly trapped in the joint","Lateral condyle fracture","Delayed bone age"],a:1,
+   w:"The medial epicondyle ossifies before the trochlea. A visible trochlea with no medial epicondyle in place means it has probably been avulsed, possibly into the joint. Get a comparison view and senior review."},
+  {s:"A 4-year-old boy's radiograph shows no radial head ossification centre. Is that abnormal?",
+   o:["Yes, it is visible in most children by 3","No, in the Hong Kong cohort half of boys did not show it until about 7","Only if the capitellum is also absent","It suggests radial head dislocation"],a:1,
+   w:"In Cheng et al. half of girls showed the radial head centre by 5, and boys were on average about two years later. Absence at 4 in a boy is expected."},
+  {s:"Which ossification centre appears first, in both sexes?",
+   o:["Radial head","Medial epicondyle","Capitellum","Olecranon"],a:2,
+   w:"The capitellum appears first, around the first birthday, and is the one centre with no clear sex difference in timing."}
+];
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="q"><p class="stem">${i+1}. ${q.s}</p><div class="opts" role="group" aria-label="Answers to question ${i+1}">${q.o.map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join("")}</div><p class="why" id="why${i}" hidden></p></div>`).join("");
+$("#quiz").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-q]");if(!b)return;
+  const i=+b.dataset.q,q=Q[i],j=+b.dataset.o;
+  $$(`button[data-q="${i}"]`).forEach(x=>{const k=+x.dataset.o;x.dataset.state=k===q.a?"right":(k===j?"wrong":"");});
+  const w=$("#why"+i);w.hidden=false;w.textContent=(j===q.a?"Correct. ":"Not quite. ")+q.w;w.setAttribute("role","status");
+});
+})();
+</script>
+</body>
+</html>
