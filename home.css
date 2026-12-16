@@ -245,3 +245,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 
 @media(max-width:1000px){.about-block,.band-grid,.about-block.two{grid-template-columns:1fr;gap:24px}}
 @media(max-width:700px){.status article{grid-template-columns:1fr}.status h3{grid-row:auto}.report{margin-left:auto}.js .site nav a[aria-current=page]{box-shadow:none;color:var(--teal-ink)}}
+
+/* link from the homepage trainer to /finals */
+.finals-more{margin:22px 0 0}.finals-more a{color:#9fd8d2;font-weight:600;text-underline-offset:4px}
