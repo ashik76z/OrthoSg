@@ -128,7 +128,7 @@ gl_FragColor=vec4(pow(col,vec3(1./1.1)),1.);}`;
         marks.querySelectorAll('[data-r]').forEach((m) => {
           const a = ANCHOR[m.dataset.r], v = xform(PM, a), cam = xform(M, a);
           const x = (v[0] / v[3] * 0.5 + 0.5) * 100, y = (0.5 - v[1] / v[3] * 0.5) * 100;
-          const nrmFacing = cam[2] > -3.1; // crude: anchors in the nearer half of the model
+          const nrmFacing = cam[2] > -3.16; // crude: anchors in the nearer half of the model
           m.style.left = x + '%'; m.style.top = y + '%'; m.classList.toggle('back', !nrmFacing);
         });
       }
