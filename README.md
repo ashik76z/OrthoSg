@@ -8,7 +8,11 @@ It is a static HTML, CSS and JavaScript site with no build step, package depende
 
 ```text
 index.html       Canonical landing page (Atlas question hero, daily picks, finals prompts)
-about.html       Editorial responsibility, review status, AI use, privacy and change log
+about.html       About page in eight chapters: purpose, editor, ecosystem, principles, review status, change log
+about.css        Styles for about.html only (scoped to body.ab)
+about.js         About page figure highlighting and change-log reveal
+content/about/changelog.json   Change log data; render with: node tools/about/build.mjs (--check in CI)
+tools/about/femur.py           Generator for the About page femur illustration (provenance only)
 404.html         Branded not-found page returning visitors to the homepage
 styles.css       Styles for 404.html (index and about use home.css)
 script.js        Motion controls and prompt-copy behaviour
