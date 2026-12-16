@@ -1,21 +1,19 @@
 'use strict';
-// /finals: fixed topic and stage choices fill the prompt; nothing typed on this page goes anywhere.
+// /finals: a fixed topic choice fill the prompt; nothing typed on this page goes anywhere.
 (() => {
   document.documentElement.classList.add('js');
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const panels = [...document.querySelectorAll('.fmt')];
-  const topic = document.getElementById('topic'), level = document.getElementById('level');
+  const topic = document.getElementById('topic');
   const status = document.getElementById('status'), copyBtn = document.getElementById('copy');
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 
   const fill = () => {
     document.querySelectorAll('[data-v="topic"]').forEach((s) => { s.textContent = topic.value; });
-    document.querySelectorAll('[data-v="level"]').forEach((s) => { s.textContent = level.value; });
   };
   const pick = (sel, saved) => { if (saved && [...sel.options].some((o) => o.value === saved)) sel.value = saved; };
-  pick(topic, store('osg-finals-topic')); pick(level, store('osg-finals-level'));
+  pick(topic, store('osg-finals-topic'));
   topic.addEventListener('change', () => { store('osg-finals-topic', topic.value); fill(); if (status) status.textContent = ''; });
-  level.addEventListener('change', () => { store('osg-finals-level', level.value); fill(); if (status) status.textContent = ''; });
   fill();
 
   const select = (tab, focus) => {
