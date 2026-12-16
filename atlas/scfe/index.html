@@ -53,7 +53,7 @@
     <div>
       <a class="kicker" href="/atlas" style="text-decoration:none">Atlas · Slipped capital femoral epiphysis</a>
       <h1>The line that misses most slips</h1>
-      <p class="dek">The head stays in the socket; it is the neck that moves. The classic Klein's line sign caught only 40% of slips in one study. Measure how much epiphysis sits beyond the line and compare hips, and detection roughly doubled.</p>
+      <p class="dek">The head never leaves the socket; the slip happens between epiphysis and neck. The classic Klein's line sign caught only 40% of slips in one study. Measure how much epiphysis sits beyond the line and compare hips, and detection roughly doubled.</p>
     </div>
     <dl class="meta">
       <dt>Reading time</dt><dd>5 minutes</dd>
@@ -69,14 +69,14 @@
     <div class="figure">
       <svg id="hip" viewBox="20 40 400 360" role="img" aria-labelledby="s-t s-d">
         <title id="s-t">Schematic AP view of an adolescent's hip</title>
-        <desc id="s-d">Acetabulum above, femoral head and neck running down and out to the shaft. The epiphysis stays in the acetabulum while the neck and shaft move upwards and outwards. A dashed teal line, Klein's line, runs along the superior border of the femoral neck and moves with it. The amber sliver is the part of the epiphysis lying beyond the line, which shrinks as the neck slips.</desc>
+        <desc id="s-d">Acetabulum above, femoral head and neck running down and out to the shaft. The head and neck both stay in the joint. As the slip increases, the angle between epiphysis and neck changes at the physis, so the epiphysis tilts down and back on the neck. A dashed teal line, Klein's line, runs along the superior border of the femoral neck. The amber sliver is the part of the epiphysis lying beyond the line, which shrinks as the slip increases.</desc>
         <defs>
           <linearGradient id="bn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aebbc8"/><stop offset=".5" stop-color="#dbe2e8"/><stop offset="1" stop-color="#aebbc8"/></linearGradient>
           <linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/></linearGradient>
           <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           <mask id="mt"><rect x="0" y="0" width="460" height="440" fill="url(#ft)"/></mask>
           <mask id="mb"><rect x="0" y="0" width="460" height="440" fill="url(#fb)"/></mask>
-          <clipPath id="beyond"><rect id="beyondr" x="-200" y="-200" width="400" height="162"/></clipPath>
+          <clipPath id="beyond"><rect x="-200" y="-200" width="400" height="162"/></clipPath>
         </defs>
         <text x="30" y="60" style="font:600 12px var(--sans);letter-spacing:.12em;fill:#8a9cb0">MEDIAL</text>
         <text x="410" y="60" text-anchor="end" style="font:600 12px var(--sans);letter-spacing:.12em;fill:#8a9cb0">LATERAL</text>
@@ -90,9 +90,9 @@
           <g id="neck1"><path fill="url(#bn)" d="M0,-58 C14,-54 30,-42 50,-38 L106,-38 L106,38 L50,38 C30,42 14,54 0,58 Z"/></g>
           <g id="epi">
             <path fill="url(#bn)" d="M0,-58 A58,58 0 0 0 0,58 Z"/>
-            <path fill="#d99025" clip-path="url(#beyond)" d="M0,-58 A58,58 0 0 0 0,58 Z"/>
+            <line x1="0" y1="-60" x2="0" y2="60" stroke="#2b4a5e" stroke-width="4"/>
           </g>
-          <line id="physis" x1="0" y1="-60" x2="0" y2="60" stroke="#2b4a5e" stroke-width="4"/>
+          <g clip-path="url(#beyond)"><path id="amber" fill="#d99025" d="M0,-58 A58,58 0 0 0 0,58 Z"/></g>
           <g id="neck2">
             <line class="kl" x1="-120" y1="-38" x2="200" y2="-38"/>
             <g id="bracket" stroke="#e9eef2" stroke-width="1.2" fill="none"><path id="brk"/></g>
@@ -102,13 +102,13 @@
         <text x="292" y="120" id="wlabel" style="font:600 12px var(--sans);fill:#e9eef2"></text>
         <line id="wlead" stroke="#e9eef2" stroke-width="1"/>
       </svg>
-      <p class="figcap">Original schematic, not a radiograph. AP view. The head stays in the socket; the neck and shaft move. Millimetre values use an illustrative scale; the other hip is set at 8.1 mm.</p>
+      <p class="figcap">Original schematic, not a radiograph. AP view. The head and neck both stay in the joint; what changes is the angle between them at the physis. Millimetre values use an illustrative scale; the other hip is set at 8.1 mm.</p>
     </div>
 
     <div class="panel">
       <p class="tname" id="tname" aria-live="polite">No slip</p>
       <div class="controls">
-        <label for="slip" class="rlbl">Drag to let the femoral neck slip</label>
+        <label for="slip" class="rlbl">Drag to increase the slip</label>
         <input class="range" id="slip" type="range" min="0" max="40" step="1" value="0">
         <div class="ticks" aria-hidden="true"><span>None</span><span>Slight</span><span>Marked</span></div>
       </div>
@@ -125,7 +125,7 @@
 <div class="wrap body">
   <article class="prose">
     <h2>What actually slips</h2>
-    <p>The name is a misnomer. The capital epiphysis stays in the acetabulum, held by the ligamentum teres and joint capsule. It is the femoral neck and shaft that displace through the weakened physis, usually anteriorly and superiorly with external rotation. On the AP view this makes the epiphysis look as if it has slid down and back off the neck.</p>
+    <p>The name is a misnomer. The capital epiphysis stays in the acetabulum, and the femoral neck stays in the joint too. The slip is a shift between them through the weakened physis: the neck moves anteriorly and superiorly relative to the epiphysis, with external rotation. On the AP view this makes the epiphysis look tilted down and back on the neck, which is what the slider shows.</p>
 
     <h2>Klein's line, classic and modified</h2>
     <p>Draw a line along the superior border of the femoral neck on the AP view. Classically, the slip is diagnosed when this line no longer intersects the epiphysis. In a study of 30 unilateral slips, that sign identified only 40.3% of them.</p>
@@ -181,15 +181,14 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=58,K=38,MM=.405,OTHER=8.1,slip=$("#slip");let st="stable";
 function render(){
-  const s=+slip.value,wpx=Math.max(0,R-K-s),w=+(wpx*MM).toFixed(1),diff=+(OTHER-w).toFixed(1);
-  ["#neck1","#neck2"].forEach(id=>$(id).setAttribute("transform",`translate(0 ${-s})`));
-  $("#shaftg").setAttribute("transform",`translate(${(.7071*s).toFixed(2)} ${(-.7071*s).toFixed(2)})`);
-  $("#beyondr").setAttribute("height",162-s);
-  const classic=R-s>K, modified=diff>=2;
+  const s=+slip.value,wpx=Math.max(0,R*Math.cos(1.4*s*Math.PI/180)-K),w=+(wpx*MM).toFixed(1),diff=+(OTHER-w).toFixed(1);
+  const phi=1.4*s, pr=phi*Math.PI/180;
+  ["#epi","#amber"].forEach(id=>$(id).setAttribute("transform",`rotate(${-phi})`));
+  const classic=w>0, modified=diff>=2;
   // bracket at physis edge, local frame
-  $("#brk").setAttribute("d",wpx>0?`M-8,${-K} L-16,${-K} L-16,${-K-wpx} L-8,${-K-wpx}`:"");
+  $("#brk").setAttribute("d",wpx>0?`M${(-R*Math.sin(pr)-4).toFixed(1)},${-K} L${(-R*Math.sin(pr)-12).toFixed(1)},${-K} L${(-R*Math.sin(pr)-12).toFixed(1)},${(-K-wpx).toFixed(1)} L${(-R*Math.sin(pr)-4).toFixed(1)},${(-K-wpx).toFixed(1)}`:"");
   const ang=Math.PI/4,tx=(x,y)=>[168.8+x*Math.cos(ang)-y*Math.sin(ang),168.8+x*Math.sin(ang)+y*Math.cos(ang)];
-  const [bx,by]=tx(-16,-K-s-wpx/2);
+  const [bx,by]=tx(-R*Math.sin(pr)-12,-K-wpx/2);
   $("#wlabel").textContent=wpx>0?`${w.toFixed(1)} mm beyond line`:"None beyond line";
   const L=$("#wlead");L.setAttribute("x1",290);L.setAttribute("y1",124);L.setAttribute("x2",bx.toFixed(1));L.setAttribute("y2",by.toFixed(1));
   $("#tname").textContent=s===0?"No slip":modified?(classic?"Slip: only the modified line catches it":"Slip: both signs positive"):"Slip too small to call";
