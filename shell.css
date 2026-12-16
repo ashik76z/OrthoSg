@@ -1,0 +1,29 @@
+/* OrthoSG shared shell: safety banner, header and menu for every public section.
+   Namespaced (.osg-*) so it cannot collide with section styles. Visually matches the home header (home.css). */
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url(/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+.osg-shell{position:sticky;top:0;z-index:60;background:rgba(247,248,246,.96);backdrop-filter:blur(10px);border-bottom:1px solid #d9dfe0;font:500 15px/1.4 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:#101820;text-align:left}
+html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
+.osg-shell *{box-sizing:border-box}
+.osg-shell p.osg-banner,.osg-shell .osg-bar,.osg-shell nav.osg-nav{max-width:none;height:auto;float:none;position:static}
+.osg-shell nav.osg-nav{background:none;border:0;padding:0;margin:0}
+.osg-banner{margin:0;background:#101820;color:#f7f8f6;font-size:13px;line-height:1.4;text-align:center;padding:7px 18px}
+.osg-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:60px}
+.osg-brand{font:600 24px/1 "Newsreader",Georgia,serif;letter-spacing:-.02em;text-decoration:none;color:#101820}.osg-brand span{color:#087f78}
+.osg-nav{display:flex;gap:26px}
+.osg-nav a{text-decoration:none;color:#4c5966;padding:6px 0}.osg-nav a:hover{color:#101820}
+.osg-nav a[aria-current=page]{color:#101820;box-shadow:inset 0 -2px 0 #087f78}
+.osg-shell a:focus-visible,.osg-toggle:focus-visible{outline:3px solid #2457d6;outline-offset:3px;border-radius:4px}
+.osg-toggle{display:none;background:none;border:0;color:#101820;width:44px;height:44px;margin-right:-10px;place-items:center;cursor:pointer}
+.osg-skip{position:fixed;left:16px;top:-60px;background:#101820;color:#fff;padding:10px 14px;z-index:100;border-radius:6px;font:600 15px "Manrope",system-ui,sans-serif}.osg-skip:focus{top:12px}
+@media(max-width:700px){
+  .osg-banner{font-size:12px;padding:6px 14px}
+  .osg-bar{width:calc(100% - 36px);min-height:56px;flex-wrap:wrap}
+  .osg-nav{overflow-x:auto;gap:18px;scrollbar-width:none}.osg-nav a{white-space:nowrap}
+  .osg-shell.osg-js .osg-toggle{display:inline-grid}
+  .osg-shell.osg-js .osg-nav{display:none;flex-basis:100%;flex-direction:column;gap:0;overflow:visible;padding:0 0 10px}
+  .osg-shell.osg-js.open .osg-nav{display:flex}
+  .osg-shell.osg-js .osg-nav a{padding:12px 0;font-size:17px;color:#101820;border-top:1px solid #d9dfe0;min-height:44px}
+  .osg-shell.osg-js .osg-nav a[aria-current=page]{box-shadow:none;color:#06615c}
+}
+@media print{.osg-shell{position:static}.osg-toggle,.osg-nav{display:none}}

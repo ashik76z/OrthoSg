@@ -43,7 +43,18 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .fb{max-width:560px;margin:10px auto;font-size:14px;min-height:40px}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 .key{max-width:560px;margin:4px auto;font-size:12px;color:var(--muted)}
 .key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
-</style></head><body>
+</style><link rel="stylesheet" href="/shell.css">
+<script src="/shell.js" defer></script>
+</head><body>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/atlas">Atlas</a><a href="/#finals">Finals</a><a href="/literature">Literature</a><a href="/research">Research</a><a href="/games" aria-current="page">Arcade</a><a href="/about.html">About</a></nav>
+  </div>
+</header>
+
 <main>
 <div class="hud"><div><b>Film</b><span id="rnd">1/6</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Last error</b><span id="err">–</span></div><div><b>Time</b><span id="time">0</span>s</div></div>
 <p class="step" id="step">Tap the <u>upper</u> end vertebra of the main curve.</p>
@@ -104,7 +115,7 @@ const Shell = {
     const top=document.createElement("div");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
       '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
-    document.body.prepend(top);
+    const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);
     document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
     const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
   },
