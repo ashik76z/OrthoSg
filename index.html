@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoSG · Orthopaedic learning, practice and evidence</title>
-<meta name="description" content="Finals practice prompts, a monthly paediatric orthopaedic literature digest, a research playbook for medical students and short clinical games. Independent and educational.">
+<meta name="description" content="An interactive paediatric orthopaedic atlas, finals practice prompts, a monthly paediatric orthopaedic literature digest, a research playbook for medical students and short clinical games. Independent and educational.">
 <meta name="theme-color" content="#f7f8f6">
 <link rel="canonical" href="https://www.orthosg.org/">
 <meta property="og:type" content="website">
@@ -17,6 +17,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/home.css">
 <script src="/home.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","inLanguage":"en-GB","description":"Independent orthopaedic education resources: finals practice, literature digest, research playbook and clinical games."}</script>
@@ -25,11 +26,13 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
+  <p class="banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
-    <nav aria-label="Main">
-      <a href="#finals">Finals</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav aria-label="Main" id="main-nav">
       <a href="/atlas">Atlas</a>
+      <a href="#finals">Finals</a>
       <a href="/literature">Literature</a>
       <a href="/research">Research</a>
       <a href="/games">Arcade</a>
@@ -39,21 +42,46 @@
 </header>
 
 <main id="main">
-<!-- Opening: welcome note and today's picks -->
+<!-- Opening: one Atlas question to answer straight away -->
 <section class="wrap hero" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="dateline"><span class="axis-dot" aria-hidden="true"></span><time id="today" datetime="2026-12-15">Tuesday 15 December 2026</time></p>
-    <h1 id="hero-title">Orthopaedics, learned one good question at a time.</h1>
-    <div class="welcome">
-      <p>Welcome to OrthoSG. Whether you are revising for finals, starting your first research project or simply curious about a fracture you saw this week, there is something here to practise with.</p>
-      <p>The site is free and needs no account. Take what helps, at your own pace. New material is added through the year, and a fresh pick appears here every day.</p>
+    <p class="dateline"><span class="axis-dot" aria-hidden="true"></span><span>From the Atlas &middot; Elbow &middot; 30 seconds</span></p>
+    <h1 id="hero-title">On a normal lateral elbow, where does the anterior humeral line cross the capitellum?</h1>
+    <div class="qa" role="group" aria-labelledby="hero-title">
+      <button type="button" class="qa-opt" data-a="ant" aria-pressed="false">In front of it, missing the capitellum</button>
+      <button type="button" class="qa-opt" data-a="mid" aria-pressed="false">Through the middle third</button>
+      <button type="button" class="qa-opt" data-a="post" aria-pressed="false">Through the posterior third</button>
     </div>
+    <div class="qa-fb" id="qa-fb" role="status" aria-live="polite"></div>
     <div class="hero-actions">
-      <a class="btn" href="#finals">Start finals practice</a>
-      <a class="btn ghost" href="/literature">This month&rsquo;s papers</a>
+      <a class="btn" href="/atlas/gartland/">Open the Gartland atlas page</a>
+      <a class="btn ghost" href="#finals">Start finals practice</a>
     </div>
   </div>
+  <figure class="hero-fig">
+    <div class="fig-stage" id="fig-stage">
+      <svg viewBox="80 0 340 480" role="img" aria-labelledby="fig-t">
+        <title id="fig-t">Schematic lateral view of a child&rsquo;s elbow: distal humerus, capitellum, radial head and olecranon</title>
+        <path class="bone" d="M178 0 L258 0 L258 240 C262 268 286 282 296 300 L232 318 C210 312 196 296 186 276 C176 250 178 220 178 200 Z"/>
+        <path class="bone" d="M120 480 L150 330 C152 300 168 284 190 290 L206 310 C196 320 186 340 186 360 L198 480 Z"/>
+        <rect class="bone" x="240" y="384" width="46" height="96" rx="8"/>
+        <circle class="cap" cx="262" cy="330" r="42"/>
+        <g class="ahl" aria-hidden="true">
+          <line class="ahl-line" x1="258" y1="8" x2="258" y2="398"/>
+          <line class="third" x1="248" y1="292" x2="248" y2="368"/>
+          <line class="third" x1="276" y1="292" x2="276" y2="368"/>
+          <text x="266" y="34">anterior humeral line</text>
+        </g>
+        <text class="lbl" x="88" y="210">POSTERIOR</text>
+        <text class="lbl" x="318" y="210">ANTERIOR</text>
+      </svg>
+    </div>
+    <figcaption><button type="button" class="linkbtn" id="line-toggle" aria-pressed="false">Draw the line</button><span>Schematic, not to scale.</span></figcaption>
+  </figure>
+</section>
 
+<!-- Today's picks -->
+<section class="wrap today-row" aria-label="Today on OrthoSG">
   <aside class="today" aria-labelledby="today-title">
     <div class="today-head">
       <h2 id="today-title">Today on OrthoSG</h2>
@@ -82,8 +110,19 @@
 
 <!-- Where to go -->
 <section class="wrap directory" aria-labelledby="dir-title">
-  <h2 id="dir-title" class="sec-title">Where to start</h2>
+  <div class="dir-head">
+    <h2 id="dir-title" class="sec-title">Keep going</h2>
+    <div class="welcome">
+      <p>Welcome to OrthoSG. Whether you are revising for finals, starting your first research project or simply curious about a fracture you saw this week, there is something here to practise with.</p>
+      <p>The site is free and needs no account. Take what helps, at your own pace. New material is added through the year, and a fresh pick appears here every day.</p>
+    </div>
+  </div>
   <ol class="dir">
+    <li><a href="/atlas">
+      <span class="d-name">Atlas</span>
+      <span class="d-what">Interactive radiograph references you can manipulate, each with sources and a review date.</span>
+      <span class="d-who">Students and trainees</span>
+    </a></li>
     <li><a href="#finals">
       <span class="d-name">Finals practice</span>
       <span class="d-what">Six prompts for SBAs, OSCE rehearsal, imaging, a spoken viva, a ten-minute sprint and a revision plan. Copy one into the AI assistant you use.</span>
@@ -101,7 +140,7 @@
     </a></li>
     <li><a href="/games">
       <span class="d-name">Arcade</span>
-      <span class="d-what">Six ninety-second games on pattern recognition: gait, growth plates, casts, K-wires and on-call priorities.</span>
+      <span class="d-what">Ninety-second games on pattern recognition: gait, growth plates, casts, K-wires and on-call priorities.</span>
       <span class="d-who">Everyone</span>
     </a></li>
   </ol>

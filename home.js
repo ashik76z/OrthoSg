@@ -54,6 +54,35 @@
     const btn = e.currentTarget; const ok = await copy(promptText(m)); flash(btn, ok, 'Copy prompt');
   });
 
+  // ---- Atlas question (wording aligned with /atlas/gartland, approved 16 Dec 2026) ----
+  const FB = {
+    mid: ['Correct.', 'In children aged 5 and over the line crosses the middle third. Under 5 it varies, and under 2 it often crosses the anterior third. Check you have a true lateral first.'],
+    ant: ['Not on a normal film.', 'If the line misses the capitellum, the capitellum has shifted backwards. Look for an extension-type supracondylar fracture.'],
+    post: ['Too far back.', 'From age 5 the line crosses the middle third. In younger children it can sit further forward, in the anterior third.']
+  };
+  const stage = document.getElementById('fig-stage'), lineBtn = document.getElementById('line-toggle'), fb = document.getElementById('qa-fb');
+  const showLine = (on) => { stage?.classList.toggle('show', on); if (lineBtn) { lineBtn.setAttribute('aria-pressed', on); lineBtn.textContent = on ? 'Hide the line' : 'Draw the line'; } };
+  lineBtn?.addEventListener('click', () => showLine(!stage.classList.contains('show')));
+  const opts = [...document.querySelectorAll('.qa-opt')];
+  opts.forEach((b) => b.addEventListener('click', () => {
+    const a = b.dataset.a, ok = a === 'mid';
+    opts.forEach((x) => { const on = x === b; x.setAttribute('aria-pressed', on); x.classList.toggle('ok', on && ok); x.classList.toggle('no', on && !ok); });
+    if (fb) {
+      fb.className = `qa-fb ${ok ? 'ok' : 'no'}`; fb.textContent = '';
+      const h = document.createElement('strong'); h.textContent = FB[a][0];
+      const p = document.createElement('p'); p.textContent = FB[a][1];
+      fb.append(h, p);
+    }
+    showLine(true);
+  }));
+
+  // ---- compact navigation below 700px ----
+  const site = document.querySelector('.site'), navBtn = document.querySelector('.nav-toggle');
+  const setNav = (open) => { site?.classList.toggle('open', open); navBtn?.setAttribute('aria-expanded', open); navBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); };
+  navBtn?.addEventListener('click', () => setNav(!site.classList.contains('open')));
+  site?.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setNav(false)));
+  site?.addEventListener('keydown', (e) => { if (e.key === 'Escape' && site.classList.contains('open')) { setNav(false); navBtn.focus(); } });
+
   // ---- finals trainer tabs (WAI-ARIA tabs pattern) ----
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   function select(tab, focus) {
