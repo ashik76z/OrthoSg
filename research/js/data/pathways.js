@@ -10,12 +10,13 @@ export const KINDS = {
   domain: 'Research domain', format: 'Reporting format', service: 'Service evaluation method', collection: 'Data-collection method'
 };
 
-export const GROUPS = ['Evidence synthesis', 'Observational and measurement research', 'Clinical scholarship', 'Quality and education',
-  'Emerging and qualitative research', 'Advanced pathways'];
+// Groups for the 10 student pathways, organised by what data the student needs.
+export const GROUPS = ['No patient data needed', 'Existing records or images', 'Learners as participants'];
 
 const P = (o) => o;
 
-export const PATHWAYS = [
+// Full methods library (26 entries). Not shown on the page: the studio shows the 10 student pathways built below.
+const LIBRARY = [
 P({ id: 'sr', n: 1, group: 'Evidence synthesis', kind: 'synthesis', core: true, name: 'Systematic review (± meta-analysis)',
   def: 'A pre-planned, reproducible search, selection, appraisal and synthesis of all studies answering a focused question. Meta-analysis is an optional statistical step, used only when studies are comparable.',
   questions: 'Effects of interventions, prognosis, diagnostic accuracy or frequency, where several primary studies exist.',
@@ -594,9 +595,33 @@ P({ id: 'mixed', n: 26, group: 'Advanced pathways', kind: 'design', core: false,
   effort: { q: 10, p: 20, d: 60, a: 40, x: 45 } })
 ];
 
-export const EXCLUDED_ADVANCED = [
-  { name: 'Health economic evaluation', reason: 'Needs health-economics expertise and cost data that cannot be supported accurately in a self-guided student tool. CHEERS 2022 is listed in the standards registry for reference.' },
-  { name: 'Implementation science', reason: 'Spans many frameworks and designs; guidance here would be too superficial to be safe. Signposted through QI and mixed methods.' },
-  { name: 'Interrupted time series', reason: 'Requires segmented regression and statistician input; mentioned within QI as an advanced option rather than a stand-alone pathway.' },
-  { name: 'Registry and database research', reason: 'Included as a sub-pathway of retrospective cohort, because the design questions are the same.' }
+// ---- The 10 pathways a busy medical student can realistically finish in 3–6 months (owner decision, 16 Dec 2026) ----
+const L = Object.fromEntries(LIBRARY.map((p) => [p.id, p]));
+const U = (...a) => [...new Set(a.flat())];
+const ARR = ['essentials', 'biases', 'governance', 'guidelines', 'deliverables', 'supervisor', 'failures', 'prompts'];
+function merge(base, other, o) {
+  const b = L[base], x = L[other]; const m = { ...b };
+  for (const k of ARR) m[k] = U(b[k], x[k]);
+  m.sub = [...(b.sub || []), { name: x.name, note: x.def }, ...(x.sub || [])];
+  return { ...m, ...o };
+}
+const TOP = [
+  ['No patient data needed', { ...L.aieval }],
+  ['No patient data needed', merge('pem', 'ohi', { name: 'Patient and online health information evaluation', def: 'Evaluates the accuracy, quality, understandability and readability of information families use: leaflets, AI-generated materials, websites and videos. Online sampling must be reproducible.' })],
+  ['No patient data needed', { ...L.scoping }],
+  ['No patient data needed', { ...L.sr, name: 'Systematic review (narrow question)' }],
+  ['Existing records or images', { ...L.reliability }],
+  ['Existing records or images', { ...L.retro }],
+  ['Existing records or images', merge('cross', 'survey', { name: 'Cross-sectional and survey study', def: 'Measures exposures and outcomes at one point in time in a defined population, using existing records or a questionnaire. A survey is the data-collection method; the design is cross-sectional.' })],
+  ['Existing records or images', { ...L.casereport }],
+  ['Existing records or images', merge('audit', 'qi', { name: 'Clinical audit and quality improvement', def: 'Audit measures practice against an explicit standard, acts and re-measures. Quality improvement tests changes in repeated PDSA cycles with run charts. Neither tests a new treatment; that is research.' })],
+  ['Learners as participants', { ...L.meded }]
 ];
+export const PATHWAYS = TOP.map(([group, p], i) => ({ ...p, group, n: i + 1, core: true }));
+
+// Older or advanced pathway ids → the student pathway that now covers them (null = not covered here).
+export const ALIAS = { ohi: 'pem', survey: 'cross', qi: 'audit' };
+
+const SHOWN = new Set(PATHWAYS.map((p) => p.id).concat(Object.keys(ALIAS)));
+export const EXCLUDED_ADVANCED = LIBRARY.filter((p) => !SHOWN.has(p.id)).map((p) => ({ name: p.name,
+  reason: ({ umbrella: 'Needs several existing systematic reviews and experience appraising them.', biblio: 'Describes publishing patterns rather than answering a clinical question.', prosp: 'Recruitment and follow-up rarely fit a 6-month posting.', casecontrol: 'Control selection and analysis need experienced supervision.', diagnostic: 'Needs a reference standard applied to everyone and statistical support.', technique: 'Depends on the operating surgeon; best done with them.', qual: 'Needs a qualitative co-supervisor and more time for analysis.' })[p.id] || 'Usually supervisor-led or longer than 6 months. Join an existing study instead.' }));

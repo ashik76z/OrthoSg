@@ -32,8 +32,9 @@ test('prompt registry: size, uniqueness, categories and required fields', () => 
   assert.equal(Object.keys(LEGACY).length, 23, 'all 23 v2.4 prompts mapped');
 });
 
-test('pathway registry: 18 core pathways, complete fields, valid links', () => {
-  assert.equal(PATHWAYS.filter((p) => p.core).length, 18);
+test('pathway registry: the 10 student pathways, complete fields, valid links', () => {
+  assert.equal(PATHWAYS.length, 10);
+  assert.equal(new Set(PATHWAYS.map((p) => p.id)).size, 10);
   const fields = ['def', 'questions', 'choose', 'avoid', 'example', 'framework', 'essentials', 'data', 'sampleSize', 'biases', 'stats', 'governance', 'guidelines', 'deliverables', 'supervisor', 'failures', 'prompts', 'next', 'student', 'effort', 'kind'];
   for (const p of PATHWAYS) {
     for (const f of fields) assert.ok(p[f] !== undefined && p[f] !== '', `${p.id} missing ${f}`);
@@ -136,12 +137,15 @@ test('scenario fixtures from module 08 §16', () => {
   const nav = navigate({ aim: 'effect', data: 'literature', months: '6' });
   assert.equal(nav.ranked[0].id, 'sr');
   assert.ok(nav.ranked.find((r) => r.id === 'retro').blocked);
+  for (const [, , ids] of AIMS) for (const id of ids) assert.ok(pathIds.has(id), `aim uses hidden ${id}`);
+  for (const t of Object.values(QTYPES)) for (const id of t.path) assert.ok(pathIds.has(id), `question type uses hidden ${id}`);
 });
 
 test('study design navigator: every aim, every data source', () => {
   for (const [aim] of AIMS) for (const [data] of NAV_Q.data[1]) for (const months of ['3', '6', '12']) {
     const r = navigate({ aim, data, months, participants: 'no', stats: 'some', approvals: 'unsure', rare: 'no' });
-    assert.ok(r.ranked.length >= 2, `${aim}`);
+    assert.ok(r.ranked.length >= 1, `${aim}`);
+    assert.ok(r.ranked.every((x) => pathIds.has(x.id)), `${aim} recommends a hidden pathway`);
     assert.ok(r.ranked.every((x) => x.why && x.next));
   }
   assert.ok(navigate({ aim: 'effect' }).still.length > 0, 'reports missing information');

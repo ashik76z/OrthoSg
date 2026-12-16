@@ -470,7 +470,7 @@ function renderDetail(focus = true) {
 /* ---------- Pathways ---------- */
 function renderPathways() {
   $('#pathlist').innerHTML = GROUPS.map((g) => `<section class="pgroup"><h3 class="sub">${esc(g)}</h3><ol class="plist">${PATHWAYS.filter((p) => p.group === g).map((p) => `<li><a href="#pathway/${p.id}"><span class="pn">${String(p.n).padStart(2, '0')}</span><span class="pt">${esc(p.name)}</span><span class="pk">${esc(KINDS[p.kind])}</span><span class="ps">${esc(p.student)}</span></a></li>`).join('')}</ol></section>`).join('')
-    + `<details class="excl"><summary>Advanced pathways considered but not included</summary><ul>${EXCLUDED_ADVANCED.map((x) => `<li><b>${esc(x.name)}.</b> ${esc(x.reason)}</li>`).join('')}</ul></details>`;
+    + `<details class="excl"><summary>Other designs not covered here (ask your supervisor)</summary><ul>${EXCLUDED_ADVANCED.map((x) => `<li><b>${esc(x.name)}.</b> ${esc(x.reason)}</li>`).join('')}</ul></details>`;
 }
 function showPathway(id) {
   const p = PW[id]; const box = $('#pathdetail'); if (!p) { box.innerHTML = ''; return; }

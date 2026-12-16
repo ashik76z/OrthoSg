@@ -234,7 +234,7 @@ export const PROMPTS = [
   ex: { design: 'Retrospective cohort comparing loss of reduction by pin configuration', data: 'Departmental operative records 2018–2024; size unknown', people: 'Supervisor monthly; statistician not yet assigned', time: '20 weeks × 6 hours' } },
 
 // E — searching
-{ id: 'E1', cat: 'E', title: 'Concept table and PubMed search', effort: '20 min', stages: [4], paths: ['sr', 'scoping', 'umbrella', 'biblio', 'casereport', 'technique'],
+{ id: 'E1', cat: 'E', title: 'Concept table and PubMed search', effort: '20 min', stages: [4], paths: ['sr', 'scoping', 'casereport'],
   purpose: 'Build a transparent, reproducible PubMed search from your question.',
   when: 'For any systematic or scoping search.',
   role: 'an information specialist experienced in systematic searching',
@@ -255,7 +255,7 @@ export const PROMPTS = [
   modes: NOV, def: 'coaching',
   ex: { concepts: 'P: children with supracondylar humerus fractures; I: lateral-entry pinning; C: crossed pinning; O: loss of reduction, ulnar nerve injury', scope: 'Considering English-only' } },
 
-{ id: 'E2', cat: 'E', title: 'Translate my search to other databases and grey literature', effort: '20 min', stages: [4], paths: ['sr', 'scoping', 'umbrella'],
+{ id: 'E2', cat: 'E', title: 'Translate my search to other databases and grey literature', effort: '20 min', stages: [4], paths: ['sr', 'scoping'],
   purpose: 'Adapt a tested PubMed search to other databases and plan grey literature and registry searching.',
   when: 'After your PubMed search works.',
   role: 'an information specialist',
@@ -274,7 +274,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied',
   ex: { pubmed: '("Humeral Fractures"[Mesh] OR supracondylar[tiab]) AND (child*[tiab] OR paediatric[tiab] OR pediatric[tiab]) AND (pin*[tiab] OR "Kirschner wire*"[tiab])', dbs: 'Embase, Cochrane CENTRAL' } },
 
-{ id: 'E3', cat: 'E', title: 'Peer-review my search strategy', effort: '10 min', stages: [4], paths: ['sr', 'scoping', 'umbrella', 'biblio'],
+{ id: 'E3', cat: 'E', title: 'Peer-review my search strategy', effort: '10 min', stages: [4], paths: ['sr', 'scoping'],
   purpose: 'Have a structured second look at a search before you rely on it.',
   when: 'Before running the final search.',
   role: 'an independent information specialist reviewing a colleague’s search',
@@ -292,7 +292,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied',
   ex: { question: 'In children with supracondylar fractures, how does lateral-entry pinning compare with crossed pinning?', string: '(supracondylar fracture) AND (children) AND (pinning)' } },
 
-{ id: 'E4', cat: 'E', title: 'Sampling plan for online health information', effort: '15 min', stages: [3, 4], paths: ['ohi', 'pem'],
+{ id: 'E4', cat: 'E', title: 'Sampling plan for online health information', effort: '15 min', stages: [3, 4], paths: ['pem'],
   purpose: 'Design a reproducible way to sample websites or videos that families would actually find.',
   when: 'Planning a study of online information quality.',
   role: 'a health information researcher',
@@ -333,7 +333,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied',
   ex: { design: 'Randomised controlled trial', text: '[Paste methods and results excerpts from a published, openly available paper]', use: 'Journal club practice' } },
 
-{ id: 'F2', cat: 'F', title: 'Appraise a systematic review', effort: '25 min', stages: [4], paths: ['sr', 'umbrella'],
+{ id: 'F2', cat: 'F', title: 'Appraise a systematic review', effort: '25 min', stages: [4], paths: ['sr'],
   purpose: 'Judge whether an existing review is trustworthy enough to rely on or worth updating.',
   when: 'When an existing review overlaps your question.',
   role: 'an evidence synthesis methodologist',
@@ -352,7 +352,7 @@ export const PROMPTS = [
   ex: { text: '[Paste methods and results excerpts from a published review]', question: 'Lateral-entry versus crossed pinning in paediatric supracondylar fractures' } },
 
 // G — synthesis
-{ id: 'G1', cat: 'G', title: 'Eligibility criteria and screening calibration', effort: '20 min', stages: [4], paths: ['sr', 'scoping', 'umbrella'],
+{ id: 'G1', cat: 'G', title: 'Eligibility criteria and screening calibration', effort: '20 min', stages: [4], paths: ['sr', 'scoping'],
   purpose: 'Write eligibility criteria two reviewers can apply consistently, plus a calibration exercise.',
   when: 'Before title and abstract screening.',
   role: 'a systematic review methodologist',
@@ -371,7 +371,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { question: 'P: children <18 with displaced supracondylar fractures; I: lateral-entry pinning; C: crossed pinning; O: loss of reduction, iatrogenic ulnar nerve injury', designs: 'Include randomised trials and comparative cohort studies; exclude case reports and biomechanical studies' } },
 
-{ id: 'G2', cat: 'G', title: 'Extract data from one paper with quotes', effort: '15 min', stages: [4], paths: ['sr', 'scoping', 'umbrella'],
+{ id: 'G2', cat: 'G', title: 'Extract data from one paper with quotes', effort: '15 min', stages: [4], paths: ['sr', 'scoping'],
   purpose: 'Extract one study into your form with a source quote for every value, ready for checking.',
   when: 'During data extraction (always with a second extractor or verification).',
   role: 'a careful data extractor',
@@ -390,7 +390,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied',
   ex: { fields: 'Design | N patients (N limbs) | Mean age | Intervention | Comparator | Follow-up | Loss of reduction | Ulnar nerve injury', text: '[Paste methods and results from one published paper]' } },
 
-{ id: 'G3', cat: 'G', title: 'Synthesis plan: pool or not?', effort: '20 min', stages: [4, 5], paths: ['sr', 'umbrella'],
+{ id: 'G3', cat: 'G', title: 'Synthesis plan: pool or not?', effort: '20 min', stages: [4, 5], paths: ['sr'],
   purpose: 'Decide how to synthesise your included studies, including whether meta-analysis is appropriate.',
   when: 'After extraction, before any pooling.',
   role: 'a meta-analysis methodologist',
@@ -410,7 +410,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied', analysis: true,
   ex: { summary: 'Fictional: 6 studies (2 RCTs, 4 cohorts); outcome defined by Baumann angle change in 4, by re-operation in 2; follow-up 3 to 12 weeks', outcome: 'Loss of reduction' } },
 
-{ id: 'G4', cat: 'G', title: 'Draft a GRADE certainty assessment', effort: '20 min', stages: [4, 6], paths: ['sr', 'umbrella'],
+{ id: 'G4', cat: 'G', title: 'Draft a GRADE certainty assessment', effort: '20 min', stages: [4, 6], paths: ['sr'],
   purpose: 'Rate certainty of evidence per outcome transparently, with reasons you can defend.',
   when: 'After synthesis.',
   role: 'a GRADE methodologist',
@@ -428,7 +428,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied',
   ex: { results: 'Fictional: loss of reduction RR 1.10 (95% CI 0.70 to 1.73), 6 studies, 540 children; 4 cohorts at serious risk of bias' } },
 
-{ id: 'G5', cat: 'G', title: 'Charting and mapping for a scoping review', effort: '20 min', stages: [4, 6], paths: ['scoping', 'biblio'],
+{ id: 'G5', cat: 'G', title: 'Charting and mapping for a scoping review', effort: '20 min', stages: [4, 6], paths: ['scoping'],
   purpose: 'Design a charting form and a mapping approach suited to a scoping question.',
   when: 'Planning or starting data charting.',
   role: 'a scoping review methodologist familiar with JBI guidance',
@@ -467,7 +467,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { question: 'Among children with displaced supracondylar fractures treated operatively, is lateral-entry pinning associated with a different risk of loss of reduction than crossed pinning?', design: 'Retrospective cohort', setting: 'Tertiary paediatric orthopaedic department', outcome: 'Loss of reduction: change in Baumann angle beyond a pre-specified threshold [VERIFY SOURCE] or loss of anterior humeral line alignment at first follow-up' } },
 
-{ id: 'H2', cat: 'H', title: 'Systematic review protocol (PRISMA-P)', effort: '30 min', stages: [3], paths: ['sr', 'umbrella'],
+{ id: 'H2', cat: 'H', title: 'Systematic review protocol (PRISMA-P)', effort: '30 min', stages: [3], paths: ['sr'],
   purpose: 'Draft a review protocol structured for registration and PRISMA-P reporting.',
   when: 'Before screening starts.',
   role: 'a systematic review methodologist',
@@ -507,7 +507,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { aim: 'Accuracy and readability of chatbot answers to common parent questions about clubfoot treatment', models: 'Two publicly available general-purpose chatbots', ref: 'A published clinical guideline plus a two-consultant panel' } },
 
-{ id: 'H4', cat: 'H', title: 'Clinical audit or QI project plan', effort: '25 min', stages: [3], paths: ['audit', 'qi'],
+{ id: 'H4', cat: 'H', title: 'Clinical audit or QI project plan', effort: '25 min', stages: [3], paths: ['audit'],
   purpose: 'Plan an audit cycle or improvement project with measurable criteria and a way to close the loop.',
   when: 'Before collecting any audit or QI data.',
   role: 'a quality improvement lead',
@@ -527,7 +527,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { topic: 'Documentation of distal neurovascular status before and after closed reduction of forearm fractures', standard: 'Departmental documentation standard [VERIFY TEXT]', target: 'As stated in the standard' } },
 
-{ id: 'H5', cat: 'H', title: 'Qualitative study design and topic guide', effort: '30 min', stages: [3], paths: ['qual', 'meded', 'mixed'],
+{ id: 'H5', cat: 'H', title: 'Qualitative study design and topic guide', effort: '30 min', stages: [3], paths: ['meded'],
   purpose: 'Plan a qualitative study with a coherent approach, sampling and topic guide.',
   when: 'When the question is about experiences, views or processes.',
   role: 'a qualitative health researcher',
@@ -547,7 +547,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { question: 'How do parents experience the first weeks of Pavlik harness treatment for developmental dysplasia of the hip?', participants: 'Parents of infants treated with a Pavlik harness', approach: 'Unsure' } },
 
-{ id: 'H6', cat: 'H', title: 'Education intervention evaluation design', effort: '25 min', stages: [3], paths: ['meded', 'survey'],
+{ id: 'H6', cat: 'H', title: 'Education intervention evaluation design', effort: '25 min', stages: [3], paths: ['meded', 'cross'],
   purpose: 'Design an evaluation of a teaching intervention that measures more than satisfaction.',
   when: 'Planning medical education research.',
   role: 'a medical education researcher',
@@ -567,7 +567,7 @@ export const PROMPTS = [
   modes: NOV, def: 'coaching',
   ex: { intervention: 'A 30-minute cast-application simulation session', learners: 'Year 4 medical students on orthopaedic posting', outcome: 'Observed casting skill and knowledge' } },
 
-{ id: 'H7', cat: 'H', title: 'Delphi consensus study design', effort: '25 min', stages: [3], paths: ['delphi'],
+{ id: 'H7', cat: 'H', title: 'Delphi consensus study design', effort: '25 min', stages: [3], paths: ['pem'],
   purpose: 'Plan a Delphi study with defensible panel, rounds and consensus definition.',
   when: 'When evidence is limited and structured expert agreement is the goal.',
   role: 'a consensus-methods researcher',
@@ -646,7 +646,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { question: 'Pin configuration and loss of reduction after supracondylar fracture fixation', variables: 'age band, sex, side, Gartland type, pin configuration, pin number, Baumann angle intra-op and at follow-up, nerve injury, re-operation', tool: 'REDCap' } },
 
-{ id: 'J2', cat: 'J', title: 'Radiographic measurement protocol', effort: '20 min', stages: [3, 5], paths: ['reliability', 'retro', 'prosp', 'diagnostic'],
+{ id: 'J2', cat: 'J', title: 'Radiographic measurement protocol', effort: '20 min', stages: [3, 5], paths: ['reliability', 'retro'],
   purpose: 'Standardise how radiographic measurements are taken so they are reproducible.',
   when: 'Any project using angles or lines on radiographs.',
   role: 'a musculoskeletal imaging researcher',
@@ -665,7 +665,7 @@ export const PROMPTS = [
   modes: NOV, def: 'coaching',
   ex: { measure: 'Baumann angle and anterior humeral line position', images: 'Digital AP and lateral elbow radiographs; variable rotation and flexion' } },
 
-{ id: 'J3', cat: 'J', title: 'Rating rubric for AI outputs or patient materials', effort: '20 min', stages: [3, 5], paths: ['aieval', 'pem', 'ohi'],
+{ id: 'J3', cat: 'J', title: 'Rating rubric for AI outputs or patient materials', effort: '20 min', stages: [3, 5], paths: ['aieval', 'pem'],
   purpose: 'Build an anchored rubric that independent raters can apply consistently.',
   when: 'Before rating any AI outputs, leaflets or websites.',
   role: 'an assessment design specialist',
@@ -683,7 +683,7 @@ export const PROMPTS = [
   modes: NOV, def: 'coaching',
   ex: { construct: 'Accuracy, completeness and potential for harm of answers to parent questions', ref: 'Published clinical guideline [VERIFY]' } },
 
-{ id: 'J4', cat: 'J', title: 'Questionnaire item review and pretesting plan', effort: '20 min', stages: [3, 5], paths: ['survey', 'meded', 'measurement', 'delphi'],
+{ id: 'J4', cat: 'J', title: 'Questionnaire item review and pretesting plan', effort: '20 min', stages: [3, 5], paths: ['cross', 'meded'],
   purpose: 'Improve draft questionnaire items and plan pretesting before data collection.',
   when: 'After drafting items, before piloting.',
   role: 'a survey methodologist',
@@ -702,7 +702,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied',
   ex: { items: 'Q1. How satisfied and confident are you with the cast care advice? (1–5)\nQ2. Do you agree the clinic is excellent?', population: 'Parents of children with forearm casts' } },
 
-{ id: 'J5', cat: 'J', title: 'Measurement properties plan (COSMIN)', effort: '25 min', stages: [3, 5], paths: ['measurement', 'reliability'],
+{ id: 'J5', cat: 'J', title: 'Measurement properties plan (COSMIN)', effort: '25 min', stages: [3, 5], paths: ['reliability'],
   purpose: 'Plan a study of an outcome measure’s measurement properties using COSMIN concepts.',
   when: 'Validating or translating a PROM or clinical score.',
   role: 'a psychometrician familiar with COSMIN',
@@ -741,7 +741,7 @@ export const PROMPTS = [
   modes: NOV, def: 'coaching',
   ex: { question: 'Retrospective cohort comparing loss of reduction between pin configurations', outcome: 'Binary: loss of reduction at first follow-up', analysis: 'Logistic regression adjusting for fracture type' } },
 
-{ id: 'K2', cat: 'K', title: 'Precision-based reasoning for descriptive or reliability studies', effort: '15 min', stages: [3, 5], paths: ['reliability', 'cross', 'survey', 'audit', 'aieval', 'measurement', 'diagnostic'],
+{ id: 'K2', cat: 'K', title: 'Precision-based reasoning for descriptive or reliability studies', effort: '15 min', stages: [3, 5], paths: ['reliability', 'cross', 'audit', 'aieval'],
   purpose: 'Plan sample size around how precisely you need to estimate something, rather than a hypothesis test.',
   when: 'Prevalence, agreement, accuracy or compliance studies.',
   role: 'a biostatistician',
@@ -837,7 +837,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching', analysis: true,
   ex: { variables: 'Follow-up radiographs not taken for children discharged early; time to surgery not recorded in some notes', analysis: 'Logistic regression' } },
 
-{ id: 'L4', cat: 'L', title: 'Agreement and reliability analysis plan', effort: '20 min', stages: [5], paths: ['reliability', 'measurement', 'aieval', 'pem', 'ohi', 'diagnostic'],
+{ id: 'L4', cat: 'L', title: 'Agreement and reliability analysis plan', effort: '20 min', stages: [5], paths: ['reliability', 'aieval', 'pem'],
   purpose: 'Choose and report agreement statistics correctly.',
   when: 'Any study with more than one rater or repeated measurements.',
   role: 'a biostatistician experienced in reliability studies',
@@ -913,7 +913,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied',
   ex: { numbers: 'Fictional: 212 children (lateral 118, crossed 94); loss of reduction 18/118 vs 14/94; adjusted OR 1.32 (0.71 to 2.45)', guideline: 'STROBE' } },
 
-{ id: 'M3', cat: 'M', title: 'Qualitative analysis support (codebook, not data)', effort: '20 min', stages: [5], paths: ['qual', 'mixed', 'meded'],
+{ id: 'M3', cat: 'M', title: 'Qualitative analysis support (codebook, not data)', effort: '20 min', stages: [5], paths: ['meded'],
   purpose: 'Develop and challenge a codebook or themes using your own analytic notes, not participant data.',
   when: 'During qualitative analysis.',
   role: 'a qualitative methodologist acting as a critical friend',
@@ -1027,7 +1027,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { summary: 'Adolescent, left knee, sports injury; unusual imaging finding; Day 0 to Week 12 follow-up', point: 'Consider [condition category] when standard imaging is normal', type: 'Single case report' } },
 
-{ id: 'N6', cat: 'N', title: 'Surgical technique note structure', effort: '20 min', stages: [6], paths: ['technique'],
+{ id: 'N6', cat: 'N', title: 'Surgical technique note structure', effort: '20 min', stages: [6], paths: ['casereport'],
   purpose: 'Structure a technique note so that others could reproduce and evaluate the technique.',
   when: 'Writing up a surgical technique or modification.',
   role: 'a surgical journal editor familiar with the IDEAL framework',
@@ -1082,7 +1082,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied', media: true,
   ex: { desc: 'Bar chart of loss of reduction by pin configuration; y-axis starts at 10%; no error bars; red and green bars', message: 'Loss of reduction rates were similar' } },
 
-{ id: 'O3', cat: 'O', title: 'Check my flow diagram counts', effort: '10 min', stages: [4, 6], paths: ['sr', 'scoping', 'umbrella', 'retro', 'prosp', 'rct'],
+{ id: 'O3', cat: 'O', title: 'Check my flow diagram counts', effort: '10 min', stages: [4, 6], paths: ['sr', 'scoping', 'retro'],
   purpose: 'Check that participant or record counts reconcile at every stage of a flow diagram.',
   when: 'Before finalising a PRISMA, STROBE or CONSORT flow diagram.',
   role: 'a meticulous methods editor',
