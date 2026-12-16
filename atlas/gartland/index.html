@@ -93,15 +93,15 @@
             <path fill="#9fb0c0" fill-opacity=".55" stroke="#e9eef2" stroke-opacity=".5" stroke-width="1" d="M172,218 L194,212 L210,220 L226,214 C232,240 244,262 248,276 C252,292 244,306 228,310 C212,313 198,304 192,292 C184,274 176,248 172,218 Z"/>
           </g>
           <path fill="url(#bn)" d="M172,218 L194,212 L210,220 L226,214 C232,240 244,262 248,276 C252,292 244,306 228,310 C212,313 198,304 192,292 C184,274 176,248 172,218 Z"/>
-          <path id="fish" d="M226,214 L246,204 L232,226 Z" fill="#e9eef2" opacity="0"/>
           <path d="M196,236 C206,250 214,270 212,290 C210,300 202,300 198,292 C192,276 190,256 196,236 Z" fill="#0b1628" fill-opacity=".18"/>
           <circle cx="230" cy="288" r="30" fill="#6f8399" fill-opacity=".14" stroke="#6f8399" stroke-width="1.5" stroke-dasharray="4 4"/>
           <circle id="cap" cx="232" cy="288" r="22" fill="#d99025"/>
         </g>
         <!-- fracture line on proximal side -->
         <path d="M172,218 L194,212 L210,220 L226,214" fill="none" stroke="#d99025" stroke-width="2" stroke-opacity=".7"/>
+        <path id="pre" fill="none" stroke="#e9eef2" stroke-width="1.5" stroke-dasharray="5 4" opacity="0" d="M172,218 L194,212 L210,220 L226,214 C232,240 244,262 248,276 C252,292 244,306 228,310 C212,313 198,304 192,292 C184,274 176,248 172,218 Z"/>
         <g id="rotlbl" opacity="0" style="font:600 12px var(--sans)" aria-hidden="true">
-          <line id="lf" stroke="#e9eef2" stroke-width="1"/><text x="300" y="186" fill="#e9eef2">Fishtail spike</text>
+          <path id="wedge" fill="#e9eef2" fill-opacity=".18" stroke="#e9eef2" stroke-width="1.2"/><path id="arc" fill="none" stroke="#e9eef2" stroke-width="1.5"/><path id="arch" fill="#e9eef2"/><text id="arct" fill="#e9eef2">Rotated 10°</text>
           <line id="ld" stroke="#e9eef2" stroke-width="1"/><text x="50" y="170" fill="#e9eef2">Double outline</text>
         </g>
         <!-- anterior humeral line -->
@@ -131,7 +131,7 @@
     <ul>
       <li><strong>I</strong>: undisplaced. The anterior humeral line still meets the capitellum normally.</li>
       <li><strong>IIa</strong>: angulated into extension, posterior cortex intact as a hinge, no rotation or translation.</li>
-      <li><strong>IIb</strong>: posterior hinge still present, but with rotation or translation as well. On the lateral, rotation shows as a double outline of the condyles and a sharp anterior "fishtail" spike at the fracture; on the AP, as a step in the medial or lateral column.</li>
+      <li><strong>IIb</strong>: posterior hinge still present, but with rotation or translation as well. On the lateral, rotation shows as a double outline of the condyles; on the AP, as a step in the medial or lateral column.</li>
       <li><strong>III</strong>: completely displaced, no meaningful cortical contact.</li>
       <li><strong>IV</strong>: unstable in both flexion and extension, recognised when the fracture is moved under anaesthesia.</li>
     </ul>
@@ -195,7 +195,7 @@ const lerp=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
 const S={
  "I":{d:"Undisplaced. The fracture may be visible only as a posterior fat pad or a faint line.",hinge:"Intact",rot:"None"},
  "IIa":{d:"Extended at the fracture, hinging on an intact posterior cortex. No rotation or translation.",hinge:"Intact, acting as a hinge",rot:"None"},
- "IIb":{d:"Still hinged posteriorly, but the distal fragment has also rotated. On the lateral, the two condylar columns no longer overlap: a double outline, and a sharp \u201cfishtail\u201d spike at the fracture.",hinge:"Partly intact",rot:"Rotation: double condylar outline and fishtail spike"},
+ "IIb":{d:"Still hinged posteriorly, but the distal fragment has also rotated, shown here as 10 degrees. On the lateral the two condylar columns no longer overlap, giving a double outline.",hinge:"Partly intact",rot:"Rotated (10 degrees shown), double condylar outline"},
  "III":{d:"Completely displaced. The distal fragment has lost meaningful contact with the shaft, and is usually rotated and translated too.",hinge:"None",rot:"Usually both"}
 };
 function pose(v){
@@ -215,17 +215,26 @@ function where(cx){
 function render(){
   const v=+disp.value,[a,dx,dy]=pose(v),st=stage(v);
   const t=a*Math.PI/180,rx=CX-HX,ry=CY-HY;
-  dist.setAttribute("transform",`translate(${dx} ${dy}) rotate(${a} ${HX} ${HY})`);
-  const r=v<=45?0:Math.min(1,(v-45)/20);
+  const r=v<=45?0:Math.min(1,(v-45)/20),rr=10*r,FX=212,FY=268,u=rr*Math.PI/180;
+  dist.setAttribute("transform",`translate(${dx} ${dy}) rotate(${a} ${HX} ${HY}) rotate(${rr} ${FX} ${FY})`);
   $("#rotg").setAttribute("opacity",(r*.95).toFixed(2));$("#rotg").setAttribute("transform",`translate(${(-r*16).toFixed(1)} ${(r*4).toFixed(1)})`);
-  $("#fish").setAttribute("opacity",r.toFixed(2));
   $("#rotlbl").setAttribute("opacity",(v>45&&v<=70?r:0).toFixed(2));
-  const tp=(x,y)=>[HX+(x-HX)*Math.cos(t)-(y-HY)*Math.sin(t)+dx,HY+(x-HX)*Math.sin(t)+(y-HY)*Math.cos(t)+dy];
-  const f=tp(246,204),g2=tp(172-16*r,236+4*r);
+  const lp=(x,y)=>[FX+(x-FX)*Math.cos(u)-(y-FY)*Math.sin(u),FY+(x-FX)*Math.sin(u)+(y-FY)*Math.cos(u)];
+  const tp=(x,y)=>{[x,y]=lp(x,y);return [HX+(x-HX)*Math.cos(t)-(y-HY)*Math.sin(t)+dx,HY+(x-HX)*Math.sin(t)+(y-HY)*Math.cos(t)+dy];};
+  const g2=tp(172-16*r,236+4*r);
+  // 10° arc drawn around the fragment centre, in screen space
+  const [cxF,cyF]=tp(FX,FY),rad=78,b0=(-28+a-22)*Math.PI/180,b1=b0+u;
+  const P=b=>[cxF+rad*Math.cos(b),cyF+rad*Math.sin(b)];const [ax0,ay0]=P(b0),[ax1,ay1]=P(b1);
+  $("#arc").setAttribute("d",rr>0.5?`M${ax0.toFixed(1)},${ay0.toFixed(1)} A${rad},${rad} 0 0 1 ${ax1.toFixed(1)},${ay1.toFixed(1)}`:"");
+  const tx=-Math.sin(b1),ty=Math.cos(b1),nx=Math.cos(b1),ny=Math.sin(b1);
+  $("#arch").setAttribute("d",rr>0.5?`M${(ax1+tx*7).toFixed(1)},${(ay1+ty*7).toFixed(1)} L${(ax1+nx*4).toFixed(1)},${(ay1+ny*4).toFixed(1)} L${(ax1-nx*4).toFixed(1)},${(ay1-ny*4).toFixed(1)} Z`:"");
+  $("#wedge").setAttribute("d",rr>0.5?`M${cxF.toFixed(1)},${cyF.toFixed(1)} L${ax0.toFixed(1)},${ay0.toFixed(1)} A${rad},${rad} 0 0 1 ${ax1.toFixed(1)},${ay1.toFixed(1)} Z`:"");
+  $("#arct").setAttribute("x",(Math.max(ax0,ax1)+8).toFixed(1));$("#arct").setAttribute("y",((ay0+ay1)/2+4).toFixed(1));$("#arct").setAttribute("text-anchor","start");
+  const pre=$("#pre");pre.setAttribute("transform",`translate(${dx} ${dy}) rotate(${a} ${HX} ${HY})`);pre.setAttribute("opacity",(v>45&&v<=70?r*.8:0).toFixed(2));
   const L=(id,x1,y1,[x2,y2])=>{const e=$(id);e.setAttribute("x1",x1);e.setAttribute("y1",y1);e.setAttribute("x2",x2.toFixed(1));e.setAttribute("y2",y2.toFixed(1));};
-  L("#lf",298,182,f);L("#ld",110,176,g2);
-  $("#cap").setAttribute("transform",`translate(${(r*-2).toFixed(1)} 0) scale(${(1-r*.18).toFixed(3)} 1)`);$("#cap").style.transformBox="fill-box";$("#cap").style.transformOrigin="center";
-  const cx=HX+rx*Math.cos(t)-ry*Math.sin(t)+dx;
+  L("#ld",110,176,g2);
+
+  const cx=tp(CX,CY)[0];
   const line=where(cx);
   $("#tname").textContent="Type "+st;
   $("#tdesc").textContent=S[st].d;
@@ -242,8 +251,8 @@ const Q=[
   w:"Extension angulation with an intact posterior hinge and no rotation or translation is IIa. In a child of 5 or over the line should pass through the middle third, so missing the capitellum is abnormal."},
  {s:"A 2-year-old's lateral shows the anterior humeral line through the anterior third of the capitellum. No fat pad. What do you conclude?",o:["Definite type II fracture","This can be normal at this age","Type IV instability","The film must be an AP view"],a:1,
   w:"Under 5 the line falls outside the middle third in about a quarter of normal elbows, and under 2 it often passes through the anterior third. Check the film is a true lateral and look for other signs."},
- {s:"On a lateral film the posterior cortex is still in contact, but the condyles show a double outline and there is a sharp anterior spike at the fracture. Which type?",o:["Type I","Type IIa","Type IIb","Type III"],a:2,
-  w:"A preserved posterior hinge with rotation (double condylar outline, fishtail spike) is IIb. Without rotation or translation it would be IIa."},
+ {s:"On a lateral film the posterior cortex is still in contact, but the distal fragment is rotated and the condyles show a double outline. Which type?",o:["Type I","Type IIa","Type IIb","Type III"],a:2,
+  w:"A preserved posterior hinge with rotation (double condylar outline) is IIb. Without rotation or translation it would be IIa."},
  {s:"How is a type IV fracture identified?",o:["Complete displacement on the injury film","Displacement into both flexion and extension under anaesthesia","Medial comminution on the AP view","An absent radial pulse"],a:1,
   w:"Leitch et al. described type IV as multidirectionally unstable, displacing into both flexion and extension when examined under anaesthesia."}
 ];
