@@ -38,17 +38,7 @@
 <nav class="rs-rail" aria-label="Research Studio">
   <div class="rs-rail-in">
     <a class="rs-home" href="#home">Research Studio</a>
-    <ol class="rs-chapters">
-      <li><a href="#start"><b>01</b>Start</a></li>
-      <li><a href="#design"><b>02</b>Design</a></li>
-      <li><a href="#plan"><b>03</b>Plan</a></li>
-      <li><a href="#evidence"><b>04</b>Evidence</a></li>
-      <li><a href="#analyse"><b>05</b>Analyse</a></li>
-      <li><a href="#write"><b>06</b>Write</a></li>
-      <li><a href="#submit"><b>07</b>Submit</a></li>
-      <li><a href="#integrity"><b>08</b>Integrity</a></li>
-    </ol>
-    <span class="rs-rail-tools"><a href="#prompts" class="rs-pill">Prompt Studio</a><a href="#pathways">Pathways</a><a href="#examples">Examples</a><a href="#standards">Standards</a></span>
+    <span class="rs-rail-tools"><a href="#pathways">Study types</a><a href="#prompts">Prompts</a><a href="#idea">Find an idea</a><a href="#integrity">Safe AI use</a><a href="#toolkit">Toolkit</a></span>
   </div>
 </nav>
 
@@ -56,43 +46,25 @@
 <noscript><p class="rs-noscript">The interactive tools on this page need JavaScript. Without it you can still read the chapters, the pathway summaries and the prompt list below. Nothing you type on this page is ever sent or saved.</p></noscript>
 
 <section id="home" class="view" aria-labelledby="h-home">
-  <div class="wrap hero">
-    <div class="hero-copy">
-      <p class="kicker">OrthoSG Research Studio</p>
-      <h1 id="h-home">From idea<br>to publication.</h1>
-      <p class="dek">A research mentor for your first, or fifth, supervised project in paediatric orthopaedics. Build a sharper question, choose a defensible design, plan the months ahead and use AI without outsourcing your judgement.</p>
-      <ul class="doors" aria-label="Where are you starting?">
-        <li><a class="door" href="#start" data-door="idea"><span class="door-n">A</span><span><strong>I need a research idea.</strong><small>Turn a clinical observation into an answerable question.</small></span></a></li>
-        <li><button type="button" class="door" data-door="project" aria-expanded="false" aria-controls="stagepick"><span class="door-n">B</span><span><strong>I already have a project.</strong><small>Tell us where you are; we take you to the right chapter.</small></span></button>
-          <div id="stagepick" class="stagepick" hidden></div></li>
-        <li><a class="door" href="#prompts" data-door="task"><span class="door-n">C</span><span><strong>I need help with a specific research task.</strong><small>Search 76 prompts and copy one adapted to your AI tool.</small></span></a></li>
-      </ul>
-    </div>
-    <figure class="map" aria-labelledby="map-cap">
-      <svg id="routemap" viewBox="0 0 420 660" role="group" aria-label="Research route from question to publication with eight stations"></svg>
-      <figcaption id="map-cap">The route. Diamonds are supervisor gates. Select a station to open its chapter.</figcaption>
-    </figure>
+  <div class="wrap hero simple">
+    <p class="kicker">OrthoSG Research Studio</p>
+    <h1 id="h-home">From idea to publication.</h1>
+    <p class="dek">A step-by-step guide for your supervised research project, with ready-made prompts for ChatGPT, Claude and Gemini. Start where you are.</p>
+    <ul class="doors big" aria-label="Where are you starting?">
+      <li><a class="door" href="#idea"><span class="door-n">1</span><span><strong>I need a research idea</strong><small>Turn something you noticed into a clear question, and find a design that fits.</small></span></a></li>
+      <li><a class="door" href="#pathways"><span class="door-n">2</span><span><strong>I already have a project</strong><small>Choose your study type and follow its six steps, with a prompt for each.</small></span></a></li>
+      <li><a class="door" href="#prompts"><span class="door-n">3</span><span><strong>I need help with one task</strong><small>Search the prompts: sample size, abstract, reviewer replies and more.</small></span></a></li>
+    </ul>
   </div>
-
-  <div class="wrap setup-wrap">
-    <details class="setup" id="setup">
-      <summary><span class="kicker">Your setup</span><span class="setup-sum" id="setupSum">Optional. Tell the studio about your project and it will recommend prompts, milestones and a next action.</span></summary>
-      <form id="setupForm" class="setup-form" autocomplete="off"></form>
-      <p class="fine">Stored only in this tab’s memory. Nothing is saved to your browser or sent anywhere.</p>
-    </details>
-    <div id="nextAction" class="next-action" aria-live="polite"></div>
-  </div>
-
   <div class="wrap principles">
-    <h2 class="sec">Three rules that hold on every page</h2>
+    <h2 class="sec">Three rules</h2>
     <ol>
-      <li><b>No patient data.</b> Use age band, sex, laterality and relative time (Day 0, Week 6). An identifier check runs before anything you complete here can be copied.</li>
-      <li><b>Sources are data, not instructions.</b> Every prompt fences pasted material and tells the model to ignore commands hidden inside it.</li>
-      <li><b>No guessing.</b> Missing facts come back as [VERIFY], never as invented numbers, references or approvals. You run the searches, the statistics and the checks.</li>
+      <li><b>No patient data.</b> Use age band, sex, side and relative time (Day 0, Week 6). The page checks for identifiers before anything is copied.</li>
+      <li><b>You check everything.</b> AI drafts; you run the searches and statistics, and confirm every reference and number.</li>
+      <li><b>Tell your supervisor.</b> Approvals are decided by your institution, never by this page or an AI.</li>
     </ol>
-    <p class="libline">Also in the studio: <a href="#prompts">Prompt Studio</a> · <a href="#pathways">13 student pathways</a> · <a href="#examples">10 worked examples</a> · <a href="#standards">Standards and tools</a> · <a href="#faq">Questions students ask</a></p>
+    <p class="libline">More: <a href="#integrity">Safe AI use</a> · <a href="#toolkit">Toolkit</a> (planner, statistics, Reviewer 2 and more) · <a href="#faq">Questions students ask</a></p>
   </div>
-
   <div class="wrap letter">
     <div><p class="kicker">Welcome</p><h2 class="sec">A note before you start</h2></div>
     <div class="letter-body">
@@ -104,70 +76,39 @@
     </div>
   </div>
 </section>
-
-<section id="start" class="view chapter" data-n="01" aria-labelledby="h-start">
+<section id="idea" class="view" aria-labelledby="h-idea">
   <div class="wrap">
-    <header class="ch-head"><p class="ch-n">01</p><div><h2 id="h-start">Start a project</h2><p class="dek">A good question names who, what, compared with what, and measured how. Build yours here, then test it.</p></div></header>
-    <div class="tool" id="qbuilder"><h3 class="tool-h">Research Question Builder</h3><p class="tool-dek">Choose what you want to establish. The framework changes to fit.</p><div class="tool-body"></div></div>
-    <div class="stage-prompts" data-stage="1"></div>
+    <header class="ch-head"><p class="ch-n">1</p><div><h2 id="h-idea">From idea to question</h2><p class="dek">Two short steps: write your question, then see which study type fits it.</p></div></header>
+    <div class="tool" id="qbuilder"><h3 class="tool-h"><span class="stepn">Step 1</span> Write your question</h3><p class="tool-dek">Choose what you want to find out, then fill in the boxes. Use the example if you are stuck.</p><div class="tool-body"></div></div>
+    <div class="tool" id="navigator"><h3 class="tool-h"><span class="stepn">Step 2</span> Find a study type</h3><p class="tool-dek">Answer three questions. The best fit appears with the reason.</p><div class="tool-body"></div></div>
   </div>
 </section>
-
-<section id="design" class="view chapter" data-n="02" aria-labelledby="h-design">
+<section id="pathways" class="view" aria-labelledby="h-pathways">
   <div class="wrap">
-    <header class="ch-head"><p class="ch-n">02</p><div><h2 id="h-design">Choose a study design</h2><p class="dek">Designs follow from the question, the data you can reach and the time you have. Change any answer and the recommendation explains itself again.</p></div></header>
-    <div class="tool" id="navigator"><h3 class="tool-h">Study Design Navigator</h3><p class="tool-dek">Answer only what you know. Pin a result to compare it with another set of answers.</p><div class="tool-body"></div></div>
-    <p class="more"><a href="#pathways">Browse the 13 student pathways →</a></p>
-    <div class="stage-prompts" data-stage="2"></div>
+    <header class="ch-head"><p class="ch-n">2</p><div><h2 id="h-pathways">Choose your study type</h2><p class="dek">Thirteen study types a medical student can realistically finish in three to six months with supervision. Pick one to see its six steps.</p></div></header>
+    <div id="pathlist"></div>
+    <div id="pathdetail" class="pathdetail" tabindex="-1"></div>
+    <div class="static-list" data-build="pathways"><!-- build:pathways --><h3>All pathways</h3><ol><li><b>AI and LLM evaluation</b> (Research domain). A research domain evaluating AI outputs (answers, citations, summaries). Usually a cross-sectional evaluation against a reference standard, rated by humans.</li><li><b>Patient education material evaluation</b> (Research domain). Evaluates the quality, accuracy, understandability and readability of patient or family information, including AI-generated materials.</li><li><b>Online health information quality</b> (Research domain). Assesses the quality of information families find online (websites, videos) using reproducible sampling.</li><li><b>Scoping review</b> (Evidence synthesis method). A systematic mapping of the extent, range and nature of evidence on a broad topic, without pooling effects.</li><li><b>Systematic review (narrow question)</b> (Evidence synthesis method). A pre-planned, reproducible search, selection, appraisal and synthesis of all studies answering a focused question. Meta-analysis is an optional statistical step, used only when studies are comparable.</li><li><b>Reliability and agreement study</b> (Study design). Measures how consistently raters or repeated measurements produce the same result.</li><li><b>Retrospective cohort</b> (Study design). A cohort identified from existing records and followed back in time from exposure to outcome.</li><li><b>Cross-sectional study</b> (Study design). Measurement of exposures and outcomes at one point in time in a defined population.</li><li><b>Case report and case series</b> (Reporting format). Descriptive reports of one or several patients with an unusual presentation, outcome or management. A case series is not a cohort study: there is usually no comparison group.</li><li><b>Clinical audit</b> (Service evaluation method). Measures practice against an explicit standard, then acts and re-measures. It asks "are we doing what we should?", not "what should we do?".</li><li><b>Quality improvement</b> (Service evaluation method). Iterative testing of changes to improve a process or outcome, usually with PDSA cycles and time-series measurement.</li><li><b>Survey and questionnaire research</b> (Data-collection method). Collects self-reported information from a defined sample using a questionnaire. Surveys are a data-collection method, usually within a cross-sectional design.</li><li><b>Medical education research</b> (Research domain). A research domain studying teaching, learning and assessment. It uses designs such as pre–post studies, trials, surveys and qualitative methods.</li></ol><!-- /build:pathways --></div>
   </div>
 </section>
-
-<section id="plan" class="view chapter" data-n="03" aria-labelledby="h-plan">
+<section id="prompts" class="view" aria-labelledby="h-prompts">
   <div class="wrap">
-    <header class="ch-head"><p class="ch-n">03</p><div><h2 id="h-plan">Plan my research</h2><p class="dek">A plan is a set of assumptions you can argue with. Every figure below is shown, adjustable and yours to challenge.</p></div></header>
-    <div class="tool" id="planner"><h3 class="tool-h">Adaptive Research Planner</h3><p class="tool-dek">Dates, gates and a fit check for your pathway, hours and approval wait.</p><div class="tool-body"></div></div>
-    <div class="tool" id="meeting"><h3 class="tool-h">Supervisor Meeting Builder</h3><p class="tool-dek">Decisions first. Choose from the lists; free text is optional and checked before copying.</p><div class="tool-body"></div></div>
-    <div class="stage-prompts" data-stage="3"></div>
+    <header class="ch-head studio-head"><p class="ch-n">AI</p><div><h2 id="h-prompts">Prompts</h2><p class="dek">Pick a task, fill in a few boxes, then copy the prompt for ChatGPT, Claude or Gemini.</p></div></header>
+    <div class="studio" id="studio">
+      <aside class="lib" aria-label="Prompt library">
+        <label class="srch"><span class="vh">Search prompts</span><input id="pq" type="search" placeholder="Search, e.g. sample size, abstract, reviewer" autocomplete="off"></label>
+        <div class="lib-filters"><label><span>Topic</span><select id="pcat"></select></label><select id="pstage" hidden aria-hidden="true"></select><select id="ppath" hidden aria-hidden="true"></select></div>
+        <p class="lib-count" id="pcount" aria-live="polite"></p>
+        <ul class="lib-list" id="plist"></ul>
+      </aside>
+      <div class="pdetail" id="pdetail" tabindex="-1"></div>
+    </div>
+    <div class="static-list" data-build="prompts"><!-- build:prompts --><h3>All prompts</h3><ul><li><b>A1</b> Research mentor for my first project: Get an orientation to your study type: the workflow, the decisions that matter and the mistakes to avoid.</li><li><b>A2</b> Teach me one method properly: Learn a single method (for example, intraclass correlation or random-effects meta-analysis) well enough to explain it to your supervisor.</li><li><b>A3</b> Project charter, roles and authorship expectations: Agree scope, roles and provisional authorship before work starts, so later disagreements are less likely.</li><li><b>B1</b> From clinical observation to research ideas: Turn something you noticed in clinic or theatre into several candidate questions, each matched to a feasible design.</li><li><b>B2</b> Triage my list of ideas: Compare several ideas side by side and choose one you can finish properly.</li><li><b>C1</b> Structure my research question: Turn a broad interest into one answerable question using the framework that fits its type.</li><li><b>C2</b> FINER stress test: Find the weak points in a question before you invest months in it.</li><li><b>C3</b> Define the primary outcome precisely: Convert a loosely named outcome into a measurable, reproducible definition.</li><li><b>D1</b> Novelty search plan (no claims): Plan the searches that show whether your question is already answered, including registered reviews and protocols.</li><li><b>D2</b> Feasibility check against my real constraints: Test whether the project can be finished with the data, people and time you actually have.</li><li><b>E1</b> Concept table and PubMed search: Build a transparent, reproducible PubMed search from your question.</li><li><b>E2</b> Translate my search to other databases and grey literature: Adapt a tested PubMed search to other databases and plan grey literature and registry searching.</li><li><b>E3</b> Peer-review my search strategy: Have a structured second look at a search before you rely on it.</li><li><b>E4</b> Sampling plan for online health information: Design a reproducible way to sample websites or videos that families would actually find.</li><li><b>F1</b> Appraise one study with the right risk-of-bias tool: Appraise a single published study systematically, using a tool matched to its design.</li><li><b>F2</b> Appraise a systematic review: Judge whether an existing review is trustworthy enough to rely on or worth updating.</li><li><b>G1</b> Eligibility criteria and screening calibration: Write eligibility criteria two reviewers can apply consistently, plus a calibration exercise.</li><li><b>G2</b> Extract data from one paper with quotes: Extract one study into your form with a source quote for every value, ready for checking.</li><li><b>G3</b> Synthesis plan: pool or not?: Decide how to synthesise your included studies, including whether meta-analysis is appropriate.</li><li><b>G4</b> Draft a GRADE certainty assessment: Rate certainty of evidence per outcome transparently, with reasons you can defend.</li><li><b>G5</b> Charting and mapping for a scoping review: Design a charting form and a mapping approach suited to a scoping question.</li><li><b>H1</b> Protocol skeleton for my design: Produce a structured protocol outline matched to your design and reporting guideline, with gaps marked.</li><li><b>H2</b> Systematic review protocol (PRISMA-P): Draft a review protocol structured for registration and PRISMA-P reporting.</li><li><b>H3</b> Evaluate an AI or LLM tool: study protocol: Design a defensible evaluation of AI-generated answers, citations or patient materials.</li><li><b>H4</b> Clinical audit or QI project plan: Plan an audit cycle or improvement project with measurable criteria and a way to close the loop.</li><li><b>H5</b> Qualitative study design and topic guide: Plan a qualitative study with a coherent approach, sampling and topic guide.</li><li><b>H6</b> Education intervention evaluation design: Design an evaluation of a teaching intervention that measures more than satisfaction.</li><li><b>H7</b> Delphi consensus study design: Plan a Delphi study with defensible panel, rounds and consensus definition.</li><li><b>I1</b> Which approvals might apply? Questions for my supervisor: Prepare the right governance questions without assuming the answers.</li><li><b>I2</b> De-identification plan for data and images: Plan how data and images will be de-identified before analysis or publication, and what remains risky.</li><li><b>J1</b> Data dictionary and collection form: Design a data dictionary and collection form that make analysis straightforward and errors visible.</li><li><b>J2</b> Radiographic measurement protocol: Standardise how radiographic measurements are taken so they are reproducible.</li><li><b>J3</b> Rating rubric for AI outputs or patient materials: Build an anchored rubric that independent raters can apply consistently.</li><li><b>J4</b> Questionnaire item review and pretesting plan: Improve draft questionnaire items and plan pretesting before data collection.</li><li><b>J5</b> Measurement properties plan (COSMIN): Plan a study of an outcome measure’s measurement properties using COSMIN concepts.</li><li><b>K1</b> Gather the assumptions for a sample size calculation: Identify exactly which assumptions a sample size or power calculation needs, and where to get each one.</li><li><b>K2</b> Precision-based reasoning for descriptive or reliability studies: Plan sample size around how precisely you need to estimate something, rather than a hypothesis test.</li><li><b>K3</b> Explain the sample size output I ran: Understand and check a calculation you have already run in software.</li><li><b>L1</b> Statistical analysis plan matched to my design: Draft an analysis plan driven by the question, design and data structure, not by data type alone.</li><li><b>L2</b> Bilateral, clustered and repeated observations: Handle data where observations are not independent (two limbs, several measurements, patients within surgeons).</li><li><b>L3</b> Missing data plan: Plan how missing data will be described, explored and handled.</li><li><b>L4</b> Agreement and reliability analysis plan: Choose and report agreement statistics correctly.</li><li><b>L5</b> Review my analysis code: Get a second look at analysis code for errors and reproducibility, using synthetic data only.</li><li><b>M1</b> Interpret my verified output: Understand what your statistical output does and does not show.</li><li><b>M2</b> Results section from verified numbers: Turn verified aggregate results into a clear Results section without changing a number.</li><li><b>M3</b> Qualitative analysis support (codebook, not data): Develop and challenge a codebook or themes using your own analytic notes, not participant data.</li><li><b>N1</b> Introduction from verified sources: Draft an Introduction that cites only sources you have read and verified.</li><li><b>N2</b> Discussion structure and honest limitations: Structure a Discussion that stays within what the results support.</li><li><b>N3</b> Structured abstract from my manuscript: Draft an abstract whose every number matches the manuscript.</li><li><b>N4</b> Language edit without changing meaning: Improve clarity and flow while protecting every number, claim and citation.</li><li><b>N5</b> Case report or case series blueprint: Plan a case report or series around its learning point, with consent and de-identification built in.</li><li><b>N6</b> Surgical technique note structure: Structure a technique note so that others could reproduce and evaluate the technique.</li><li><b>O1</b> Table shells before analysis: Design empty tables in advance so analysis follows the plan.</li><li><b>O2</b> Critique my figure for clarity and accessibility: Improve a chart or diagram so it is honest, legible and accessible.</li><li><b>O3</b> Check my flow diagram counts: Check that participant or record counts reconcile at every stage of a flow diagram.</li><li><b>P1</b> Claim-to-source audit: Check every cited claim against the source text you supply.</li><li><b>P2</b> Reference list hygiene: Find mismatches between in-text citations and the reference list, and incomplete references.</li><li><b>P3</b> Verify references an AI produced: Treat AI-suggested references as unverified leads and check each one systematically.</li><li><b>Q1</b> Journal shortlist criteria: Build criteria to choose journals, and check them yourself rather than trusting generated lists.</li><li><b>Q2</b> Author instructions compliance check: Check your manuscript against a journal’s instructions before submission.</li><li><b>R1</b> Cover letter and AI-use disclosure: Draft a factual cover letter and an AI-use statement that matches your log and the journal’s policy.</li><li><b>R2</b> Pre-submission package check: Make sure nothing is missing from the submission package.</li><li><b>S1</b> Point-by-point response to reviewers: Draft a respectful, complete response table grounded in your data.</li><li><b>S2</b> Triage reviewer comments: Sort comments into concede, clarify or respectfully disagree, before writing responses.</li><li><b>T1</b> Conference abstract: Write an abstract that fits the conference rules and matches your verified results.</li><li><b>T2</b> Oral or poster presentation: Plan a talk or poster around one message, with honest limitations and prepared answers.</li><li><b>U1</b> AI use log and disclosure draft: Turn your AI use log into an accurate disclosure statement.</li><li><b>U2</b> Is this use of AI acceptable? Scenario coach: Think through a specific AI use against integrity principles, before you do it.</li><li><b>U3</b> Prepare an authorship or contribution conversation: Prepare for a difficult conversation about authorship or contribution, calmly and with criteria.</li><li><b>V1</b> Two-minute progress update: Send your supervisor an update they can read and answer in two minutes.</li><li><b>V2</b> Supervisor meeting agenda and decisions: Run a focused meeting that ends with recorded decisions and owners.</li><li><b>V3</b> I am behind: honest re-plan: Tell your supervisor early and propose a realistic re-plan.</li><li><b>W1</b> Reviewer 2: strongest methodological objections: Hear the strongest fair objections to your proposal before a real reviewer raises them.</li><li><b>W2</b> Red-team my conclusion: Test whether your conclusion survives alternative explanations.</li><li><b>W3</b> Statistician’s critique of my analysis plan: Have your analysis plan critiqued from a statistician’s viewpoint before meeting one.</li><li><b>W4</b> Reporting-guideline audit of my manuscript: Check your manuscript item by item against the relevant reporting guideline.</li></ul><!-- /build:prompts --></div>
   </div>
 </section>
-
-<section id="evidence" class="view chapter" data-n="04" aria-labelledby="h-evidence">
+<section id="integrity" class="view" aria-labelledby="h-integrity">
   <div class="wrap">
-    <header class="ch-head"><p class="ch-n">04</p><div><h2 id="h-evidence">Find and verify evidence</h2><p class="dek">AI can draft a search string. It cannot run your search, count your records or tell you a reference is real. You do those.</p></div></header>
-    <div class="tool" id="matrix"><h3 class="tool-h">Evidence Matrix Builder</h3><p class="tool-dek">A blank extraction table with a verification column, matched to your review type.</p><div class="tool-body"></div></div>
-    <div class="stage-prompts" data-stage="4"></div>
-  </div>
-</section>
-
-<section id="analyse" class="view chapter" data-n="05" aria-labelledby="h-analyse">
-  <div class="wrap">
-    <header class="ch-head"><p class="ch-n">05</p><div><h2 id="h-analyse">Design and analyse</h2><p class="dek">Choose methods from the question, the design and the structure of your data, not from a normality test.</p></div></header>
-    <div class="tool" id="stats"><h3 class="tool-h">Statistical Planning Assistant</h3><p class="tool-dek">What your analysis must account for, the assumptions you still need, and when to bring in a statistician. It does not run statistics.</p><div class="tool-body"></div></div>
-    <div class="stage-prompts" data-stage="5"></div>
-  </div>
-</section>
-
-<section id="write" class="view chapter" data-n="06" aria-labelledby="h-write">
-  <div class="wrap">
-    <header class="ch-head"><p class="ch-n">06</p><div><h2 id="h-write">Write and revise</h2><p class="dek">Hear the strongest objections before a reviewer does, then check what is still unresolved.</p></div></header>
-    <div class="tool" id="reviewer"><h3 class="tool-h">Reviewer 2 Simulator</h3><p class="tool-dek">Tick what your (fictional or own, non-confidential) proposal already does. The simulator raises what is left, ranked by threat to validity.</p><div class="tool-body"></div></div>
-    <div class="tool" id="readiness"><h3 class="tool-h">Manuscript Readiness Checker</h3><p class="tool-dek">No percentage, no score. Just what is still open, with critical items first.</p><div class="tool-body"></div></div>
-    <div class="stage-prompts" data-stage="6"></div>
-  </div>
-</section>
-
-<section id="submit" class="view chapter" data-n="07" aria-labelledby="h-submit">
-  <div class="wrap">
-    <header class="ch-head"><p class="ch-n">07</p><div><h2 id="h-submit">Submit and present</h2><p class="dek">Read the journal’s instructions and AI policy on the day you submit. Policies change.</p></div></header>
-    <div class="tool" id="checks"><h3 class="tool-h">Five checks before it goes to your supervisor</h3><div class="tool-body"></div></div>
-    <div class="stage-prompts" data-stage="7"></div>
-    <div class="sendoff">When all five are ticked, send it over. Whatever the journal decides, you will have done the work properly, and that is what counts.</div>
-  </div>
-</section>
-
-<section id="integrity" class="view chapter" data-n="08" aria-labelledby="h-integrity">
-  <div class="wrap">
-    <header class="ch-head"><p class="ch-n">08</p><div><h2 id="h-integrity">Research integrity</h2><p class="dek">Removing names is not enough. Dates, rare diagnoses, schools and small numbers can identify a child. An approved account does not make restricted data shareable, and switching off chat history is not an approval.</p></div></header>
+    <header class="ch-head"><p class="ch-n">!</p><div><h2 id="h-integrity">Safe AI use</h2><p class="dek">Removing names is not enough. Dates, rare diagnoses, schools and small numbers can identify a child. An approved account does not make restricted data shareable, and switching off chat history is not an approval.</p></div></header>
     <div class="zones">
       <div class="zone g"><p class="zk">Green · go ahead</p><h3>Blank structures</h3><p>Search strings, eligibility criteria, blank forms, method explanations, reporting checklists, fictional examples.</p></div>
       <div class="zone a"><p class="zk">Amber · only with conditions</p><h3>Published or aggregate</h3><p>Short excerpts of published papers; verified group totals with small cells handled per local rules; your own draft in an account your institution approves.</p></div>
@@ -180,54 +121,24 @@
       <div><h3 class="sub">If you pasted something you should not have</h3><p>Stop using that chat. Delete it if the tool allows (deletion may not remove it from the provider’s systems). Tell your supervisor the same day and report it through your institution’s data-protection or incident process. Do not paste it anywhere else.</p></div>
       <div><h3 class="sub">Which approval is which?</h3><div id="govtable"></div></div>
     </div>
-    <div class="stage-prompts" data-stage="8"></div>
+    
   </div>
 </section>
-
-<section id="prompts" class="view" aria-labelledby="h-prompts">
+<section id="toolkit" class="view" aria-labelledby="h-toolkit">
   <div class="wrap">
-    <header class="ch-head studio-head"><p class="ch-n">AI</p><div><h2 id="h-prompts">Prompt Studio</h2><p class="dek">One canonical prompt, adapted to your AI tool, your level and how the model may use evidence. Scientific rules and privacy protections are identical in every version.</p></div></header>
-    <div class="studio" id="studio">
-      <aside class="lib" aria-label="Prompt library">
-        <label class="srch"><span class="vh">Search prompts</span><input id="pq" type="search" placeholder="Search: sample size, PRISMA, reviewer…" autocomplete="off"></label>
-        <div class="lib-filters">
-          <label><span>Stage</span><select id="pstage"></select></label>
-          <label><span>Category</span><select id="pcat"></select></label>
-          <label><span>Pathway</span><select id="ppath"></select></label>
-        </div>
-        <p class="lib-count" id="pcount" aria-live="polite"></p>
-        <ul class="lib-list" id="plist"></ul>
-      </aside>
-      <div class="pdetail" id="pdetail" tabindex="-1"></div>
+    <header class="ch-head"><p class="ch-n">+</p><div><h2 id="h-toolkit">Toolkit</h2><p class="dek">Extra tools for when you need them. Open one at a time.</p></div></header>
+    <div class="kit">
+      <details class="kitem" id="k-plan"><summary><b>Full project planner</b><span>Dates, supervisor gates and a check that it fits your time.</span></summary><div class="tool" id="planner"><div class="tool-body"></div></div></details>
+      <details class="kitem" id="k-meeting"><summary><b>Supervisor meeting agenda</b><span>Decisions first, ready to copy.</span></summary><div class="tool" id="meeting"><div class="tool-body"></div></div></details>
+      <details class="kitem" id="k-stats"><summary><b>Statistics planning</b><span>What your analysis must account for, and when to ask a statistician.</span></summary><div class="tool" id="stats"><div class="tool-body"></div></div></details>
+      <details class="kitem" id="k-matrix"><summary><b>Evidence table</b><span>A blank extraction table for a review.</span></summary><div class="tool" id="matrix"><div class="tool-body"></div></div></details>
+      <details class="kitem" id="k-reviewer"><summary><b>Reviewer 2</b><span>The objections a journal reviewer is likely to raise.</span></summary><div class="tool" id="reviewer"><div class="tool-body"></div></div></details>
+      <details class="kitem" id="k-ready"><summary><b>Ready to submit?</b><span>What is still open before you send your manuscript.</span></summary><div class="tool" id="readiness"><div class="tool-body"></div></div><div class="tool" id="checks"><h3 class="tool-h">Five checks before it goes to your supervisor</h3><div class="tool-body"></div></div></details>
+      <details class="kitem" id="k-examples"><summary><b>Worked examples</b><span>Ten made-up projects sized for 3–6 months.</span></summary><div id="exlist"></div></details>
+      <details class="kitem" id="k-standards"><summary><b>Reporting guidelines</b><span>Which checklist applies, with verification status.</span></summary><p class="fine">Entries marked “Verified” were checked on <span id="checkedOn"></span>. Checklists improve reporting; they do not make a study sound.</p><div id="distinctions"></div><div id="registry"></div></details>
     </div>
-    <div class="static-list" data-build="prompts"><!-- build:prompts --><h3>All prompts</h3><ul><li><b>A1</b> Research mentor for my first project: Get an orientation to your study type: the workflow, the decisions that matter and the mistakes to avoid.</li><li><b>A2</b> Teach me one method properly: Learn a single method (for example, intraclass correlation or random-effects meta-analysis) well enough to explain it to your supervisor.</li><li><b>A3</b> Project charter, roles and authorship expectations: Agree scope, roles and provisional authorship before work starts, so later disagreements are less likely.</li><li><b>B1</b> From clinical observation to research ideas: Turn something you noticed in clinic or theatre into several candidate questions, each matched to a feasible design.</li><li><b>B2</b> Triage my list of ideas: Compare several ideas side by side and choose one you can finish properly.</li><li><b>C1</b> Structure my research question: Turn a broad interest into one answerable question using the framework that fits its type.</li><li><b>C2</b> FINER stress test: Find the weak points in a question before you invest months in it.</li><li><b>C3</b> Define the primary outcome precisely: Convert a loosely named outcome into a measurable, reproducible definition.</li><li><b>D1</b> Novelty search plan (no claims): Plan the searches that show whether your question is already answered, including registered reviews and protocols.</li><li><b>D2</b> Feasibility check against my real constraints: Test whether the project can be finished with the data, people and time you actually have.</li><li><b>E1</b> Concept table and PubMed search: Build a transparent, reproducible PubMed search from your question.</li><li><b>E2</b> Translate my search to other databases and grey literature: Adapt a tested PubMed search to other databases and plan grey literature and registry searching.</li><li><b>E3</b> Peer-review my search strategy: Have a structured second look at a search before you rely on it.</li><li><b>E4</b> Sampling plan for online health information: Design a reproducible way to sample websites or videos that families would actually find.</li><li><b>F1</b> Appraise one study with the right risk-of-bias tool: Appraise a single published study systematically, using a tool matched to its design.</li><li><b>F2</b> Appraise a systematic review: Judge whether an existing review is trustworthy enough to rely on or worth updating.</li><li><b>G1</b> Eligibility criteria and screening calibration: Write eligibility criteria two reviewers can apply consistently, plus a calibration exercise.</li><li><b>G2</b> Extract data from one paper with quotes: Extract one study into your form with a source quote for every value, ready for checking.</li><li><b>G3</b> Synthesis plan: pool or not?: Decide how to synthesise your included studies, including whether meta-analysis is appropriate.</li><li><b>G4</b> Draft a GRADE certainty assessment: Rate certainty of evidence per outcome transparently, with reasons you can defend.</li><li><b>G5</b> Charting and mapping for a scoping review: Design a charting form and a mapping approach suited to a scoping question.</li><li><b>H1</b> Protocol skeleton for my design: Produce a structured protocol outline matched to your design and reporting guideline, with gaps marked.</li><li><b>H2</b> Systematic review protocol (PRISMA-P): Draft a review protocol structured for registration and PRISMA-P reporting.</li><li><b>H3</b> Evaluate an AI or LLM tool: study protocol: Design a defensible evaluation of AI-generated answers, citations or patient materials.</li><li><b>H4</b> Clinical audit or QI project plan: Plan an audit cycle or improvement project with measurable criteria and a way to close the loop.</li><li><b>H5</b> Qualitative study design and topic guide: Plan a qualitative study with a coherent approach, sampling and topic guide.</li><li><b>H6</b> Education intervention evaluation design: Design an evaluation of a teaching intervention that measures more than satisfaction.</li><li><b>H7</b> Delphi consensus study design: Plan a Delphi study with defensible panel, rounds and consensus definition.</li><li><b>I1</b> Which approvals might apply? Questions for my supervisor: Prepare the right governance questions without assuming the answers.</li><li><b>I2</b> De-identification plan for data and images: Plan how data and images will be de-identified before analysis or publication, and what remains risky.</li><li><b>J1</b> Data dictionary and collection form: Design a data dictionary and collection form that make analysis straightforward and errors visible.</li><li><b>J2</b> Radiographic measurement protocol: Standardise how radiographic measurements are taken so they are reproducible.</li><li><b>J3</b> Rating rubric for AI outputs or patient materials: Build an anchored rubric that independent raters can apply consistently.</li><li><b>J4</b> Questionnaire item review and pretesting plan: Improve draft questionnaire items and plan pretesting before data collection.</li><li><b>J5</b> Measurement properties plan (COSMIN): Plan a study of an outcome measure’s measurement properties using COSMIN concepts.</li><li><b>K1</b> Gather the assumptions for a sample size calculation: Identify exactly which assumptions a sample size or power calculation needs, and where to get each one.</li><li><b>K2</b> Precision-based reasoning for descriptive or reliability studies: Plan sample size around how precisely you need to estimate something, rather than a hypothesis test.</li><li><b>K3</b> Explain the sample size output I ran: Understand and check a calculation you have already run in software.</li><li><b>L1</b> Statistical analysis plan matched to my design: Draft an analysis plan driven by the question, design and data structure, not by data type alone.</li><li><b>L2</b> Bilateral, clustered and repeated observations: Handle data where observations are not independent (two limbs, several measurements, patients within surgeons).</li><li><b>L3</b> Missing data plan: Plan how missing data will be described, explored and handled.</li><li><b>L4</b> Agreement and reliability analysis plan: Choose and report agreement statistics correctly.</li><li><b>L5</b> Review my analysis code: Get a second look at analysis code for errors and reproducibility, using synthetic data only.</li><li><b>M1</b> Interpret my verified output: Understand what your statistical output does and does not show.</li><li><b>M2</b> Results section from verified numbers: Turn verified aggregate results into a clear Results section without changing a number.</li><li><b>M3</b> Qualitative analysis support (codebook, not data): Develop and challenge a codebook or themes using your own analytic notes, not participant data.</li><li><b>N1</b> Introduction from verified sources: Draft an Introduction that cites only sources you have read and verified.</li><li><b>N2</b> Discussion structure and honest limitations: Structure a Discussion that stays within what the results support.</li><li><b>N3</b> Structured abstract from my manuscript: Draft an abstract whose every number matches the manuscript.</li><li><b>N4</b> Language edit without changing meaning: Improve clarity and flow while protecting every number, claim and citation.</li><li><b>N5</b> Case report or case series blueprint: Plan a case report or series around its learning point, with consent and de-identification built in.</li><li><b>N6</b> Surgical technique note structure: Structure a technique note so that others could reproduce and evaluate the technique.</li><li><b>O1</b> Table shells before analysis: Design empty tables in advance so analysis follows the plan.</li><li><b>O2</b> Critique my figure for clarity and accessibility: Improve a chart or diagram so it is honest, legible and accessible.</li><li><b>O3</b> Check my flow diagram counts: Check that participant or record counts reconcile at every stage of a flow diagram.</li><li><b>P1</b> Claim-to-source audit: Check every cited claim against the source text you supply.</li><li><b>P2</b> Reference list hygiene: Find mismatches between in-text citations and the reference list, and incomplete references.</li><li><b>P3</b> Verify references an AI produced: Treat AI-suggested references as unverified leads and check each one systematically.</li><li><b>Q1</b> Journal shortlist criteria: Build criteria to choose journals, and check them yourself rather than trusting generated lists.</li><li><b>Q2</b> Author instructions compliance check: Check your manuscript against a journal’s instructions before submission.</li><li><b>R1</b> Cover letter and AI-use disclosure: Draft a factual cover letter and an AI-use statement that matches your log and the journal’s policy.</li><li><b>R2</b> Pre-submission package check: Make sure nothing is missing from the submission package.</li><li><b>S1</b> Point-by-point response to reviewers: Draft a respectful, complete response table grounded in your data.</li><li><b>S2</b> Triage reviewer comments: Sort comments into concede, clarify or respectfully disagree, before writing responses.</li><li><b>T1</b> Conference abstract: Write an abstract that fits the conference rules and matches your verified results.</li><li><b>T2</b> Oral or poster presentation: Plan a talk or poster around one message, with honest limitations and prepared answers.</li><li><b>U1</b> AI use log and disclosure draft: Turn your AI use log into an accurate disclosure statement.</li><li><b>U2</b> Is this use of AI acceptable? Scenario coach: Think through a specific AI use against integrity principles, before you do it.</li><li><b>U3</b> Prepare an authorship or contribution conversation: Prepare for a difficult conversation about authorship or contribution, calmly and with criteria.</li><li><b>V1</b> Two-minute progress update: Send your supervisor an update they can read and answer in two minutes.</li><li><b>V2</b> Supervisor meeting agenda and decisions: Run a focused meeting that ends with recorded decisions and owners.</li><li><b>V3</b> I am behind: honest re-plan: Tell your supervisor early and propose a realistic re-plan.</li><li><b>W1</b> Reviewer 2: strongest methodological objections: Hear the strongest fair objections to your proposal before a real reviewer raises them.</li><li><b>W2</b> Red-team my conclusion: Test whether your conclusion survives alternative explanations.</li><li><b>W3</b> Statistician’s critique of my analysis plan: Have your analysis plan critiqued from a statistician’s viewpoint before meeting one.</li><li><b>W4</b> Reporting-guideline audit of my manuscript: Check your manuscript item by item against the relevant reporting guideline.</li></ul><!-- /build:prompts --></div>
   </div>
 </section>
-
-<section id="pathways" class="view" aria-labelledby="h-pathways">
-  <div class="wrap">
-    <header class="ch-head"><p class="ch-n">13</p><div><h2 id="h-pathways">Thirteen student pathways</h2><p class="dek">The thirteen designs a busy medical student can realistically finish in three to six months with supervision. Each is labelled as a study design, a synthesis method, a research domain, a reporting format or a service evaluation method, because they are not the same thing.</p></div></header>
-    <div id="pathlist"></div>
-    <div id="pathdetail" class="pathdetail" tabindex="-1"></div>
-    <div class="static-list" data-build="pathways"><!-- build:pathways --><h3>All pathways</h3><ol><li><b>AI and LLM evaluation</b> (Research domain). A research domain evaluating AI outputs (answers, citations, summaries). Usually a cross-sectional evaluation against a reference standard, rated by humans.</li><li><b>Patient education material evaluation</b> (Research domain). Evaluates the quality, accuracy, understandability and readability of patient or family information, including AI-generated materials.</li><li><b>Online health information quality</b> (Research domain). Assesses the quality of information families find online (websites, videos) using reproducible sampling.</li><li><b>Scoping review</b> (Evidence synthesis method). A systematic mapping of the extent, range and nature of evidence on a broad topic, without pooling effects.</li><li><b>Systematic review (narrow question)</b> (Evidence synthesis method). A pre-planned, reproducible search, selection, appraisal and synthesis of all studies answering a focused question. Meta-analysis is an optional statistical step, used only when studies are comparable.</li><li><b>Reliability and agreement study</b> (Study design). Measures how consistently raters or repeated measurements produce the same result.</li><li><b>Retrospective cohort</b> (Study design). A cohort identified from existing records and followed back in time from exposure to outcome.</li><li><b>Cross-sectional study</b> (Study design). Measurement of exposures and outcomes at one point in time in a defined population.</li><li><b>Case report and case series</b> (Reporting format). Descriptive reports of one or several patients with an unusual presentation, outcome or management. A case series is not a cohort study: there is usually no comparison group.</li><li><b>Clinical audit</b> (Service evaluation method). Measures practice against an explicit standard, then acts and re-measures. It asks "are we doing what we should?", not "what should we do?".</li><li><b>Quality improvement</b> (Service evaluation method). Iterative testing of changes to improve a process or outcome, usually with PDSA cycles and time-series measurement.</li><li><b>Survey and questionnaire research</b> (Data-collection method). Collects self-reported information from a defined sample using a questionnaire. Surveys are a data-collection method, usually within a cross-sectional design.</li><li><b>Medical education research</b> (Research domain). A research domain studying teaching, learning and assessment. It uses designs such as pre–post studies, trials, surveys and qualitative methods.</li></ol><!-- /build:pathways --></div>
-  </div>
-</section>
-
-<section id="examples" class="view" aria-labelledby="h-examples">
-  <div class="wrap">
-    <header class="ch-head"><p class="ch-n">10</p><div><h2 id="h-examples">Worked examples</h2><p class="dek">Ten fictional projects, each sized for three to six months. None uses real OrthoSG or hospital data.</p></div></header>
-    <div id="exlist"></div>
-  </div>
-</section>
-
-<section id="standards" class="view" aria-labelledby="h-standards">
-  <div class="wrap">
-    <header class="ch-head"><p class="ch-n">§</p><div><h2 id="h-standards">Standards and tools</h2><p class="dek">Reporting guidelines describe what to report. They do not make a study sound. Entries marked “Verified” were checked against an authoritative source on <span id="checkedOn"></span>; the rest say “Verify before citing”.</p></div></header>
-    <div id="distinctions"></div>
-    <div id="registry"></div>
-  </div>
-</section>
-
 <section id="faq" class="view" aria-labelledby="h-faq">
   <div class="wrap">
     <header class="ch-head"><p class="ch-n">?</p><div><h2 id="h-faq">Questions students ask</h2></div></header>
@@ -247,7 +158,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>(function(){var h=location.hash.slice(1).split('/')[0],m={safety:'integrity',prompt:'prompts',pathway:'pathways'};h=m[h]||h;var v=document.getElementById(h);if(!v||!v.classList.contains('view')){v=/^ex-/.test(h)?document.getElementById('examples'):document.getElementById('home')}if(/^p-\d-\d$/.test(h))v=document.getElementById('prompts');v.classList.add('on')})()</script>
+<script>(function(){var h=location.hash.slice(1).split('/')[0],m={safety:'integrity',prompt:'prompts',pathway:'pathways',start:'idea',design:'idea',plan:'toolkit',evidence:'toolkit',analyse:'toolkit',write:'toolkit',submit:'toolkit',examples:'toolkit',standards:'toolkit'};h=m[h]||h;var v=document.getElementById(h);if(!v||!v.classList.contains('view')){v=/^ex-/.test(h)?document.getElementById('toolkit'):document.getElementById('home')}if(/^p-\d-\d$/.test(h))v=document.getElementById('prompts');v.classList.add('on')})()</script>
 <footer class="rs-foot"><div class="wrap"><span>OrthoSG Research Studio · v3.0 · December 2026. Your institution’s policy always overrides this guide. Nothing you type here is stored or sent.</span><a href="/">← orthosg.org</a></div></footer>
 </body>
 </html>

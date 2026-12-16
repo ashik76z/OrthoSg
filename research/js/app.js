@@ -67,68 +67,9 @@ const S = { experience: '', path: '', stage: '', months: '6', hours: '6', resour
 const ST = { id: 'A1', platform: 'universal', level: 'guided', mode: null, values: {}, q: '', stage: '', cat: '', path: '', mine: false };
 const defaultLevel = () => S.level || ({ first: 'guided', some: 'quick', experienced: 'rigorous' }[S.experience] || 'guided');
 
-/* ---------- route map (signature illustration) ---------- */
-// One continuous line from a question mark to a manuscript. Stations sit on a gentle wave with labels to the right,
-// so the line never crosses text. Diamonds are the four supervisor gates. Each station links to its chapter.
-const DELIV = ['A structured question', 'A defensible design', 'Dated plan and approvals', 'Search log and evidence table', 'Analysis plan and results', 'Draft that survives Reviewer 2', 'Submission package', 'Honest AI use, disclosed'];
-const GATE_AFTER = [0, 2, 4, 5]; const GATE_T = ['Worth asking?', 'Can we start?', 'Do the numbers hold?', 'Ready to send?'];
-const STN = Array.from({ length: 8 }, (_, i) => [84 + 30 * Math.sin(i * 1.05), 104 + i * 62]);
-function renderMap() {
-  const svg = $('#routemap'); const pts = [[84, 40], ...STN, [84, 610]];
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; const my = (y0 + y1) / 2; d += ` C${x0.toFixed(1)},${my} ${x1.toFixed(1)},${my} ${x1.toFixed(1)},${y1}`; }
-  const here = Number(S.stage) || 0;
-  svg.setAttribute('viewBox', '0 0 420 660');
-  svg.innerHTML = `
-  <defs><pattern id="trab" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 8h16" stroke="#e1e6e7" stroke-width="1"/></pattern></defs>
-  <rect width="420" height="660" rx="18" fill="#fff"/><rect width="420" height="660" rx="18" fill="url(#trab)"/>
-  <path class="route-bg" d="${d}"/><path class="route" id="routePath" d="${d}"/>
-  <g class="glyph-q" transform="translate(84 40)" aria-hidden="true"><circle r="22"/><text y="9" text-anchor="middle">?</text></g>
-  <text class="map-end" x="130" y="46">Curiosity</text>
-  ${GATE_AFTER.map((a, n) => { const [x0, y0] = STN[a], [x1, y1] = STN[a + 1]; const x = (x0 + x1) / 2, y = (y0 + y1) / 2; return `<g class="gate" aria-hidden="true"><rect x="${x - 7}" y="${y - 7}" width="14" height="14" transform="rotate(45 ${x} ${y})"/><text x="152" y="${y + 4}">Gate ${n + 1} · ${GATE_T[n]}</text></g>`; }).join('')}
-  ${STN.map(([x, y], i) => `<a href="#${CH[i]}" class="stn${here === i + 1 ? ' here' : ''}" aria-label="${esc(`${String(i + 1).padStart(2, '0')} ${CHN[i]}: ${DELIV[i]}`)}${here === i + 1 ? ' (you are here)' : ''}">
-    <rect class="hit" x="${x - 20}" y="${y - 22}" width="${330 - x}" height="44" rx="8"/>
-    <circle cx="${x}" cy="${y}" r="15"/><text class="stn-n" x="${x}" y="${y + 4}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text>
-    <text class="stn-l" x="130" y="${y - 1}">${esc(CHN[i])}</text><text class="stn-d" x="130" y="${y + 16}">${here === i + 1 ? 'You are here · ' : ''}${esc(DELIV[i])}</text></a>`).join('')}
-  <g class="glyph-paper" transform="translate(64 588)" aria-hidden="true"><rect x="2" y="8" width="34" height="44" rx="3"/><rect x="8" y="0" width="34" height="44" rx="3"/><path d="M15 12h20M15 19h20M15 26h14"/></g>
-  <text class="map-end" x="130" y="618">Publication</text>`;
-  if (!reduced() && !renderMap.done) { const p = $('#routePath'); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; requestAnimationFrame(() => { p.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1)'; p.style.strokeDashoffset = 0; }); }
-  renderMap.done = true;
-}
-
-/* ---------- doors ---------- */
-function renderDoors() {
-  const btn = $('[data-door="project"]'); const box = $('#stagepick');
-  box.innerHTML = `<p class="fine">Where are you now?</p><ol>${CHN.map((n, i) => `<li><a href="#${CH[i]}" data-setstage="${i + 1}"><b>${String(i + 1).padStart(2, '0')}</b> ${esc(n)}</a></li>`).join('')}</ol>`;
-  btn.onclick = () => { const open = box.hidden; box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) box.querySelector('a').focus(); };
-  box.addEventListener('click', (e) => { const a = e.target.closest('[data-setstage]'); if (a) { S.stage = a.dataset.setstage; syncSetup(); } });
-}
-
-/* ---------- setup (personalisation) ---------- */
+/* ---------- shared helpers ---------- */
 const sel = (id, label, opts, val, extra = '') => `<label class="fld"><span>${label}</span><select id="${id}" ${extra}>${opts.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(val) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
 const pathOpts = (blank = 'Not sure yet') => [['', blank], ...GROUPS.flatMap((g) => PATHWAYS.filter((p) => p.group === g).map((p) => [p.id, `${p.n}. ${p.name}`]))];
-function renderSetup() {
-  const f = $('#setupForm');
-  f.innerHTML = [
-    sel('su-exp', 'Research experience', [['', 'Choose'], ['first', 'First project'], ['some', 'Some experience'], ['experienced', 'Experienced']], S.experience),
-    sel('su-path', 'Study design or pathway', pathOpts(), S.path),
-    sel('su-stage', 'Research stage', [['', 'Choose'], ...CHN.map((n, i) => [String(i + 1), `${String(i + 1).padStart(2, '0')} ${n}`])], S.stage),
-    sel('su-months', 'Project duration', [['3', 'About 3 months'], ['4', '4 months'], ['5', '5 months'], ['6', 'About 6 months'], ['9', '9 months'], ['12', '12 months']], S.months),
-    `<label class="fld"><span>Hours per week</span><input id="su-hours" type="number" min="1" max="40" inputmode="numeric" value="${esc(S.hours)}"></label>`,
-    sel('su-platform', 'AI platform', Object.entries(PLATFORMS), S.platform),
-    sel('su-level', 'Prompt sophistication', [['', 'Match my experience'], ...Object.entries(LEVELS)], S.level),
-    sel('su-mode', 'Evidence mode', [['', 'Prompt default'], ...Object.entries(MODES)], S.mode),
-    sel('su-deliv', 'Desired deliverable', [['', 'Choose'], ['protocol', 'Protocol'], ['manuscript', 'Manuscript'], ['abstract', 'Conference abstract or poster'], ['audit', 'Audit or QI report'], ['learning', 'Learning only']], S.deliverable),
-    `<fieldset class="fld res"><legend>Available resources</legend>${[['supervisor', 'Regular supervisor time'], ['statistician', 'A statistician'], ['librarian', 'A librarian'], ['dataset', 'An existing dataset'], ['aiAccount', 'An institution-approved AI account']].map(([v, t]) => `<label class="chk"><input type="checkbox" value="${v}"${S.resources.includes(v) ? ' checked' : ''}> ${t}</label>`).join('')}</fieldset>`
-  ].join('');
-  f.oninput = f.onchange = () => {
-    S.experience = $('#su-exp').value; S.path = $('#su-path').value; S.stage = $('#su-stage').value; S.months = $('#su-months').value;
-    S.hours = String(Math.min(40, Math.max(1, Number($('#su-hours').value) || 6))); S.platform = $('#su-platform').value; S.level = $('#su-level').value; S.mode = $('#su-mode').value;
-    S.deliverable = $('#su-deliv').value; S.resources = $$('.res input:checked', f).map((x) => x.value);
-    ST.platform = S.platform; ST.level = defaultLevel(); ST.mode = S.mode || null;
-    syncSetup(false);
-  };
-}
 function recommended(limit = 6) {
   const st = Number(S.stage) || 0; const lv = defaultLevel();
   return PROMPTS.map((p) => {
@@ -139,34 +80,6 @@ function recommended(limit = 6) {
     return { p, s };
   }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, limit).map((x) => ({ ...x.p, lv }));
 }
-function syncSetup(rerenderForm = true) {
-  if (rerenderForm) renderSetup();
-  const bits = [S.experience && { first: 'First project', some: 'Some experience', experienced: 'Experienced' }[S.experience], S.path && PW[S.path].name, S.stage && CHN[S.stage - 1], `${S.months} months`, `${S.hours} h/week`, PLATFORMS[S.platform]].filter(Boolean);
-  $('#setupSum').textContent = S.experience || S.path || S.stage ? bits.join(' · ') : 'Optional. Tell the studio about your project and it will recommend prompts, milestones and a next action.';
-  const na = $('#nextAction');
-  if (!(S.path || S.stage)) { na.innerHTML = ''; } else {
-    const rec = recommended(4); const st = Number(S.stage) || 1; const pw = S.path ? PW[S.path] : null;
-    const next = pw && st <= 3 ? pw.next : `Open chapter ${String(st).padStart(2, '0')}: ${CHN[st - 1]}.`;
-    na.innerHTML = `<p class="kicker">Recommended for your setup</p><p class="na-next"><strong>Next action:</strong> ${esc(next)} <a href="#${CH[st - 1]}">Go to chapter ${String(st).padStart(2, '0')} →</a></p>
-      <ul class="chips">${rec.map((p) => `<li><a class="chip" href="#prompt/${p.id}"><b>${p.id}</b> ${esc(p.title)}</a></li>`).join('')}</ul>`;
-  }
-  renderMap(); renderStagePrompts(); if (S.path) { const ps = $('#pl-path'); if (ps && !ps.dataset.touched) { ps.value = S.path; } }
-  const pm = $('#pl-months'); if (pm && !pm.dataset.touched) pm.value = S.months; const ph = $('#pl-hours'); if (ph && !ph.dataset.touched) ph.value = S.hours;
-  const pe = $('#pl-exp'); if (pe && S.experience && !pe.dataset.touched) pe.value = S.experience;
-  if ($('#planner .tool-body').childElementCount) updatePlan();
-  if (ST.id && $('#pdetail').childElementCount) renderDetail(false);
-}
-
-/* ---------- stage prompt shelves ---------- */
-function renderStagePrompts() {
-  $$('.stage-prompts').forEach((box) => {
-    const st = Number(box.dataset.stage);
-    let list = PROMPTS.filter((p) => p.stages.includes(st));
-    if (S.path) list.sort((a, b) => ((b.paths === '*' ? 0 : b.paths.includes(S.path) ? 1 : -1) - (a.paths === '*' ? 0 : a.paths.includes(S.path) ? 1 : -1)));
-    box.innerHTML = `<h3 class="sub">Prompts for this stage</h3><ul class="chips">${list.slice(0, 10).map((p) => `<li><a class="chip" href="#prompt/${p.id}"><b>${p.id}</b> ${esc(p.title)}</a></li>`).join('')}</ul>${list.length > 10 ? `<p class="more"><a href="#prompts/stage/${st}">All ${list.length} prompts for this stage →</a></p>` : ''}`;
-  });
-}
-
 /* ---------- 1. Question builder ---------- */
 const QB = { type: 'effect', fields: {} };
 function renderQB() {
@@ -209,10 +122,13 @@ const NV = { a: {}, pinned: null };
 function renderNav() {
   const body = $('#navigator .tool-body');
   const q = (key, label, opts) => `<fieldset class="nv-q"><legend>${esc(label)}</legend><div class="seg sm">${opts.map(([v, t]) => `<label class="segopt"><input type="radio" name="nv-${key}" value="${v}"${NV.a[key] === v ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div></fieldset>`;
-  body.innerHTML = `<div class="nv-grid"><form id="nvForm">${q('aim', 'What are you trying to establish?', T.AIMS.map(([k, l]) => [k, l]))}${Object.entries(T.NAV_Q).map(([k, [l, o]]) => q(k, l, o)).join('')}<div class="row"><button type="button" class="btn sm ghost" id="nvReset">Reset answers</button></div></form>
+  const main = ['data', 'months'], more = Object.keys(T.NAV_Q).filter((k) => !main.includes(k));
+  body.innerHTML = `<div class="nv-grid"><form id="nvForm">${q('aim', '1. What do you want to find out?', T.AIMS.map(([k, l]) => [k, l]))}${main.map((k, i) => q(k, `${i + 2}. ${T.NAV_Q[k][0]}`, T.NAV_Q[k][1])).join('')}
+  <details class="more-q"><summary>More questions (optional)</summary>${more.map((k) => q(k, T.NAV_Q[k][0], T.NAV_Q[k][1])).join('')}</details>
+  <div class="row"><button type="button" class="btn sm ghost" id="nvReset">Start again</button></div></form>
   <div class="nv-out" id="nvOut" aria-live="polite"></div></div>`;
   $('#nvForm').onchange = (e) => { const n = e.target.name?.replace('nv-', ''); if (n) { NV.a[n] = e.target.value; drawNav(); } };
-  $('#nvReset').onclick = () => { NV.a = {}; renderNav(); };
+  $('#nvReset').onclick = () => { NV.a = {}; NV.pinned = null; renderNav(); };
   drawNav();
 }
 function navCard(r, label) {
@@ -412,7 +328,7 @@ function renderGov() {
 /* ---------- Prompt Studio ---------- */
 function renderStudio() {
   $('#pstage').innerHTML = `<option value="">All stages</option><option value="mine">Recommended for my setup</option>${STAGES.map((s, i) => `<option value="${i + 1}">${String(i + 1).padStart(2, '0')} ${esc(s)}</option>`).join('')}`;
-  $('#pcat').innerHTML = `<option value="">All categories</option>${Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}">${k}. ${esc(v)}</option>`).join('')}`;
+  $('#pcat').innerHTML = `<option value="">All topics</option>${Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}`;
   $('#ppath').innerHTML = pathOpts('All pathways').map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
   $('#pq').oninput = (e) => { ST.q = e.target.value; drawList(); };
   $('#pstage').onchange = (e) => { ST.stage = e.target.value; drawList(); };
@@ -428,68 +344,99 @@ function filtered() {
 function drawList() {
   const L = filtered();
   $('#pcount').textContent = `${L.length} of ${PROMPTS.length} prompts`;
-  $('#plist').innerHTML = L.length ? L.map((p) => `<li><button type="button" data-pid="${p.id}"${p.id === ST.id ? ' aria-current="true"' : ''}><b>${p.id}</b><span>${esc(p.title)}</span><i>${esc(p.effort)}</i></button></li>`).join('') : '<li class="empty">No prompts match. Clear the search or filters.</li>';
+  $('#plist').innerHTML = L.length ? L.map((p) => `<li><button type="button" data-pid="${p.id}"${p.id === ST.id ? ' aria-current="true"' : ''}><span>${esc(p.title)}</span></button></li>`).join('') : '<li class="empty">No prompts match. Clear the search or filters.</li>';
 }
 function valuesOf(id) { return ST.values[id] || (ST.values[id] = {}); }
 function currentOpts(p) { const mode = ST.mode && p.modes.includes(ST.mode) ? ST.mode : p.def; return { platform: ST.platform, level: ST.level, mode, values: valuesOf(p.id) }; }
+const LEVEL_NAMES = { quick: 'Short', guided: 'Step by step', rigorous: 'Thorough' };
+const MODE_NAMES = { coaching: 'Teach me the method', supplied: 'Only use what I paste', verified: 'Search and cite sources' };
 function renderDetail(focus = true) {
   const p = P[ST.id]; if (!p) return; const box = $('#pdetail'); const o = currentOpts(p); const v = valuesOf(p.id);
-  const seg = (name, entries, cur, dis = () => false, why = () => '') => `<fieldset class="cfg"><legend>${name}</legend><div class="seg sm">${entries.map(([k, l]) => `<label class="segopt${dis(k) ? ' off' : ''}"${dis(k) ? ` title="${esc(why(k))}"` : ''}><input type="radio" name="cfg-${name}" value="${k}"${k === cur ? ' checked' : ''}${dis(k) ? ' disabled' : ''}><span>${esc(l)}</span></label>`).join('')}</div></fieldset>`;
-  const related = PROMPTS.filter((x) => x.id !== p.id && (x.cat === p.cat || x.follow === p.id)).slice(0, 4);
-  box.innerHTML = `<header class="pd-head"><p class="kicker">${p.cat} · ${esc(CATEGORIES[p.cat])}</p><h3><span class="pid">${p.id}</span> ${esc(p.title)}</h3><p class="pd-purpose">${esc(p.purpose)}</p></header>
-   <dl class="pd-meta"><div><dt>When to use</dt><dd>${esc(p.when)}</dd></div><div><dt>Effort</dt><dd>${esc(p.effort)} to fill in, plus checking</dd></div><div><dt>Expected output</dt><dd>${esc(p.out.join('; '))}</dd></div><div><dt>You must verify</dt><dd>${esc(p.verify.join(' '))}</dd></div></dl>
-   <div class="cfgs">${seg('Platform', Object.entries(PLATFORMS), o.platform)}${seg('Level', Object.entries(LEVELS), o.level)}${seg('Evidence', Object.entries(MODES), o.mode, (k) => !p.modes.includes(k), (k) => k === 'verified' ? 'This task works on your own material, so outside research is not used.' : 'Not suitable for this task.')}${Object.keys(MODES).filter((k) => !p.modes.includes(k)).length ? `<p class="fine cfg-note">Not available for this task: ${Object.keys(MODES).filter((k) => !p.modes.includes(k)).map((k) => MODES[k]).join(', ')}. ${p.modes.length === 1 && p.modes[0] === 'supplied' ? 'It works only on material you supply.' : p.modes.length === 1 ? 'It teaches method rather than reporting evidence.' : 'It works on your own material or as coaching, not as a literature search.'}</p>` : ''}</div>
-   <form class="pd-inputs" id="pdForm" autocomplete="off"><h4 class="sub">Your inputs <span class="fine">· essential fields marked ●</span></h4>${p.inputs.map((i) => { const id = nid('pi'); const val = esc(v[i.k] || ''); return `<label class="fld" for="${id}"><span>${i.ess ? '● ' : ''}${esc(i.label)}${i.src ? ' <i>(source material)</i>' : ''}</span>${i.long ? `<textarea id="${id}" data-k="${i.k}" rows="${i.src ? 5 : 3}" placeholder="${esc(i.ph)}">${val}</textarea>` : `<input id="${id}" data-k="${i.k}" type="text" value="${val}" placeholder="${esc(i.ph)}">`}</label>`; }).join('')}
-   <div class="row"><button type="button" class="btn sm ghost" id="pdEx">Load fictional example</button><button type="button" class="btn sm ghost" id="pdReset">Reset fields</button></div><p class="fine">Nothing you type is saved or sent. It is checked for identifiers before copying.</p></form>
-   <div class="pd-preview"><div class="pv-bar"><h4 class="sub">Preview <span class="fine" id="pvMeta"></span></h4><div class="row"><button type="button" class="btn sm" id="pdCopy">Copy prompt</button><button type="button" class="btn sm ghost" id="pdBlank">Copy blank template</button></div></div><pre class="out pv" id="pvText" tabindex="0" aria-label="Prompt preview"></pre></div>
-   <details class="why"><summary>Why this prompt works</summary><table class="anat"><tbody>${anatomy(p, o).map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></details>
-   <details class="why"><summary>Where it can go wrong</summary><ul>${p.fail.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><p class="fine">Template checks were automated; these prompts have not been executed in ChatGPT, Claude or Gemini as part of release testing. Always review the model’s answer.</p></details>
-   <p class="pd-next"><b>Next:</b> ${esc(p.next)} Follow-up: <a href="#prompt/${p.follow}">${p.follow} ${esc(P[p.follow].title)}</a></p>
-   ${related.length ? `<p class="fine">Related: ${related.map((r) => `<a href="#prompt/${r.id}">${r.id} ${esc(r.title)}</a>`).join(' · ')}</p>` : ''}`;
-  const upd = () => { const oo = currentOpts(p); $('#pvText').textContent = compose(p, oo); const miss = missingEssentials(p, valuesOf(p.id)); $('#pvMeta').textContent = `· ${PLATFORMS[oo.platform]} · ${LEVELS[oo.level]} · ${MODES[oo.mode]}${miss.length ? ` · ${miss.length} essential field${miss.length > 1 ? 's' : ''} empty` : ' · ready'}`; };
-  box.querySelector('.cfgs').onchange = (e) => { const n = e.target.name; if (n === 'cfg-Platform') ST.platform = e.target.value; if (n === 'cfg-Level') ST.level = e.target.value; if (n === 'cfg-Evidence') ST.mode = e.target.value; renderDetail(false); };
-  $('#pdForm').oninput = (e) => { const k = e.target.dataset.k; if (k) { v[k] = e.target.value; clearTimeout(upd.t); upd.t = setTimeout(upd, 120); } };
-  $('#pdEx').onclick = () => { Object.assign(v, p.ex); renderDetail(false); toast('Fictional example loaded'); };
+  const related = PROMPTS.filter((x) => x.id !== p.id && (x.cat === p.cat || x.follow === p.id)).slice(0, 3);
+  box.innerHTML = `<header class="pd-head"><p class="kicker">${esc(CATEGORIES[p.cat])}</p><h3>${esc(p.title)}</h3><p class="pd-purpose">${esc(p.purpose)}</p><p class="fine">${esc(p.when)} About ${esc(p.effort)}.</p></header>
+   <form class="pd-inputs" id="pdForm" autocomplete="off"><h4 class="sub">Fill in</h4>${p.inputs.map((i) => { const id = nid('pi'); const val = esc(v[i.k] || ''); return `<label class="fld" for="${id}"><span>${esc(i.label)}${i.ess ? '' : ' <i>(optional)</i>'}</span>${i.long ? `<textarea id="${id}" data-k="${i.k}" rows="${i.src ? 5 : 3}" placeholder="${esc(i.ph)}">${val}</textarea>` : `<input id="${id}" data-k="${i.k}" type="text" value="${val}" placeholder="${esc(i.ph)}">`}</label>`; }).join('')}
+   <div class="row"><button type="button" class="linkbtn" id="pdEx">Fill with an example</button><button type="button" class="linkbtn" id="pdReset">Clear</button></div></form>
+   <div class="copybar"><p class="sub">Copy the prompt for</p><div class="row">${Object.entries(PLATFORMS).map(([k, l]) => `<button type="button" class="btn${k === 'universal' ? ' ghost' : ''}" data-copy="${k}">${k === 'universal' ? 'Any AI' : esc(l)}</button>`).join('')}</div>
+   <p class="fine">Nothing you type is saved or sent. It is checked for patient identifiers before copying.</p></div>
+   <p class="pd-check"><b>Afterwards, check:</b> ${esc(p.verify.join(' '))}</p>
+   <details class="why"><summary>Options: length and sources</summary>
+     <fieldset class="cfg"><legend>Length</legend><div class="seg sm">${Object.entries(LEVEL_NAMES).map(([k, l]) => `<label class="segopt"><input type="radio" name="cfg-Level" value="${k}"${k === o.level ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>
+     ${p.modes.length > 1 ? `<fieldset class="cfg"><legend>Sources</legend><div class="seg sm">${p.modes.map((k) => `<label class="segopt"><input type="radio" name="cfg-Evidence" value="${k}"${k === o.mode ? ' checked' : ''}><span>${MODE_NAMES[k]}</span></label>`).join('')}</div></fieldset>` : `<p class="fine">Sources: ${MODE_NAMES[p.modes[0]]}.</p>`}
+   </details>
+   <details class="why"><summary>See the prompt</summary><pre class="out pv" id="pvText" tabindex="0" aria-label="Prompt preview"></pre></details>
+   <details class="why"><summary>Why this prompt works</summary><table class="anat"><tbody>${anatomy(p, o).map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table><p class="fine">Where it can go wrong: ${esc(p.fail.join('; '))}. These templates were tested automatically; they were not run in each AI tool before release.</p></details>
+   <p class="pd-next"><b>Next:</b> ${esc(p.next)} <a href="#prompt/${p.follow}">${esc(P[p.follow].title)} →</a></p>
+   ${related.length ? `<p class="fine">Related: ${related.map((r) => `<a href="#prompt/${r.id}">${esc(r.title)}</a>`).join(' · ')}</p>` : ''}`;
+  const upd = () => { $('#pvText').textContent = compose(p, { ...currentOpts(p), platform: ST.platform }); };
+  box.querySelectorAll('.cfg').forEach((f) => { f.onchange = (e) => { if (e.target.name === 'cfg-Level') ST.level = e.target.value; if (e.target.name === 'cfg-Evidence') ST.mode = e.target.value; upd(); }; });
+  $('#pdForm').oninput = (e) => { const k = e.target.dataset.k; if (k) { v[k] = e.target.value; clearTimeout(upd.t); upd.t = setTimeout(upd, 150); } };
+  $('#pdEx').onclick = () => { Object.assign(v, p.ex); renderDetail(false); toast('Example filled in (made-up content)'); };
   $('#pdReset').onclick = () => { ST.values[p.id] = {}; renderDetail(false); };
   const fieldMap = () => Object.fromEntries(p.inputs.map((i) => [i.label, v[i.k] || '']));
   const focusFirst = () => $('#pdForm input, #pdForm textarea')?.focus();
-  $('#pdCopy').onclick = () => {
-    // Privacy before completeness: identifiers are checked first, whatever else is missing.
-    const pre = check(fieldMap()); if (!pre.ok) return guardedCopy('', fieldMap(), '', focusFirst);
+  box.querySelector('.copybar').onclick = (e) => {
+    const b = e.target.closest('[data-copy]'); if (!b) return; ST.platform = b.dataset.copy; upd();
+    const name = b.dataset.copy === 'universal' ? 'any AI' : PLATFORMS[b.dataset.copy];
+    // Privacy before completeness: identifiers are checked first.
+    if (!check(fieldMap()).ok) return guardedCopy('', fieldMap(), '', focusFirst);
+    const go = () => guardedCopy(compose(p, currentOpts(p)), fieldMap(), `Copied for ${name}. Paste it into the chat.`, focusFirst);
     const miss = missingEssentials(p, v);
-    const go = () => guardedCopy(compose(p, currentOpts(p)), fieldMap(), `Prompt ${p.id} copied for ${PLATFORMS[ST.platform]}`, focusFirst);
     if (!miss.length) return go();
-    dialog('Essential fields are empty', `<p>Without these, the prompt is a template, not your research input:</p><ul>${miss.map((m) => `<li>${esc(m)}</li>`).join('')}</ul><p class="fine">If you copy now, each gap stays marked [TO FILL: …] so it cannot be mistaken for real input.</p>`,
-      [['Fill them in', focusFirst, true], ['Copy with [TO FILL] markers', go], ['Copy blank template', () => guardedCopy(compose(p, { ...currentOpts(p), blank: true }), {}, 'Blank template copied')]]);
+    dialog('Some boxes are empty', `<p>These are still empty:</p><ul>${miss.map((m) => `<li>${esc(m)}</li>`).join('')}</ul><p class="fine">You can copy anyway; empty boxes appear as [TO FILL: …] for you to complete in the chat.</p>`,
+      [['Fill them in', focusFirst, true], ['Copy anyway', go]]);
   };
-  $('#pdBlank').onclick = () => guardedCopy(compose(p, { ...currentOpts(p), blank: true }), {}, 'Blank template copied');
   upd(); drawList();
   if (focus) box.focus({ preventScroll: true });
 }
 
 /* ---------- Pathways ---------- */
+const STEPS = [
+  ['Sharpen the question', 'ABCD', ['C1', 'C2', 'D1']],
+  ['Plan and get approval', 'HIK', ['H1', 'I1']],
+  ['Collect or find the data', 'EFGJ', ['J1']],
+  ['Analyse', 'LMO', ['L1', 'M1']],
+  ['Write it up', 'NPW', ['N2', 'P1']],
+  ['Submit or present', 'QRST', ['R1', 'T1']]
+];
+function stepPrompts(p) {
+  return STEPS.map(([name, cats, dflt]) => {
+    const own = p.prompts.filter((id) => cats.includes(id[0]));
+    return { name, ids: [...new Set([...own, ...dflt.filter(() => own.length < 2)])].slice(0, 3) };
+  });
+}
 function renderPathways() {
-  $('#pathlist').innerHTML = GROUPS.map((g) => `<section class="pgroup"><h3 class="sub">${esc(g)}</h3><ol class="plist">${PATHWAYS.filter((p) => p.group === g).map((p) => `<li><a href="#pathway/${p.id}"><span class="pn">${String(p.n).padStart(2, '0')}</span><span class="pt">${esc(p.name)}</span><span class="pk">${esc(KINDS[p.kind])}</span><span class="ps">${esc(p.student)}</span></a></li>`).join('')}</ol></section>`).join('')
-    + `<details class="excl"><summary>Other designs not covered here (ask your supervisor)</summary><ul>${EXCLUDED_ADVANCED.map((x) => `<li><b>${esc(x.name)}.</b> ${esc(x.reason)}</li>`).join('')}</ul></details>`;
+  $('#pathlist').innerHTML = GROUPS.map((g) => `<section class="pgroup"><h3 class="sub">${esc(g)}</h3><ul class="pcards">${PATHWAYS.filter((p) => p.group === g).map((p) => `<li><a href="#pathway/${p.id}"><strong>${esc(p.name)}</strong><span>${esc(p.questions)}</span><em>${esc(p.student)}</em></a></li>`).join('')}</ul></section>`).join('')
+    + `<details class="excl"><summary>Other study types not covered here</summary><ul>${EXCLUDED_ADVANCED.map((x) => `<li><b>${esc(x.name)}.</b> ${esc(x.reason)}</li>`).join('')}</ul></details>`;
 }
 function showPathway(id) {
-  const p = PW[id]; const box = $('#pathdetail'); if (!p) { box.innerHTML = ''; return; }
+  const p = PW[id]; const box = $('#pathdetail'); const list = $('#pathlist');
+  if (!p) { box.innerHTML = ''; list.hidden = false; return; }
+  list.hidden = true;
   const li = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const row = (h, body) => `<div class="pd-row"><h4>${h}</h4><div>${body}</div></div>`;
-  box.innerHTML = `<article class="pathway"><p class="kicker">${String(p.n).padStart(2, '0')} · ${esc(p.group)} · ${esc(KINDS[p.kind])}</p><h3>${esc(p.name)}</h3><p class="dek">${esc(p.def)}</p>
-   <p class="pex"><b>Example question.</b> ${esc(p.example)}</p>
-   ${row('Suitable questions', esc(p.questions))}${row('Choose it when', esc(p.choose))}${row('Avoid it when', esc(p.avoid))}${row('Question framework', esc(p.framework))}
-   ${row('Essential requirements', li(p.essentials))}${row('Data', esc(p.data))}${row('Sample size', esc(p.sampleSize))}${row('Important biases', li(p.biases))}${row('Statistics', esc(p.stats))}
-   ${row('Governance: ask, do not assume', li(p.governance))}${row('Reporting and appraisal', `<ul>${p.guidelines.map((g) => `<li><a href="${esc(G[g].link)}" rel="noopener" target="_blank">${esc(G[g].acr)}</a> · ${esc(GTYPES[G[g].type])}${G[g].status === 'verified' ? '' : ' · <i>verify before citing</i>'}</li>`).join('') || '<li>No specific guideline; use the closest general guidance and say so.</li>'}</ul>`)}
-   ${row('Typical deliverables', li(p.deliverables))}${row('Planning assumptions', `${esc(p.student)} Illustrative effort: question ${p.effort.q} h, protocol ${p.effort.p} h, data ${p.effort.d} h, analysis ${p.effort.a} h, writing ${p.effort.x} h.`)}
-   ${row('Ask your supervisor', li(p.supervisor))}${row('Common reasons for failure', li(p.failures))}
-   ${p.sub ? row('Sub-pathways', `<ul>${p.sub.map((s) => `<li><b>${esc(s.name)}.</b> ${esc(s.note)}</li>`).join('')}</ul>`) : ''}
-   ${row('Recommended prompts', `<ul class="chips">${p.prompts.map((id) => `<li><a class="chip" href="#prompt/${id}"><b>${id}</b> ${esc(P[id].title)}</a></li>`).join('')}</ul>`)}
-   <p class="na-next"><strong>Immediate next action:</strong> ${esc(p.next)}</p>
-   <div class="row"><button type="button" class="btn sm" data-plan="${p.id}">Plan this pathway</button><button type="button" class="btn sm ghost" data-r2="${p.id}">Test it in Reviewer 2</button><a class="btn sm ghost" href="#pathways">All pathways</a></div></article>`;
-  box.onclick = (e) => { const a = e.target.closest('[data-plan]'), b = e.target.closest('[data-r2]');
-    if (a) { S.path = a.dataset.plan; const ps = $('#pl-path'); ps.value = S.path; ps.dataset.touched = '1'; updatePlan(); location.hash = '#plan'; }
-    if (b) { RV.path = b.dataset.r2; $('#rv-path').value = RV.path; RV.ticked.clear(); drawRvFeatures(); location.hash = '#write'; } };
+  const steps = stepPrompts(p);
+  box.innerHTML = `<p class="back"><a href="#pathways">← All study types</a></p><article class="pathway"><p class="kicker">${esc(KINDS[p.kind])}</p><h3>${esc(p.name)}</h3><p class="dek">${esc(p.def)}</p>
+   <p class="pex"><b>Example:</b> ${esc(p.example)}</p>
+   <div class="fit"><div><h4>Good choice when</h4><p>${esc(p.choose)}</p></div><div><h4>Think again if</h4><p>${esc(p.avoid)}</p></div></div>
+   <h4 class="sub">Your six steps</h4>
+   <ol class="steps">${steps.map((s, i) => `<li><span class="sn">${i + 1}</span><div><b>${esc(s.name)}</b><span class="sdate" data-step="${i}"></span><div class="chips">${s.ids.map((pid) => `<a class="chip" href="#prompt/${pid}">${esc(P[pid].title)}</a>`).join('')}</div></div></li>`).join('')}</ol>
+   <div class="miniplan"><h4 class="sub">Put dates on it</h4><div class="row"><label class="fld"><span>Start</span><input type="date" id="mp-start" value="${nextMonday()}"></label><label class="fld"><span>Hours a week</span><input type="number" id="mp-hours" min="1" max="40" value="6"></label><label class="fld"><span>Approval wait (weeks, ask your supervisor)</span><input type="number" id="mp-wait" min="0" max="52" value="0"></label></div><p class="verdict" id="mp-out"></p></div>
+   <p class="na-next"><strong>Do this first:</strong> ${esc(p.next)}</p>
+   <details class="why"><summary>Questions to ask your supervisor</summary>${li(p.supervisor)}${li(p.governance)}</details>
+   <details class="why"><summary>Method details (biases, sample size, statistics, reporting)</summary>
+   ${row('Essentials', li(p.essentials))}${row('Data', esc(p.data))}${row('Sample size', esc(p.sampleSize))}${row('Biases to watch', li(p.biases))}${row('Statistics', esc(p.stats))}
+   ${row('Reporting guideline', `<ul>${p.guidelines.map((g) => `<li><a href="${esc(G[g].link)}" rel="noopener" target="_blank">${esc(G[g].acr)}</a>${G[g].status === 'verified' ? '' : ' · <i>verify before citing</i>'}</li>`).join('') || '<li>None specific; ask your supervisor.</li>'}</ul>`)}
+   ${row('Common reasons projects fail', li(p.failures))}${p.sub ? row('Variants', `<ul>${p.sub.map((s) => `<li><b>${esc(s.name)}.</b> ${esc(s.note)}</li>`).join('')}</ul>`) : ''}</details></article>`;
+  const MAP = ['q', 'p', 'd', 'a', 'x'];
+  const draw = () => {
+    const r = T.plan({ path: p.id, months: 6, hours: Number($('#mp-hours').value) || 6, start: new Date(`${$('#mp-start').value}T00:00:00Z`), wait: Number($('#mp-wait').value) || 0 });
+    if (!r) return; const ph = Object.fromEntries(r.phases.map((x) => [x.k, x]));
+    const spans = [[ph.q], [ph.p, ph.w], [ph.d], [ph.a], [ph.x], [ph.x]];
+    $$('.sdate', box).forEach((s, i) => { const seg = spans[i].filter((x) => x.weeks > 0); s.textContent = i === 5 ? `from ${ph.x.end}` : seg.length ? `${seg[0].start} – ${seg[seg.length - 1].end}` : ''; });
+    $('#mp-out').className = `verdict ${r.verdict}`;
+    $('#mp-out').textContent = `About ${Math.round(r.totalWeeks)} weeks of work at this pace. ${{ fits: 'That fits within 6 months with some slack.', tight: 'That is tight for 6 months.', exceeds: 'That is longer than 6 months: narrow the question or add hours.' }[r.verdict]} Estimates are rough; agree real dates with your supervisor.`;
+  };
+  box.querySelector('.miniplan').oninput = draw; draw();
 }
 
 /* ---------- Examples, standards, FAQ ---------- */
@@ -534,36 +481,36 @@ function legacyCheck() {
 }
 
 /* ---------- router ---------- */
-const TITLES = { home: 'OrthoSG Research Studio · From idea to publication', prompts: 'Prompt Studio', pathways: 'Study pathways', examples: 'Worked examples', standards: 'Standards and tools', faq: 'Questions students ask' };
-CH.forEach((c, i) => { TITLES[c] = `${String(i + 1).padStart(2, '0')} ${CHN[i]}`; });
-const LEGACY_VIEW = { safety: 'integrity', home: 'home' };
+const TITLES = { home: 'OrthoSG Research Studio · From idea to publication', idea: 'From idea to question', prompts: 'Prompts', pathways: 'Study types', integrity: 'Safe AI use', toolkit: 'Toolkit', faq: 'Questions students ask' };
+// Old v2.4 and v3 draft addresses → where that content now lives (view, toolkit drawer to open).
+const LEGACY_VIEW = { safety: ['integrity'], start: ['idea'], design: ['idea'], plan: ['toolkit', 'k-plan'], evidence: ['toolkit', 'k-matrix'], analyse: ['toolkit', 'k-stats'], write: ['toolkit', 'k-reviewer'], submit: ['toolkit', 'k-ready'], examples: ['toolkit', 'k-examples'], standards: ['toolkit', 'k-standards'] };
 let first = true;
 function route() {
-  let h = decodeURIComponent(location.hash.slice(1)); let view = 'home'; let arg = null;
+  let h = decodeURIComponent(location.hash.slice(1)); let view = 'home'; let arg = null; let drawer = null;
   const lp = h.match(/^p-(\d)-(\d)$/); if (lp) { const nu = LEGACY[`${lp[1]}.${lp[2]}`]; if (nu) { history.replaceState(null, '', `#prompt/${nu}`); h = `prompt/${nu}`; } }
-  if (LEGACY_VIEW[h]) h = LEGACY_VIEW[h];
+  if (LEGACY_VIEW[h]) { [h, drawer] = LEGACY_VIEW[h]; }
   if (/^prompt\/[A-W]\d$/.test(h) && P[h.split('/')[1]]) { view = 'prompts'; arg = h.split('/')[1]; }
-  else if (/^prompts\/stage\/[1-8]$/.test(h)) { view = 'prompts'; ST.stage = h.split('/')[2]; $('#pstage').value = ST.stage; drawList(); }
+  else if (/^prompts\/stage\/[1-8]$/.test(h)) { view = 'prompts'; }
   else if (/^pathway\/[a-z]+$/.test(h) && PW[h.split('/')[1]]) { view = 'pathways'; arg = h.split('/')[1]; }
-  else if (/^ex-[a-z]+$/.test(h)) { view = 'examples'; arg = h; }
+  else if (/^ex-[a-z]+$/.test(h)) { view = 'toolkit'; drawer = 'k-examples'; arg = h; }
   else if (document.getElementById(h)?.classList.contains('view')) view = h;
   $$('.view').forEach((v) => v.classList.toggle('on', v.id === view));
-  $$('.rs-rail a').forEach((a) => { const t = a.getAttribute('href').slice(1); a.toggleAttribute('aria-current', t === view); if (t === view) a.setAttribute('aria-current', 'page'); });
+  $$('.rs-rail a').forEach((a) => { const t = a.getAttribute('href').slice(1); if (t === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (view === 'prompts') { if (arg) ST.id = arg; renderDetail(!!arg && !first); }
-  if (view === 'pathways') { showPathway(arg); }
-  if (view === 'examples' && arg) { const d = document.getElementById(arg); if (d) d.open = true; }
-  document.title = `${view === 'prompts' && arg ? `${arg} ${P[arg].title} · Prompt Studio` : TITLES[view] || TITLES.home}${view === 'home' ? '' : ' · OrthoSG Research'}`;
+  if (view === 'pathways') showPathway(arg);
+  if (drawer) { const d = document.getElementById(drawer); if (d) d.open = true; }
+  if (view === 'toolkit' && arg) { const d = document.getElementById(arg); if (d) d.open = true; }
+  document.title = `${view === 'prompts' && arg ? `${P[arg].title} · Prompts` : view === 'pathways' && arg ? PW[arg].name : TITLES[view] || TITLES.home}${view === 'home' ? '' : ' · OrthoSG Research'}`;
   if (!first) {
-    const target = (view === 'pathways' && arg) ? $('#pathdetail') : (view === 'prompts' && arg) ? $('#pdetail') : (view === 'examples' && arg) ? document.getElementById(arg) : $(`#${view} h1, #${view} h2`);
-    if (target) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); if (arg) target.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); else window.scrollTo({ top: 0, behavior: 'auto' }); }
+    const target = (view === 'pathways' && arg) ? $('#pathdetail') : (view === 'prompts' && arg) ? $('#pdetail') : drawer ? document.getElementById(drawer) : $(`#${view} h1, #${view} h2`);
+    if (target) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); if (arg || drawer) target.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); else window.scrollTo({ top: 0, behavior: 'auto' }); }
   }
   first = false;
 }
 
 /* ---------- boot ---------- */
 function boot() {
-  ST.level = defaultLevel();
-  renderSetup(); renderDoors(); renderMap(); renderStagePrompts();
+  ST.level = 'guided';
   renderQB(); renderNav(); renderPlanner(); renderMeeting(); renderMatrix(); renderStats(); renderReviewer(); renderReadiness(); renderChecks();
   renderScenarios(); renderPaste(); renderLog(); renderGov(); renderStudio(); renderPathways(); renderExamples(); renderStandards(); renderFaq();
   $$('.static-list').forEach((x) => x.remove());
