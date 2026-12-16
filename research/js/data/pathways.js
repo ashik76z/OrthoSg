@@ -10,12 +10,12 @@ export const KINDS = {
   domain: 'Research domain', format: 'Reporting format', service: 'Service evaluation method', collection: 'Data-collection method'
 };
 
-// Groups for the 13 student pathways, organised by what data the student needs.
+// Groups for the 14 student pathways, organised by what data the student needs.
 export const GROUPS = ['No patient data needed', 'Existing records or images', 'People you survey or teach'];
 
 const P = (o) => o;
 
-// Full methods library (26 entries). Not shown on the page: the studio shows the 13 student pathways built below.
+// Full methods library (26 entries). Not shown on the page: the studio shows the 14 student pathways built below.
 const LIBRARY = [
 P({ id: 'sr', n: 1, group: 'Evidence synthesis', kind: 'synthesis', core: true, name: 'Systematic review (± meta-analysis)',
   def: 'A pre-planned, reproducible search, selection, appraisal and synthesis of all studies answering a focused question. Meta-analysis is an optional statistical step, used only when studies are comparable.',
@@ -595,18 +595,19 @@ P({ id: 'mixed', n: 26, group: 'Advanced pathways', kind: 'design', core: false,
   effort: { q: 10, p: 20, d: 60, a: 40, x: 45 } })
 ];
 
-// ---- The 13 pathways a busy medical student can realistically finish in 3–6 months (owner decision, 16 Dec 2026) ----
+// ---- The 14 pathways a busy medical student can realistically finish in 3–6 months (owner decision, 16 Dec 2026) ----
 const L = Object.fromEntries(LIBRARY.map((p) => [p.id, p]));
 const TOP = [
+  ['No patient data needed', { ...L.scoping }],
   ['No patient data needed', { ...L.aieval }],
   ['No patient data needed', { ...L.pem }],
   ['No patient data needed', { ...L.ohi }],
-  ['No patient data needed', { ...L.scoping }],
   ['No patient data needed', { ...L.sr, name: 'Systematic review (narrow question)' }],
   ['Existing records or images', { ...L.reliability }],
   ['Existing records or images', { ...L.retro }],
   ['Existing records or images', { ...L.cross }],
   ['Existing records or images', { ...L.casereport }],
+  ['Existing records or images', { ...L.technique }],
   ['Existing records or images', { ...L.audit }],
   ['Existing records or images', { ...L.qi }],
   ['People you survey or teach', { ...L.survey }],
@@ -619,4 +620,4 @@ export const ALIAS = {};
 
 const SHOWN = new Set(PATHWAYS.map((p) => p.id).concat(Object.keys(ALIAS)));
 export const EXCLUDED_ADVANCED = LIBRARY.filter((p) => !SHOWN.has(p.id)).map((p) => ({ name: p.name,
-  reason: ({ umbrella: 'Needs several existing systematic reviews and experience appraising them.', biblio: 'Describes publishing patterns rather than answering a clinical question.', prosp: 'Recruitment and follow-up rarely fit a 6-month posting.', casecontrol: 'Control selection and analysis need experienced supervision.', diagnostic: 'Needs a reference standard applied to everyone and statistical support.', technique: 'Depends on the operating surgeon; best done with them.', qual: 'Needs a qualitative co-supervisor and more time for analysis.' })[p.id] || 'Usually supervisor-led or longer than 6 months. Join an existing study instead.' }));
+  reason: ({ umbrella: 'Needs several existing systematic reviews and experience appraising them.', biblio: 'Describes publishing patterns rather than answering a clinical question.', prosp: 'Recruitment and follow-up rarely fit a 6-month posting.', casecontrol: 'Control selection and analysis need experienced supervision.', diagnostic: 'Needs a reference standard applied to everyone and statistical support.', qual: 'Needs a qualitative co-supervisor and more time for analysis.' })[p.id] || 'Usually supervisor-led or longer than 6 months. Join an existing study instead.' }));

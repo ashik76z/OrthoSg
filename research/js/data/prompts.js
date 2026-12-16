@@ -234,7 +234,7 @@ export const PROMPTS = [
   ex: { design: 'Retrospective cohort comparing loss of reduction by pin configuration', data: 'Departmental operative records 2018–2024; size unknown', people: 'Supervisor monthly; statistician not yet assigned', time: '20 weeks × 6 hours' } },
 
 // E — searching
-{ id: 'E1', cat: 'E', title: 'Concept table and PubMed search', effort: '20 min', stages: [4], paths: ['sr', 'scoping', 'casereport'],
+{ id: 'E1', cat: 'E', title: 'Concept table and PubMed search', effort: '20 min', stages: [4], paths: ['sr', 'scoping', 'casereport', 'technique'],
   purpose: 'Build a transparent, reproducible PubMed search from your question.',
   when: 'For any systematic or scoping search.',
   role: 'an information specialist experienced in systematic searching',
@@ -1027,7 +1027,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { summary: 'Adolescent, left knee, sports injury; unusual imaging finding; Day 0 to Week 12 follow-up', point: 'Consider [condition category] when standard imaging is normal', type: 'Single case report' } },
 
-{ id: 'N6', cat: 'N', title: 'Surgical technique note structure', effort: '20 min', stages: [6], paths: ['casereport'],
+{ id: 'N6', cat: 'N', title: 'Surgical technique note structure', effort: '20 min', stages: [6], paths: ['technique'],
   purpose: 'Structure a technique note so that others could reproduce and evaluate the technique.',
   when: 'Writing up a surgical technique or modification.',
   role: 'a surgical journal editor familiar with the IDEAL framework',

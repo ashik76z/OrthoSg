@@ -32,9 +32,10 @@ test('prompt registry: size, uniqueness, categories and required fields', () => 
   assert.equal(Object.keys(LEGACY).length, 23, 'all 23 v2.4 prompts mapped');
 });
 
-test('pathway registry: the 13 student pathways, complete fields, valid links', () => {
-  assert.equal(PATHWAYS.length, 13);
-  assert.equal(new Set(PATHWAYS.map((p) => p.id)).size, 13);
+test('pathway registry: the 14 student pathways, complete fields, valid links', () => {
+  assert.equal(PATHWAYS.length, 14);
+  assert.equal(new Set(PATHWAYS.map((p) => p.id)).size, 14);
+  assert.equal(PATHWAYS[0].id, 'scoping');
   const fields = ['def', 'questions', 'choose', 'avoid', 'example', 'framework', 'essentials', 'data', 'sampleSize', 'biases', 'stats', 'governance', 'guidelines', 'deliverables', 'supervisor', 'failures', 'prompts', 'next', 'student', 'effort', 'kind'];
   for (const p of PATHWAYS) {
     for (const f of fields) assert.ok(p[f] !== undefined && p[f] !== '', `${p.id} missing ${f}`);
