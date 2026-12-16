@@ -174,15 +174,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 .qa-fb strong{display:block;font-size:16px}.qa-fb.ok strong{color:var(--teal-ink)}.qa-fb.no strong{color:#a14e2e}
 .qa-fb p{margin:4px 0 0;font-size:16px;color:#24313c}
 .hero-fig{margin:0}
-.fig-stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px}
+.fig-stage{background:#05070a;border-radius:16px;overflow:hidden;max-width:380px}
 .fig-stage svg{display:block;width:100%;height:auto}
-.bone{fill:#dbe2e8;stroke:var(--ink);stroke-width:2}
-.cap{fill:#d99025;stroke:var(--ink);stroke-width:1.5}
-.lbl{font:600 12px var(--sans);fill:var(--muted);letter-spacing:.06em}
+.lbl{font:600 11px var(--sans);fill:#a9b5c0;letter-spacing:.08em}
 .ahl{opacity:0;transition:opacity .3s}.fig-stage.show .ahl{opacity:1}
-.ahl-line{stroke:var(--teal);stroke-width:3;stroke-dasharray:10 6}
-.third{stroke:#a14e2e;stroke-width:1.5}
-.ahl text{font:600 13px var(--sans);fill:var(--ink)}
+.ahl-line{stroke:#3fd0c4;stroke-width:2.2;stroke-dasharray:8 5}
+.third{stroke:#f0a33a;stroke-width:1.6}
+.ahl text{font:600 12px var(--sans);fill:#e9eef2}
 .hero-fig figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;max-width:380px;margin-top:12px;font-size:13px;color:var(--muted)}
 .hero-fig .linkbtn{min-height:44px}
 .today-row{padding:0 0 72px}
@@ -205,8 +203,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
   .hero{display:flex;flex-direction:column;gap:0;padding-top:32px}.hero-copy{display:contents}
   .dateline{order:1}.hero h1{order:2}.hero-fig{order:3;margin-top:18px}.qa{order:4;margin-top:18px}.qa-fb{order:5}.hero-actions{order:6}
   .hero{align-items:stretch}.dateline{align-self:flex-start}
-  .fig-stage{max-width:230px;padding:10px}.hero-fig figcaption{max-width:none;justify-content:flex-start}
-  .lbl{font-size:20px}.ahl text{display:none}
+  .fig-stage{max-width:240px}.hero-fig figcaption{max-width:none;justify-content:flex-start}
+  .lbl{font-size:16px}.ahl text{display:none}
   .js .nav-toggle{display:inline-grid;place-items:center;width:44px;height:44px;margin-right:-10px;background:none;border:0;color:var(--ink)}
   .js .site nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px 18px 14px;background:var(--porcelain);border-bottom:1px solid var(--line);mask-image:none;overflow:visible}
   .js .site.open nav{display:flex}
