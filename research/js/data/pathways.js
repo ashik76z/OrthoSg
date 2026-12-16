@@ -10,12 +10,12 @@ export const KINDS = {
   domain: 'Research domain', format: 'Reporting format', service: 'Service evaluation method', collection: 'Data-collection method'
 };
 
-// Groups for the 10 student pathways, organised by what data the student needs.
-export const GROUPS = ['No patient data needed', 'Existing records or images', 'Learners as participants'];
+// Groups for the 13 student pathways, organised by what data the student needs.
+export const GROUPS = ['No patient data needed', 'Existing records or images', 'People you survey or teach'];
 
 const P = (o) => o;
 
-// Full methods library (26 entries). Not shown on the page: the studio shows the 10 student pathways built below.
+// Full methods library (26 entries). Not shown on the page: the studio shows the 13 student pathways built below.
 const LIBRARY = [
 P({ id: 'sr', n: 1, group: 'Evidence synthesis', kind: 'synthesis', core: true, name: 'Systematic review (± meta-analysis)',
   def: 'A pre-planned, reproducible search, selection, appraisal and synthesis of all studies answering a focused question. Meta-analysis is an optional statistical step, used only when studies are comparable.',
@@ -595,32 +595,27 @@ P({ id: 'mixed', n: 26, group: 'Advanced pathways', kind: 'design', core: false,
   effort: { q: 10, p: 20, d: 60, a: 40, x: 45 } })
 ];
 
-// ---- The 10 pathways a busy medical student can realistically finish in 3–6 months (owner decision, 16 Dec 2026) ----
+// ---- The 13 pathways a busy medical student can realistically finish in 3–6 months (owner decision, 16 Dec 2026) ----
 const L = Object.fromEntries(LIBRARY.map((p) => [p.id, p]));
-const U = (...a) => [...new Set(a.flat())];
-const ARR = ['essentials', 'biases', 'governance', 'guidelines', 'deliverables', 'supervisor', 'failures', 'prompts'];
-function merge(base, other, o) {
-  const b = L[base], x = L[other]; const m = { ...b };
-  for (const k of ARR) m[k] = U(b[k], x[k]);
-  m.sub = [...(b.sub || []), { name: x.name, note: x.def }, ...(x.sub || [])];
-  return { ...m, ...o };
-}
 const TOP = [
   ['No patient data needed', { ...L.aieval }],
-  ['No patient data needed', merge('pem', 'ohi', { name: 'Patient and online health information evaluation', def: 'Evaluates the accuracy, quality, understandability and readability of information families use: leaflets, AI-generated materials, websites and videos. Online sampling must be reproducible.' })],
+  ['No patient data needed', { ...L.pem }],
+  ['No patient data needed', { ...L.ohi }],
   ['No patient data needed', { ...L.scoping }],
   ['No patient data needed', { ...L.sr, name: 'Systematic review (narrow question)' }],
   ['Existing records or images', { ...L.reliability }],
   ['Existing records or images', { ...L.retro }],
-  ['Existing records or images', merge('cross', 'survey', { name: 'Cross-sectional and survey study', def: 'Measures exposures and outcomes at one point in time in a defined population, using existing records or a questionnaire. A survey is the data-collection method; the design is cross-sectional.' })],
+  ['Existing records or images', { ...L.cross }],
   ['Existing records or images', { ...L.casereport }],
-  ['Existing records or images', merge('audit', 'qi', { name: 'Clinical audit and quality improvement', def: 'Audit measures practice against an explicit standard, acts and re-measures. Quality improvement tests changes in repeated PDSA cycles with run charts. Neither tests a new treatment; that is research.' })],
-  ['Learners as participants', { ...L.meded }]
+  ['Existing records or images', { ...L.audit }],
+  ['Existing records or images', { ...L.qi }],
+  ['People you survey or teach', { ...L.survey }],
+  ['People you survey or teach', { ...L.meded }]
 ];
 export const PATHWAYS = TOP.map(([group, p], i) => ({ ...p, group, n: i + 1, core: true }));
 
 // Older or advanced pathway ids → the student pathway that now covers them (null = not covered here).
-export const ALIAS = { ohi: 'pem', survey: 'cross', qi: 'audit' };
+export const ALIAS = {};
 
 const SHOWN = new Set(PATHWAYS.map((p) => p.id).concat(Object.keys(ALIAS)));
 export const EXCLUDED_ADVANCED = LIBRARY.filter((p) => !SHOWN.has(p.id)).map((p) => ({ name: p.name,

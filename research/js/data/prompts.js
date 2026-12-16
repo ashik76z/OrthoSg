@@ -292,7 +292,7 @@ export const PROMPTS = [
   modes: SUP, def: 'supplied',
   ex: { question: 'In children with supracondylar fractures, how does lateral-entry pinning compare with crossed pinning?', string: '(supracondylar fracture) AND (children) AND (pinning)' } },
 
-{ id: 'E4', cat: 'E', title: 'Sampling plan for online health information', effort: '15 min', stages: [3, 4], paths: ['pem'],
+{ id: 'E4', cat: 'E', title: 'Sampling plan for online health information', effort: '15 min', stages: [3, 4], paths: ['ohi', 'pem'],
   purpose: 'Design a reproducible way to sample websites or videos that families would actually find.',
   when: 'Planning a study of online information quality.',
   role: 'a health information researcher',
@@ -507,7 +507,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { aim: 'Accuracy and readability of chatbot answers to common parent questions about clubfoot treatment', models: 'Two publicly available general-purpose chatbots', ref: 'A published clinical guideline plus a two-consultant panel' } },
 
-{ id: 'H4', cat: 'H', title: 'Clinical audit or QI project plan', effort: '25 min', stages: [3], paths: ['audit'],
+{ id: 'H4', cat: 'H', title: 'Clinical audit or QI project plan', effort: '25 min', stages: [3], paths: ['audit', 'qi'],
   purpose: 'Plan an audit cycle or improvement project with measurable criteria and a way to close the loop.',
   when: 'Before collecting any audit or QI data.',
   role: 'a quality improvement lead',
@@ -547,7 +547,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching',
   ex: { question: 'How do parents experience the first weeks of Pavlik harness treatment for developmental dysplasia of the hip?', participants: 'Parents of infants treated with a Pavlik harness', approach: 'Unsure' } },
 
-{ id: 'H6', cat: 'H', title: 'Education intervention evaluation design', effort: '25 min', stages: [3], paths: ['meded', 'cross'],
+{ id: 'H6', cat: 'H', title: 'Education intervention evaluation design', effort: '25 min', stages: [3], paths: ['meded', 'survey'],
   purpose: 'Design an evaluation of a teaching intervention that measures more than satisfaction.',
   when: 'Planning medical education research.',
   role: 'a medical education researcher',
@@ -665,7 +665,7 @@ export const PROMPTS = [
   modes: NOV, def: 'coaching',
   ex: { measure: 'Baumann angle and anterior humeral line position', images: 'Digital AP and lateral elbow radiographs; variable rotation and flexion' } },
 
-{ id: 'J3', cat: 'J', title: 'Rating rubric for AI outputs or patient materials', effort: '20 min', stages: [3, 5], paths: ['aieval', 'pem'],
+{ id: 'J3', cat: 'J', title: 'Rating rubric for AI outputs or patient materials', effort: '20 min', stages: [3, 5], paths: ['aieval', 'pem', 'ohi'],
   purpose: 'Build an anchored rubric that independent raters can apply consistently.',
   when: 'Before rating any AI outputs, leaflets or websites.',
   role: 'an assessment design specialist',
@@ -683,7 +683,7 @@ export const PROMPTS = [
   modes: NOV, def: 'coaching',
   ex: { construct: 'Accuracy, completeness and potential for harm of answers to parent questions', ref: 'Published clinical guideline [VERIFY]' } },
 
-{ id: 'J4', cat: 'J', title: 'Questionnaire item review and pretesting plan', effort: '20 min', stages: [3, 5], paths: ['cross', 'meded'],
+{ id: 'J4', cat: 'J', title: 'Questionnaire item review and pretesting plan', effort: '20 min', stages: [3, 5], paths: ['survey', 'meded'],
   purpose: 'Improve draft questionnaire items and plan pretesting before data collection.',
   when: 'After drafting items, before piloting.',
   role: 'a survey methodologist',
@@ -741,7 +741,7 @@ export const PROMPTS = [
   modes: NOV, def: 'coaching',
   ex: { question: 'Retrospective cohort comparing loss of reduction between pin configurations', outcome: 'Binary: loss of reduction at first follow-up', analysis: 'Logistic regression adjusting for fracture type' } },
 
-{ id: 'K2', cat: 'K', title: 'Precision-based reasoning for descriptive or reliability studies', effort: '15 min', stages: [3, 5], paths: ['reliability', 'cross', 'audit', 'aieval'],
+{ id: 'K2', cat: 'K', title: 'Precision-based reasoning for descriptive or reliability studies', effort: '15 min', stages: [3, 5], paths: ['reliability', 'cross', 'survey', 'audit', 'aieval'],
   purpose: 'Plan sample size around how precisely you need to estimate something, rather than a hypothesis test.',
   when: 'Prevalence, agreement, accuracy or compliance studies.',
   role: 'a biostatistician',
@@ -837,7 +837,7 @@ export const PROMPTS = [
   modes: ['coaching'], def: 'coaching', analysis: true,
   ex: { variables: 'Follow-up radiographs not taken for children discharged early; time to surgery not recorded in some notes', analysis: 'Logistic regression' } },
 
-{ id: 'L4', cat: 'L', title: 'Agreement and reliability analysis plan', effort: '20 min', stages: [5], paths: ['reliability', 'aieval', 'pem'],
+{ id: 'L4', cat: 'L', title: 'Agreement and reliability analysis plan', effort: '20 min', stages: [5], paths: ['reliability', 'aieval', 'pem', 'ohi'],
   purpose: 'Choose and report agreement statistics correctly.',
   when: 'Any study with more than one rater or repeated measurements.',
   role: 'a biostatistician experienced in reliability studies',

@@ -16,11 +16,11 @@ export const QTYPES = {
   measurement: { label: 'How reliable is a measurement?', fw: 'Measurement, raters, subjects, property', fields: [['M', 'Measurement'], ['R', 'Raters'], ['S', 'Subjects or images'], ['Pr', 'Property (reliability, agreement)']],
     template: (f) => `What is the ${f.Pr} of ${f.M} between ${f.R} measuring ${f.S}?`, path: ['reliability'] },
   experience: { label: 'What are people’s experiences?', fw: 'SPIDER', fields: [['S', 'Sample'], ['PI', 'Phenomenon of interest'], ['D', 'Design (e.g. interviews)'], ['E', 'Evaluation (what you want to understand)'], ['R', 'Research type']],
-    opt: ['D', 'E', 'R'], template: (f) => `How do ${f.S} experience ${f.PI}?`, path: ['cross', 'meded'] },
+    opt: ['D', 'E', 'R'], template: (f) => `How do ${f.S} experience ${f.PI}?`, path: ['survey', 'meded'] },
   scope: { label: 'What evidence exists on a topic?', fw: 'PCC', fields: [['P', 'Population'], ['C1', 'Concept'], ['C2', 'Context']],
     template: (f) => `What evidence exists on ${f.C1} in ${f.P} in ${f.C2}?`, path: ['scoping'] },
   service: { label: 'Are we meeting a standard?', fw: 'Standard, criterion, population', fields: [['S', 'Standard (source)'], ['Cr', 'Measurable criterion'], ['P', 'Population and period']],
-    template: (f) => `In ${f.P}, how often is ${f.Cr} met, as required by ${f.S}?`, path: ['audit'] },
+    template: (f) => `In ${f.P}, how often is ${f.Cr} met, as required by ${f.S}?`, path: ['audit', 'qi'] },
   ai: { label: 'How good is an AI-generated output?', fw: 'Task, model, inputs, reference standard, outcome', fields: [['T', 'Task'], ['M', 'Model or tool (with version)'], ['In', 'Inputs (question set)'], ['R', 'Reference standard'], ['O', 'Outcome (e.g. accuracy, harm)']],
     template: (f) => `For ${f.In}, how does ${f.M} perform on ${f.T}, judged by ${f.O} against ${f.R}?`, path: ['aieval', 'pem'] }
 };
@@ -57,16 +57,16 @@ export function buildQuestion(type, fields) {
 /* ---------------- 2. Study Design Navigator ---------------- */
 export const AIMS = [
   ['known', 'What is already known?', ['sr', 'scoping']],
-  ['frequency', 'How common is something?', ['cross', 'retro']],
+  ['frequency', 'How common is something?', ['cross', 'retro', 'survey']],
   ['association', 'Is there an association?', ['retro', 'cross']],
-  ['effect', 'Does an intervention change outcomes?', ['sr', 'retro', 'audit']],
+  ['effect', 'Does an intervention change outcomes?', ['sr', 'retro', 'qi']],
   ['accuracy', 'How accurate is a test?', ['sr', 'reliability']],
   ['reliability', 'How reliable is a measurement?', ['reliability']],
-  ['experience', 'What do people think or report?', ['cross', 'meded']],
-  ['teaching', 'Does a teaching session work?', ['meded', 'cross']],
-  ['improve', 'Are we meeting a standard, and can we improve?', ['audit']],
+  ['experience', 'What do people think or report?', ['survey', 'meded']],
+  ['teaching', 'Does a teaching session work?', ['meded', 'survey']],
+  ['improve', 'Are we meeting a standard, and can we improve?', ['audit', 'qi']],
   ['ai', 'How reliable is an AI-generated answer?', ['aieval', 'pem']],
-  ['materials', 'How good is information for families?', ['pem', 'aieval']],
+  ['materials', 'How good is information for families?', ['pem', 'ohi', 'aieval']],
   ['case', 'Is there an unusual case to share?', ['casereport']]
 ];
 export const NAV_Q = {

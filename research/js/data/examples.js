@@ -80,7 +80,7 @@ export const EXAMPLES = [
     prompts: ['H4', 'J1', 'V2'], deliverables: ['Audit proforma', 'Report', 'Action plan', 'Re-audit'],
     supervisor: ['Whose standard and target?', 'Who owns the action plan?'] },
 
-  { id: 'ex-ohi', title: 'Online videos about clubfoot', path: 'pem',
+  { id: 'ex-ohi', title: 'Online videos about clubfoot', path: 'ohi',
     question: 'What is the quality and understandability of the first pages of video results parents are likely to find about clubfoot treatment?',
     design: 'Cross-sectional evaluation of public online content using a reproducible sampling protocol.',
     feasibility: 'High: public content, two raters, 2–3 months.',
@@ -91,7 +91,7 @@ export const EXAMPLES = [
     prompts: ['E4', 'J3', 'L4'], deliverables: ['Search protocol', 'Ratings', 'Manuscript'],
     supervisor: ['How many results would a parent realistically view?'] },
 
-  { id: 'ex-survey', title: 'Developing a junior doctor confidence questionnaire', path: 'cross',
+  { id: 'ex-survey', title: 'Developing a junior doctor confidence questionnaire', path: 'survey',
     question: 'How confident are junior doctors in managing paediatric forearm fractures in the emergency department, and which training experiences are associated with confidence?',
     design: 'Cross-sectional survey; questionnaire built from existing items where possible and pretested.',
     feasibility: 'Moderate: response rates and a clear sampling frame are the main risks.',
