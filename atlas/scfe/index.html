@@ -27,8 +27,24 @@
   .rlbl{font-size:14px;color:#b9c6d3}
   @media (max-width:520px){.rlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
   .kl{stroke:#2fb3a7;stroke-width:2.5;stroke-dasharray:8 6}
+  .figure{flex-direction:column;gap:12px}
+  .viewbar{align-self:stretch;display:flex;justify-content:center}
+  .viewbar .seg button:disabled{opacity:.4;cursor:not-allowed}
+  .figure[data-view="ap"] #v3d{display:none}
+  .figure[data-view="3d"] #v2d{display:none}
+  #v3d{width:100%;max-width:520px}
+  #v3d canvas{display:block;width:100%;border-radius:8px;touch-action:none}
+  .cams{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .ghost{border:1px solid #33465f;background:none;color:#e9eef2;border-radius:999px;padding:0 16px;min-height:40px;font-size:14px;font-weight:600}
+  .ghost[aria-pressed="true"]{background:#e9eef2;color:var(--midnight)}
+  .hint{font-size:13px;color:#8a9cb0;margin-left:auto}
+  .figcap3{font-size:13px;color:#93a4b6;margin:8px 0 0}
+  #v2d{width:100%;display:flex;flex-direction:column;align-items:center}
+  #v2d .figcap{position:static;margin-top:6px}
+  @media (max-width:520px){.figcap3+.figcap3{display:none}.viewbar .seg button{padding:8px 14px}}
 </style>
 <script src="/_vercel/insights/script.js" defer></script>
+<script type="module" src="/atlas/scfe/scfe3d.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +69,7 @@
     <div>
       <a class="kicker" href="/atlas" style="text-decoration:none">Atlas · Slipped capital femoral epiphysis</a>
       <h1>The line that misses most slips</h1>
-      <p class="dek">The head stays in the socket; the neck slips up and forward beneath it. The classic Klein's line sign caught only 40% of slips in one study. Measure how much epiphysis sits beyond the line and compare hips, and detection roughly doubled.</p>
+      <p class="dek">The head stays in the socket; the neck slips up and forward beneath it. Turn the 3D model to see both directions. The classic Klein's line sign caught only 40% of slips in one study. Measure how much epiphysis sits beyond the line and compare hips, and detection roughly doubled.</p>
     </div>
     <dl class="meta">
       <dt>Reading time</dt><dd>5 minutes</dd>
@@ -66,7 +82,23 @@
 <section class="stage" aria-labelledby="stage-h">
   <h2 id="stage-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Interactive Klein's line</h2>
   <div class="wrap stage-in">
-    <div class="figure">
+    <div class="figure" data-view="ap">
+      <div class="viewbar">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="3d" aria-pressed="false" disabled>3D model</button>
+          <button type="button" data-view="ap" aria-pressed="true">AP film</button>
+        </div>
+      </div>
+      <div id="v3d">
+        <div class="cams" role="group" aria-label="Camera">
+          <button type="button" class="ghost" data-cam="ap" aria-pressed="true">AP</button>
+          <button type="button" class="ghost" data-cam="lat" aria-pressed="false">Lateral</button>
+          <span class="hint">Drag to rotate</span>
+        </div>
+        <p class="figcap3" id="v3dnote" aria-live="polite">Front view, as on an AP radiograph. The neck shifts upwards relative to the head.</p>
+        <p class="figcap3">Translucent: acetabulum. Faint outline: the neck before the slip. Dashed teal: Klein's line. Schematic shapes, not an anatomical model.</p>
+      </div>
+      <div id="v2d">
       <svg id="hip" viewBox="20 40 400 360" role="img" aria-labelledby="s-t s-d">
         <title id="s-t">Schematic AP view of an adolescent's hip</title>
         <desc id="s-d">Acetabulum above, femoral head and neck running down and out to the shaft. The head stays fixed in the acetabulum. As the slip increases, the femoral neck displaces superiorly through the physis while staying within the joint. A dashed teal line, Klein's line, runs along the superior border of the femoral neck and moves with it. The amber sliver is the part of the epiphysis lying beyond the line, which shrinks as the slip increases.</desc>
@@ -103,6 +135,7 @@
         <line id="wlead" stroke="#e9eef2" stroke-width="1"/>
       </svg>
       <p class="figcap">Original schematic, not a radiograph. AP view. The head stays in the acetabulum; the neck displaces superiorly within the joint. Anterior displacement is seen on the frog-leg lateral, not here. Millimetre values use an illustrative scale; the other hip is set at 8.1 mm.</p>
+      </div>
     </div>
 
     <div class="panel">
@@ -197,12 +230,16 @@ function render(){
   <dt>Width beyond the line</dt><dd>${w.toFixed(1)} mm (other hip ${OTHER.toFixed(1)} mm)</dd>
   <dt>Modified Klein's line</dt><dd>Difference ${diff.toFixed(1)} mm<span class="flag ${modified?"pos":"neg"}">${modified?"2 mm or more":"under 2 mm"}</span></dd>`;
   slip.setAttribute("aria-valuetext",`${w.toFixed(1)} millimetres beyond the line. Classic sign ${classic?"negative":"positive"}, modified sign ${modified?"positive":"negative"}.`);
-  $$(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.st===st)));
+  $$("[data-st]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.st===st)));
   $("#stab").textContent=st==="stable"?"Stable (Loder): can bear weight, with or without crutches. In Loder's series, none of 25 stable slips developed avascular necrosis.":"Unstable (Loder): cannot bear weight even with crutches. In Loder's series, 14 of 30 unstable slips (47%) developed avascular necrosis.";
   history.replaceState(null,"",`?s=${s}&st=${st}`+location.hash);
 }
 slip.addEventListener("input",render);
-$$(".seg button").forEach(b=>b.addEventListener("click",()=>{st=b.dataset.st;render();}));
+const fig=document.querySelector(".figure");
+function setView(v){fig.dataset.view=v;$$(".viewbar button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));}
+$$(".viewbar button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.addEventListener("atlas3d-ready",()=>setView("3d"));
+$$("[data-st]").forEach(b=>b.addEventListener("click",()=>{st=b.dataset.st;render();}));
 const q=new URLSearchParams(location.search),qs=q.has("s")?Number(q.get("s")):NaN;
 if(Number.isInteger(qs)&&qs>=0&&qs<=40)slip.value=qs; if(q.get("st")==="unstable")st="unstable";
 render();
