@@ -89,16 +89,24 @@
         <path id="z2" class="zone" d="M232,170 L232,380 L420,380 Z" fill="#7aa7ff" fill-opacity="0"/>
         <path id="z3" class="zone" d="M232,170 L420,358 L420,170 Z" fill="#d99025" fill-opacity="0"/>
         <path id="z4" class="zone" d="M20,170 L420,170 L420,40 L20,40 Z" fill="#d0675c" fill-opacity="0"/>
-        <!-- pelvis -->
+        <!-- pelvis: right hemipelvis, AP, infant. Medial (symphysis) at left -->
         <g mask="url(#ml)">
-          <path fill="url(#bn)" d="M20,60 C90,58 170,70 230,92 C262,104 276,122 268,140 C258,150 244,150 232,150 C210,150 182,156 160,168 L152,170 L20,170 Z"/>
-          <path fill="url(#bn)" d="M20,182 L148,182 C164,186 176,198 182,214 C186,232 184,256 176,276 C168,300 150,318 126,330 C100,342 60,346 20,346 Z"/>
-          <path fill="#0b1628" d="M60,236 C80,216 120,212 148,224 C166,232 168,256 158,276 C146,298 112,312 84,308 C56,302 44,262 60,236 Z"/>
+          <!-- ilium: crest, ASIS, AIIS, acetabular roof, pelvic brim -->
+          <path fill="url(#bn)" d="M36,74 C80,54 150,42 210,44 C258,46 292,60 304,78 C308,88 300,96 292,100 C280,108 270,114 268,122 C276,128 278,138 270,144 C258,150 246,150 238,150 C214,152 186,158 164,170 L150,170 C130,156 100,138 70,126 C54,120 40,118 32,116 C28,104 30,88 36,74 Z"/>
+          <path d="M38,80 C34,92 33,104 34,114" fill="none" stroke="#7d8fa1" stroke-width="1.5"/>
+          <path d="M60,98 C110,80 190,76 262,92" fill="none" stroke="#9fb0c0" stroke-opacity=".45" stroke-width="1.2"/>
+          <!-- pubis and ischium around the obturator foramen -->
+          <path fill="url(#bn)" fill-rule="evenodd" d="M150,182 L164,182 C176,186 186,200 188,220 C190,244 186,268 178,286 C170,306 156,320 136,326 C118,330 104,326 98,318 L94,318 C84,312 70,306 52,302 C40,300 28,298 20,298 L20,232 C36,232 56,228 76,220 C104,206 132,192 150,182 Z
+            M80,240 C100,218 146,208 172,216 C182,228 178,254 168,272 C152,294 112,302 90,290 C70,278 66,256 80,240 Z"/>
+          <!-- ischiopubic synchondrosis -->
+          <path d="M96,316 L100,322" stroke="#0b1628" stroke-width="5" stroke-linecap="round"/>
+          <!-- teardrop (medial acetabular wall) -->
+          <path d="M162,186 C156,196 156,212 164,220 C170,212 170,196 166,186" fill="none" stroke="#7d8fa1" stroke-width="1.5"/>
         </g>
-        <!-- triradiate cartilage gap marker -->
-        <path d="M140,170 L156,170 L162,182 L140,182 Z" fill="#2b4a5e"/>
-        <!-- Shenton: obturator superior arc (fixed) -->
-        <path class="shen" d="M78,226 C108,206 152,202 179,214"/>
+        <!-- triradiate cartilage -->
+        <path d="M144,170 L166,170 L170,182 L146,182 Z" fill="#2b4a5e"/>
+        <!-- Shenton: superior border of obturator foramen (fixed part) -->
+        <path class="shen" d="M80,240 C100,218 150,206 179,214"/>
         <!-- femur (draggable) -->
         <g id="femur" tabindex="0" role="application" aria-roledescription="draggable femur" aria-label="Femur. Use arrow keys to move the H-point.">
           <g id="fem">
