@@ -125,7 +125,7 @@ P({ id: 'retro', n: 5, group: 'Observational and measurement research', kind: 'd
   failures: ['Starting extraction before approval', 'Outcome not recorded consistently', 'Ignoring confounding by indication'],
   prompts: ['C1', 'C3', 'H1', 'I1', 'J1', 'J2', 'K1', 'L1', 'L2', 'L3', 'M1', 'W1'],
   next: 'List the variables you need and check they exist in records (Prompt J1).',
-  student: 'Feasible in 4–6 months if approval and data access are timely.',
+  student: 'Feasible in 4–6 months if data access is timely.',
   effort: { q: 10, p: 20, d: 60, a: 25, x: 40 },
   sub: [{ name: 'Registry or database study', note: 'Uses an existing registry; RECORD extension; data-access agreements.' }, { name: 'Comparative cohort', note: 'Two treatments; confounding by indication is central.' }] }),
 
