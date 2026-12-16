@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCFE: Klein's line and its modification · OrthoSG Atlas</title>
+<meta name="description" content="Slide the capital femoral epiphysis and watch the modified Klein's line flag the slip long before the classic sign does. With stable versus unstable slips and their avascular necrosis rates.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="canonical" href="https://www.orthosg.org/atlas/scfe">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OrthoSG">
+<meta property="og:title" content="SCFE: Klein's line and its modification · OrthoSG Atlas">
+<meta property="og:description" content="Slide the epiphysis and watch the modified Klein's line catch the slip first.">
+<meta property="og:url" content="https://www.orthosg.org/atlas/scfe">
+<meta property="og:image" content="https://www.orthosg.org/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/atlas/atlas.css">
+<style>
+  .tname{font:400 clamp(34px,4.4vw,52px)/1.05 var(--serif);margin:0;letter-spacing:-.02em}
+  .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:14px;color:#b9c6d3}
+  .facts dt{color:#8a9cb0}.facts dd{margin:0;color:#e9eef2}
+  .flag{display:inline-block;font-weight:700;padding:1px 8px;border-radius:999px;font-size:12px;margin-left:6px}
+  .flag.pos{background:#d99025;color:#101820}.flag.neg{background:#22324a;color:#b9c6d3}
+  .rlbl{font-size:14px;color:#b9c6d3}
+  @media (max-width:520px){.rlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+  .kl{stroke:#2fb3a7;stroke-width:2.5;stroke-dasharray:8 6}
+</style>
+<script src="/_vercel/insights/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="draft">Draft for clinical review. Not yet published.</p>
+<p class="banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <nav aria-label="Main">
+      <a href="/#finals">Finals</a>
+      <a href="/atlas" aria-current="page">Atlas</a>
+      <a href="/literature">Literature</a>
+      <a href="/research">Research</a>
+      <a href="/games">Arcade</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <header class="head">
+    <div>
+      <a class="kicker" href="/atlas" style="text-decoration:none">Atlas · Slipped capital femoral epiphysis</a>
+      <h1>The line that misses most slips</h1>
+      <p class="dek">The classic Klein's line sign caught only 40% of slips in one study. Measure how much epiphysis sits beyond the line and compare hips, and detection roughly doubled.</p>
+    </div>
+    <dl class="meta">
+      <dt>Reading time</dt><dd>5 minutes</dd>
+      <dt>Level</dt><dd>Medical student to junior resident</dd>
+      <dt>Evidence</dt><dd>Diagnostic reliability study and two cohort studies</dd>
+    </dl>
+  </header>
+</div>
+
+<section class="stage" aria-labelledby="stage-h">
+  <h2 id="stage-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Interactive Klein's line</h2>
+  <div class="wrap stage-in">
+    <div class="figure">
+      <svg id="hip" viewBox="20 40 400 360" role="img" aria-labelledby="s-t s-d">
+        <title id="s-t">Schematic AP view of an adolescent's hip</title>
+        <desc id="s-d">Acetabulum above, femoral head and neck running down and out to the shaft. A dashed teal line, Klein's line, runs along the superior border of the femoral neck. The amber sliver is the part of the epiphysis lying beyond the line, which shrinks as the epiphysis slips.</desc>
+        <defs>
+          <linearGradient id="bn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aebbc8"/><stop offset=".5" stop-color="#dbe2e8"/><stop offset="1" stop-color="#aebbc8"/></linearGradient>
+          <linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/></linearGradient>
+          <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="mt"><rect x="0" y="0" width="460" height="440" fill="url(#ft)"/></mask>
+          <mask id="mb"><rect x="0" y="0" width="460" height="440" fill="url(#fb)"/></mask>
+          <clipPath id="beyond"><rect x="-200" y="-200" width="400" height="162"/></clipPath>
+        </defs>
+        <text x="30" y="60" style="font:600 12px var(--sans);letter-spacing:.12em;fill:#8a9cb0">MEDIAL</text>
+        <text x="410" y="60" text-anchor="end" style="font:600 12px var(--sans);letter-spacing:.12em;fill:#8a9cb0">LATERAL</text>
+        <!-- ilium and acetabulum -->
+        <path mask="url(#mt)" fill="url(#bn)" d="M249.8,162.1 A66,66 0 0 0 126.3,172.9 C120,200 116,226 118,250 C92,256 56,262 20,266 L20,40 L262,40 C266,84 272,122 274,140 C276,156 264,164 249.8,162.1 Z"/>
+        <path d="M110,226 C104,238 104,256 112,264 C118,256 118,238 114,226" fill="none" stroke="#7d8fa1" stroke-width="1.5"/>
+        <!-- shaft and greater trochanter (world frame) -->
+        <path mask="url(#mb)" fill="url(#bn)" d="M266.4,212.6 C274,208 284,204 294,200 C308,194 324,198 330,214 C338,240 334,300 326,410 L262,410 C262,350 258,306 246,290 C238,292 226,288 222,280 C218,274 214,270 212.6,266.4 Z"/>
+        <!-- neck frame: origin at head centre, x along neck axis toward shaft, -y = superior -->
+        <g transform="translate(168.8 168.8) rotate(45)">
+          <path fill="url(#bn)" d="M0,-58 C14,-54 30,-42 50,-38 L106,-38 L106,38 L50,38 C30,42 14,54 0,58 Z"/>
+          <g id="epi">
+            <path fill="url(#bn)" d="M0,-58 A58,58 0 0 0 0,58 Z"/>
+            <path fill="#d99025" clip-path="url(#beyond)" d="M0,-58 A58,58 0 0 0 0,58 Z"/>
+          </g>
+          <line id="physis" x1="0" y1="-60" x2="0" y2="60" stroke="#2b4a5e" stroke-width="4"/>
+          <line class="kl" x1="-120" y1="-38" x2="200" y2="-38"/>
+          <g id="bracket" stroke="#e9eef2" stroke-width="1.2" fill="none">
+            <path id="brk"/>
+          </g>
+        </g>
+        <text x="318" y="300" style="font:600 12px var(--sans);fill:#2fb3a7" text-anchor="end">Klein's line</text>
+        <text x="292" y="120" id="wlabel" style="font:600 12px var(--sans);fill:#e9eef2"></text>
+        <line id="wlead" stroke="#e9eef2" stroke-width="1"/>
+      </svg>
+      <p class="figcap">Original schematic, not a radiograph. AP view. Millimetre values use an illustrative scale; the other hip is set at 8.1 mm.</p>
+    </div>
+
+    <div class="panel">
+      <p class="tname" id="tname" aria-live="polite">No slip</p>
+      <div class="controls">
+        <label for="slip" class="rlbl">Drag to slip the epiphysis</label>
+        <input class="range" id="slip" type="range" min="0" max="40" step="1" value="0">
+        <div class="ticks" aria-hidden="true"><span>None</span><span>Slight</span><span>Marked</span></div>
+      </div>
+      <dl class="facts" id="facts"></dl>
+      <div class="seg" role="group" aria-label="Can the child bear weight, even with crutches?">
+        <button type="button" data-st="stable" aria-pressed="true">Can bear weight</button>
+        <button type="button" data-st="unstable" aria-pressed="false">Cannot</button>
+      </div>
+      <p class="note" id="stab"></p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap body">
+  <article class="prose">
+    <h2>Klein's line, classic and modified</h2>
+    <p>Draw a line along the superior border of the femoral neck on the AP view. Classically, the slip is diagnosed when this line no longer intersects the epiphysis. In a study of 30 unilateral slips, that sign identified only 40.3% of them.</p>
+    <p>The modification measures the width of epiphysis lying lateral to the line on each side. Taking a difference of 2 mm between hips as a slip raised sensitivity to 79%. Because the method depends on comparison, it is weakest when both hips have slipped.</p>
+    <p>On the frog-leg lateral, the same study found the head–shaft (Southwick) angle and percentage epiphyseal displacement reliable, with differences of about 7 to 9 degrees or 7% needed before two measurements could be called different.</p>
+
+    <div class="callout">
+      <p><strong>Always get a frog-leg lateral.</strong></p>
+      <p>The epiphysis usually slips posteriorly, which shows best on the lateral view. A normal-looking AP does not exclude a slip.</p>
+    </div>
+
+    <h2>Stable or unstable?</h2>
+    <p>Loder classified slips by function, not duration: unstable if the child cannot bear weight even with crutches, stable if they can. In 55 hips with symptoms for less than three weeks, avascular necrosis developed in 47% of unstable slips and in none of the stable slips. A later study of unstable slips found greater epiphyseal translation in the hips that developed avascular necrosis.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>Attributing knee or thigh pain to the knee and never examining the hip.</li>
+      <li>Relying on the AP view alone.</li>
+      <li>Calling the classic Klein's line "normal" without measuring and comparing both sides.</li>
+      <li>Forgetting the other hip.</li>
+    </ul>
+
+    <h2 id="check">Check yourself</h2>
+    <div id="quiz"></div>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Green DW, Mogekwu N, Scher DM, Handler S, Chalmers P, Widmann RF. A modification of Klein's line to improve sensitivity of the anterior-posterior radiograph in slipped capital femoral epiphysis. <em>J Pediatr Orthop</em>. 2009;29(5):449-53. <a href="https://doi.org/10.1097/BPO.0b013e3181aa20cd" rel="noopener">doi:10.1097/BPO.0b013e3181aa20cd</a></li>
+      <li>Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. <em>J Bone Joint Surg Am</em>. 1993;75(8):1134-40. <a href="https://doi.org/10.2106/00004623-199308000-00002" rel="noopener">doi:10.2106/00004623-199308000-00002</a></li>
+      <li>Sinha P, Khedr A, McClincy MP, Kenkre TS, Novak NE, Bosch P. Epiphyseal translation as a predictor of avascular necrosis in unstable slipped capital femoral epiphysis. <em>J Pediatr Orthop</em>. 2021;41(1):40-5. <a href="https://doi.org/10.1097/BPO.0000000000001690" rel="noopener">doi:10.1097/BPO.0000000000001690</a></li>
+    </ol>
+    <p style="font-size:14px;color:var(--muted)">Clinical review: pending. Content last checked against sources 16 Dec 2026.</p>
+  </article>
+
+  <aside class="aside" aria-label="Related">
+    <h3>Related</h3>
+    <a href="/atlas/perthes">Perthes lateral pillar classification<span>Atlas · watch the lateral pillar</span></a>
+    <a href="/atlas/ddh">DDH radiographic lines<span>Atlas · three lines and a point</span></a>
+    <a href="/atlas">All Atlas topics<span>Paediatric orthopaedics, visually</span></a>
+  </aside>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+    <p>&copy; 2026 OrthoSG · <a href="/about.html">About and evidence</a></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=58,K=38,MM=.405,OTHER=8.1,slip=$("#slip");let st="stable";
+function render(){
+  const s=+slip.value,wpx=Math.max(0,R-K-s),w=+(wpx*MM).toFixed(1),diff=+(OTHER-w).toFixed(1);
+  $("#epi").setAttribute("transform",`translate(0 ${s})`);
+  const classic=R-s>K, modified=diff>=2;
+  // bracket at physis edge, local frame
+  $("#brk").setAttribute("d",wpx>0?`M-8,${-K} L-16,${-K} L-16,${-K-wpx} L-8,${-K-wpx}`:"");
+  const ang=Math.PI/4,tx=(x,y)=>[168.8+x*Math.cos(ang)-y*Math.sin(ang),168.8+x*Math.sin(ang)+y*Math.cos(ang)];
+  const [bx,by]=tx(-16,-K-wpx/2);
+  $("#wlabel").textContent=wpx>0?`${w.toFixed(1)} mm beyond line`:"None beyond line";
+  const L=$("#wlead");L.setAttribute("x1",290);L.setAttribute("y1",124);L.setAttribute("x2",bx.toFixed(1));L.setAttribute("y2",by.toFixed(1));
+  $("#tname").textContent=s===0?"No slip":modified?(classic?"Slip: only the modified line catches it":"Slip: both signs positive"):"Slip too small to call";
+  $("#facts").innerHTML=`<dt>Classic Klein's line</dt><dd>${classic?"Still crosses the epiphysis":"Misses the epiphysis"}<span class="flag ${classic?"neg":"pos"}">${classic?"negative":"positive"}</span></dd>
+  <dt>Width beyond the line</dt><dd>${w.toFixed(1)} mm (other hip ${OTHER.toFixed(1)} mm)</dd>
+  <dt>Modified Klein's line</dt><dd>Difference ${diff.toFixed(1)} mm<span class="flag ${modified?"pos":"neg"}">${modified?"2 mm or more":"under 2 mm"}</span></dd>`;
+  slip.setAttribute("aria-valuetext",`${w.toFixed(1)} millimetres beyond the line. Classic sign ${classic?"negative":"positive"}, modified sign ${modified?"positive":"negative"}.`);
+  $$(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.st===st)));
+  $("#stab").textContent=st==="stable"?"Stable (Loder): can bear weight, with or without crutches. In Loder's series, none of 25 stable slips developed avascular necrosis.":"Unstable (Loder): cannot bear weight even with crutches. In Loder's series, 14 of 30 unstable slips (47%) developed avascular necrosis.";
+  history.replaceState(null,"",`?s=${s}&st=${st}`+location.hash);
+}
+slip.addEventListener("input",render);
+$$(".seg button").forEach(b=>b.addEventListener("click",()=>{st=b.dataset.st;render();}));
+const q=new URLSearchParams(location.search),qs=q.has("s")?Number(q.get("s")):NaN;
+if(Number.isInteger(qs)&&qs>=0&&qs<=40)slip.value=qs; if(q.get("st")==="unstable")st="unstable";
+render();
+
+const Q=[
+ {s:"On the AP view Klein's line still crosses the epiphysis on both sides, but the width beyond the line is 3 mm less on the painful side. What should you conclude?",o:["Normal hips","Suspect a slip on the painful side","Perthes disease","Only an MRI can tell"],a:1,
+  w:"The classic sign is negative, but a difference of 2 mm or more between hips is the modified Klein's line criterion, which detected 79% of slips against 40% for the classic sign. Get a frog-leg lateral."},
+ {s:"A 12-year-old cannot bear weight even with crutches. How is the slip classified, and what was the avascular necrosis rate in Loder's series?",o:["Stable, 0%","Unstable, 47%","Acute, 10%","Chronic, 25%"],a:1,
+  w:"Loder defined unstable slips by the inability to bear weight even with crutches. Fourteen of 30 unstable slips developed avascular necrosis, against none of 25 stable slips."},
+ {s:"Why is the modified Klein's line less useful when both hips have slipped?",o:["It needs a frog-leg lateral","It relies on comparing the two sides","It only works under age 10","It measures the Southwick angle"],a:1,
+  w:"The modification compares the width of epiphysis beyond the line between hips. If both have slipped, there is no normal side to compare with."}
+];
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="q"><p class="stem">${i+1}. ${q.s}</p><div class="opts" role="group" aria-label="Answers to question ${i+1}">${q.o.map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join("")}</div><p class="why" id="why${i}" hidden></p></div>`).join("");
+$("#quiz").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-q]");if(!b)return;const i=+b.dataset.q,q=Q[i],j=+b.dataset.o;
+  $$(`button[data-q="${i}"]`).forEach(x=>{const k=+x.dataset.o;x.dataset.state=k===q.a?"right":(k===j?"wrong":"");});
+  const w=$("#why"+i);w.hidden=false;w.textContent=(j===q.a?"Correct. ":"Not quite. ")+q.w;w.setAttribute("role","status");
+});
+})();
+</script>
+</body>
+</html>
