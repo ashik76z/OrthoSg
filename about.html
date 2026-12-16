@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About OrthoSG: who edits it, how content is reviewed, and its limits</title>
-<meta name="description" content="Who is responsible for OrthoSG, how each section is reviewed, how AI is used, what the site cannot establish, and how to report an error.">
-<meta name="theme-color" content="#f7f8f6">
+<title>About OrthoSG: purpose, editor, how content is checked and its limits</title>
+<meta name="description" content="Why OrthoSG exists, who edits it, how each part of the site is checked, how AI is used, what the site cannot establish, and how to report an error.">
+<meta name="theme-color" content="#0b1628">
 <link rel="canonical" href="https://www.orthosg.org/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OrthoSG">
-<meta property="og:title" content="About OrthoSG: who edits it, how content is reviewed, and its limits">
-<meta property="og:description" content="Who is responsible for OrthoSG, how each section is reviewed, how AI is used, what the site cannot establish, and how to report an error.">
+<meta property="og:title" content="About OrthoSG: built for the curious, grounded in evidence">
+<meta property="og:description" content="Who edits OrthoSG, how each part is checked, how AI is used, and where its limits lie.">
 <meta property="og:url" content="https://www.orthosg.org/about.html">
 <meta property="og:image" content="https://www.orthosg.org/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,10 +19,14 @@
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/about.css">
 <script src="/home.js" defer></script>
+<script src="/about.js" defer></script>
+<script src="/about3d.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About OrthoSG","url":"https://www.orthosg.org/about.html","inLanguage":"en-GB","dateModified":"2026-12-17","isPartOf":{"@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/"},"about":{"@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","isAccessibleForFree":true,"editor":{"@type":"Person","name":"Mohd Ashik","honorificPrefix":"A/Prof","jobTitle":"Paediatric orthopaedic surgeon and clinical educator"}}}</script>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
-<body class="about">
+<body class="about ab">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <p class="banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
@@ -41,112 +45,292 @@
 </header>
 
 <main id="main">
-<section class="wrap about-hero" aria-labelledby="about-title">
-  <h1 id="about-title">What OrthoSG is, who stands behind it, and what it cannot do.</h1>
-  <p class="lede">OrthoSG is an independent, free educational site for paediatric orthopaedics, built for medical students, residents and the clinicians who teach them. This page says who is responsible for it, how each part is checked, and where its limits are.</p>
-  <dl class="facts-row">
-    <div><dt>Editor</dt><dd>A/Prof Mohd Ashik, paediatric orthopaedic surgeon</dd></div>
-    <div><dt>Cost</dt><dd>Free, no account</dd></div>
-    <div><dt>Page reviewed</dt><dd><time datetime="2026-12-16">16 Dec 2026</time></dd></div>
-  </dl>
-</section>
 
-<section class="wrap about-block" aria-labelledby="resp-title">
-  <h2 id="resp-title" class="sec-title">Editorial responsibility</h2>
-  <div class="prose">
-    <p>A/Prof Mohd Ashik edits OrthoSG and is responsible for its clinical content. He approves each Atlas page before publication, and the approval date is printed at the foot of the page.</p>
-    <p>OrthoSG is an independent project. It is not an official resource of any hospital, medical school or examination board, and nothing on it represents their policy. Follow your own curriculum, local guidance and supervisors.</p>
-  </div>
-</section>
-
-<section class="wrap about-block" aria-labelledby="status-title">
-  <h2 id="status-title" class="sec-title">How each part is reviewed</h2>
-  <div class="status">
-    <article>
-      <h3><a href="/atlas">Atlas</a></h3>
-      <p class="state state-ok">Reviewed before publication</p>
-      <p>Each page is referenced and approved by the editor before it goes live. The page shows who approved it and when its sources were checked.</p>
-    </article>
-    <article>
-      <h3><a href="/literature">Literature digest</a></h3>
-      <p class="state state-auto">Checked automatically, not individually reviewed</p>
-      <p>Papers are selected each month and summarised with AI assistance from the abstract alone. Each citation and the numbers quoted are checked automatically against PubMed before release. A clinician does not review each issue, so read the paper before acting on a summary.</p>
-    </article>
-    <article>
-      <h3><a href="/games">Arcade</a></h3>
-      <p class="state state-ok">Clinical content reviewed by the editor</p>
-      <p>Games simplify on purpose. Each one lists its sources. Images are schematic or synthetic, never patient films.</p>
-    </article>
-    <article>
-      <h3><a href="/finals">Finals practice</a></h3>
-      <p class="state state-form">Formative prompts, not validated assessments</p>
-      <p>The prompts ask your own AI assistant to quiz you. OrthoSG does not see or check what the assistant replies, so verify important answers against your curriculum and an authoritative source.</p>
-    </article>
-    <article>
-      <h3><a href="/research">Research Studio</a></h3>
-      <p class="state state-form">Guidance, version 3.0</p>
-      <p>Tools and prompts for student research projects. It does not replace your supervisor, ethics board or institutional rules. Prompt templates are tested automatically for structure and safeguards; they are not tested by running them in AI models. Nothing typed on the page is stored or sent.</p>
-    </article>
-  </div>
-</section>
-
-<section class="about-band" aria-labelledby="ai-title">
-  <div class="wrap band-grid">
-    <div>
-      <h2 id="ai-title" class="sec-title">How AI is used</h2>
+<!-- 01 THE PURPOSE -->
+<section class="ab-open" aria-labelledby="ch1">
+  <div class="wrap ab-open-grid">
+    <div class="ab-open-text">
+      <p class="ab-kicker"><span class="ab-num">01</span> About OrthoSG</p>
+      <h1 id="ch1">Built for the curious. <em>Grounded in evidence.</em></h1>
+      <p class="ab-lede">OrthoSG is an independent educational resource bringing together orthopaedic learning, research, evidence and interactive exploration. It is free, needs no account, and starts with children.</p>
+      <dl class="ab-facts">
+        <div><dt>Editor</dt><dd>A/Prof Mohd Ashik</dd></div>
+        <div><dt>Cost</dt><dd>Free, no account</dd></div>
+        <div><dt>Page reviewed</dt><dd><time datetime="2026-12-17">17 Dec 2026</time></dd></div>
+      </dl>
+      <p class="ab-limits-link"><a href="#ch6">How each part is checked, and its limits</a></p>
     </div>
-    <div class="prose">
-      <p>AI helps draft literature summaries, write code for the games and Atlas drawings, and check pages for errors. A person decides what is published. Where a summary has not been read by a clinician, the page says so beside it.</p>
-      <p>Nothing on OrthoSG sends what you type to an AI service. The finals prompts run in an assistant you choose, under that service&rsquo;s own terms.</p>
+    <figure class="ab-fig ab-fig-open" data-femur3d="dark">
+      <div class="ab-3d"><svg class="femur" viewBox="-72 110 524 470" role="img" aria-labelledby="h-t" xmlns="http://www.w3.org/2000/svg">
+<title id="h-t">Figure 1. Proximal femur of a child, front view, schematic, with the epiphysis, physis, apophysis, metaphysis and diaphysis labelled.</title>
+<defs>
+<clipPath id="h-cm"><path d="M252 560L252 352C254 300 268 252 281 216C289 194 293 176 288 161C282 146 263 146 253 159C245 170 236 180 222 181C206 182 194 166 184 153L136 243C156 258 174 268 186 296C193 310 187 324 181 334C175 345 181 356 193 359L194 430L192 556L206 548L222 562L238 550L252 560Z"/></clipPath>
+<clipPath id="h-ce"><path d="M178 150A50 50 0 1 0 130 240Z"/></clipPath>
+</defs>
+<g class="r r-dia" data-r="dia"><path clip-path="url(#h-cm)" d="M150 430H300V610H150Z"/></g>
+<g class="r r-met" data-r="met"><path clip-path="url(#h-cm)" d="M100 140L187 152L252 182C262 190 276 197 300 196V430H100Z"/></g>
+<g class="r r-apo" data-r="apo"><path clip-path="url(#h-cm)" d="M230 120H300V196C276 197 262 190 252 182L230 170Z"/></g>
+<g class="r r-epi" data-r="epi"><path d="M178 150A50 50 0 1 0 130 240Z"/></g>
+<g class="r r-phy" data-r="phy"><path d="M178 150L130 240L136 243L184 153Z"/></g>
+<g class="tr"><path clip-path="url(#h-cm)" d="M192.0 372C188.0 332 166 252 146 222 M191.4 360C187.4 320 172 242 152 212 M190.8 348C186.8 308 178 232 158 202 M190.2 336C186.2 296 184 222 164 192 M189.6 324C185.6 284 190 212 170 182 M189.0 312C185.0 272 196 202 176 172 M188.4 300C184.4 260 202 192 182 162 M254 330C244 260 180 170 150 236 M256 316C246 246 176 176 154 228 M258 302C248 232 172 182 158 220 M260 288C250 218 168 188 162 212 M262 274C252 204 164 194 166 204 M264 260C254 190 160 200 170 196"/><path clip-path="url(#h-ce)" d="M149 172L185 172 M149 175L182 187 M147 177L175 200 M145 179L163 210 M142 180L149 215 M140 180L133 215 M137 179L119 210 M135 177L107 200 M133 175L100 187 M133 172L97 172 M133 169L100 157 M135 167L107 144 M137 165L119 134 M140 164L133 129 M142 164L149 129 M145 165L163 134 M147 167L175 144 M149 169L182 157"/></g>
+<path class="ink" d="M252 560L252 352C254 300 268 252 281 216C289 194 293 176 288 161C282 146 263 146 253 159C245 170 236 180 222 181C206 182 194 166 184 153L136 243C156 258 174 268 186 296C193 310 187 324 181 334C175 345 181 356 193 359L194 430L192 556L206 548L222 562L238 550L252 560Z"/><path class="ink" d="M178 150A50 50 0 1 0 130 240Z"/><path class="ink thin" d="M208 420C207 470 207 520 207 548M236 420C237 470 237 520 237 548"/><path class="ink dash" d="M252 182C262 190 276 197 290 196"/>
+<g class="labels" aria-hidden="true"><g class="lb lb-epi" data-r="epi"><circle cx="112" cy="168" r="3"/><path d="M112 168L20 140"/><text x="10" y="144" text-anchor="end">Epiphysis</text></g><g class="lb lb-phy" data-r="phy"><circle cx="150" cy="205" r="3"/><path d="M150 205L20 262"/><text x="10" y="266" text-anchor="end">Physis</text></g><g class="lb lb-apo" data-r="apo"><circle cx="282" cy="178" r="3"/><path d="M282 178L344 140"/><text x="354" y="144" text-anchor="start">Apophysis</text></g><g class="lb lb-met" data-r="met"><circle cx="232" cy="262" r="3"/><path d="M232 262L344 280"/><text x="354" y="284" text-anchor="start">Metaphysis</text></g><g class="lb lb-dia" data-r="dia"><circle cx="222" cy="470" r="3"/><path d="M222 470L344 452"/><text x="354" y="456" text-anchor="start">Diaphysis</text></g></g></svg><div class="ab-marks" aria-hidden="true"><span data-r="epi">Epiphysis</span><span data-r="phy">Physis</span><span data-r="met">Metaphysis</span><span data-r="dia">Diaphysis</span><span data-r="apo">Apophysis</span></div></div>
+      <div class="ab-3d-ctl" hidden>
+        <button type="button" class="ab-play" aria-pressed="false">Rotate slowly</button>
+        <label>Turn the femur <input type="range" class="ab-rot" min="0" max="359" step="1" value="340"></label>
+      </div>
+      <figcaption><span class="ab-fn">Fig. 1</span> Proximal femur of a child. Stylised model, not from a patient scan. The growth plates (copper) are still open, which is where most of paediatric orthopaedics begins. Drag or use the control to turn it.</figcaption>
+    </figure>
+  </div>
+  <nav class="wrap ab-index" aria-label="Chapters on this page">
+    <ol>
+      <li><a href="#ch2"><span>02</span> Why it exists</a></li>
+      <li><a href="#ch3"><span>03</span> The editor</a></li>
+      <li><a href="#ch4"><span>04</span> The ecosystem</a></li>
+      <li><a href="#ch5"><span>05</span> Principles</a></li>
+      <li><a href="#ch6"><span>06</span> How content is checked</a></li>
+      <li><a href="#ch7"><span>07</span> Change log</a></li>
+      <li><a href="#ch8"><span>08</span> Get involved</a></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- 02 WHY ORTHOSG EXISTS -->
+<section class="ab-ch ab-why" aria-labelledby="ch2">
+  <div class="wrap ab-two">
+    <header class="ab-head">
+      <p class="ab-kicker"><span class="ab-num">02</span> Why OrthoSG exists</p>
+      <h2 id="ch2">Learning orthopaedics should not mean searching ten places and trusting none of them.</h2>
+    </header>
+    <div class="ab-body">
+      <p class="ab-big">Most learners meet children’s orthopaedics in fragments: a lecture here, a radiograph on a ward round there, a question bank that rewards recall more than understanding.</p>
+      <dl class="ab-pairs">
+        <div><dt>Resources are scattered</dt><dd>So OrthoSG keeps an atlas, finals practice, new papers, research guidance and short games in one place, under one editor.</dd></div>
+        <div><dt>Revision is often passive</dt><dd>So most pages ask you to do something: draw the line, choose the grade, be quizzed, make the call.</dd></div>
+        <div><dt>Evidence is uncertain</dt><dd>So summaries carry their level of evidence, link to the paper, and say plainly when no clinician has read them.</dd></div>
+        <div><dt>AI is everywhere</dt><dd>So OrthoSG uses it in the open, tells you where, and keeps a person responsible for what is published.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="wrap about-block two" aria-label="Evidence and limits">
-  <div>
-    <h2 class="sec-title">Check the claim, not the confidence</h2>
-    <ul class="ticks">
-      <li>Ask for a source you can find, then confirm it says what is claimed.</li>
-      <li>Prefer current guidance and primary studies for anything that matters.</li>
-      <li>Children are not small adults: check the evidence is paediatric.</li>
-      <li>If a source cannot be verified, treat the answer as uncertain.</li>
+<!-- 03 THE PEOPLE BEHIND ORTHOSG -->
+<section class="ab-ch ab-people" aria-labelledby="ch3">
+  <div class="wrap ab-two">
+    <header class="ab-head">
+      <p class="ab-kicker"><span class="ab-num">03</span> The people behind OrthoSG</p>
+      <h2 id="ch3" class="ab-name">Mohd Ashik</h2>
+      <p class="ab-role">Associate Professor<br>Paediatric orthopaedic surgeon and clinical educator</p>
+    </header>
+    <div class="ab-body">
+      <p class="ab-big">OrthoSG is edited by one surgeon who teaches. It began as a way to give students and residents the things they most often need when they meet children’s orthopaedics: how to read the films, how to practise for examinations, how to question a new paper and how to start a first research project.</p>
+      <p>As editor he decides what is published and is responsible for its clinical content. He approves each Atlas page and the clinical content of each game before release, and he reads every correction that is reported. He does not personally review each literature summary; chapter 06 says exactly what is checked, and how.</p>
+      <p class="ab-indep">OrthoSG is an independent project. It is not an official resource of any hospital, medical school or examination board, and nothing on it represents their policy. Follow your own curriculum, local guidance and supervisors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 EXPLORE THE ECOSYSTEM -->
+<section class="ab-ch ab-eco" aria-labelledby="ch4">
+  <div class="wrap">
+    <header class="ab-head ab-head-wide">
+      <p class="ab-kicker"><span class="ab-num">04</span> Explore the ecosystem</p>
+      <h2 id="ch4">Five parts, one growing bone.</h2>
+      <p class="ab-sub">Each part of OrthoSG borrows its place from a region of the growing femur. Choose a region to see what lives there, or go straight to a resource.</p>
+    </header>
+    <div class="ab-eco-grid">
+      <figure class="ab-fig ab-fig-eco" data-femur3d="light" data-highlight>
+        <div class="ab-3d"><svg class="femur" viewBox="-72 110 524 470" role="img" aria-labelledby="e-t" xmlns="http://www.w3.org/2000/svg">
+<title id="e-t">Figure 2. The same femur with five numbered regions, each matched to a part of OrthoSG in the list beside it.</title>
+<defs>
+<clipPath id="e-cm"><path d="M252 560L252 352C254 300 268 252 281 216C289 194 293 176 288 161C282 146 263 146 253 159C245 170 236 180 222 181C206 182 194 166 184 153L136 243C156 258 174 268 186 296C193 310 187 324 181 334C175 345 181 356 193 359L194 430L192 556L206 548L222 562L238 550L252 560Z"/></clipPath>
+<clipPath id="e-ce"><path d="M178 150A50 50 0 1 0 130 240Z"/></clipPath>
+</defs>
+<g class="r r-dia" data-r="dia"><path clip-path="url(#e-cm)" d="M150 430H300V610H150Z"/></g>
+<g class="r r-met" data-r="met"><path clip-path="url(#e-cm)" d="M100 140L187 152L252 182C262 190 276 197 300 196V430H100Z"/></g>
+<g class="r r-apo" data-r="apo"><path clip-path="url(#e-cm)" d="M230 120H300V196C276 197 262 190 252 182L230 170Z"/></g>
+<g class="r r-epi" data-r="epi"><path d="M178 150A50 50 0 1 0 130 240Z"/></g>
+<g class="r r-phy" data-r="phy"><path d="M178 150L130 240L136 243L184 153Z"/></g>
+<g class="tr"><path clip-path="url(#e-cm)" d="M192.0 372C188.0 332 166 252 146 222 M191.4 360C187.4 320 172 242 152 212 M190.8 348C186.8 308 178 232 158 202 M190.2 336C186.2 296 184 222 164 192 M189.6 324C185.6 284 190 212 170 182 M189.0 312C185.0 272 196 202 176 172 M188.4 300C184.4 260 202 192 182 162 M254 330C244 260 180 170 150 236 M256 316C246 246 176 176 154 228 M258 302C248 232 172 182 158 220 M260 288C250 218 168 188 162 212 M262 274C252 204 164 194 166 204 M264 260C254 190 160 200 170 196"/><path clip-path="url(#e-ce)" d="M149 172L185 172 M149 175L182 187 M147 177L175 200 M145 179L163 210 M142 180L149 215 M140 180L133 215 M137 179L119 210 M135 177L107 200 M133 175L100 187 M133 172L97 172 M133 169L100 157 M135 167L107 144 M137 165L119 134 M140 164L133 129 M142 164L149 129 M145 165L163 134 M147 167L175 144 M149 169L182 157"/></g>
+<path class="ink" d="M252 560L252 352C254 300 268 252 281 216C289 194 293 176 288 161C282 146 263 146 253 159C245 170 236 180 222 181C206 182 194 166 184 153L136 243C156 258 174 268 186 296C193 310 187 324 181 334C175 345 181 356 193 359L194 430L192 556L206 548L222 562L238 550L252 560Z"/><path class="ink" d="M178 150A50 50 0 1 0 130 240Z"/><path class="ink thin" d="M208 420C207 470 207 520 207 548M236 420C237 470 237 520 237 548"/><path class="ink dash" d="M252 182C262 190 276 197 290 196"/>
+<g class="labels" aria-hidden="true"><g class="lb lb-epi" data-r="epi"><circle cx="112" cy="168" r="3"/><path d="M112 168L20 140"/><text x="10" y="144" text-anchor="end">Epiphysis <tspan class="n">01</tspan></text></g><g class="lb lb-phy" data-r="phy"><circle cx="150" cy="205" r="3"/><path d="M150 205L20 262"/><text x="10" y="266" text-anchor="end">Physis <tspan class="n">02</tspan></text></g><g class="lb lb-apo" data-r="apo"><circle cx="282" cy="178" r="3"/><path d="M282 178L344 140"/><text x="354" y="144" text-anchor="start"><tspan class="n">03</tspan> Apophysis</text></g><g class="lb lb-met" data-r="met"><circle cx="232" cy="262" r="3"/><path d="M232 262L344 280"/><text x="354" y="284" text-anchor="start"><tspan class="n">04</tspan> Metaphysis</text></g><g class="lb lb-dia" data-r="dia"><circle cx="222" cy="470" r="3"/><path d="M222 470L344 452"/><text x="354" y="456" text-anchor="start"><tspan class="n">05</tspan> Diaphysis</text></g></g></svg><div class="ab-marks" aria-hidden="true"><span data-r="epi"><b>01</b> Epiphysis</span><span data-r="phy"><b>02</b> Physis</span><span data-r="met"><b>03</b> Metaphysis</span><span data-r="dia"><b>04</b> Diaphysis</span><span data-r="apo"><b>05</b> Apophysis</span></div></div>
+      <div class="ab-3d-ctl" hidden>
+        <button type="button" class="ab-play" aria-pressed="false">Rotate slowly</button>
+        <label>Turn the femur <input type="range" class="ab-rot" min="0" max="359" step="1" value="340"></label>
+      </div>
+        <figcaption><span class="ab-fn">Fig. 2</span> The same femur, labelled by region. Select a region in the list to highlight it here; drag to turn it.</figcaption>
+      </figure>
+      <ol class="ab-eco-list">
+        <li data-r="epi">
+          <button type="button" class="ab-region" aria-pressed="false" aria-describedby="r-epi"><span class="ab-num">01</span> Epiphysis</button>
+          <h3><a href="/atlas">Atlas</a></h3>
+          <p id="r-epi">The end you see first on a film. Interactive reference pages for reading children’s radiographs, six so far, each approved before publication.</p>
+        </li>
+        <li data-r="phy">
+          <button type="button" class="ab-region" aria-pressed="false" aria-describedby="r-phy"><span class="ab-num">02</span> Physis</button>
+          <h3><a href="/finals">Finals practice</a></h3>
+          <p id="r-phy">Where growth happens. Eleven prompts that turn the AI assistant you already use into an examiner for finals: single best answers, OSCE stations, radiograph reading and spoken vivas.</p>
+        </li>
+        <li data-r="met">
+          <button type="button" class="ab-region" aria-pressed="false" aria-describedby="r-met"><span class="ab-num">03</span> Metaphysis</button>
+          <h3><a href="/literature">Literature digest</a></h3>
+          <p id="r-met">The most active bone in a child, remodelling all the time. A monthly digest of new paediatric orthopaedic papers, with each citation checked against PubMed.</p>
+        </li>
+        <li data-r="dia">
+          <button type="button" class="ab-region" aria-pressed="false" aria-describedby="r-dia"><span class="ab-num">04</span> Diaphysis</button>
+          <h3><a href="/research">Research Studio</a></h3>
+          <p id="r-dia">The long shaft, built over years. Guidance and prompts that take a medical student from a first question to a supervised project.</p>
+        </li>
+        <li data-r="apo">
+          <button type="button" class="ab-region" aria-pressed="false" aria-describedby="r-apo"><span class="ab-num">05</span> Apophysis</button>
+          <h3><a href="/games">Arcade</a></h3>
+          <p id="r-apo">A growth centre pulled on by tendons. Ten short games that put clinical decisions under a little pressure.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 05 OUR PRINCIPLES -->
+<section class="ab-ch ab-principles" aria-labelledby="ch5">
+  <div class="wrap">
+    <header class="ab-head ab-head-wide">
+      <p class="ab-kicker"><span class="ab-num">05</span> Our principles</p>
+      <h2 id="ch5" class="ab-vh">Our principles</h2>
+    </header>
+    <ol class="ab-tenets">
+      <li><p class="ab-tenet">Education should be accessible.</p><p>Free, no account, readable on a phone between patients.</p></li>
+      <li><p class="ab-tenet">Understanding matters more than memorisation.</p><p>A line drawn on a film teaches more than a list of numbers to remember.</p></li>
+      <li><p class="ab-tenet">Evidence deserves scrutiny.</p><p>Every summary shows its level of evidence and links to the paper, so you can disagree with it.</p></li>
+      <li><p class="ab-tenet">Technology should strengthen human judgement.</p><p>AI drafts and checks; a person decides what is published and answers for it.</p></li>
+      <li><p class="ab-tenet">Curiosity belongs at every stage of training.</p><p>The same page should be useful to a first-year student and to the consultant who teaches them.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 06 HOW CONTENT IS CHECKED -->
+<section class="ab-ch ab-checked" aria-labelledby="ch6">
+  <div class="wrap">
+    <header class="ab-head ab-head-wide">
+      <p class="ab-kicker"><span class="ab-num">06</span> How content is checked</p>
+      <h2 id="ch6">Who checked this, and how?</h2>
+      <p class="ab-sub">Not everything on OrthoSG is checked the same way. Each part below carries one of four marks, so you can tell a clinician’s approval from an automated check or from your own AI assistant’s answer.</p>
+    </header>
+
+    <ul class="ab-key" aria-label="Key to review marks">
+      <li><span class="ab-mark m-ok" aria-hidden="true"></span><strong>Clinician approved</strong> Read and approved by the editor before release.</li>
+      <li><span class="ab-mark m-auto" aria-hidden="true"></span><strong>Automated checks</strong> Checked by software against a source; not read by a clinician.</li>
+      <li><span class="ab-mark m-form" aria-hidden="true"></span><strong>Formative guidance</strong> Practice and prompts for learning, not validated assessment.</li>
+      <li><span class="ab-mark m-ai" aria-hidden="true"></span><strong>Unverified AI output</strong> Text an AI assistant writes for you. OrthoSG never sees or checks it.</li>
     </ul>
+
+    <div class="ab-status">
+      <article>
+        <h3><a href="/atlas">Atlas</a></h3>
+        <p class="ab-state"><span class="ab-mark m-ok" aria-hidden="true"></span>Clinician approved</p>
+        <p>Each page is referenced and approved by the editor before it goes live. The foot of every page shows who approved it and when its sources were checked.</p>
+      </article>
+      <article>
+        <h3><a href="/games">Arcade</a></h3>
+        <p class="ab-state"><span class="ab-mark m-ok" aria-hidden="true"></span>Clinician approved</p>
+        <p>The clinical content of each game is reviewed by the editor. Games simplify on purpose and each lists its sources. Images are schematic or synthetic, never patient films.</p>
+      </article>
+      <article>
+        <h3><a href="/literature">Literature digest</a></h3>
+        <p class="ab-state"><span class="ab-mark m-auto" aria-hidden="true"></span>Automated checks, not individually reviewed</p>
+        <p>Papers are selected each month and summarised with AI assistance from the abstract alone. Each citation and the numbers quoted are checked automatically against PubMed and Crossref before release. A clinician does not review each issue: the December 2026 issue was published after automated checks only. Read the paper before acting on a summary.</p>
+      </article>
+      <article>
+        <h3><a href="/finals">Finals practice</a></h3>
+        <p class="ab-state"><span class="ab-mark m-form" aria-hidden="true"></span>Formative prompts <span class="ab-amp">→</span> <span class="ab-mark m-ai" aria-hidden="true"></span>unverified AI output</p>
+        <p>The prompts are written by OrthoSG. The questions, marks and feedback come from your own AI assistant, which OrthoSG does not see or check. Verify important answers against your curriculum and an authoritative source.</p>
+      </article>
+      <article>
+        <h3><a href="/research">Research Studio</a></h3>
+        <p class="ab-state"><span class="ab-mark m-form" aria-hidden="true"></span>Formative guidance, version 3.0</p>
+        <p>Tools and prompts for student research projects. It does not replace your supervisor, ethics board or institutional rules. Prompt templates are tested automatically for structure and safeguards; they are not tested by running them in AI models. Nothing typed on the page is stored or sent.</p>
+      </article>
+    </div>
+
+    <div class="ab-rules">
+      <section aria-labelledby="ai-title">
+        <h3 id="ai-title">How AI is used</h3>
+        <p>AI helps draft literature summaries, write code for the games and Atlas drawings, and check pages for errors. A person decides what is published. Where a summary has not been read by a clinician, the page says so beside it.</p>
+        <p>Nothing on OrthoSG sends what you type to an AI service. The finals and research prompts run in an assistant you choose, under that service’s own terms.</p>
+      </section>
+      <section aria-labelledby="src-title">
+        <h3 id="src-title">Evidence sources</h3>
+        <p>Atlas pages and games cite the sources they rely on. Digest entries link to the paper on PubMed and state its level of evidence. Practice prompts ask the assistant to cite sources you can find.</p>
+      </section>
+      <section aria-labelledby="claim-title">
+        <h3 id="claim-title">Check the claim, not the confidence</h3>
+        <ul class="ab-dash">
+          <li>Ask for a source you can find, then confirm it says what is claimed.</li>
+          <li>Prefer current guidance and primary studies for anything that matters.</li>
+          <li>Children are not small adults: check the evidence is paediatric.</li>
+          <li>If a source cannot be verified, treat the answer as uncertain.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="limits-title">
+        <h3 id="limits-title">What OrthoSG cannot establish</h3>
+        <ul class="ab-dash">
+          <li>Practice scores do not show clinical competence.</li>
+          <li>Text and schematics cannot assess hands-on examination or surgical skill.</li>
+          <li>Abstract-only summaries can miss what the full paper says.</li>
+          <li>AI output can be incomplete, outdated or wrong.</li>
+          <li>Nothing here is advice about a particular patient.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="privacy-title">
+        <h3 id="privacy-title">Privacy</h3>
+        <p>There are no accounts. The site counts page visits in aggregate to see which sections are used; it does not record your answers. Games keep your best score, and Finals remembers your last topic, in your own browser only.</p>
+        <p>Use fictional cases. Never enter a patient’s name, NRIC, case number, date of birth or images into OrthoSG or into an AI assistant.</p>
+      </section>
+      <section aria-labelledby="fix-title">
+        <h3 id="fix-title">Corrections and feedback</h3>
+        <p>Tell us which page and what looks incorrect or unsafe. Reports are read by the editor and corrections are noted in the change log below. There is no guaranteed response time, so do not use the form for anything urgent.</p>
+        <p><a class="ab-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report a problem</a></p>
+      </section>
+    </div>
   </div>
-  <div>
-    <h2 class="sec-title">What OrthoSG cannot establish</h2>
-    <ul class="ticks">
-      <li>Practice scores do not show clinical competence.</li>
-      <li>Text and schematics cannot assess hands-on examination or surgical skill.</li>
-      <li>AI output can be incomplete, outdated or wrong.</li>
-      <li>Nothing here is advice about a particular patient.</li>
+</section>
+
+<!-- 07 THE EVOLUTION OF ORTHOSG -->
+<section class="ab-ch ab-evo" aria-labelledby="ch7">
+  <div class="wrap ab-two">
+    <header class="ab-head">
+      <p class="ab-kicker"><span class="ab-num">07</span> The evolution of OrthoSG</p>
+      <h2 id="ch7">Change log</h2>
+      <p class="ab-sub">Every public change worth knowing about, newest first. Corrections are recorded here too.</p>
+    </header>
+    <ol class="ab-log">
+    <!-- log:start (generated by tools/about/build.mjs from content/about/changelog.json) -->
+    <li><time datetime="2026-12-17">17 Dec 2026</time><div><h3>About page rebuilt</h3><p>This page rewritten as eight short chapters, with review status set out resource by resource and the change log kept as structured data.</p></div></li>
+    <li><time datetime="2026-12-16">16 Dec 2026</time><div><h3>Research Studio, one-page hub</h3><p>The studio simplified into a single page, with literature review and research-gap prompts added.</p></div></li>
+    <li><time datetime="2026-12-16">16 Dec 2026</time><div><h3>Research Studio 3.0</h3><p>The research playbook rebuilt as a studio: question builder, study design navigator, student pathways, planner and prompts for three AI platforms. Prompt fields and the AI log are no longer saved in the browser.</p></div></li>
+    <li><time datetime="2026-12-16">16 Dec 2026</time><div><h3>Finals practice gets its own page</h3><p>Eleven practice prompts for ChatGPT, Gemini and Claude moved to /finals, with a topic list taken from the core clinical curriculum.</p></div></li>
+    <li><time datetime="2026-12-16">16 Dec 2026</time><div><h3>One shell across the site</h3><p>The same safety banner, header and menu added to Atlas, Literature, Research and Arcade.</p></div></li>
+    <li><time datetime="2026-12-16">16 Dec 2026</time><div><h3>Atlas, six pages</h3><p>Elbow ossification, Salter–Harris, Gartland, DDH, Perthes and SCFE (with a 3D view), each approved before publication. Home and About pages redesigned; the old custom GPT link removed.</p></div></li>
+    <li><time datetime="2026-12-15">15 Dec 2026</time><div><h3>Literature digest and the Arcade</h3><p>A monthly digest of new paediatric orthopaedic papers, and an Arcade that grew to ten short clinical games.</p></div></li>
+    <li><time datetime="2026-12-14">14 Dec 2026</time><div><h3>Research playbook 2.4</h3><p>Planner, identifier paste check and a clearer step-by-step layout.</p></div></li>
+    <li><time datetime="2026-09-08">8 Sep 2026</time><div><h3>One canonical website</h3><p>Older standalone guide pages consolidated into orthosg.org.</p></div></li>
+    <!-- log:end -->
+    </ol>
+  </div>
+</section>
+
+<!-- 08 THE INVITATION -->
+<section class="ab-invite" aria-labelledby="ch8">
+  <div class="wrap ab-invite-grid">
+    <h2 id="ch8"><span>Explore a topic.</span> <span>Question the evidence.</span> <em>Practise something new.</em></h2>
+    <ul class="ab-routes">
+      <li><a href="/atlas"><span>Explore the learning resources</span><small>Start with the Atlas</small></a></li>
+      <li><a href="/research"><span>Visit Research Studio</span><small>From a question to a project</small></a></li>
+      <li><a href="/literature"><span>Read the literature digest</span><small>New papers each month</small></a></li>
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer"><span>Submit feedback or report an error</span><small>One short form, read by the editor</small></a></li>
     </ul>
+    <p class="ab-micro">Leave out patient details, personal identifiers and confidential examination content.</p>
   </div>
-</section>
-
-<section class="wrap about-block" aria-labelledby="privacy-title">
-  <h2 id="privacy-title" class="sec-title">Privacy</h2>
-  <div class="prose">
-    <p>There are no accounts. The site counts page visits in aggregate to see which sections are used; it does not record your answers. Games keep your best score in your own browser only.</p>
-    <p>Use fictional cases. Never enter a patient&rsquo;s name, NRIC, case number, date of birth or images into OrthoSG or into an AI assistant.</p>
-  </div>
-</section>
-
-<section class="wrap about-block" aria-labelledby="log-title">
-  <h2 id="log-title" class="sec-title">Change log</h2>
-  <ol class="axis">
-    <li><time datetime="2026-12-16">16 Dec 2026</time><div><strong>Research Studio 3.0</strong><p>The research playbook rebuilt as a studio: question builder, study design navigator, 14 student pathways, planner, 76 prompts for three AI platforms, standards registry. Prompt fields and the AI log are no longer saved in the browser.</p></div></li>
-    <li><time datetime="2026-12-16">16 Dec 2026</time><div><strong>Atlas, five pages</strong><p>Elbow ossification, Salter&ndash;Harris, Gartland, DDH lines and Perthes, each approved before publication. Home and About pages redesigned; the old custom GPT link removed.</p></div></li>
-    <li><time datetime="2026-12-15">15 Dec 2026</time><div><strong>Literature digest and two new games</strong><p>Monthly digest of new paediatric orthopaedic papers, plus Fracture or Physis? and Gait Detective in the Arcade.</p></div></li>
-    <li><time datetime="2026-12-14">14 Dec 2026</time><div><strong>Research playbook 2.4</strong><p>Planner, identifier paste check and a clearer step-by-step layout.</p></div></li>
-        <li><time datetime="2026-09-08">8 Sep 2026</time><div><strong>One canonical website</strong><p>Older standalone guide pages consolidated into orthosg.org.</p></div></li>
-  </ol>
-</section>
-
-<section class="wrap report" aria-labelledby="report-title">
-  <h2 id="report-title" class="sec-title">Found something wrong?</h2>
-  <p>Tell us which page and what looks incorrect or unsafe. Reports are read by the editor and corrections are noted in the change log. There is no guaranteed response time, so do not use this for anything urgent.</p>
-  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report a problem</a>
-  <p class="micro">Leave out patient details, personal identifiers and confidential examination content.</p>
 </section>
 </main>
 
