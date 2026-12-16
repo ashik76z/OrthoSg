@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OrthoSG · Orthopaedic learning, practice and evidence</title>
-<meta name="description" content="Finals practice prompts, a monthly paediatric orthopaedic literature digest, a research playbook for medical students and short clinical games. Independent and educational.">
+<title>OrthoSG · Paediatric orthopaedics, learned by doing</title>
+<meta name="description" content="Interactive paediatric orthopaedic Atlas pages, a monthly literature digest, finals practice prompts, a student research playbook and ninety-second clinical games. Free and independent.">
 <meta name="theme-color" content="#f7f8f6">
 <link rel="canonical" href="https://www.orthosg.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OrthoSG">
-<meta property="og:title" content="OrthoSG · Orthopaedic learning, practice and evidence">
-<meta property="og:description" content="Practise for finals, keep up with new paediatric orthopaedic papers, start a research project, or play a ninety-second clinical game.">
+<meta property="og:title" content="OrthoSG · Paediatric orthopaedics, learned by doing">
+<meta property="og:description" content="Move a fracture and watch the anterior humeral line slip off the capitellum. Then read this month's papers or play a ninety-second game.">
 <meta property="og:url" content="https://www.orthosg.org/">
 <meta property="og:image" content="https://www.orthosg.org/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,46 +19,80 @@
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home.css">
 <script src="/home.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","inLanguage":"en-GB","description":"Independent orthopaedic education resources: finals practice, literature digest, research playbook and clinical games."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","inLanguage":"en-GB","description":"Independent paediatric orthopaedic education: interactive Atlas pages, a monthly literature digest, finals practice prompts, a student research playbook and short clinical games."}</script>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
+  <p class="banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
-    <nav aria-label="Main">
-      <a href="#finals">Finals</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav aria-label="Main" id="main-nav">
       <a href="/atlas">Atlas</a>
       <a href="/literature">Literature</a>
+      <a href="/#finals">Finals</a>
       <a href="/research">Research</a>
       <a href="/games">Arcade</a>
-      <a href="/about.html" class="nav-about">About</a>
+      <a href="/about.html">About</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<!-- Opening: welcome note and today's picks -->
 <section class="wrap hero" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="dateline"><span class="axis-dot" aria-hidden="true"></span><time id="today" datetime="2026-12-15">Tuesday 15 December 2026</time></p>
+    <p class="dateline"><span class="axis-dot" aria-hidden="true"></span><time id="today" datetime="2026-12-16">Wednesday 16 December 2026</time></p>
     <h1 id="hero-title">Orthopaedics, learned one good question at a time.</h1>
     <div class="welcome">
-      <p>Welcome to OrthoSG. Whether you are revising for finals, starting your first research project or simply curious about a fracture you saw this week, there is something here to practise with.</p>
-      <p>The site is free and needs no account. Take what helps, at your own pace. New material is added through the year, and a fresh pick appears here every day.</p>
+      <p>Welcome to OrthoSG. Whether you are revising for finals, starting your first research project or puzzling over an elbow film from this week&rsquo;s clinic, there is something here to practise with.</p>
+      <p>Everything is free and needs no account. Start with the drawing: it is how most of the site works. You move something, and the anatomy answers.</p>
     </div>
     <div class="hero-actions">
-      <a class="btn" href="#finals">Start finals practice</a>
+      <a class="btn" href="/atlas">Open the Atlas</a>
       <a class="btn ghost" href="/literature">This month&rsquo;s papers</a>
     </div>
   </div>
 
-  <aside class="today" aria-labelledby="today-title">
+  <figure class="specimen" aria-labelledby="spec-q">
+    <figcaption>
+      <p class="spec-src">From the Atlas: supracondylar fracture</p>
+      <h2 id="spec-q">Where does the anterior humeral line fall?</h2>
+    </figcaption>
+    <svg class="film" viewBox="0 0 400 400" role="img" aria-labelledby="spec-alt">
+      <title id="spec-alt">Schematic lateral view of a child&rsquo;s distal humerus. A dashed line along the front of the humeral shaft is extended down to the capitellum.</title>
+      <defs>
+        <radialGradient id="glow" cx="55%" cy="45%" r="75%"><stop offset="0" stop-color="#1d3354"/><stop offset="1" stop-color="#0b1628"/></radialGradient>
+      </defs>
+      <rect width="400" height="400" rx="14" fill="url(#glow)"/>
+      <text class="axlbl" x="372" y="32" text-anchor="end">Anterior</text>
+      <path class="axarrow" d="M300 42h72m-8-6 8 6-8 6"/>
+      <path class="bone" d="M186 0 L252 0 L242 220 L178 222 Z"/>
+      <g id="distal" transform="rotate(0 210 221)">
+        <path class="bone" d="M178 224 C164 262 172 304 202 328 C226 346 266 344 280 318 C292 294 272 262 242 222 Z"/>
+        <circle class="cap" cx="240" cy="300" r="28"/>
+        <text class="caplbl" x="240" y="368" text-anchor="middle">capitellum</text>
+      </g>
+      <path class="frx" d="M174 223 L248 219"/>
+      <line id="ahl" class="ahl" x1="252" y1="0" x2="233" y2="418"/>
+    </svg>
+    <div class="spec-ctrl">
+      <label for="ext">Extend the distal fragment</label>
+      <input id="ext" type="range" min="0" max="30" step="1" value="0" aria-describedby="spec-read">
+      <p id="spec-read" class="spec-read" role="status">Undisplaced. The line meets the capitellum.</p>
+    </div>
+    <p class="spec-note">Schematic, not a radiograph. On a true lateral the line should meet the capitellum; how and why that changes with age and grade is on the <a href="/atlas/gartland">Gartland page</a>.</p>
+  </figure>
+</section>
+
+<section class="today-strip" aria-labelledby="today-title">
+  <div class="wrap">
     <div class="today-head">
       <h2 id="today-title">Today on OrthoSG</h2>
-      <p>Changes daily at midnight, Singapore time</p>
+      <p>A new paper, game and prompt each day at midnight, Singapore time.</p>
     </div>
+    <div class="picks">
     <!-- litpick:start -->
     <article class="pick" id="pick-paper">
       <p class="pick-kind">Paper</p>
@@ -69,45 +103,50 @@
     <article class="pick" id="pick-game">
       <p class="pick-kind">Game, about 90 seconds</p>
       <h3><a href="/games/fracture-or-physis.html" data-f="title">Fracture or Physis?</a></h3>
-      <p data-f="body">Sixty seconds of elbow and wrist schematics. Normal growth or injury?</p>
+      <p data-f="body">Sixty seconds of elbow and wrist traps: growth or injury?</p>
     </article>
     <article class="pick" id="pick-prompt">
       <p class="pick-kind">Practice prompt</p>
       <h3 data-f="title">A focused ten-minute sprint</h3>
-      <p class="prompt-preview" data-f="body">I am a medical student revising for orthopaedic finals. I have 10 minutes. Run a sprint on hip fractures…</p>
+      <p class="prompt-preview" data-f="body">I am a medical student revising for orthopaedic finals. I have 10 minutes. Run a sprint on hip fractures&hellip;</p>
       <button type="button" class="linkbtn" id="pick-copy">Copy prompt</button>
     </article>
-  </aside>
+    </div>
+    <p class="today-note">Paper summaries are AI-assisted and based on the abstract alone; they are not individually reviewed by a clinician.</p>
+  </div>
 </section>
 
-<!-- Where to go -->
 <section class="wrap directory" aria-labelledby="dir-title">
-  <h2 id="dir-title" class="sec-title">Where to start</h2>
-  <ol class="dir">
-    <li><a href="#finals">
+  <h2 id="dir-title" class="sec-title">Find your way in</h2>
+  <ul class="dir">
+    <li class="dir-lead"><a href="/atlas">
+      <span class="d-name">Atlas</span>
+      <span class="d-what">Five reference pages you can move: elbow ossification, Salter&ndash;Harris, Gartland, DDH lines and Perthes. Each is referenced and approved by a paediatric orthopaedic surgeon before it goes live.</span>
+      <span class="d-who">Students and junior residents</span>
+    </a></li>
+    <li><a href="/literature">
+      <span class="d-name">Literature digest</span>
+      <span class="d-what">Five new paediatric orthopaedic papers a month, with design, level of evidence, PICO and limitations.</span>
+      <span class="d-who">Clinicians and trainees</span>
+    </a></li>
+    <li><a href="/#finals">
       <span class="d-name">Finals practice</span>
       <span class="d-what">Six prompts for SBAs, OSCE rehearsal, imaging, a spoken viva, a ten-minute sprint and a revision plan. Copy one into the AI assistant you use.</span>
       <span class="d-who">Medical students</span>
     </a></li>
-    <li><a href="/literature">
-      <span class="d-name">Literature digest <em class="new">New</em></span>
-      <span class="d-what">Five new paediatric orthopaedic papers each month, with study design, level of evidence, PICO and limitations.</span>
-      <span class="d-who">Clinicians and trainees</span>
-    </a></li>
     <li><a href="/research">
       <span class="d-name">Research playbook</span>
-      <span class="d-what">From first question to submitted abstract: a step-by-step guide to a student research project, with safe ways to use AI.</span>
+      <span class="d-what">From first question to submitted abstract, with safe ways to use AI and a paste check for patient identifiers.</span>
       <span class="d-who">Medical students</span>
     </a></li>
     <li><a href="/games">
       <span class="d-name">Arcade</span>
-      <span class="d-what">Six ninety-second games on pattern recognition: gait, growth plates, casts, K-wires and on-call priorities.</span>
+      <span class="d-what">Ten short games: gait, growth plates, casts, K-wires, Cobb angles, a clubfoot cast sequence and a night on call.</span>
       <span class="d-who">Everyone</span>
     </a></li>
-  </ol>
+  </ul>
 </section>
 
-<!-- Literature this month -->
 <section class="lit" aria-labelledby="lit-title">
   <!-- lit:start (generated by tools/literature/build.mjs; edit content/literature/*.json) -->
   <div class="wrap lit-grid">
@@ -128,7 +167,6 @@
   <!-- lit:end -->
 </section>
 
-<!-- Finals practice: one selector instead of six identical cards -->
 <section class="finals" id="finals" aria-labelledby="finals-title">
   <div class="wrap">
     <div class="finals-head">
@@ -180,17 +218,16 @@
   </div>
 </section>
 
-<!-- Recently added, on an alignment axis -->
 <section class="wrap recent" aria-labelledby="recent-title">
   <h2 id="recent-title" class="sec-title">Recently added</h2>
   <ol class="axis">
+    <li><time datetime="2026-12-16">16 Dec 2026</time><div><a href="/atlas/perthes">Atlas: Perthes lateral pillar classification</a><p>The fifth Atlas page. Collapse the lateral pillar and watch the Herring group change.</p></div></li>
+    <li><time datetime="2026-12-16">16 Dec 2026</time><div><a href="/atlas">Atlas</a><p>Interactive reference pages for paediatric orthopaedics, starting with the elbow, the physis and the hip.</p></div></li>
     <li><time datetime="2026-12-15">15 Dec 2026</time><div><a href="/literature">Literature digest</a><p>A monthly selection of new paediatric orthopaedic papers, starting with December.</p></div></li>
-    <li><time datetime="2026-12-15">15 Dec 2026</time><div><a href="/games">Arcade: Fracture or Physis? and Gait Detective</a><p>Two new games, bringing the arcade to six.</p></div></li>
     <li><time datetime="2026-12-14">14 Dec 2026</time><div><a href="/research">Research playbook, version 2.4</a><p>A planner, a paste check for patient identifiers, and a clearer step-by-step layout.</p></div></li>
   </ol>
 </section>
 
-<!-- Questions -->
 <section class="wrap faq" aria-labelledby="faq-title">
   <h2 id="faq-title" class="sec-title">Good to know</h2>
   <div class="faqs">
@@ -206,12 +243,14 @@
   <div class="wrap foot-grid">
     <div>
       <a class="brand" href="/">ortho<span>SG</span></a>
-      <p>Independent educational resource. Formative learning, human judgement.</p>
+      <p>Independent orthopaedic education. Free, no account.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="/about.html">About and evidence</a>
-      <a href="https://forms.gle/eQ61Pxj2G6DMyGLh9" rel="noopener noreferrer">Send feedback</a>
-      <a href="#main">Back to top</a>
+      <a href="/atlas">Atlas</a>
+      <a href="/literature">Literature</a>
+      <a href="/games">Arcade</a>
+      <a href="/about.html">About and review</a>
+      <a href="https://forms.gle/eQ61Pxj2G6DMyGLh9" rel="noopener noreferrer">Report a problem</a>
     </nav>
     <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
     <p class="copy">&copy; 2026 OrthoSG</p>

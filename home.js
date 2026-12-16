@@ -16,9 +16,43 @@
     { s: 'c-arm-sniper', n: 'C-Arm Sniper', d: 'Pin supracondylar fractures with lateral K-wires. Every fluoro shot costs.' },
     { s: 'night-float', n: 'Night Float', d: 'Survive two minutes of on-call bleeps. Prioritise or perish.' },
     { s: 'fracture-or-physis', n: 'Fracture or Physis?', d: 'Sixty seconds of elbow and wrist schematics. Normal growth or injury?' },
-    { s: 'gait-detective', n: 'Gait Detective', d: 'Name the gait from side and front views, then pick the culprit.' }
+    { s: 'gait-detective', n: 'Gait Detective', d: 'Name the gait from side and front views, then pick the culprit.' },
+    { s: 'cobb-angle-sniper', n: 'Cobb Angle Sniper', d: 'Choose the end vertebrae on synthetic scoliosis films and measure against expert variability.' },
+    { s: 'axis-hunter', n: 'Axis Hunter', d: 'Measure the tibiofemoral angle, then decide: normal for age, or refer.' },
+    { s: 'ponseti-sculptor', n: 'Ponseti Sculptor', d: 'Correct a 3D clubfoot cast by cast, in the right order, around the right fulcrum.' },
+    { s: 'pavlik-fitter', n: 'Pavlik Fitter', d: 'Tune harness straps on a kicking 3D infant and hold both hips in the safe zone.' }
   ];
   const modes = [...document.querySelectorAll('.mode')];
+
+  // ---- mobile menu (shared shell) ----
+  const mb = document.querySelector('.menu-btn'), nav = document.getElementById('main-nav');
+  if (mb && nav) {
+    const setOpen = (o) => { nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+    mb.addEventListener('click', () => setOpen(mb.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); mb.focus(); } });
+    matchMedia('(min-width: 721px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+
+  // ---- hero specimen: anterior humeral line vs capitellum (schematic) ----
+  const ext = document.getElementById('ext'), distal = document.getElementById('distal');
+  if (ext && distal) {
+    const film = document.querySelector('.film'), ahl = document.getElementById('ahl'), read = document.getElementById('spec-read');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.classList.add('draw');
+    const P = [210, 221], C = [240, 300], R = 28, A = [252, 0], B = [233, 418];
+    const update = () => {
+      const deg = +ext.value, t = deg * Math.PI / 180;
+      distal.setAttribute('transform', `rotate(${deg} ${P[0]} ${P[1]})`);
+      const dx = C[0] - P[0], dy = C[1] - P[1];
+      const cx = P[0] + dx * Math.cos(t) - dy * Math.sin(t), cy = P[1] + dx * Math.sin(t) + dy * Math.cos(t);
+      const lx = A[0] + (B[0] - A[0]) * (cy - A[1]) / (B[1] - A[1]);
+      const meets = lx - cx < R;
+      ahl.classList.toggle('off', !meets);
+      read.textContent = deg === 0 ? 'Undisplaced. The line meets the capitellum.'
+        : meets ? `Extended ${deg}°. The line still meets the capitellum, nearer its front.`
+        : `Extended ${deg}°. The line now passes in front of the capitellum.`;
+    };
+    ext.addEventListener('input', update); update();
+  }
 
   // ---- today's date and picks, by Singapore calendar day (UTC+8, no DST) ----
   const sgt = new Date(Date.now() + 8 * 3600e3);
