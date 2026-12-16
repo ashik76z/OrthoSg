@@ -12,7 +12,9 @@ about.html       About page in eight chapters: purpose, editor, ecosystem, princ
 about.css        Styles for about.html only (scoped to body.ab)
 about.js         About page figure highlighting and change-log reveal
 content/about/changelog.json   Change log data; render with: node tools/about/build.mjs (--check in CI)
-tools/about/femur.py           Generator for the About page femur illustration (provenance only)
+about3d.js       About page 3D femur (plain WebGL, loads after idle; SVG drawings remain the fallback)
+img/about-femur.bin            3D femur model; rebuild with: python3 tools/about/femur3d_build.py
+tools/about/femur.py           Generator for the 2D fallback drawing (provenance only)
 404.html         Branded not-found page returning visitors to the homepage
 styles.css       Styles for 404.html (index and about use home.css)
 script.js        Motion controls and prompt-copy behaviour

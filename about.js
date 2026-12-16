@@ -17,6 +17,7 @@
       fig.querySelectorAll('.on').forEach((el) => el.classList.remove('on'));
       items.forEach((li) => li.classList.toggle('on', li.dataset.r === r));
       if (r) parts(r).forEach((el) => el.classList.add('on'));
+      document.dispatchEvent(new CustomEvent('ab-region', { detail: r || null }));
     };
     const pin = (r) => {
       pinned = pinned === r ? null : r;

@@ -204,3 +204,40 @@
   .ab .ab-index,.ab .ab-region{display:none}
   .ab.reveal .ab-log li.pre{opacity:1;transform:none}
 }
+
+/* 3D femur (about3d.js). The SVG stays for screen readers and as the fallback. */
+.ab .ab-3d{position:relative}
+.ab .ab-3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.ab .ab-3d canvas:active{cursor:grabbing}
+.ab .is-3d .ab-3d{aspect-ratio:4/5;max-height:min(620px,72vh);margin-inline:auto}
+.ab .ab-fig-eco.is-3d .ab-3d{max-height:600px}
+.ab .is-3d .ab-3d .femur{position:absolute;inset:0;opacity:0;pointer-events:none}
+.ab .ab-marks{display:none}
+.ab .is-3d .ab-marks{display:block;position:absolute;inset:0;pointer-events:none}
+.ab .ab-marks span{position:absolute;transform:translate(10px,-50%);white-space:nowrap;font-size:12px;font-weight:600;padding-left:12px;transition:opacity .2s}
+.ab .ab-marks span:before{content:"";position:absolute;left:-14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px var(--mk-ring)}
+.ab .ab-marks span.back{opacity:.25}
+.ab .ab-marks b{font-weight:700;color:var(--copper)}
+.ab .ab-fig-open .ab-marks{--mk-ring:#0b162899;color:#c9d6e2}
+.ab .ab-fig-open .ab-marks span:before{background:var(--teal-lt)}
+.ab .ab-fig-eco .ab-marks{--mk-ring:#f7f8f6cc;color:var(--muted)}
+.ab .ab-fig-eco .ab-marks span:before{background:var(--teal)}
+.ab .ab-fig-eco .ab-marks span.on{color:var(--ink);opacity:1}
+.ab .ab-3d-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:10px;font-size:13px;font-weight:600}
+.ab .ab-3d-ctl label{display:flex;align-items:center;gap:10px}
+.ab .ab-3d-ctl input{width:140px;accent-color:var(--teal)}
+.ab .ab-play{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:transparent;font-size:13px;font-weight:600}
+.ab .ab-fig-open .ab-3d-ctl{color:#c9d6e2;justify-content:center}
+.ab .ab-fig-open .ab-3d-ctl input{accent-color:var(--teal-lt)}
+.ab .ab-fig-eco .ab-3d-ctl{color:var(--muted)}
+@media(max-width:700px){
+  .ab .ab-fig-open.is-3d .ab-3d{max-height:380px}
+  .ab .ab-fig-eco.is-3d .ab-3d{max-height:230px}
+  .ab .ab-marks span{font-size:11px}
+  .ab .ab-fig-eco .ab-3d-ctl{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ab .ab-play{display:none}}
+.ab .ab-marks span{padding:3px 8px 3px 10px;border-radius:3px;background:var(--mk-bg);margin-left:6px}
+.ab .ab-fig-open .ab-marks{--mk-bg:#0b1628d9}
+.ab .ab-fig-eco .ab-marks{--mk-bg:#f7f8f6e6}
+.ab .ab-marks span:before{left:-12px}

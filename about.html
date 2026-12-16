@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/about.css">
 <script src="/home.js" defer></script>
 <script src="/about.js" defer></script>
+<script src="/about3d.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About OrthoSG","url":"https://www.orthosg.org/about.html","inLanguage":"en-GB","dateModified":"2026-12-17","isPartOf":{"@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/"},"about":{"@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","isAccessibleForFree":true,"editor":{"@type":"Person","name":"Mohd Ashik","honorificPrefix":"A/Prof","jobTitle":"Paediatric orthopaedic surgeon and clinical educator"}}}</script>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
@@ -59,8 +60,8 @@
       </dl>
       <p class="ab-limits-link"><a href="#ch6">How each part is checked, and its limits</a></p>
     </div>
-    <figure class="ab-fig ab-fig-open">
-      <svg class="femur" viewBox="-72 110 524 470" role="img" aria-labelledby="h-t" xmlns="http://www.w3.org/2000/svg">
+    <figure class="ab-fig ab-fig-open" data-femur3d="dark">
+      <div class="ab-3d"><svg class="femur" viewBox="-72 110 524 470" role="img" aria-labelledby="h-t" xmlns="http://www.w3.org/2000/svg">
 <title id="h-t">Figure 1. Proximal femur of a child, front view, schematic, with the epiphysis, physis, apophysis, metaphysis and diaphysis labelled.</title>
 <defs>
 <clipPath id="h-cm"><path d="M252 560L252 352C254 300 268 252 281 216C289 194 293 176 288 161C282 146 263 146 253 159C245 170 236 180 222 181C206 182 194 166 184 153L136 243C156 258 174 268 186 296C193 310 187 324 181 334C175 345 181 356 193 359L194 430L192 556L206 548L222 562L238 550L252 560Z"/></clipPath>
@@ -73,8 +74,12 @@
 <g class="r r-phy" data-r="phy"><path d="M178 150L130 240L136 243L184 153Z"/></g>
 <g class="tr"><path clip-path="url(#h-cm)" d="M192.0 372C188.0 332 166 252 146 222 M191.4 360C187.4 320 172 242 152 212 M190.8 348C186.8 308 178 232 158 202 M190.2 336C186.2 296 184 222 164 192 M189.6 324C185.6 284 190 212 170 182 M189.0 312C185.0 272 196 202 176 172 M188.4 300C184.4 260 202 192 182 162 M254 330C244 260 180 170 150 236 M256 316C246 246 176 176 154 228 M258 302C248 232 172 182 158 220 M260 288C250 218 168 188 162 212 M262 274C252 204 164 194 166 204 M264 260C254 190 160 200 170 196"/><path clip-path="url(#h-ce)" d="M149 172L185 172 M149 175L182 187 M147 177L175 200 M145 179L163 210 M142 180L149 215 M140 180L133 215 M137 179L119 210 M135 177L107 200 M133 175L100 187 M133 172L97 172 M133 169L100 157 M135 167L107 144 M137 165L119 134 M140 164L133 129 M142 164L149 129 M145 165L163 134 M147 167L175 144 M149 169L182 157"/></g>
 <path class="ink" d="M252 560L252 352C254 300 268 252 281 216C289 194 293 176 288 161C282 146 263 146 253 159C245 170 236 180 222 181C206 182 194 166 184 153L136 243C156 258 174 268 186 296C193 310 187 324 181 334C175 345 181 356 193 359L194 430L192 556L206 548L222 562L238 550L252 560Z"/><path class="ink" d="M178 150A50 50 0 1 0 130 240Z"/><path class="ink thin" d="M208 420C207 470 207 520 207 548M236 420C237 470 237 520 237 548"/><path class="ink dash" d="M252 182C262 190 276 197 290 196"/>
-<g class="labels" aria-hidden="true"><g class="lb lb-epi" data-r="epi"><circle cx="112" cy="168" r="3"/><path d="M112 168L20 140"/><text x="10" y="144" text-anchor="end">Epiphysis</text></g><g class="lb lb-phy" data-r="phy"><circle cx="150" cy="205" r="3"/><path d="M150 205L20 262"/><text x="10" y="266" text-anchor="end">Physis</text></g><g class="lb lb-apo" data-r="apo"><circle cx="282" cy="178" r="3"/><path d="M282 178L344 140"/><text x="354" y="144" text-anchor="start">Apophysis</text></g><g class="lb lb-met" data-r="met"><circle cx="232" cy="262" r="3"/><path d="M232 262L344 280"/><text x="354" y="284" text-anchor="start">Metaphysis</text></g><g class="lb lb-dia" data-r="dia"><circle cx="222" cy="470" r="3"/><path d="M222 470L344 452"/><text x="354" y="456" text-anchor="start">Diaphysis</text></g></g></svg>
-      <figcaption><span class="ab-fn">Fig. 1</span> Proximal femur of a child, front view. Schematic, not to scale. The growth plates are still open, which is where most of paediatric orthopaedics begins.</figcaption>
+<g class="labels" aria-hidden="true"><g class="lb lb-epi" data-r="epi"><circle cx="112" cy="168" r="3"/><path d="M112 168L20 140"/><text x="10" y="144" text-anchor="end">Epiphysis</text></g><g class="lb lb-phy" data-r="phy"><circle cx="150" cy="205" r="3"/><path d="M150 205L20 262"/><text x="10" y="266" text-anchor="end">Physis</text></g><g class="lb lb-apo" data-r="apo"><circle cx="282" cy="178" r="3"/><path d="M282 178L344 140"/><text x="354" y="144" text-anchor="start">Apophysis</text></g><g class="lb lb-met" data-r="met"><circle cx="232" cy="262" r="3"/><path d="M232 262L344 280"/><text x="354" y="284" text-anchor="start">Metaphysis</text></g><g class="lb lb-dia" data-r="dia"><circle cx="222" cy="470" r="3"/><path d="M222 470L344 452"/><text x="354" y="456" text-anchor="start">Diaphysis</text></g></g></svg><div class="ab-marks" aria-hidden="true"><span data-r="epi">Epiphysis</span><span data-r="phy">Physis</span><span data-r="met">Metaphysis</span><span data-r="dia">Diaphysis</span><span data-r="apo">Apophysis</span></div></div>
+      <div class="ab-3d-ctl" hidden>
+        <button type="button" class="ab-play" aria-pressed="false">Rotate slowly</button>
+        <label>Turn the femur <input type="range" class="ab-rot" min="0" max="359" step="1" value="340"></label>
+      </div>
+      <figcaption><span class="ab-fn">Fig. 1</span> Proximal femur of a child. Stylised model, not from a patient scan. The growth plates (copper) are still open, which is where most of paediatric orthopaedics begins. Drag or use the control to turn it.</figcaption>
     </figure>
   </div>
   <nav class="wrap ab-index" aria-label="Chapters on this page">
@@ -134,8 +139,8 @@
       <p class="ab-sub">Each part of OrthoSG borrows its place from a region of the growing femur. Choose a region to see what lives there, or go straight to a resource.</p>
     </header>
     <div class="ab-eco-grid">
-      <figure class="ab-fig ab-fig-eco">
-        <svg class="femur" viewBox="-72 110 524 470" role="img" aria-labelledby="e-t" xmlns="http://www.w3.org/2000/svg">
+      <figure class="ab-fig ab-fig-eco" data-femur3d="light" data-highlight>
+        <div class="ab-3d"><svg class="femur" viewBox="-72 110 524 470" role="img" aria-labelledby="e-t" xmlns="http://www.w3.org/2000/svg">
 <title id="e-t">Figure 2. The same femur with five numbered regions, each matched to a part of OrthoSG in the list beside it.</title>
 <defs>
 <clipPath id="e-cm"><path d="M252 560L252 352C254 300 268 252 281 216C289 194 293 176 288 161C282 146 263 146 253 159C245 170 236 180 222 181C206 182 194 166 184 153L136 243C156 258 174 268 186 296C193 310 187 324 181 334C175 345 181 356 193 359L194 430L192 556L206 548L222 562L238 550L252 560Z"/></clipPath>
@@ -148,8 +153,12 @@
 <g class="r r-phy" data-r="phy"><path d="M178 150L130 240L136 243L184 153Z"/></g>
 <g class="tr"><path clip-path="url(#e-cm)" d="M192.0 372C188.0 332 166 252 146 222 M191.4 360C187.4 320 172 242 152 212 M190.8 348C186.8 308 178 232 158 202 M190.2 336C186.2 296 184 222 164 192 M189.6 324C185.6 284 190 212 170 182 M189.0 312C185.0 272 196 202 176 172 M188.4 300C184.4 260 202 192 182 162 M254 330C244 260 180 170 150 236 M256 316C246 246 176 176 154 228 M258 302C248 232 172 182 158 220 M260 288C250 218 168 188 162 212 M262 274C252 204 164 194 166 204 M264 260C254 190 160 200 170 196"/><path clip-path="url(#e-ce)" d="M149 172L185 172 M149 175L182 187 M147 177L175 200 M145 179L163 210 M142 180L149 215 M140 180L133 215 M137 179L119 210 M135 177L107 200 M133 175L100 187 M133 172L97 172 M133 169L100 157 M135 167L107 144 M137 165L119 134 M140 164L133 129 M142 164L149 129 M145 165L163 134 M147 167L175 144 M149 169L182 157"/></g>
 <path class="ink" d="M252 560L252 352C254 300 268 252 281 216C289 194 293 176 288 161C282 146 263 146 253 159C245 170 236 180 222 181C206 182 194 166 184 153L136 243C156 258 174 268 186 296C193 310 187 324 181 334C175 345 181 356 193 359L194 430L192 556L206 548L222 562L238 550L252 560Z"/><path class="ink" d="M178 150A50 50 0 1 0 130 240Z"/><path class="ink thin" d="M208 420C207 470 207 520 207 548M236 420C237 470 237 520 237 548"/><path class="ink dash" d="M252 182C262 190 276 197 290 196"/>
-<g class="labels" aria-hidden="true"><g class="lb lb-epi" data-r="epi"><circle cx="112" cy="168" r="3"/><path d="M112 168L20 140"/><text x="10" y="144" text-anchor="end">Epiphysis <tspan class="n">01</tspan></text></g><g class="lb lb-phy" data-r="phy"><circle cx="150" cy="205" r="3"/><path d="M150 205L20 262"/><text x="10" y="266" text-anchor="end">Physis <tspan class="n">02</tspan></text></g><g class="lb lb-apo" data-r="apo"><circle cx="282" cy="178" r="3"/><path d="M282 178L344 140"/><text x="354" y="144" text-anchor="start"><tspan class="n">03</tspan> Apophysis</text></g><g class="lb lb-met" data-r="met"><circle cx="232" cy="262" r="3"/><path d="M232 262L344 280"/><text x="354" y="284" text-anchor="start"><tspan class="n">04</tspan> Metaphysis</text></g><g class="lb lb-dia" data-r="dia"><circle cx="222" cy="470" r="3"/><path d="M222 470L344 452"/><text x="354" y="456" text-anchor="start"><tspan class="n">05</tspan> Diaphysis</text></g></g></svg>
-        <figcaption><span class="ab-fn">Fig. 2</span> The same femur, labelled by region. Select a region in the list to highlight it here.</figcaption>
+<g class="labels" aria-hidden="true"><g class="lb lb-epi" data-r="epi"><circle cx="112" cy="168" r="3"/><path d="M112 168L20 140"/><text x="10" y="144" text-anchor="end">Epiphysis <tspan class="n">01</tspan></text></g><g class="lb lb-phy" data-r="phy"><circle cx="150" cy="205" r="3"/><path d="M150 205L20 262"/><text x="10" y="266" text-anchor="end">Physis <tspan class="n">02</tspan></text></g><g class="lb lb-apo" data-r="apo"><circle cx="282" cy="178" r="3"/><path d="M282 178L344 140"/><text x="354" y="144" text-anchor="start"><tspan class="n">03</tspan> Apophysis</text></g><g class="lb lb-met" data-r="met"><circle cx="232" cy="262" r="3"/><path d="M232 262L344 280"/><text x="354" y="284" text-anchor="start"><tspan class="n">04</tspan> Metaphysis</text></g><g class="lb lb-dia" data-r="dia"><circle cx="222" cy="470" r="3"/><path d="M222 470L344 452"/><text x="354" y="456" text-anchor="start"><tspan class="n">05</tspan> Diaphysis</text></g></g></svg><div class="ab-marks" aria-hidden="true"><span data-r="epi"><b>01</b> Epiphysis</span><span data-r="phy"><b>02</b> Physis</span><span data-r="met"><b>03</b> Metaphysis</span><span data-r="dia"><b>04</b> Diaphysis</span><span data-r="apo"><b>05</b> Apophysis</span></div></div>
+      <div class="ab-3d-ctl" hidden>
+        <button type="button" class="ab-play" aria-pressed="false">Rotate slowly</button>
+        <label>Turn the femur <input type="range" class="ab-rot" min="0" max="359" step="1" value="340"></label>
+      </div>
+        <figcaption><span class="ab-fn">Fig. 2</span> The same femur, labelled by region. Select a region in the list to highlight it here; drag to turn it.</figcaption>
       </figure>
       <ol class="ab-eco-list">
         <li data-r="epi">
