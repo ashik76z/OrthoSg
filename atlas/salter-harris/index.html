@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salter–Harris classification, traced · OrthoSG Atlas</title>
+<meta name="description" content="Trace each Salter–Harris fracture line through metaphysis, physis and epiphysis, then classify unseen cases. With how common each type is and how reliably clinicians agree.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="canonical" href="https://www.orthosg.org/atlas/salter-harris">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OrthoSG">
+<meta property="og:title" content="Salter–Harris classification, traced · OrthoSG Atlas">
+<meta property="og:description" content="Trace each fracture line through the growth plate, then classify unseen cases.">
+<meta property="og:url" content="https://www.orthosg.org/atlas/salter-harris">
+<meta property="og:image" content="https://www.orthosg.org/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/atlas/atlas.css">
+<style>
+  .zlbl{font:600 12px var(--sans);letter-spacing:.12em;fill:#8a9cb0}
+  .frac{fill:none;stroke:#d99025;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1)}
+  .frac.drawn{stroke-dashoffset:0}
+  .frag{fill:#d99025;fill-opacity:0;transition:fill-opacity .4s .7s}.frag.on{fill-opacity:.28}
+  .crush{opacity:0;transition:opacity .5s}.crush.on{opacity:1}
+  .types{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .types button{border:1px solid #33465f;background:none;color:#e9eef2;border-radius:10px;min-height:56px;font:400 26px/1 var(--serif)}
+  .types button[aria-pressed="true"]{background:#e9eef2;color:var(--midnight);border-color:#e9eef2}
+  .types button[data-state="right"]{background:#0f5f59;border-color:#2fb3a7}
+  .types button[data-state="wrong"]{background:#5a2420;border-color:#d0675c}
+  .tname{font:400 clamp(26px,3vw,34px)/1.1 var(--serif);margin:0}
+  .tdesc{margin:0;color:#c9d4de;font-size:16px}
+  .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14px;color:#b9c6d3}
+  .facts dt{color:#8a9cb0}.facts dd{margin:0;color:#e9eef2}
+  .modebar{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .ghost{border:1px solid #33465f;background:none;color:#e9eef2;border-radius:999px;padding:0 16px;min-height:40px;font-size:14px;font-weight:600}
+  .tally{font:14px var(--mono);color:#b9c6d3}
+</style>
+<script src="/_vercel/insights/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="draft">Draft for clinical review. Not yet published.</p>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <nav aria-label="Main">
+      <a href="/#finals">Finals</a>
+      <a href="/atlas" aria-current="page">Atlas</a>
+      <a href="/literature">Literature</a>
+      <a href="/research">Research</a>
+      <a href="/games">Arcade</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <header class="head">
+    <div>
+      <a class="kicker" href="/atlas" style="text-decoration:none">Atlas · Physeal injury</a>
+      <h1>Follow the line</h1>
+      <p class="dek">Every Salter–Harris type is a question of which zones the fracture crosses. Trace all five, then classify cases you have not seen.</p>
+    </div>
+    <dl class="meta">
+      <dt>Reading time</dt><dd>5 minutes</dd>
+      <dt>Level</dt><dd>Medical student to junior resident</dd>
+      <dt>Evidence</dt><dd>Original description and three cohort or reliability studies</dd>
+    </dl>
+  </header>
+</div>
+
+<section class="stage" aria-labelledby="stage-h">
+  <h2 id="stage-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Interactive Salter–Harris classification</h2>
+  <div class="wrap stage-in">
+    <div class="figure">
+      <svg id="phys" viewBox="10 0 460 330" role="img" aria-labelledby="ph-t ph-d">
+        <title id="ph-t">Schematic longitudinal section through the end of a long bone</title>
+        <desc id="ph-d">Metaphysis at the top, the physis as a horizontal band, the epiphysis below it and the joint surface at the bottom. The amber line shows the fracture for the selected type.</desc>
+        <defs>
+          <linearGradient id="bn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aebbc8"/><stop offset=".5" stop-color="#dbe2e8"/><stop offset="1" stop-color="#aebbc8"/></linearGradient>
+          <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/></linearGradient>
+          <mask id="mk"><rect width="480" height="330" fill="url(#fd)"/></mask>
+          <pattern id="trab" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="#9fb0c0" stroke-width="1" stroke-opacity=".35"/></pattern>
+        </defs>
+        <g id="bone">
+          <path mask="url(#mk)" fill="url(#bn)" d="M140,0 L260,0 C262,70 300,110 336,150 L64,150 C100,110 138,70 140,0 Z"/>
+          <path mask="url(#mk)" fill="url(#trab)" d="M140,0 L260,0 C262,70 300,110 336,150 L64,150 C100,110 138,70 140,0 Z"/>
+          <rect x="62" y="150" width="276" height="22" fill="#2b4a5e" stroke="#6f8399" stroke-dasharray="4 3"/>
+          <path fill="url(#bn)" d="M64,172 L336,172 C342,232 304,284 200,290 C96,284 58,232 64,172 Z"/>
+          <path d="M86,246 C118,278 160,290 200,291 C240,290 282,278 314,246" fill="none" stroke="#6fb8b0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g id="zones">
+          <text class="zlbl" x="462" y="110" text-anchor="end">METAPHYSIS</text>
+          <text class="zlbl" x="462" y="166" text-anchor="end" style="fill:#b9c6d3">PHYSIS</text>
+          <text class="zlbl" x="462" y="222" text-anchor="end">EPIPHYSIS</text>
+          <text class="zlbl" x="462" y="284" text-anchor="end" style="fill:#6fb8b0">JOINT</text>
+        </g>
+        <g id="frac"></g>
+      </svg>
+      <p class="figcap" id="figcap">Original schematic, not a radiograph. Joint surface at the bottom.</p>
+    </div>
+
+    <div class="panel">
+      <div class="modebar">
+        <div class="seg" role="group" aria-label="Mode">
+          <button type="button" data-mode="learn" aria-pressed="true">Learn</button>
+          <button type="button" data-mode="test" aria-pressed="false">Classify</button>
+        </div>
+        <span class="tally" id="tally" aria-live="polite"></span>
+      </div>
+      <div class="types" role="group" aria-label="Salter–Harris type" id="types">
+        <button type="button" data-t="1" aria-label="Type I">I</button>
+        <button type="button" data-t="2" aria-label="Type II">II</button>
+        <button type="button" data-t="3" aria-label="Type III">III</button>
+        <button type="button" data-t="4" aria-label="Type IV">IV</button>
+        <button type="button" data-t="5" aria-label="Type V">V</button>
+      </div>
+      <div id="readout" aria-live="polite">
+        <p class="tname" id="tname"></p>
+        <p class="tdesc" id="tdesc"></p>
+      </div>
+      <dl class="facts" id="facts"></dl>
+      <button type="button" class="ghost" id="next" hidden>Next case</button>
+      <p class="note">Classify mode draws a random type, sometimes mirrored. Your tally is not saved and is not a measure of clinical competence.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap body">
+  <article class="prose">
+    <h2>One question per type</h2>
+    <p>Salter and Harris described five patterns in 1963. The classification only asks which of three zones the fracture line passes through: the metaphysis above the growth plate, the physis itself, and the epiphysis below it.</p>
+    <ul>
+      <li><strong>I</strong>: physis only. The radiograph can look normal, or show only a widened growth plate.</li>
+      <li><strong>II</strong>: physis, then out through the metaphysis, leaving a metaphyseal fragment attached to the epiphysis (the Thurston–Holland fragment).</li>
+      <li><strong>III</strong>: physis, then down through the epiphysis into the joint.</li>
+      <li><strong>IV</strong>: straight across metaphysis, physis and epiphysis into the joint.</li>
+      <li><strong>V</strong>: a crush of the physis. Often recognised only later, when growth goes wrong.</li>
+    </ul>
+
+    <h2>How common is each type</h2>
+    <p>In a population study of 951 physeal fractures in Olmsted County, Minnesota, type II was the most common at 54%. Sixteen per cent did not fit the classification at all, which led Peterson to propose an extended system. In a Chicago series of 2,650 long-bone fractures in children, growth plate injuries made up 30%.</p>
+
+    <div class="callout">
+      <p><strong>Types III and IV enter the joint.</strong></p>
+      <p>They cross both the articular surface and the growing cells. Treat any step in the joint line or displacement across the physis as a reason for senior review.</p>
+    </div>
+
+    <h2>Clinicians do not always agree</h2>
+    <p>When 28 raters classified 50 radiographs, overall agreement between observers was only moderate (kappa 0.45), and better with seniority. Types II and III were classified most reliably. The authors suggest further imaging for suspected types I, IV and V when in doubt.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>Calling a type I injury a sprain because the radiograph looks normal. Tenderness over the growth plate matters.</li>
+      <li>Missing the vertical epiphyseal limb that turns an apparent type II into a type IV.</li>
+      <li>Treating the classification as a prognosis on its own. Site, age, displacement and energy also matter.</li>
+    </ul>
+
+    <h2 id="check">Check yourself</h2>
+    <div id="quiz"></div>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Salter RB, Harris WR. Injuries involving the epiphyseal plate. <em>J Bone Joint Surg Am</em>. 1963;45(3):587-622.</li>
+      <li>Peterson HA, Madhok R, Benson JT, Ilstrup DM, Melton LJ. Physeal fractures: Part 1. Epidemiology in Olmsted County, Minnesota, 1979-1988. <em>J Pediatr Orthop</em>. 1994;14(4):423-30. <a href="https://doi.org/10.1097/01241398-199407000-00002" rel="noopener">doi:10.1097/01241398-199407000-00002</a></li>
+      <li>Peterson HA. Physeal fractures: Part 3. Classification. <em>J Pediatr Orthop</em>. 1994;14(4):439-48. <a href="https://doi.org/10.1097/01241398-199407000-00004" rel="noopener">doi:10.1097/01241398-199407000-00004</a></li>
+      <li>Mann DC, Rajmaira S. Distribution of physeal and nonphyseal fractures in 2,650 long-bone fractures in children aged 0-16 years. <em>J Pediatr Orthop</em>. 1990;10(6):713-6. <a href="https://doi.org/10.1097/01241398-199011000-00002" rel="noopener">doi:10.1097/01241398-199011000-00002</a></li>
+      <li>Tzavellas AN, Kenanidis E, Potoupnis M, Pellios S, Tsiridis E, Sayegh F. Interobserver and intraobserver reliability of Salter-Harris classification of physeal injuries. <em>Hippokratia</em>. 2016;20(3):222-6. <a href="https://pubmed.ncbi.nlm.nih.gov/29097889/" rel="noopener">PubMed 29097889</a></li>
+    </ol>
+    <p style="font-size:14px;color:var(--muted)">Clinical review: pending. Content last checked against sources 16 Dec 2026.</p>
+  </article>
+
+  <aside class="aside" aria-label="Related">
+    <h3>Practise this</h3>
+    <a href="/games/fracture-or-physis.html">Fracture or Physis?<span>Arcade · tell a growth plate from a break</span></a>
+    <a href="/atlas/elbow-ossification">Elbow ossification centres<span>Atlas · six centres, sixteen years</span></a>
+    <a href="/atlas">All Atlas topics<span>Paediatric orthopaedics, visually</span></a>
+  </aside>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+    <p>&copy; 2026 OrthoSG · <a href="/about.html">About and evidence</a></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const NS="http://www.w3.org/2000/svg";
+const T={
+ 1:{n:"Type I",d:"Straight through the physis. Nothing else is broken.",zones:"Physis",joint:"No",note:"Radiograph may be normal or show a widened physis",
+    p:["M62,161 L338,161"]},
+ 2:{n:"Type II",d:"Along the physis, then out through the metaphysis. The metaphyseal corner stays with the epiphysis.",zones:"Physis, metaphysis",joint:"No",note:"Most common type: 54% in Peterson's population study",
+    p:["M338,161 L196,161 L96,103"],frag:"M196,161 L96,103 C86,118 74,134 64,150 L64,161 Z"},
+ 3:{n:"Type III",d:"Along part of the physis, then down through the epiphysis into the joint.",zones:"Physis, epiphysis",joint:"Yes",note:"Intra-articular. Joint congruity matters",
+    p:["M62,161 L214,161 L214,290"]},
+ 4:{n:"Type IV",d:"Straight across metaphysis, physis and epiphysis into the joint.",zones:"Metaphysis, physis, epiphysis",joint:"Yes",note:"Intra-articular and crosses the growing cells",
+    p:["M292,103 L234,161 L222,289"]},
+ 5:{n:"Type V",d:"The physis is crushed. There may be no visible line at first.",zones:"Physis (compression)",joint:"No",note:"Often recognised late, from growth disturbance",
+    p:[],crush:true}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const g=$("#frac");
+let mode="learn",cur=1,answer=null,flip=false,right=0,seen=0;
+function draw(t,mirror){
+  g.innerHTML="";g.setAttribute("transform",mirror?"translate(400,0) scale(-1,1)":"");
+  const d=T[t];
+  if(d.frag){const f=document.createElementNS(NS,"path");f.setAttribute("d",d.frag);f.setAttribute("class","frag");g.append(f);requestAnimationFrame(()=>f.classList.add("on"));}
+  if(d.crush){const c=document.createElementNS(NS,"g");c.setAttribute("class","crush");
+    c.innerHTML='<rect x="140" y="152" width="120" height="18" fill="#d99025" fill-opacity=".35"/><path d="M140,161 l10,-7 l10,14 l10,-14 l10,14 l10,-14 l10,14 l10,-14 l10,14 l10,-14 l10,14 l10,-14 l10,7" fill="none" stroke="#d99025" stroke-width="3" stroke-linejoin="round"/><path d="M200,118 v22 M190,130 l10,12 l10,-12 M200,206 v-22 M190,194 l10,-12 l10,12" stroke="#e9eef2" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+    g.append(c);requestAnimationFrame(()=>c.classList.add("on"));}
+  for(const p of d.p){const e=document.createElementNS(NS,"path");e.setAttribute("d",p);e.setAttribute("pathLength","1");e.setAttribute("class","frac");g.append(e);
+    e.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("drawn")));}
+}
+function facts(t){const d=T[t];$("#facts").innerHTML=`<dt>Crosses</dt><dd>${d.zones}</dd><dt>Enters joint</dt><dd>${d.joint}</dd><dt>Note</dt><dd>${d.note}</dd>`;}
+function learn(t){
+  cur=t;draw(t,false);
+  $$("#types button").forEach(b=>{b.setAttribute("aria-pressed",String(+b.dataset.t===t));b.dataset.state="";});
+  $("#tname").textContent=T[t].n;$("#tdesc").textContent=T[t].d;facts(t);
+  history.replaceState(null,"","?type="+t+location.hash);
+}
+function newCase(){
+  answer=1+Math.floor(Math.random()*5);flip=Math.random()<.5;draw(answer,flip);
+  $$("#types button").forEach(b=>{b.setAttribute("aria-pressed","false");b.dataset.state="";b.disabled=false;});
+  $("#tname").textContent="Case "+(seen+1);$("#tdesc").textContent="Which type is this?";$("#facts").innerHTML="";$("#next").hidden=true;
+}
+function setMode(m){
+  mode=m;$$(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
+  $("#tally").textContent=m==="test"?`${right} / ${seen}`:"";
+  if(m==="learn"){$("#next").hidden=true;$$("#types button").forEach(b=>b.disabled=false);learn(cur);}else newCase();
+}
+$("#types").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const t=+b.dataset.t;
+  if(mode==="learn")return learn(t);
+  if(answer===null)return;
+  seen++;const ok=t===answer;if(ok)right++;
+  $$("#types button").forEach(x=>{const k=+x.dataset.t;x.dataset.state=k===answer?"right":(k===t?"wrong":"");x.disabled=true;});
+  $("#tname").textContent=(ok?"Correct: ":"It was ")+T[answer].n;$("#tdesc").textContent=T[answer].d;facts(answer);
+  $("#tally").textContent=`${right} / ${seen}`;answer=null;$("#next").hidden=false;$("#next").focus();
+});
+$("#next").addEventListener("click",newCase);
+$$(".seg button").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+const q0=Number(new URLSearchParams(location.search).get("type"));learn(q0>=1&&q0<=5?q0:2);
+
+const Q=[
+ {s:"A fracture line runs along the growth plate and exits through the metaphysis. What type is it?",o:["Type I","Type II","Type III","Type IV"],a:1,
+  w:"Physis plus metaphysis is type II. The metaphyseal corner that stays attached to the epiphysis is the Thurston–Holland fragment."},
+ {s:"A 13-year-old has ankle pain. The radiograph shows a vertical line through the epiphysis meeting a line along the physis, with no metaphyseal component. What is the key concern?",o:["It is extra-articular, so treat as a sprain","It enters the joint, so joint congruity matters","It is a type V crush","It cannot cause growth disturbance"],a:1,
+  w:"Physis plus epiphysis into the joint is type III. Being intra-articular, a step in the joint surface needs senior review."},
+ {s:"Which type was most common in the Olmsted County population study?",o:["Type I","Type II","Type III","Type V"],a:1,
+  w:"Type II accounted for 54% of 951 physeal fractures (Peterson et al., 1994)."}
+];
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="q"><p class="stem">${i+1}. ${q.s}</p><div class="opts" role="group" aria-label="Answers to question ${i+1}">${q.o.map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join("")}</div><p class="why" id="why${i}" hidden></p></div>`).join("");
+$("#quiz").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-q]");if(!b)return;const i=+b.dataset.q,q=Q[i],j=+b.dataset.o;
+  $$(`button[data-q="${i}"]`).forEach(x=>{const k=+x.dataset.o;x.dataset.state=k===q.a?"right":(k===j?"wrong":"");});
+  const w=$("#why"+i);w.hidden=false;w.textContent=(j===q.a?"Correct. ":"Not quite. ")+q.w;w.setAttribute("role","status");
+});
+})();
+</script>
+</body>
+</html>
