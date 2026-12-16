@@ -16,7 +16,11 @@
     { s: 'c-arm-sniper', n: 'C-Arm Sniper', d: 'Pin supracondylar fractures with lateral K-wires. Every fluoro shot costs.' },
     { s: 'night-float', n: 'Night Float', d: 'Survive two minutes of on-call bleeps. Prioritise or perish.' },
     { s: 'fracture-or-physis', n: 'Fracture or Physis?', d: 'Sixty seconds of elbow and wrist schematics. Normal growth or injury?' },
-    { s: 'gait-detective', n: 'Gait Detective', d: 'Name the gait from side and front views, then pick the culprit.' }
+    { s: 'gait-detective', n: 'Gait Detective', d: 'Name the gait from side and front views, then pick the culprit.' },
+    { s: 'cobb-angle-sniper', n: 'Cobb Angle Sniper', d: 'Choose the end vertebrae on synthetic scoliosis films and measure against expert variability.' },
+    { s: 'axis-hunter', n: 'Axis Hunter', d: 'Measure the tibiofemoral angle, then decide: normal for age, or refer.' },
+    { s: 'ponseti-sculptor', n: 'Ponseti Sculptor', d: 'Correct a 3D clubfoot cast by cast, in the right order, around the right fulcrum.' },
+    { s: 'pavlik-fitter', n: 'Pavlik Fitter', d: 'Tune harness straps on a kicking 3D infant and hold both hips in the safe zone.' }
   ];
   const modes = [...document.querySelectorAll('.mode')];
 

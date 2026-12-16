@@ -2,15 +2,15 @@
 
 This repository contains the sole canonical OrthoSG public website at <https://www.orthosg.org/>.
 
-It is a static HTML, CSS and JavaScript site with no build step, package dependencies, tracking or internal data collection. The homepage links directly to the OrthoSG custom GPT, the Google feedback form and OpenAI Voice documentation.
+It is a static HTML, CSS and JavaScript site with no build step, package dependencies, tracking or internal data collection. The homepage links to the Atlas, Literature digest, finals practice prompts, Research playbook, Arcade and the Google feedback form.
 
 ## Files
 
 ```text
-index.html       Canonical landing page and GPT practice launcher
-about.html       Evidence, review, limitations and change log
+index.html       Canonical landing page (Atlas question hero, daily picks, finals prompts)
+about.html       Editorial responsibility, review status, AI use, privacy and change log
 404.html         Branded not-found page returning visitors to the homepage
-styles.css       Shared visual system and responsive styles
+styles.css       Styles for 404.html (index and about use home.css)
 script.js        Motion controls and prompt-copy behaviour
 favicon.svg      Browser icon
 og.png           Social preview image
