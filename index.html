@@ -12,18 +12,23 @@
 <meta property="og:title" content="OrthoSG · Orthopaedic learning, practice and evidence">
 <meta property="og:description" content="Practise for finals, keep up with new paediatric orthopaedic papers, start a research project, or play a ninety-second clinical game.">
 <meta property="og:url" content="https://www.orthosg.org/">
-<meta property="og:image" content="https://www.orthosg.org/og.png">
+<meta property="og:image" content="https://www.orthosg.org/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OrthoSG: learn, practise and keep up with paediatric orthopaedics">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/home-motion.css">
 <script src="/home.js" defer></script>
+<script src="/home-motion.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","inLanguage":"en-GB","description":"Independent orthopaedic education resources: finals practice, literature digest, research playbook and clinical games."}</script>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
-<body>
+<body class="hm">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <p class="banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
@@ -43,10 +48,12 @@
 
 <main id="main">
 <!-- Opening: one Atlas question to answer straight away -->
+<div class="hm-open">
+<picture class="hm-cover" aria-hidden="true"><source srcset="/img/home-cover-1200.webp 1200w, /img/home-cover-2400.webp 2400w" sizes="60vw" type="image/webp"><img src="/img/home-cover.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
 <section class="wrap hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="dateline"><span class="axis-dot" aria-hidden="true"></span><span>From the Atlas &middot; Elbow &middot; 30 seconds</span></p>
-    <h1 id="hero-title">On a normal lateral elbow, where does the anterior humeral line cross the capitellum?</h1>
+    <h1 id="hero-title"><span class="hm-line"><span>On a normal lateral elbow, where does the anterior humeral line cross the capitellum?</span></span></h1>
     <div class="qa" role="group" aria-labelledby="hero-title">
       <button type="button" class="qa-opt" data-a="ant" aria-pressed="false">In front of it, missing the capitellum</button>
       <button type="button" class="qa-opt" data-a="mid" aria-pressed="false">Through the middle third</button>
@@ -76,6 +83,8 @@
     <figcaption><button type="button" class="linkbtn" id="line-toggle" aria-pressed="false">Draw the line</button><span>Original illustration, not a patient X-ray.</span></figcaption>
   </figure>
 </section>
+
+</div>
 
 <!-- Today's picks -->
 <section class="wrap today-row" aria-label="Today on OrthoSG">
@@ -116,26 +125,31 @@
   </div>
   <ol class="dir">
     <li><a href="/atlas">
+      <img class="hm-spot" src="/img/home-spot-atlas.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
       <span class="d-name">Atlas</span>
       <span class="d-what">Interactive radiograph references you can manipulate, each with sources and a review date.</span>
       <span class="d-who">Students and trainees</span>
     </a></li>
     <li><a href="/finals">
+      <img class="hm-spot" src="/img/home-spot-finals.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
       <span class="d-name">Finals practice</span>
       <span class="d-what">Six prompts for SBAs, OSCE rehearsal, imaging, a spoken viva, a ten-minute sprint and a revision plan. Copy one into the AI assistant you use.</span>
       <span class="d-who">Medical students</span>
     </a></li>
     <li><a href="/literature">
+      <img class="hm-spot" src="/img/home-spot-literature.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
       <span class="d-name">Literature digest <em class="new">New</em></span>
       <span class="d-what">Five new paediatric orthopaedic papers each month, with study design, level of evidence, PICO and limitations.</span>
       <span class="d-who">Clinicians and trainees</span>
     </a></li>
     <li><a href="/research">
+      <img class="hm-spot" src="/img/home-spot-research.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
       <span class="d-name">Research Studio</span>
       <span class="d-what">From idea to publication: build a research question, choose a study design, plan the months ahead and copy research prompts adapted to ChatGPT, Claude or Gemini.</span>
       <span class="d-who">Medical students</span>
     </a></li>
     <li><a href="/games">
+      <img class="hm-spot" src="/img/home-spot-arcade.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
       <span class="d-name">Arcade</span>
       <span class="d-what">Ninety-second games on pattern recognition: gait, growth plates, casts, K-wires and on-call priorities.</span>
       <span class="d-who">Everyone</span>
