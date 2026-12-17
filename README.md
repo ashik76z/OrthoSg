@@ -10,11 +10,9 @@ It is a static HTML, CSS and JavaScript site with no build step, package depende
 index.html       Canonical landing page (Atlas question hero, daily picks, finals prompts)
 about.html       About page in eight chapters: purpose, editor, ecosystem, principles, review status, change log
 about.css        Styles for about.html only (scoped to body.ab)
-about.js         About page figure highlighting and change-log reveal
-content/about/changelog.json   Change log data; render with: node tools/about/build.mjs (--check in CI)
-about3d.js       About page 3D femur (plain WebGL, loads after idle; SVG drawings remain the fallback)
-img/about-femur.bin            3D femur model; rebuild with: python3 tools/about/femur3d_build.py
-tools/about/femur.py           Generator for the 2D fallback drawing (provenance only)
+content/about/changelog.json   Change log data (newest 3 shown)
+content/about/resources.json   Resource index for About chapter 04; render both with: node tools/about/build.mjs (--check in CI)
+img/about-cover.webp|.jpg      About page cover artwork
 404.html         Branded not-found page returning visitors to the homepage
 styles.css       Styles for 404.html (index and about use home.css)
 script.js        Motion controls and prompt-copy behaviour
