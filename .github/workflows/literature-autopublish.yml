@@ -51,8 +51,9 @@ jobs:
               node tools/literature/build.mjs --publish "$month" --automated
             fi
             node tools/literature/build.mjs --check
+            node tools/site/build.mjs
             node tools/literature/verify-pubmed.mjs "$month"
-            git add content/literature literature index.html home.js
+            git add content/literature literature index.html home.js about.html site-data.js
             git diff --cached --quiet || git commit -m "Literature: publish $month after automated checks"
             git push origin "$branch"
             gh pr merge "$num" --squash --delete-branch --subject "Literature digest: $month"

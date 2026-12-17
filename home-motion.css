@@ -1,88 +1,32 @@
-/* OrthoSG home: motion layer (Dec 2026 preview). Same vocabulary as about.css v4 motion.
-   Every rule is scoped to body.hm. All hidden start states sit under html.motion, which
-   home-motion.js adds only when reduced motion is off, so no-JS and reduced-motion users see everything in place. */
+/* OrthoSG home: motion layer. Every hidden start state sits under html.motion, which home-motion.js adds
+   only when reduced motion is off, so no-JS and reduced-motion visitors see everything in place.
+   Motion explains something or confirms an action; nothing loops. */
 
-/* ---- opening plate: Canva cover behind the hero ---- */
-.hm .hm-open{position:relative;isolation:isolate;overflow:clip}
-.hm .hm-open .hero{position:relative;z-index:1}
-.hm .hm-cover{position:absolute;z-index:0;top:0;bottom:0;right:0;left:44%;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
-.hm .hm-cover img,.hm .hm-cover video{display:block;width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:translate3d(0,var(--py,0px),0) scale(1.04)}
-.hm .hero-fig .fig-stage{box-shadow:0 30px 60px -28px #0b1628aa}
-.hm .hero-fig figcaption{background:#f7f8f6e6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:10px;padding:4px 12px;color:#33414d}
-@media(max-width:1000px){
-  .hm .hm-cover{left:0;bottom:auto;height:min(46vw,380px);opacity:.55;
-    -webkit-mask-image:linear-gradient(#000 30%,transparent),linear-gradient(90deg,transparent,#000 40%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(#000 30%,transparent),linear-gradient(90deg,transparent,#000 40%);mask-composite:intersect}
-}
+/* the opening plate drifts slightly with scroll */
+.hm .hx-cover img{transform:translate3d(0,var(--py,0px),0) scale(1.04)}
 
-/* ---- answer the question: the anterior humeral line draws itself ---- */
-.hm .ahl{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.19,1,.22,1),opacity .2s}
-.hm .fig-stage.show .ahl{clip-path:inset(0 0 0 0)}
-.hm .fig-stage.show .third{animation:hm-third 1.2s ease .7s 2}
-@keyframes hm-third{50%{stroke:#ffd27a;stroke-width:3}}
 .hm .qa-opt{transition:border-color .2s,background .2s,transform .15s}
 .hm .qa-opt:active{transform:scale(.985)}
-.hm .qa-fb:not(:empty){animation:hm-rise .5s cubic-bezier(.19,1,.22,1)}
-@keyframes hm-rise{from{opacity:0;transform:translateY(8px)}}
+.qa-fb:not(:empty),.film.answered .journey{animation:fade-up .5s var(--ease)}
 
-/* daily dot: three slow pulses, then rest */
-.motion .hm .dateline .axis-dot{animation:hm-pulse 2.4s ease-out 1.4s 3}
-@keyframes hm-pulse{0%{box-shadow:0 0 0 4px #d990252e}60%{box-shadow:0 0 0 12px #d9902500}100%{box-shadow:0 0 0 4px #d990252e}}
-
-/* ---- section illustrations (Canva) on the "Keep going" list ---- */
-.hm .dir li{position:relative}
-.hm .hm-spot{display:block;width:64px;height:64px;border-radius:12px;margin:0 0 6px;background:#f3f4f0}
-@media (hover:hover) and (pointer:fine) and (min-width:1001px){
-  .hm .dir a{position:relative}
-  .hm .hm-spot{position:absolute;margin:0;width:180px;height:180px;right:12px;top:calc(var(--py,50%) - 90px);z-index:3;pointer-events:none;
-    opacity:0;transform:scale(.88) rotate(-2deg);transform-origin:center;border:1px solid var(--line);box-shadow:0 18px 40px -14px #0b162866;
-    transition:opacity .3s ease,transform .5s cubic-bezier(.19,1,.22,1),top .2s cubic-bezier(.19,1,.22,1),left .2s cubic-bezier(.19,1,.22,1)}
-  .hm .dir a:hover .hm-spot,.hm .dir a:focus-visible .hm-spot{opacity:1;transform:scale(1) rotate(-1deg)}
-  .hm .dir a .d-name{transition:transform .4s cubic-bezier(.19,1,.22,1),color .2s}
-  .hm .dir a:hover .d-name{transform:translateX(6px)}
-  .hm .dir a .d-who{transition:opacity .25s}.hm .dir a:hover .d-who{opacity:0}
-  .hm .dir a .d-what{max-width:36em}
-}
-@media not ((hover:hover) and (pointer:fine) and (min-width:1001px)){
-  .hm .dir a{grid-template-columns:64px 1fr;column-gap:16px}
-  .hm .dir a .hm-spot{grid-row:1 / span 3}
-  .hm .dir a .d-name,.hm .dir a .d-what,.hm .dir a .d-who{grid-column:2}
-}
-
-/* ---- literature: the paper nearest the middle of the screen is lit ---- */
+/* the paper nearest the middle of the screen is lit */
 .hm .papers li{transition:opacity .5s ease}
-.hm .papers.has-lit li:not(.is-lit){opacity:.62}
+.hm .papers.has-lit li:not(.is-lit){opacity:.6}
 .hm .papers li.is-lit .p-t{color:var(--teal-ink)}
 
-/* ---- finals: panels ease in when switched ---- */
-.hm .mode:not([hidden]){animation:hm-rise .45s cubic-bezier(.19,1,.22,1)}
+/* opening reveal */
+.motion .hm .hx h1 .hx-line>span{transform:translateY(104%);transition:transform 1.1s var(--ease)}
+.motion .hm .hx-kicker,.motion .hm .hx-lede,.motion .hm .hx-actions,.motion .hm .hx-meta,.motion .hm .film{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .9s var(--ease)}
+.motion .hm .film{transition-delay:.2s}.motion .hm .hx-lede{transition-delay:.3s}.motion .hm .hx-actions{transition-delay:.45s}.motion .hm .hx-meta{transition-delay:.55s}
+.motion .hm .hx h1 em .hx-line>span,.motion .hm .hx h1 .hx-line:nth-child(2)>span{transition-delay:.08s}
+.motion .hm .hx-cover img{opacity:0;transition:opacity 1.4s ease}
+.hm-ready.hm .hx h1 .hx-line>span,.hm-ready.hm .hx-kicker,.hm-ready.hm .hx-lede,.hm-ready.hm .hx-actions,.hm-ready.hm .hx-meta,.hm-ready.hm .film{opacity:1;transform:none}
+.hm-ready.hm .hx-cover img{opacity:.55}
+@media(max-width:760px){.hm-ready.hm .hx-cover img{opacity:.35}}
 
-/* ---- recently added: the axis line grows as you scroll ---- */
-.motion .hm .axis:before{transform:scaleY(var(--grow,0));transform-origin:top;transition:transform .2s linear}
-
-/* ---- opening reveal ---- */
-.hm .hm-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-.hm .hm-line>span{display:block}
-.motion .hm .hero h1 .hm-line>span{transform:translateY(104%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}
-.motion .hm .dateline,.motion .hm .qa-opt,.motion .hm .hero-actions,.motion .hm .hero-fig{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.19,1,.22,1),border-color .2s,background .2s}
-.motion .hm .qa-opt:nth-child(1){transition-delay:.35s}.motion .hm .qa-opt:nth-child(2){transition-delay:.45s}.motion .hm .qa-opt:nth-child(3){transition-delay:.55s}
-.motion .hm .hero-actions{transition-delay:.7s}.motion .hm .hero-fig{transition-delay:.25s}
-.motion .hm .hm-cover img,.motion .hm .hm-cover video{opacity:0;transition:opacity 1.4s ease,transform 2.6s cubic-bezier(.19,1,.22,1);transform:translate3d(0,var(--py,0px),0) scale(1.1)}
-.hm-ready.hm .hero h1 .hm-line>span,.hm-ready.hm .dateline,.hm-ready.hm .qa-opt,.hm-ready.hm .hero-actions,.hm-ready.hm .hero-fig{opacity:1;transform:none}
-.hm-ready.hm .hm-cover img,.hm-ready.hm .hm-cover video{opacity:1;transform:translate3d(0,var(--py,0px),0) scale(1.04)}
-.hm-ready.hm .qa-opt.settled{transition-delay:0s}
-
-/* ---- section reveals (staggered within each group) ---- */
-.motion .hm .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--i,0) * 80ms)}
+/* section reveals, staggered within each group; one rule draws across each list */
+.motion .hm .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
 .motion .hm .rv.in{opacity:1;transform:none}
-.motion .hm .dir.rv-rule{border-top-color:transparent;position:relative}
-.motion .hm .dir.rv-rule:before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.19,1,.22,1) .1s}
-.motion .hm .dir.rv-rule.in:before{transform:scaleX(1)}
-
-@media(prefers-reduced-motion:reduce){
-  .hm .ahl{clip-path:none;transition:none}.hm .fig-stage:not(.show) .ahl{opacity:0}
-  .hm *{animation:none!important}
-  .hm .hm-cover img,.hm .hm-cover video{transform:none}
-}
-@media print{.hm .hm-cover,.hm .hm-spot{display:none}.hm .rv{opacity:1!important;transform:none!important}}
+.motion .hm .rule-in{border-top-color:transparent!important;position:relative}
+.motion .hm .rule-in:before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) .1s}
+.motion .hm .rule-in.in:before{transform:scaleX(1)}

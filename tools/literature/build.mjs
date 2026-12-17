@@ -61,24 +61,38 @@ const arts = [...latest.articles].sort((a, b) => TIER[a.level_of_evidence] - TIE
 const m = latest.audit_metadata;
 const draftNote = latest.status !== "published" ? " Draft." : latest.review_type === "automated" ? " Summaries written with AI assistance and checked automatically; not individually reviewed by a clinician." : "";
 
+const PUBMED = (id) => `https://pubmed.ncbi.nlm.nih.gov/${id}/`;
+const f0 = arts[0], rest = arts.slice(1);
 const litBlock = `  <div class="wrap lit-grid">
     <div class="lit-intro">
+      <p class="kicker">From the literature digest</p>
       <h2 id="lit-title" class="sec-title">New in the literature</h2>
       <p class="lit-month">${esc(fmtMonth(latest.issue_month))}</p>
       <p>${arts.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(fmtDay(m.window_from))} and ${esc(fmtDay(m.window_to))} ${esc(m.window_to.slice(0, 4))}, chosen for study design and relevance to clinic. Each summary is based on the abstract alone.${draftNote}</p>
+      <p class="lit-key">Level of evidence runs from I, the strongest study designs, to V.</p>
       <a class="btn ghost" href="/literature">Read the digest</a>
     </div>
-    <ol class="papers">
-${arts.map((a) => `      <li><a href="/literature#p-${esc(a.pmid)}"><span class="lv ${LVCLASS(a.level_of_evidence)}" title="Level of evidence ${esc(a.level_of_evidence)}">${esc(a.level_of_evidence)}</span><span class="p-t">${esc(a.home_title)}</span><span class="p-m">${esc(a.home_meta)}</span></a></li>`).join("\n")}
-    </ol>
+    <div class="lit-main">
+      <article class="lit-feat">
+        <p class="lit-feat-k"><span class="lv ${LVCLASS(f0.level_of_evidence)}" title="Level of evidence ${esc(f0.level_of_evidence)}">${esc(f0.level_of_evidence)}</span> <span>${esc(f0.home_meta)} · ${esc(f0.journal_abbrev)}</span></p>
+        <h3><a href="/literature#p-${esc(f0.pmid)}">${esc(f0.home_title)}</a></h3>
+        <p class="lit-feat-b">${esc(f0.home_finding)}</p>
+        <p class="lit-src"><a href="/literature#p-${esc(f0.pmid)}">Summary, PICO and limitations</a><a href="${PUBMED(esc(f0.pmid))}" rel="noopener noreferrer">PubMed ${esc(f0.pmid)} <span aria-hidden="true">↗</span></a></p>
+      </article>
+      <ol class="papers">
+${rest.map((a) => `        <li><a href="/literature#p-${esc(a.pmid)}"><span class="lv ${LVCLASS(a.level_of_evidence)}" title="Level of evidence ${esc(a.level_of_evidence)}">${esc(a.level_of_evidence)}</span><span class="p-t">${esc(a.home_title)}</span><span class="p-m">${esc(a.home_meta)}</span></a></li>`).join("\n")}
+      </ol>
+    </div>
   </div>
 `;
-const p0 = arts[0];
-const pickBlock = `    <article class="pick" id="pick-paper">
-      <p class="pick-kind">Paper</p>
-      <h3><a href="/literature#p-${esc(p0.pmid)}"><span class="lv ${LVCLASS(p0.level_of_evidence)}">${esc(p0.level_of_evidence)}</span> <span data-f="title">${esc(p0.home_title)}</span></a></h3>
-      <p data-f="body">${esc(p0.home_finding)}</p>
-    </article>`;
+// The Daily Round paper (no-JavaScript fallback): the second paper, so it does not repeat the featured one
+const p0 = arts[1] ?? arts[0];
+const pickBlock = `      <li class="rd" data-kind="paper" id="pick-paper">
+        <p class="rd-k"><span class="rd-n">02</span> The paper</p>
+        <h3><a href="/literature#p-${esc(p0.pmid)}" data-f="link"><span class="lv ${LVCLASS(p0.level_of_evidence)}" title="Level of evidence ${esc(p0.level_of_evidence)}">${esc(p0.level_of_evidence)}</span> <span data-f="title">${esc(p0.home_title)}</span></a></h3>
+        <p class="rd-b" data-f="body">${esc(p0.home_finding)}</p>
+        <p class="rd-t">About 2 minutes · Literature<span class="rd-done" data-f="done"></span></p>
+      </li>`;
 const jsBlock = `  const PAPERS = [\n${arts.map((a) => `    ${JSON.stringify({ id: a.pmid, lv: a.level_of_evidence, c: LVCLASS(a.level_of_evidence), t: a.home_title, b: a.home_finding })}`).join(",\n")}\n  ];`;
 
 const replaceBetween = (text, start, end, body, name) => {

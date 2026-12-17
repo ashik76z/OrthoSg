@@ -13,6 +13,8 @@
   };
   const pick = (sel, saved) => { if (saved && [...sel.options].some((o) => o.value === saved)) sel.value = saved; };
   pick(topic, store('osg-finals-topic'));
+  // a link may name a topic from the fixed list (e.g. from the homepage Daily Round): /finals?topic=Perthes+disease#viva
+  pick(topic, new URLSearchParams(location.search).get('topic'));
   topic.addEventListener('change', () => { store('osg-finals-topic', topic.value); fill(); if (status) status.textContent = ''; });
   fill();
 
