@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'sha256-WZoZiX9kIfBkmI5UUoJ/xPO/OQLbMkEHfDcZkAnWjs4=' 'self'; font-src 'self'; script-src 'sha256-LspVenCFKzzpgzCIU4FWsFLlZkMlO0CezQDIQPDkKm0=' 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'sha256-8aJWFJZz9Pk1LZJnhp2Cn/sabbv7S6mPeNFR15UKL9M=' 'self'; font-src 'self'; script-src 'sha256-LspVenCFKzzpgzCIU4FWsFLlZkMlO0CezQDIQPDkKm0=' 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Paediatric orthopaedic literature, December 2026 · OrthoSG</title>
 <meta name="description" content="New paediatric orthopaedic papers from PubMed, each with study design, level of evidence, PICO and limitations. For healthcare professionals.">
@@ -87,6 +87,47 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 .glance a{grid-template-columns:40px 1fr;grid-template-areas:"c t" "c m"}.rs{display:none}.site nav{gap:14px;font-size:14px;overflow-x:auto;scrollbar-width:none}.site nav a{white-space:nowrap}.dock{left:12px;right:12px;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip{transition:none}.paper.hit .body{animation:none;outline:3px solid var(--accent)}.dock{transition:none}}
 @media print{.draft,.site,.tools,.stage,.stagecap,.dock,.triage,.copycite,.reveal{display:none}.hero{display:block}.paper{break-inside:avoid}.appraise{display:block}.hide-sum .finding{display:block}}
+/* Style B (Dec 2026): warm editorial theme, approved in Figma 17 Dec 2026 */
+:root{--bg:#f6f3ee;--paper:#fffdf9;--ink:#14233a;--muted:#555e6b;--green:#25615a;--deep:#14233a;--accent:#b24a28;--line:#ded8cc;--card:#efe9df;
+--t0:#14233a;--t1:#25615a;--t2:#4f7f77;--t3:#b8cec8;--t4:#e4dccf;--serif:"Newsreader",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;padding:64px 0 48px}
+.eyebrow{margin:0 0 14px;font:700 12.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-weight:500;letter-spacing:-.025em}.issue{color:var(--accent);font-style:italic;font-weight:400}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}.facts-row li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600}
+.art{margin:0;border-radius:18px;overflow:hidden;background:var(--card);aspect-ratio:1200/1088}.art img{display:block;width:100%;height:100%;object-fit:cover}
+.glance{border-top:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:18px 0 0;counter-reset:g}
+.glance li{border:0;counter-increment:g}
+.glance a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;height:100%;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.glance a::before{content:counter(g,decimal-leading-zero);font:300 30px/1 var(--serif);color:var(--accent)}
+.glance a:hover,.glance a.lit{background:var(--paper);border-color:var(--ink)}
+.rt{font:600 15px/1.35 var(--sans)}.rm,.rs{font-size:13px}
+.pyr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;margin-top:40px;padding:24px 32px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.pyr .stage{aspect-ratio:1/0.62}.pyr .stagecap{text-align:left;font-size:16px;margin:10px 0 0}
+.tools{background:rgba(255,253,249,.95)}
+.seg{border:0;gap:6px;background:none;overflow:visible}
+.seg button,.seg button:first-child{border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:7px 15px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.papers{max-width:none;display:grid;gap:22px;padding:40px 0 20px;counter-reset:p}
+.paper{counter-increment:p;grid-template-columns:150px 1fr;gap:0 40px;padding:36px 40px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.rail::before{content:counter(p,decimal-leading-zero);display:block;font:300 56px/1 var(--serif);color:var(--accent);margin-bottom:12px}
+.rail .chip{width:auto;height:26px;border-radius:6px;font-size:13px;padding:0 10px}
+.paper h3{font-weight:500}
+.facts{gap:8px}.facts div{background:var(--bg);border-radius:8px;padding:6px 12px}
+.finding{border-radius:10px;border-left:0;background:var(--bg)}
+.pico{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pico div{background:var(--bg);border-radius:10px;padding:12px 14px}.pico dt{color:var(--accent);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.actions{border-top:1px solid var(--line);padding-top:18px}
+.triage{border:0;gap:8px;overflow:visible;background:none}
+.triage button,.triage button:first-child{border:1px solid var(--ink);border-radius:999px;padding:8px 18px;font-weight:600}
+.triage button[aria-pressed=true]{background:var(--ink);color:#fff}
+.link{font-weight:600;text-decoration:none}.link:hover{text-decoration:underline}
+.end{max-width:none;padding:24px 0 90px}
+.caution{background:#f9e6de;border-radius:14px;padding:22px 26px;color:var(--ink);font-size:16px;margin:0}.caution b{display:block;color:var(--accent);margin-bottom:4px}
+.steps{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--ink)}
+.steps li::before{content:counter(s);display:block;font:300 34px/1 var(--serif);color:var(--accent);margin-bottom:10px}
+@media(max-width:1000px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.pico{grid-template-columns:1fr 1fr}}
+@media(max-width:880px){.hero{grid-template-columns:1fr;gap:24px;padding:32px 0 16px}.art{order:-1;aspect-ratio:16/10}.pyr{grid-template-columns:1fr;padding:20px}.paper{grid-template-columns:1fr;padding:24px 20px}.glance,.steps,.pico{grid-template-columns:1fr}}
+@media print{.art,.pyr{display:none}.paper{border:0;padding:20px 0}}
 </style>
 <link rel="stylesheet" href="/shell.css">
 <script src="/shell.js" defer></script>
@@ -106,13 +147,12 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 <main id="main">
 <section class="w hero">
   <div>
+    <p class="eyebrow">Monthly digest</p>
     <h1>Paediatric orthopaedic literature <span class="issue">December 2026</span></h1>
     <p class="lede">5 of 26 papers added to PubMed between 9 Nov 2026 and 14 Dec 2026, chosen for study design and relevance to clinic. For healthcare professionals. Each summary is based on the abstract only, written with AI assistance and checked automatically against PubMed, not reviewed individually by a clinician.</p>
+    <ul class="facts-row" aria-label="This issue"><li>5 papers</li><li>Levels II–IV</li><li>Published 15 Dec 2026</li></ul>
   </div>
-  <div>
-    <div class="stage"><canvas id="pyr" tabindex="0" role="img" aria-label="Evidence pyramid for this issue. Level I: 0. Level II: 1. Level III: 3. Level IV: 1. Level V: 0. Arrow keys turn it."></canvas><div class="tip" id="tip" aria-hidden="true"></div></div>
-    <p class="stagecap">Drag to turn. Select a marker to open the paper.</p>
-  </div>
+  <figure class="art"><img src="/img/literature-hero.webp" alt="" width="1200" height="1088" fetchpriority="high" decoding="async"></figure>
 </section>
 <section class="w" aria-labelledby="g-h">
   <div class="glancehead"><h2 id="g-h">In this issue</h2><p>Ordered by level of evidence</p></div>
@@ -147,6 +187,10 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
   <span class="rm">Systematic Review / Meta-Analysis, 33 studies</span>
   <span class="rs">Sports</span>
 </a></li></ol>
+</section>
+<section class="w pyr" aria-labelledby="pyr-h">
+  <div class="stage"><canvas id="pyr" tabindex="0" role="img" aria-label="Evidence pyramid for this issue. Level I: 0. Level II: 1. Level III: 3. Level IV: 1. Level V: 0. Arrow keys turn it."></canvas><div class="tip" id="tip" aria-hidden="true"></div></div>
+  <div><h2 id="pyr-h">Evidence pyramid</h2><p class="stagecap">Each marker is one paper, placed by its level of evidence. Drag to turn, or select a marker to open the paper.</p></div>
 </section>
 <div class="tools"><div class="w">
   <div class="seg" role="group" aria-label="Subspecialty"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="trauma" aria-pressed="false">Trauma</button><button type="button" data-f="hip-ddh" aria-pressed="false">Hip &amp; DDH</button><button type="button" data-f="sports" aria-pressed="false">Sports</button></div>
@@ -356,9 +400,9 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
   </div>
 </article></div>
   <section class="end" aria-labelledby="m-h">
-    <p>Abstracts can leave out harms, losses to follow-up and analysis problems that appear in the full paper. Read the full text before changing practice.</p>
+    <p class="caution"><b>Before you change practice</b>Abstracts can leave out harms, losses to follow-up and analysis problems that appear in the full paper. Read the full text before changing practice.</p>
     <h2 id="m-h">How this issue was put together</h2>
-    <ol>
+    <ol class="steps">
       <li>PubMed was searched for papers added between 9 Nov 2026 and 14 Dec 2026 in core paediatric orthopaedic journals.</li>
       <li>Papers were ranked by study design and clinical relevance. Summaries draw only on each abstract.</li>
       <li>Each PMID, DOI and title was matched against its PubMed record. Papers that failed were removed (0 this month).</li>
