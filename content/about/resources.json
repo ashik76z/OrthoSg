@@ -1,11 +1,55 @@
 {
-  "_note": "Public OrthoSG resources listed on the About page (chapter 04), in display order. Add an entry when a new resource goes live; set \"visible\": false to hold one back. Never list /fellowship. Run: node tools/about/build.mjs",
-  "review_labels": { "ok": "Clinician approved", "auto": "Automated checks", "form": "Formative" },
+  "_note": "Public OrthoSG resources listed on the About page (chapter 04), in display order. Add an entry (with a 640×400 preview image) when a new resource goes live; set \"visible\": false to hold one back. Never list /fellowship. Run: node tools/about/build.mjs",
+  "review_labels": {
+    "ok": "Clinician approved",
+    "auto": "Automated checks",
+    "form": "Formative"
+  },
   "resources": [
-    { "id": "atlas", "title": "Atlas", "href": "/atlas", "summary": "Interactive reference pages for reading children’s radiographs. Six so far.", "review": "ok", "visible": true },
-    { "id": "finals", "title": "Finals practice", "href": "/finals", "summary": "Eleven prompts that turn the chat assistant you already use into an examiner: single best answers, OSCE stations, radiograph reading and spoken vivas.", "review": "form", "visible": true },
-    { "id": "literature", "title": "Literature digest", "href": "/literature", "summary": "A monthly digest of new paediatric orthopaedic papers, each citation checked against PubMed.", "review": "auto", "visible": true },
-    { "id": "research", "title": "Research Studio", "href": "/research", "summary": "Guidance and prompts that take a medical student from a first question to a supervised project.", "review": "form", "visible": true },
-    { "id": "arcade", "title": "Arcade", "href": "/games", "summary": "Ten short games that put clinical decisions under a little pressure.", "review": "ok", "visible": true }
+    {
+      "id": "atlas",
+      "title": "Atlas",
+      "href": "/atlas",
+      "summary": "Interactive reference pages for reading children’s radiographs. Six so far.",
+      "review": "ok",
+      "visible": true,
+      "preview": "/img/about-res-atlas.webp"
+    },
+    {
+      "id": "finals",
+      "title": "Finals practice",
+      "href": "/finals",
+      "summary": "Eleven prompts that turn the chat assistant you already use into an examiner: single best answers, OSCE stations, radiograph reading and spoken vivas.",
+      "review": "form",
+      "visible": true,
+      "preview": "/img/about-res-finals.webp"
+    },
+    {
+      "id": "literature",
+      "title": "Literature digest",
+      "href": "/literature",
+      "summary": "A monthly digest of new paediatric orthopaedic papers, each citation checked against PubMed.",
+      "review": "auto",
+      "visible": true,
+      "preview": "/img/about-res-literature.webp"
+    },
+    {
+      "id": "research",
+      "title": "Research Studio",
+      "href": "/research",
+      "summary": "Guidance and prompts that take a medical student from a first question to a supervised project.",
+      "review": "form",
+      "visible": true,
+      "preview": "/img/about-res-research.webp"
+    },
+    {
+      "id": "arcade",
+      "title": "Arcade",
+      "href": "/games",
+      "summary": "Ten short games that put clinical decisions under a little pressure.",
+      "review": "ok",
+      "visible": true,
+      "preview": "/img/about-res-arcade.webp"
+    }
   ]
 }

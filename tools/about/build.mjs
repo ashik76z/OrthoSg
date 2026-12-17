@@ -37,7 +37,7 @@ for (const r of reg.resources) {
 }
 const pad = (n) => String(n).padStart(2, "0");
 const resHtml = live.map((r, i) =>
-  `      <li><span class="ab-num">${pad(i + 1)}</span><h3><a href="${esc(r.href)}">${esc(r.title)}</a></h3><p>${esc(r.summary)}</p><p class="ab-state"><span class="ab-mark m-${r.review}" aria-hidden="true"></span>${esc(reg.review_labels[r.review])}</p></li>`).join("\n");
+  `      <li><span class="ab-num">${pad(i + 1)}</span><h3><a href="${esc(r.href)}">${esc(r.title)}</a></h3><p>${esc(r.summary)}</p><p class="ab-state"><span class="ab-mark m-${r.review}" aria-hidden="true"></span>${esc(reg.review_labels[r.review])}</p>${r.preview ? `<figure class="ab-prev" aria-hidden="true"><img src="${esc(r.preview)}" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>` : ""}<span class="ab-arrow" aria-hidden="true">→</span></li>`).join("\n");
 
 const page = readFileSync(PAGE, "utf8");
 const re = /(<!-- log:start[^>]*-->)[\s\S]*?(\n[ \t]*<!-- log:end -->)/;

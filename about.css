@@ -175,3 +175,58 @@
   .ab .ab-cover:after{background:linear-gradient(180deg,#0b1628b3 0%,#0b1628e6 45%,var(--midnight) 100%)}
   .ab .ab-mark-word{font-size:34vw;bottom:-.12em}
 }
+
+/* v4 motion. All hidden start states sit under html.motion, which about.js adds only when reduced motion is off. */
+.ab .ab-open h1 .ab-line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ab .ab-open h1 .ab-line>span{display:inline-block}
+.ab .ab-open h1 em.ab-line{font-style:italic}
+.motion .ab .ab-open h1 .ab-line>span{transform:translateY(108%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}
+.motion .ab .ab-open h1 em.ab-line>span{transition-delay:.14s}
+.motion .ab.ab-ready .ab-open h1 .ab-line>span{transform:none}
+.motion .ab .ab-open .ab-kicker,.motion .ab .ab-lede,.motion .ab .ab-facts,.motion .ab .ab-limits-link,.motion .ab .ab-index{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.19,1,.22,1)}
+.motion .ab .ab-lede{transition-delay:.35s}.motion .ab .ab-facts{transition-delay:.5s}.motion .ab .ab-limits-link{transition-delay:.6s}.motion .ab .ab-index{transition-delay:.75s}
+.motion .ab.ab-ready .ab-open .ab-kicker,.motion .ab.ab-ready .ab-lede,.motion .ab.ab-ready .ab-facts,.motion .ab.ab-ready .ab-limits-link,.motion .ab.ab-ready .ab-index{opacity:1;transform:none}
+.ab .ab-cover{transform:translate3d(0,var(--py,0),0);will-change:transform}
+.motion .ab .ab-cover img{transform:scale(1.07);transition:transform 2.6s cubic-bezier(.19,1,.22,1),opacity 1.2s ease;opacity:0}
+.motion .ab.ab-ready .ab-cover img{transform:scale(1);opacity:1}
+.motion .ab .ab-mark-word{opacity:0;transform:translateY(12%);transition:opacity 1.6s ease .6s,transform 1.6s cubic-bezier(.19,1,.22,1) .6s}
+.motion .ab.ab-ready .ab-mark-word{opacity:1;transform:none}
+
+.motion .ab .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--i,0) * 80ms)}
+.motion .ab .rv.in{opacity:1;transform:none}
+.motion .ab .ab-index-head.rv{border-bottom-color:transparent;position:relative}
+.motion .ab .ab-index-head.rv:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.19,1,.22,1) .1s}
+.motion .ab .ab-index-head.rv.in:after{transform:scaleX(1)}
+
+/* principles: the one in the middle of the screen is lit; colours (not opacity) keep text readable */
+.ab .ab-tenets li .ab-tenet,.ab .ab-tenets li p{transition:color .5s ease}
+.ab .ab-tenets.has-lit li:not(.is-lit) .ab-tenet{color:#7d8fa0}
+.ab .ab-tenets.has-lit li:not(.is-lit) p:not(.ab-tenet){color:#8a9aa9}
+.ab .ab-tenets.has-lit li:not(.is-lit):before{color:#8a6a5c}
+.ab .ab-tenets li.is-lit:before{color:var(--copper-lt)}
+
+/* resource index: preview image and arrow on hover/focus (desktop), inline thumbnail on touch */
+.ab .ab-res li{overflow:visible}
+.ab .ab-arrow{position:absolute;right:-34px;top:50%;font-size:22px;color:var(--teal);opacity:0;transform:translate(-10px,-50%);transition:opacity .3s ease,transform .4s cubic-bezier(.19,1,.22,1)}
+.ab .ab-res li:hover .ab-arrow,.ab .ab-res li:focus-within .ab-arrow{opacity:1;transform:translate(0,-50%)}
+.ab .ab-prev{margin:0}
+.ab .ab-prev img{display:block;width:100%;height:auto;border-radius:4px}
+@media (hover:hover) and (pointer:fine) and (min-width:1001px){
+  .ab .ab-prev{position:absolute;left:var(--px,55%);top:calc(var(--py,50%) + 18px);width:240px;z-index:3;pointer-events:none;opacity:0;transform:scale(.9) rotate(-1.5deg);transform-origin:top left;transition:opacity .3s ease,transform .5s cubic-bezier(.19,1,.22,1),top .2s cubic-bezier(.19,1,.22,1),left .2s cubic-bezier(.19,1,.22,1);box-shadow:0 18px 40px -12px #0b162866}
+  .ab .ab-res li:hover .ab-prev,.ab .ab-res li:focus-within .ab-prev{opacity:1;transform:scale(1) rotate(0)}
+  .ab .ab-res li:hover h3 a{color:var(--teal-ink)}
+}
+@media not ((hover:hover) and (pointer:fine) and (min-width:1001px)){
+  .ab .ab-res li{grid-template-columns:48px minmax(0,1fr) 112px}
+  .ab .ab-res .ab-num{grid-row:span 3}
+  .ab .ab-prev{grid-column:3;grid-row:1 / span 3;align-self:start}
+  .ab .ab-arrow{display:none}
+  .ab .ab-index-head{display:none}
+}
+@media (max-width:420px){
+  .ab .ab-res li{grid-template-columns:40px minmax(0,1fr) 84px;gap:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ab .ab-prev,.ab .ab-arrow,.ab .ab-tenets li .ab-tenet,.ab .ab-tenets li p{transition:none}
+  .ab .ab-cover{transform:none}
+}
