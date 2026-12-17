@@ -1,0 +1,254 @@
+{
+  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). Never list /fellowship.",
+  "review_labels": {
+    "ok": {
+      "label": "Clinician approved",
+      "about": "Read and approved by the editor before release."
+    },
+    "auto": {
+      "label": "Automated checks",
+      "about": "Checked by software against a source; not read by a clinician."
+    },
+    "form": {
+      "label": "Formative guidance",
+      "about": "Practice and prompts for learning, not validated assessment."
+    },
+    "own": {
+      "label": "Unchecked answers",
+      "about": "What your own chat assistant writes for you. OrthoSG never sees or checks it."
+    }
+  },
+  "resources": [
+    {
+      "id": "atlas",
+      "title": "Atlas",
+      "href": "/atlas",
+      "intent": "I want to read a radiograph.",
+      "summary": "Interactive reference pages for reading children’s radiographs. {count} so far.",
+      "count": "atlas",
+      "audience": "Students and trainees",
+      "time": "A few minutes a page",
+      "review": "ok",
+      "visible": true,
+      "preview": "/img/about-res-atlas.webp",
+      "links": "atlas"
+    },
+    {
+      "id": "finals",
+      "title": "Finals practice",
+      "href": "/finals",
+      "intent": "I’m revising for finals.",
+      "summary": "{count} prompts that turn the chat assistant you already use into an examiner: single best answers, OSCE stations, radiograph reading and spoken vivas.",
+      "count": "finals",
+      "audience": "Medical students",
+      "time": "10 to 20 minutes",
+      "review": "form",
+      "review_after": "own",
+      "visible": true,
+      "preview": "/img/about-res-finals.webp",
+      "links": [
+        {
+          "label": "Ten-minute sprint",
+          "href": "/finals#sprint"
+        },
+        {
+          "label": "Single best answer",
+          "href": "/finals#sba"
+        },
+        {
+          "label": "Spoken viva",
+          "href": "/finals#viva"
+        },
+        {
+          "label": "Radiograph reading",
+          "href": "/finals#imaging"
+        }
+      ]
+    },
+    {
+      "id": "literature",
+      "title": "Literature digest",
+      "href": "/literature",
+      "intent": "I want to see what’s new in the evidence.",
+      "summary": "A monthly digest of new paediatric orthopaedic papers, each citation checked against PubMed.",
+      "audience": "Clinicians and trainees",
+      "time": "About 2 minutes a paper",
+      "review": "auto",
+      "visible": true,
+      "preview": "/img/about-res-literature.webp",
+      "links": "literature"
+    },
+    {
+      "id": "research",
+      "title": "Research Studio",
+      "href": "/research",
+      "intent": "I’m starting a research project.",
+      "summary": "Guidance and prompts that take a medical student from a first question to a supervised project.",
+      "audience": "Medical students",
+      "time": "Start in 10 minutes",
+      "review": "form",
+      "visible": true,
+      "preview": "/img/about-res-research.webp",
+      "links": [
+        {
+          "label": "Build a research question",
+          "href": "/research#qbuilder"
+        },
+        {
+          "label": "Choose a study design",
+          "href": "/research#navigator"
+        },
+        {
+          "label": "Plan the months ahead",
+          "href": "/research#planner"
+        },
+        {
+          "label": "Research prompts",
+          "href": "/research#prompts"
+        }
+      ]
+    },
+    {
+      "id": "arcade",
+      "title": "Arcade",
+      "href": "/games",
+      "intent": "I have ninety seconds to spare.",
+      "summary": "{count} short games that put clinical decisions under a little pressure.",
+      "count": "games",
+      "audience": "Everyone",
+      "time": "About 90 seconds a game",
+      "review": "ok",
+      "visible": true,
+      "preview": "/img/about-res-arcade.webp",
+      "links": "games"
+    }
+  ],
+  "daily": {
+    "_note": "The Daily Round rotates by Singapore calendar day. Film: Atlas pages except those listed in film_exclude (the homepage opening already uses Gartland). Viva: a spoken-viva prompt on one of these finals topics; each must match a topic option on /finals exactly (checked by the build). Leave out the opening film's topic (supracondylar fractures) so the round does not repeat it.",
+    "film_exclude": [
+      "gartland"
+    ],
+    "viva_topics": [
+      "the child with a limp",
+      "transient synovitis versus septic arthritis of the hip",
+      "developmental dysplasia of the hip (DDH)",
+      "Perthes disease",
+      "slipped capital femoral epiphysis (SCFE)",
+      "congenital talipes equinovarus (clubfoot)",
+      "paediatric radius fractures",
+      "femoral shaft fractures in children",
+      "intoeing gait",
+      "genu varum",
+      "limb length discrepancy",
+      "adolescent idiopathic scoliosis",
+      "compartment syndrome"
+    ]
+  },
+  "topics": [
+    {
+      "_note": "A topic joins existing pages only. Each link must point to a page that exists; literature papers are matched automatically from published issues with the regular expression in 'papers'.",
+      "id": "supracondylar",
+      "title": "Supracondylar fractures",
+      "atlas": [
+        "gartland",
+        "elbow-ossification"
+      ],
+      "finals_topic": "supracondylar fractures of the humerus in children",
+      "papers": "supracondylar|gartland",
+      "games": [
+        "c-arm-sniper",
+        "fracture-or-physis"
+      ]
+    },
+    {
+      "id": "ddh",
+      "title": "Developmental dysplasia of the hip",
+      "atlas": [
+        "ddh"
+      ],
+      "finals_topic": "developmental dysplasia of the hip (DDH)",
+      "papers": "\\bDDH\\b|dysplasia of the hip|Pavlik",
+      "games": [
+        "pavlik-fitter"
+      ]
+    },
+    {
+      "id": "perthes",
+      "title": "Perthes disease",
+      "atlas": [
+        "perthes"
+      ],
+      "finals_topic": "Perthes disease",
+      "papers": "Perthes",
+      "games": []
+    },
+    {
+      "id": "scfe",
+      "title": "Slipped capital femoral epiphysis",
+      "atlas": [
+        "scfe"
+      ],
+      "finals_topic": "slipped capital femoral epiphysis (SCFE)",
+      "papers": "\\bSCFE\\b|slipped capital",
+      "games": []
+    },
+    {
+      "id": "physis",
+      "title": "Growth plate injuries",
+      "atlas": [
+        "salter-harris",
+        "elbow-ossification"
+      ],
+      "finals_topic": "paediatric radius fractures",
+      "papers": "Salter|physeal|physis",
+      "games": [
+        "fracture-or-physis"
+      ]
+    },
+    {
+      "id": "clubfoot",
+      "title": "Clubfoot",
+      "atlas": [],
+      "finals_topic": "congenital talipes equinovarus (clubfoot)",
+      "papers": "clubfoot|talipes|Ponseti",
+      "games": [
+        "ponseti-sculptor"
+      ]
+    },
+    {
+      "id": "scoliosis",
+      "title": "Adolescent idiopathic scoliosis",
+      "atlas": [],
+      "finals_topic": "adolescent idiopathic scoliosis",
+      "papers": "scoliosis",
+      "games": [
+        "cobb-angle-sniper"
+      ]
+    },
+    {
+      "id": "limb-alignment",
+      "title": "Bow legs and limb alignment",
+      "atlas": [],
+      "finals_topic": "genu varum",
+      "papers": "genu varum|genu valgum|Blount",
+      "games": [
+        "axis-hunter"
+      ]
+    },
+    {
+      "id": "limp",
+      "title": "The child with a limp",
+      "atlas": [],
+      "finals_topic": "the child with a limp",
+      "papers": "\\blimp\\b|septic arthritis|transient synovitis",
+      "games": [
+        "gait-detective"
+      ]
+    }
+  ],
+  "hero_topic": "supracondylar",
+  "feedback": {
+    "_note": "The editor's Google form. The prefilled value must be one of the form's existing choices.",
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Other"
+  }
+}

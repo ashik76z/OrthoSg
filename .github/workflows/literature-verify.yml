@@ -4,7 +4,7 @@
 name: Literature checks
 on:
   pull_request:
-    paths: ["content/literature/**", "tools/literature/**", "literature/**", "index.html", "home.js"]
+    paths: ["content/literature/**", "tools/literature/**", "literature/**", "index.html", "home.js", "site-data.js"]
 permissions:
   contents: read
 concurrency:
@@ -21,6 +21,8 @@ jobs:
         with: { node-version: "22" }
       - name: Validate issues and confirm committed pages match the data
         run: node tools/literature/build.mjs --check
+      - name: Shared site data matches the literature (journeys, search, Daily Round)
+        run: node tools/site/build.mjs --check
       - name: Re-check every article against PubMed and Crossref
         env: { NCBI_API_KEY: "${{ secrets.NCBI_API_KEY }}" }
         run: node tools/literature/verify-pubmed.mjs

@@ -1,0 +1,23 @@
+# Checks every pull request that touches the shared registry, the homepage, the About page or a page
+# whose list feeds them (Atlas, Arcade, Finals, Research). Free: GitHub-hosted runner, no secrets, no network.
+name: Site checks
+on:
+  pull_request:
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/index.html", "finals/index.html", "research/index.html"]
+permissions:
+  contents: read
+jobs:
+  data:
+    name: Registry, generated blocks and internal links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with: { node-version: "22" }
+      - name: Committed pages match content/site/registry.json and the pages that own each list
+        run: node tools/site/build.mjs --check
+      - name: Literature blocks still match their data
+        run: node tools/literature/build.mjs --check
+      - name: Scripts parse
+        run: for f in site.js home.js home-motion.js about.js site-data.js finals/finals.js; do node --check "$f"; done

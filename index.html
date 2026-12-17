@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrthoSG · Orthopaedic learning, practice and evidence</title>
-<meta name="description" content="An interactive paediatric orthopaedic atlas, finals practice prompts, a monthly paediatric orthopaedic literature digest, a research playbook for medical students and short clinical games. Independent and educational.">
-<meta name="theme-color" content="#f7f8f6">
+<meta name="description" content="Independent, free orthopaedic education: an interactive paediatric radiograph atlas, finals practice prompts, a monthly literature digest, a research studio for medical students and short clinical games. No account needed.">
+<meta name="theme-color" content="#081625">
 <link rel="canonical" href="https://www.orthosg.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OrthoSG">
 <meta property="og:title" content="OrthoSG · Orthopaedic learning, practice and evidence">
-<meta property="og:description" content="Practise for finals, keep up with new paediatric orthopaedic papers, start a research project, or play a ninety-second clinical game.">
+<meta property="og:description" content="Read a radiograph, practise a viva, question a new paper and start your first research project. Free, no account.">
 <meta property="og:url" content="https://www.orthosg.org/">
 <meta property="og:image" content="https://www.orthosg.org/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,12 +20,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/img/home-elbow-lateral.webp" type="image/webp">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/home-motion.css">
+<script src="/site-data.js" defer></script>
+<script src="/site.js" defer></script>
 <script src="/home.js" defer></script>
 <script src="/home-motion.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","inLanguage":"en-GB","description":"Independent orthopaedic education resources: finals practice, literature digest, research playbook and clinical games."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","inLanguage":"en-GB","isAccessibleForFree":true,"description":"Independent orthopaedic education resources: radiograph atlas, finals practice, literature digest, research studio and clinical games."}</script>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body class="hm">
@@ -43,118 +46,254 @@
       <a href="/games">Arcade</a>
       <a href="/about.html" class="nav-about">About</a>
     </nav>
+    <button type="button" class="find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
   </div>
 </header>
 
 <main id="main">
-<!-- Opening: one Atlas question to answer straight away -->
-<div class="hm-open">
-<picture class="hm-cover" aria-hidden="true"><source srcset="/img/home-cover-1200.webp 1200w, /img/home-cover-2400.webp 2400w" sizes="60vw" type="image/webp"><img src="/img/home-cover.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
-<section class="wrap hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="dateline"><span class="axis-dot" aria-hidden="true"></span><span>From the Atlas &middot; Elbow &middot; 30 seconds</span></p>
-    <h1 id="hero-title"><span class="hm-line"><span>On a normal lateral elbow, where does the anterior humeral line cross the capitellum?</span></span></h1>
-    <div class="qa" role="group" aria-labelledby="hero-title">
-      <button type="button" class="qa-opt" data-a="ant" aria-pressed="false">In front of it, missing the capitellum</button>
-      <button type="button" class="qa-opt" data-a="mid" aria-pressed="false">Through the middle third</button>
-      <button type="button" class="qa-opt" data-a="post" aria-pressed="false">Through the posterior third</button>
+<!-- Opening: who it is for, and one film to read straight away -->
+<section class="hx" aria-labelledby="hx-title">
+  <picture class="hx-cover" aria-hidden="true"><source srcset="/img/home-dark-1200.webp 1200w, /img/home-dark-2400.webp 2400w" sizes="70vw" type="image/webp"><img src="/img/home-dark.jpg" alt="" width="1600" height="900" decoding="async"></picture>
+  <div class="wrap hx-grid">
+    <div class="hx-copy">
+      <p class="hx-kicker">OrthoSG <span aria-hidden="true">·</span> Singapore</p>
+      <h1 id="hx-title"><span class="hx-line"><span>Orthopaedics,</span></span> <em class="hx-line"><span>learnt by doing.</span></em></h1>
+      <p class="hx-lede">Read a radiograph. Practise a viva. Question a new paper. Start your first research project. <span class="hx-who">For medical students, trainees and the clinicians who teach them.</span></p>
+      <div class="hx-actions">
+        <a class="btn light" href="/atlas">Explore the Atlas <span aria-hidden="true">→</span></a>
+        <a class="btn ghost-d" href="#paths">Find your starting point</a>
+      </div>
+      <p class="hx-meta">Independent <span aria-hidden="true">·</span> Free <span aria-hidden="true">·</span> No account required</p>
     </div>
-    <div class="qa-fb" id="qa-fb" role="status" aria-live="polite"></div>
-    <div class="hero-actions">
-      <a class="btn" href="/atlas/gartland/">Open the Gartland atlas page</a>
-      <a class="btn ghost" href="/finals">Start finals practice</a>
+
+    <div class="film" id="film">
+      <div class="film-q">
+        <p class="film-k">The opening film <span aria-hidden="true">·</span> Elbow <span aria-hidden="true">·</span> 30 seconds</p>
+        <h2 class="film-qt" id="q-title">On a normal lateral elbow, where does the anterior humeral line cross the capitellum?</h2>
+        <div class="qa" role="group" aria-labelledby="q-title">
+          <button type="button" class="qa-opt" data-a="ant" aria-pressed="false"><span class="qa-l" aria-hidden="true">A</span>In front of it, missing the capitellum</button>
+          <button type="button" class="qa-opt" data-a="mid" aria-pressed="false"><span class="qa-l" aria-hidden="true">B</span>Through the middle third</button>
+          <button type="button" class="qa-opt" data-a="post" aria-pressed="false"><span class="qa-l" aria-hidden="true">C</span>Through the posterior third</button>
+        </div>
+        <div class="qa-fb" id="qa-fb" role="status" aria-live="polite"></div>
+      </div>
+      <figure class="film-fig">
+        <div class="film-steps" role="group" aria-label="Show on the film">
+          <button type="button" class="step" data-step="lm" aria-pressed="false"><span aria-hidden="true">01</span> Landmarks</button>
+          <button type="button" class="step" data-step="line" aria-pressed="false"><span aria-hidden="true">02</span> The line</button>
+        </div>
+        <div class="fig-stage" id="fig-stage">
+        <!-- site:film:start (generated by tools/site/build.mjs) -->
+<svg viewBox="70 0 340 400" role="img" aria-labelledby="hf-t hf-d">
+          <title id="hf-t">Lateral view of a child’s elbow at 90 degrees of flexion</title>
+          <desc id="hf-d">Original radiograph-style illustration showing the humerus, the capitellar ossification centre, the radial head and the olecranon. Not a patient X-ray.</desc>
+          <image href="/img/home-elbow-lateral.webp" x="70" y="0" width="340" height="400"/>
+          <g class="lm" aria-hidden="true">
+            <g><circle cx="201" cy="112" r="3.5"/><path d="M197 112H150"/><text x="146" y="116" text-anchor="end">humerus</text></g>
+            <g class="lm-key"><circle cx="226" cy="276" r="21" class="ring"/><path d="M240 262L300 206"/><text x="304" y="204">capitellum</text><text x="304" y="218" class="sm">ossification centre</text></g>
+            <g><circle cx="252" cy="282" r="3.5"/><path d="M254 286L298 346"/><text x="302" y="352">radial head</text></g>
+            <g><circle cx="178" cy="300" r="3.5"/><path d="M175 304L136 350"/><text x="132" y="356" text-anchor="end">olecranon</text></g>
+          </g>
+          <g class="ahl" aria-hidden="true">
+            <line class="ahl-line" x1="222" y1="12" x2="222" y2="328"/>
+            <line class="third" x1="219.5" y1="262" x2="219.5" y2="290"/>
+            <line class="third" x1="232.5" y1="262" x2="232.5" y2="290"/>
+            <text x="228" y="40">anterior humeral line</text>
+          </g>
+          <text class="lbl" x="78" y="20" aria-hidden="true">POSTERIOR</text>
+          <text class="lbl" x="402" y="20" text-anchor="end" aria-hidden="true">ANTERIOR</text>
+        </svg>
+<!-- site:film:end -->
+        </div>
+        <figcaption>Original illustration, not a patient X-ray.</figcaption>
+      </figure>
+      <div class="film-more">
+        <!-- site:journey:start (generated by tools/site/build.mjs from content/site/registry.json) -->
+<div class="journey" id="journey" aria-labelledby="jr-title">
+          <p class="jr-k">Take this topic further</p>
+          <h3 class="jr-t" id="jr-title">Supracondylar fractures</h3>
+          <ol class="jr-list">
+            <li><a href="/atlas/gartland"><span class="jr-n">01</span><span class="jr-l">Gartland classification and the anterior humeral line</span><span class="jr-m">Atlas</span></a></li>
+            <li><a href="/atlas/elbow-ossification"><span class="jr-n">02</span><span class="jr-l">Elbow ossification centres by age</span><span class="jr-m">Atlas</span></a></li>
+            <li><a href="/finals?topic=supracondylar+fractures+of+the+humerus+in+children#viva"><span class="jr-n">03</span><span class="jr-l">Practise a spoken viva on this topic</span><span class="jr-m">Finals</span></a></li>
+            <li><a href="/literature/2026-12#p-43024746"><span class="jr-n">04</span><span class="jr-l">Emergency department closed reduction for Gartland III supracondylar fractures</span><span class="jr-m">Literature · Level III</span></a></li>
+            <li><a href="/games/c-arm-sniper.html"><span class="jr-n">05</span><span class="jr-l">Play C-Arm Sniper</span><span class="jr-m">Arcade</span></a></li>
+            <li><a href="/games/fracture-or-physis.html"><span class="jr-n">06</span><span class="jr-l">Play Fracture or Physis?</span><span class="jr-m">Arcade</span></a></li>
+          </ol>
+        </div>
+<!-- site:journey:end -->
+      </div>
     </div>
   </div>
-  <figure class="hero-fig">
-    <div class="fig-stage" id="fig-stage">
-      <svg viewBox="70 0 340 400" role="img" aria-labelledby="fig-t">
-        <title id="fig-t">Radiograph-style lateral view of a child&rsquo;s elbow at 90 degrees of flexion, showing the humerus, the capitellar ossification centre, the radial head and the olecranon</title>
-        <image href="/img/home-elbow-lateral.webp" x="70" y="0" width="340" height="400"/>
-        <g class="ahl" aria-hidden="true">
-          <line class="ahl-line" x1="222" y1="12" x2="222" y2="328"/>
-          <line class="third" x1="219.5" y1="262" x2="219.5" y2="290"/>
-          <line class="third" x1="232.5" y1="262" x2="232.5" y2="290"/>
-          <text x="228" y="40">anterior humeral line</text>
-        </g>
-        <text class="lbl" x="78" y="20">POSTERIOR</text>
-        <text class="lbl" x="402" y="20" text-anchor="end">ANTERIOR</text>
-      </svg>
-    </div>
-    <figcaption><button type="button" class="linkbtn" id="line-toggle" aria-pressed="false">Draw the line</button><span>Original illustration, not a patient X-ray.</span></figcaption>
-  </figure>
 </section>
 
-</div>
-
-<!-- Today's picks -->
-<section class="wrap today-row" aria-label="Today on OrthoSG">
-  <aside class="today" aria-labelledby="today-title">
-    <div class="today-head">
-      <h2 id="today-title">Today on OrthoSG</h2>
-      <p>Changes daily at midnight, Singapore time</p>
-    </div>
+<!-- The Daily Round -->
+<section class="round" id="daily-round" aria-labelledby="round-title">
+  <div class="wrap">
+    <header class="round-head">
+      <p class="kicker">The Daily Round</p>
+      <h2 id="round-title" class="sec-title">Four things for <time id="round-date">today</time>.</h2>
+      <p class="round-note">A film, a paper, a viva and a game. The same round for everyone, changing at midnight Singapore time. <button type="button" class="linkbtn" id="round-share" hidden>Share today’s round</button><span class="round-status" id="round-status" role="status" aria-live="polite"></span></p>
+    </header>
+    <!-- site:round:start (generated by tools/site/build.mjs; the paper is owned by tools/literature/build.mjs) -->
+    <ol class="round-list">
+      <li class="rd" data-kind="film">
+        <p class="rd-k"><span class="rd-n">01</span> The film</p>
+        <h3><a href="/atlas/salter-harris" data-f="link">Salter–Harris classification, traced</a></h3>
+        <p class="rd-b" data-f="body">Trace each Salter–Harris fracture line through metaphysis, physis and epiphysis, then classify unseen cases. With how common each type is and how reliably clinicians agree.</p>
+        <p class="rd-t">About 3 minutes · Atlas<span class="rd-done" data-f="done"></span></p>
+      </li>
     <!-- litpick:start -->
-    <article class="pick" id="pick-paper">
-      <p class="pick-kind">Paper</p>
-      <h3><a href="/literature#p-43159339"><span class="lv lv1">II</span> <span data-f="title">Medial vs anterior open reduction for DDH, followed to skeletal maturity</span></a></h3>
-      <p data-f="body">In this cohort, spica abduction of 60 degrees or more after medial open reduction was strongly associated with growth disturbance.</p>
-    </article>
+      <li class="rd" data-kind="paper" id="pick-paper">
+        <p class="rd-k"><span class="rd-n">02</span> The paper</p>
+        <h3><a href="/literature#p-43024746" data-f="link"><span class="lv lv2" title="Level of evidence III">III</span> <span data-f="title">Emergency department closed reduction for Gartland III supracondylar fractures</span></a></h3>
+        <p class="rd-b" data-f="body">No vascular injuries followed ED reduction; new nerve deficits appeared only in children left unreduced while waiting for theatre.</p>
+        <p class="rd-t">About 2 minutes · Literature<span class="rd-done" data-f="done"></span></p>
+      </li>
     <!-- litpick:end -->
-    <article class="pick" id="pick-game">
-      <p class="pick-kind">Game, about 90 seconds</p>
-      <h3><a href="/games/fracture-or-physis.html" data-f="title">Fracture or Physis?</a></h3>
-      <p data-f="body">Sixty seconds of elbow and wrist schematics. Normal growth or injury?</p>
-    </article>
-    <article class="pick" id="pick-prompt">
-      <p class="pick-kind">Practice prompt</p>
-      <h3 data-f="title">A focused ten-minute sprint</h3>
-      <p class="prompt-preview" data-f="body">I am a medical student revising for orthopaedic finals. I have 10 minutes. Run a sprint on hip fractures…</p>
-      <button type="button" class="linkbtn" id="pick-copy">Copy prompt</button>
-    </article>
-  </aside>
+      <li class="rd" data-kind="viva">
+        <p class="rd-k"><span class="rd-n">03</span> The viva</p>
+        <h3><a href="/finals?topic=the+child+with+a+limp#viva" data-f="link">Spoken viva: the child with a limp</a></h3>
+        <p class="rd-b" data-f="body">Copy a five-minute viva prompt, then answer aloud in your assistant’s voice mode.</p>
+        <p class="rd-t">About 5 minutes · Finals<span class="rd-done" data-f="done"></span></p>
+      </li>
+      <li class="rd" data-kind="game">
+        <p class="rd-k"><span class="rd-n">04</span> The game</p>
+        <h3><a href="/games/ortho-connections.html" data-f="link">Ortho Connections</a></h3>
+        <p class="rd-b" data-f="body">Daily 4×4 grid. Four clinical groups of four.</p>
+        <p class="rd-t">About 90 seconds · Arcade<span class="rd-done" data-f="done"></span></p>
+      </li>
+    </ol>
+<!-- site:round:end -->
+  </div>
 </section>
 
-<!-- Where to go -->
-<section class="wrap directory" aria-labelledby="dir-title">
-  <div class="dir-head">
-    <h2 id="dir-title" class="sec-title">Keep going</h2>
-    <div class="welcome">
-      <p>Welcome to OrthoSG. Whether you are revising for finals, starting your first research project or simply curious about a fracture you saw this week, there is something here to practise with.</p>
-      <p>The site is free and needs no account. Take what helps, at your own pace. New material is added through the year, and a fresh pick appears here every day.</p>
-    </div>
+<!-- Where to start: intentions joined to the resource index -->
+<section class="start" aria-labelledby="paths-title">
+  <div class="wrap">
+    <header class="start-head">
+      <p class="kicker">Five resources, one editor</p>
+      <h2 id="paths-title" class="sec-title">What brings you here today?</h2>
+      <p class="start-sub">Choose what you came to do. Each resource says who it is for, how long it takes and <a href="/about.html#ch6">how it is checked</a>.</p>
+    </header>
+    <!-- site:paths:start (generated by tools/site/build.mjs from content/site/registry.json) -->
+    <ol class="paths" id="paths">
+      <li class="path" id="path-atlas">
+        <h3 class="path-h"><a class="path-row" href="/atlas" data-panel="pd-atlas"><span class="path-n">01</span><span class="path-i">I want to read a radiograph.</span><span class="path-r">Atlas</span></a></h3>
+        <div class="path-d" id="pd-atlas">
+          <figure class="path-fig"><img src="/img/about-res-atlas.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>
+          <div class="path-txt">
+            <p class="path-name">Atlas</p>
+            <p class="path-sum">Interactive reference pages for reading children’s radiographs. Six so far.</p>
+            <dl class="path-meta">
+              <div><dt>For</dt><dd>Students and trainees</dd></div>
+              <div><dt>Time</dt><dd>A few minutes a page</dd></div>
+              <div><dt>Review</dt><dd><a href="/about.html#ch6"><span class="mark m-ok" aria-hidden="true"></span>Clinician approved</a></dd></div>
+            </dl>
+            <ul class="path-links">
+              <li><a href="/atlas/elbow-ossification">Elbow ossification centres by age</a></li>
+              <li><a href="/atlas/salter-harris">Salter–Harris classification, traced</a></li>
+              <li><a href="/atlas/gartland">Gartland classification and the anterior humeral line</a></li>
+              <li><a href="/atlas/ddh">DDH radiographic lines and the IHDI grade</a></li>
+              <li><a href="/atlas/perthes">Perthes disease: the lateral pillar classification</a></li>
+              <li><a href="/atlas/scfe">SCFE: Klein's line and its modification</a></li>
+            </ul>
+            <a class="btn" href="/atlas">Open Atlas <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="path" id="path-finals">
+        <h3 class="path-h"><a class="path-row" href="/finals" data-panel="pd-finals"><span class="path-n">02</span><span class="path-i">I’m revising for finals.</span><span class="path-r">Finals practice</span></a></h3>
+        <div class="path-d" id="pd-finals">
+          <figure class="path-fig"><img src="/img/about-res-finals.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>
+          <div class="path-txt">
+            <p class="path-name">Finals practice</p>
+            <p class="path-sum">Eleven prompts that turn the chat assistant you already use into an examiner: single best answers, OSCE stations, radiograph reading and spoken vivas.</p>
+            <dl class="path-meta">
+              <div><dt>For</dt><dd>Medical students</dd></div>
+              <div><dt>Time</dt><dd>10 to 20 minutes</dd></div>
+              <div><dt>Review</dt><dd><a href="/about.html#ch6"><span class="mark m-form" aria-hidden="true"></span>Formative guidance, then unchecked answers</a></dd></div>
+            </dl>
+            <ul class="path-links">
+              <li><a href="/finals#sprint">Ten-minute sprint</a></li>
+              <li><a href="/finals#sba">Single best answer</a></li>
+              <li><a href="/finals#viva">Spoken viva</a></li>
+              <li><a href="/finals#imaging">Radiograph reading</a></li>
+            </ul>
+            <a class="btn" href="/finals">Open Finals practice <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="path" id="path-literature">
+        <h3 class="path-h"><a class="path-row" href="/literature" data-panel="pd-literature"><span class="path-n">03</span><span class="path-i">I want to see what’s new in the evidence.</span><span class="path-r">Literature digest</span></a></h3>
+        <div class="path-d" id="pd-literature">
+          <figure class="path-fig"><img src="/img/about-res-literature.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>
+          <div class="path-txt">
+            <p class="path-name">Literature digest</p>
+            <p class="path-sum">A monthly digest of new paediatric orthopaedic papers, each citation checked against PubMed.</p>
+            <dl class="path-meta">
+              <div><dt>For</dt><dd>Clinicians and trainees</dd></div>
+              <div><dt>Time</dt><dd>About 2 minutes a paper</dd></div>
+              <div><dt>Review</dt><dd><a href="/about.html#ch6"><span class="mark m-auto" aria-hidden="true"></span>Automated checks</a></dd></div>
+            </dl>
+            <ul class="path-links">
+              <li><a href="/literature/2026-12">December 2026 issue</a></li>
+              <li><a href="/literature/2026-12#p-43159339">Medial vs anterior open reduction for DDH, followed to skeletal maturity</a></li>
+              <li><a href="/literature/2026-12#p-43024746">Emergency department closed reduction for Gartland III supracondylar fractures</a></li>
+              <li><a href="/literature/2026-12#p-43037963">3D ultrasound and residual dysplasia after Pavlik treatment</a></li>
+            </ul>
+            <a class="btn" href="/literature">Open Literature digest <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="path" id="path-research">
+        <h3 class="path-h"><a class="path-row" href="/research" data-panel="pd-research"><span class="path-n">04</span><span class="path-i">I’m starting a research project.</span><span class="path-r">Research Studio</span></a></h3>
+        <div class="path-d" id="pd-research">
+          <figure class="path-fig"><img src="/img/about-res-research.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>
+          <div class="path-txt">
+            <p class="path-name">Research Studio</p>
+            <p class="path-sum">Guidance and prompts that take a medical student from a first question to a supervised project.</p>
+            <dl class="path-meta">
+              <div><dt>For</dt><dd>Medical students</dd></div>
+              <div><dt>Time</dt><dd>Start in 10 minutes</dd></div>
+              <div><dt>Review</dt><dd><a href="/about.html#ch6"><span class="mark m-form" aria-hidden="true"></span>Formative guidance</a></dd></div>
+            </dl>
+            <ul class="path-links">
+              <li><a href="/research#qbuilder">Build a research question</a></li>
+              <li><a href="/research#navigator">Choose a study design</a></li>
+              <li><a href="/research#planner">Plan the months ahead</a></li>
+              <li><a href="/research#prompts">Research prompts</a></li>
+            </ul>
+            <a class="btn" href="/research">Open Research Studio <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+      <li class="path" id="path-arcade">
+        <h3 class="path-h"><a class="path-row" href="/games" data-panel="pd-arcade"><span class="path-n">05</span><span class="path-i">I have ninety seconds to spare.</span><span class="path-r">Arcade</span></a></h3>
+        <div class="path-d" id="pd-arcade">
+          <figure class="path-fig"><img src="/img/about-res-arcade.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>
+          <div class="path-txt">
+            <p class="path-name">Arcade</p>
+            <p class="path-sum">Ten short games that put clinical decisions under a little pressure.</p>
+            <dl class="path-meta">
+              <div><dt>For</dt><dd>Everyone</dd></div>
+              <div><dt>Time</dt><dd>About 90 seconds a game</dd></div>
+              <div><dt>Review</dt><dd><a href="/about.html#ch6"><span class="mark m-ok" aria-hidden="true"></span>Clinician approved</a></dd></div>
+            </dl>
+            <ul class="path-links">
+              <li><a href="/games/ortho-connections.html">Ortho Connections</a></li>
+              <li><a href="/games/cast-patrol.html">Cast Patrol</a></li>
+              <li><a href="/games/c-arm-sniper.html">C-Arm Sniper</a></li>
+              <li><a href="/games/night-float.html">Night Float</a></li>
+              <li><a href="/games">All ten games</a></li>
+            </ul>
+            <a class="btn" href="/games">Open Arcade <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>
+    </ol>
+<!-- site:paths:end -->
   </div>
-  <ol class="dir">
-    <li><a href="/atlas">
-      <img class="hm-spot" src="/img/home-spot-atlas.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
-      <span class="d-name">Atlas</span>
-      <span class="d-what">Interactive radiograph references you can manipulate, each with sources and a review date.</span>
-      <span class="d-who">Students and trainees</span>
-    </a></li>
-    <li><a href="/finals">
-      <img class="hm-spot" src="/img/home-spot-finals.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
-      <span class="d-name">Finals practice</span>
-      <span class="d-what">Six prompts for SBAs, OSCE rehearsal, imaging, a spoken viva, a ten-minute sprint and a revision plan. Copy one into the AI assistant you use.</span>
-      <span class="d-who">Medical students</span>
-    </a></li>
-    <li><a href="/literature">
-      <img class="hm-spot" src="/img/home-spot-literature.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
-      <span class="d-name">Literature digest <em class="new">New</em></span>
-      <span class="d-what">Five new paediatric orthopaedic papers each month, with study design, level of evidence, PICO and limitations.</span>
-      <span class="d-who">Clinicians and trainees</span>
-    </a></li>
-    <li><a href="/research">
-      <img class="hm-spot" src="/img/home-spot-research.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
-      <span class="d-name">Research Studio</span>
-      <span class="d-what">From idea to publication: build a research question, choose a study design, plan the months ahead and copy research prompts adapted to ChatGPT, Claude or Gemini.</span>
-      <span class="d-who">Medical students</span>
-    </a></li>
-    <li><a href="/games">
-      <img class="hm-spot" src="/img/home-spot-arcade.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
-      <span class="d-name">Arcade</span>
-      <span class="d-what">Ninety-second games on pattern recognition: gait, growth plates, casts, K-wires and on-call priorities.</span>
-      <span class="d-who">Everyone</span>
-    </a></li>
-  </ol>
 </section>
 
 <!-- Literature this month -->
@@ -162,111 +301,106 @@
   <!-- lit:start (generated by tools/literature/build.mjs; edit content/literature/*.json) -->
   <div class="wrap lit-grid">
     <div class="lit-intro">
+      <p class="kicker">From the literature digest</p>
       <h2 id="lit-title" class="sec-title">New in the literature</h2>
       <p class="lit-month">December 2026</p>
       <p>5 of 26 papers added to PubMed between 9 Nov and 14 Dec 2026, chosen for study design and relevance to clinic. Each summary is based on the abstract alone. Summaries written with AI assistance and checked automatically; not individually reviewed by a clinician.</p>
+      <p class="lit-key">Level of evidence runs from I, the strongest study designs, to V.</p>
       <a class="btn ghost" href="/literature">Read the digest</a>
     </div>
-    <ol class="papers">
-      <li><a href="/literature#p-43159339"><span class="lv lv1" title="Level of evidence II">II</span><span class="p-t">Medial vs anterior open reduction for DDH, followed to skeletal maturity</span><span class="p-m">Prospective cohort, 27 and 20 hips</span></a></li>
-      <li><a href="/literature#p-43024746"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">Emergency department closed reduction for Gartland III supracondylar fractures</span><span class="p-m">Retrospective cohort, 112 children</span></a></li>
-      <li><a href="/literature#p-43037963"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">3D ultrasound and residual dysplasia after Pavlik treatment</span><span class="p-m">Retrospective cohort, 138 hips</span></a></li>
-      <li><a href="/literature#p-43012677"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">How long to follow infants at risk of DDH after a normal ultrasound</span><span class="p-m">Retrospective cohort, 4233 infants</span></a></li>
-      <li><a href="/literature#p-43059626"><span class="lv lv3" title="Level of evidence IV">IV</span><span class="p-t">How reliable is ultrasound for patellofemoral instability?</span><span class="p-m">Systematic review, 33 studies</span></a></li>
-    </ol>
+    <div class="lit-main">
+      <article class="lit-feat">
+        <p class="lit-feat-k"><span class="lv lv1" title="Level of evidence II">II</span> <span>Prospective cohort, 27 and 20 hips · J Pediatr Orthop</span></p>
+        <h3><a href="/literature#p-43159339">Medial vs anterior open reduction for DDH, followed to skeletal maturity</a></h3>
+        <p class="lit-feat-b">In this cohort, spica abduction of 60 degrees or more after medial open reduction was strongly associated with growth disturbance.</p>
+        <p class="lit-src"><a href="/literature#p-43159339">Summary, PICO and limitations</a><a href="https://pubmed.ncbi.nlm.nih.gov/43159339/" rel="noopener noreferrer">PubMed 43159339 <span aria-hidden="true">↗</span></a></p>
+      </article>
+      <ol class="papers">
+        <li><a href="/literature#p-43024746"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">Emergency department closed reduction for Gartland III supracondylar fractures</span><span class="p-m">Retrospective cohort, 112 children</span></a></li>
+        <li><a href="/literature#p-43037963"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">3D ultrasound and residual dysplasia after Pavlik treatment</span><span class="p-m">Retrospective cohort, 138 hips</span></a></li>
+        <li><a href="/literature#p-43012677"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">How long to follow infants at risk of DDH after a normal ultrasound</span><span class="p-m">Retrospective cohort, 4233 infants</span></a></li>
+        <li><a href="/literature#p-43059626"><span class="lv lv3" title="Level of evidence IV">IV</span><span class="p-t">How reliable is ultrasound for patellofemoral instability?</span><span class="p-m">Systematic review, 33 studies</span></a></li>
+      </ol>
+    </div>
   </div>
   <!-- lit:end -->
 </section>
 
-<!-- Finals practice: one selector instead of six identical cards -->
-<section class="finals" id="finals" aria-labelledby="finals-title">
-  <div class="wrap">
-    <div class="finals-head">
-      <h2 id="finals-title" class="sec-title">Finals practice</h2>
-      <p>Pick a format, copy the prompt and paste it into the AI assistant you use. Change the topic to make it yours. Answer before you ask for the explanation.</p>
+<!-- The editor -->
+<section class="editor" aria-labelledby="ed-title">
+  <div class="wrap ed-grid">
+    <p class="kicker">From the editor</p>
+    <div class="ed-body">
+      <h2 id="ed-title" class="ed-q">OrthoSG is edited by one surgeon who teaches.</h2>
+      <p>It began as a way to give students and residents the things they most often need when they meet children’s orthopaedics: how to read the films, how to practise for examinations, how to question a new paper and how to start a first research project.</p>
+      <p class="ed-sig"><span class="ed-name">A/Prof Ashik</span><span class="ed-role">, Orthopaedic Surgeon and Clinical Educator</span></p>
+      <p><a class="arrow" href="/about.html#ch3">Who edits OrthoSG, and what he is responsible for <span aria-hidden="true">→</span></a></p>
     </div>
-    <div class="trainer">
-      <div class="modes" role="tablist" aria-label="Practice formats">
-        <button role="tab" id="t-sprint" aria-controls="m-sprint" aria-selected="true">Ten-minute sprint</button>
-        <button role="tab" id="t-sba" aria-controls="m-sba" aria-selected="false" tabindex="-1">SBA practice</button>
-        <button role="tab" id="t-osce" aria-controls="m-osce" aria-selected="false" tabindex="-1">OSCE rehearsal</button>
-        <button role="tab" id="t-imaging" aria-controls="m-imaging" aria-selected="false" tabindex="-1">Imaging</button>
-        <button role="tab" id="t-viva" aria-controls="m-viva" aria-selected="false" tabindex="-1">Spoken viva</button>
-        <button role="tab" id="t-plan" aria-controls="m-plan" aria-selected="false" tabindex="-1">Revision plan</button>
-      </div>
-      <div class="mode-panels">
-        <div class="mode" role="tabpanel" id="m-sprint" aria-labelledby="t-sprint">
-          <h3>A little time, a focused session.</h3>
-          <p class="prompt">I am a medical student revising for orthopaedic finals. I have 10 minutes. Run a sprint on hip fractures: ask three questions, one at a time. Wait for my answer, explain my biggest gap and finish with a short recap. Flag uncertainty and do not invent references.</p>
-        </div>
-        <div class="mode" role="tabpanel" id="m-sba" aria-labelledby="t-sba" hidden>
-          <h3>Commit to an answer, then test your reasoning.</h3>
-          <p class="prompt">Give me five formative orthopaedic single best answer questions, one at a time. Hide the answer until I commit and explain my reasoning. Then explain each option and revisit my weakest topic with a new question.</p>
-        </div>
-        <div class="mode" role="tabpanel" id="m-osce" aria-labelledby="t-osce" hidden>
-          <h3>Rehearse a station and refine your structure.</h3>
-          <p class="prompt">Run a mock knee examination OSCE. Give me only the candidate task first. Wait until I say “done” before giving formative feedback on my sequence and explanation. Let me repeat the weakest section. Do not infer hands-on competence from my description.</p>
-        </div>
-        <div class="mode" role="tabpanel" id="m-imaging" aria-labelledby="t-imaging" hidden>
-          <h3>Read with a framework.</h3>
-          <p class="prompt">Give me a fictional, text-described wrist X-ray case for finals revision. Guide me through a systematic read, asking one question at a time. Wait for my interpretation before explaining. Keep the case educational and clearly label it as fictional.</p>
-        </div>
-        <div class="mode" role="tabpanel" id="m-viva" aria-labelledby="t-viva" hidden>
-          <h3>Practise finding the words, not just the facts.</h3>
-          <p class="prompt">Give me a five-minute orthopaedic viva in coach mode. Ask one short question at a time. Please wait until I say “done”. Then correct my biggest gap and test it in a different fictional case. Keep your responses brief.</p>
-          <p class="mode-note">Use your assistant&rsquo;s voice mode and speak the prompt. Headphones and a quiet room help. Check the transcript afterwards for misheard terms.</p>
-        </div>
-        <div class="mode" role="tabpanel" id="m-plan" aria-labelledby="t-plan" hidden>
-          <h3>Give your next week direction.</h3>
-          <p class="prompt">Help me plan seven days of orthopaedic revision with 20 minutes a day. First ask about my weak areas and learning objectives. Mix retrieval, cases and review. At the end of each session, give me a short revision summary to copy into my next chat.</p>
-        </div>
-        <div class="mode-actions">
-          <button type="button" class="btn light" id="copy-mode">Copy prompt</button>
-          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
-    <p class="finals-more"><a href="/finals">All eleven formats, with a topic picker</a></p>
-    <p class="finals-note">These are formative study prompts, not validated assessments. Use fictional cases only, and check important answers against your curriculum and an authoritative source.</p>
   </div>
 </section>
 
-<!-- Recently added, on an alignment axis -->
-<section class="wrap recent" aria-labelledby="recent-title">
-  <h2 id="recent-title" class="sec-title">Recently added</h2>
-  <ol class="axis">
-    <li><time datetime="2026-12-15">15 Dec 2026</time><div><a href="/literature">Literature digest</a><p>A monthly selection of new paediatric orthopaedic papers, starting with December.</p></div></li>
-    <li><time datetime="2026-12-15">15 Dec 2026</time><div><a href="/games">Arcade: Fracture or Physis? and Gait Detective</a><p>Two new games, bringing the arcade to six.</p></div></li>
-    <li><time datetime="2026-12-16">16 Dec 2026</time><div><a href="/research">Research Studio 3.0</a><p>The research playbook rebuilt: 14 student pathways, 76 research prompts for three AI platforms, and an identifier check before anything is copied.</p></div></li>
-  </ol>
-</section>
-
-<!-- Questions -->
-<section class="wrap faq" aria-labelledby="faq-title">
-  <h2 id="faq-title" class="sec-title">Good to know</h2>
-  <div class="faqs">
-    <details><summary>Is this an official medical-school resource?</summary><p>No. OrthoSG is an independent educational resource for formative learning. It is not affiliated with a medical school. Follow your own curriculum, local guidance and supervisors.</p></details>
-    <details><summary>Can I use it for real patient care or an examination?</summary><p>Use fictional or appropriately de-identified scenarios only. Do not enter patient identifiers, confidential records or restricted examination material. Nothing here gives patient-specific clinical decisions, certifies competence or replaces supervision.</p></details>
-    <details><summary>Will an AI assistant remember my progress?</summary><p>Do not rely on it. Ask for a revision summary at the end of a session, check it, and paste it into your next conversation. Keep personal and patient identifiers out of it.</p></details>
-    <details><summary>What if an answer seems wrong?</summary><p>Ask the assistant to explain its uncertainty and give a source you can check. Make sure the source exists and supports the claim. You can report problems through the feedback form, without sensitive information.</p></details>
+<!-- Latest changes and questions -->
+<section class="wrap close" aria-label="Latest changes and common questions">
+  <div class="changes" aria-labelledby="log-title">
+    <h2 id="log-title" class="sec-title">Latest changes</h2>
+    <ol class="log">
+    <!-- site:log:start (generated by tools/site/build.mjs from content/about/changelog.json) -->
+      <li><time datetime="2026-12-17">17 Dec 2026</time><div><p class="log-type t-editorial">Editorial update</p><h3>About page redesigned</h3><p>This page rewritten as eight short chapters, with a resource index that grows as OrthoSG does and review status set out resource by resource.</p></div></li>
+      <li><time datetime="2026-12-16">16 Dec 2026</time><div><p class="log-type t-improvement">Improvement</p><h3>Research Studio, one-page hub</h3><p>The studio simplified into a single page, with literature review and research-gap prompts added.</p></div></li>
+      <li><time datetime="2026-12-16">16 Dec 2026</time><div><p class="log-type t-improvement">Improvement</p><h3>Research Studio 3.0</h3><p>The research playbook rebuilt as a studio: question builder, study design navigator, student pathways, planner and a prompt library. Prompt fields are no longer saved in the browser.</p></div></li>
+<!-- site:log:end -->
+    </ol>
+    <p><a class="arrow" href="/about.html#ch7">Full change log <span aria-hidden="true">→</span></a></p>
+  </div>
+  <div class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="sec-title">Good to know</h2>
+    <div class="faqs">
+      <details><summary>Is this an official medical-school resource?</summary><p>No. OrthoSG is an independent educational resource for formative learning. It is not affiliated with a medical school. Follow your own curriculum, local guidance and supervisors.</p></details>
+      <details><summary>Can I use it for real patient care or an examination?</summary><p>Use fictional or appropriately de-identified scenarios only. Do not enter patient identifiers, confidential records or restricted examination material. Nothing here gives patient-specific clinical decisions, certifies competence or replaces supervision.</p></details>
+      <details><summary>Will an AI assistant remember my progress?</summary><p>Do not rely on it. Ask for a revision summary at the end of a session, check it, and paste it into your next conversation. Keep personal and patient identifiers out of it.</p></details>
+      <details><summary>What if an answer seems wrong?</summary><p>Ask the assistant to explain its uncertainty and give a source you can check. Make sure the source exists and supports the claim. You can report problems through the feedback form, without sensitive information.</p></details>
+    </div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div>
-      <a class="brand" href="/">ortho<span>SG</span></a>
-      <p>Independent educational resource. Formative learning, human judgement.</p>
+<!-- site:foot:start (generated by tools/site/build.mjs) -->
+<footer class="foot" id="site-foot">
+  <div class="wrap">
+    <p class="foot-state" aria-hidden="true"><span>Built for the curious.</span> <em>Grounded in evidence.</em></p>
+    <div class="foot-cols">
+      <nav aria-label="Resources">
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/atlas">Atlas</a></li>
+          <li><a href="/finals">Finals practice</a></li>
+          <li><a href="/literature">Literature digest</a></li>
+          <li><a href="/research">Research Studio</a></li>
+          <li><a href="/games">Arcade</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>OrthoSG</h2>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/about.html#ch6">How content is checked</a></li>
+          <li><a href="/about.html#ch7">Change log</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a></li>
+        </ul>
+      </nav>
+      <div class="foot-care">
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <p>Independent and free. Not an official resource of any hospital, medical school or examination board.</p>
+      </div>
     </div>
-    <nav aria-label="Footer">
-      <a href="/about.html">About and evidence</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Home+page+or+navigation" rel="noopener noreferrer">Send feedback</a>
-      <a href="#main">Back to top</a>
-    </nav>
-    <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
-    <p class="copy">&copy; 2026 OrthoSG</p>
+    <div class="foot-base">
+      <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p class="copy">&copy; 2026 OrthoSG</p>
+      <a class="foot-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
+<!-- site:foot:end -->
 </body>
 </html>

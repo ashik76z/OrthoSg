@@ -7,21 +7,43 @@ It is a static HTML, CSS and JavaScript site with no build step, package depende
 ## Files
 
 ```text
-index.html       Canonical landing page (Atlas question hero, daily picks, finals prompts)
-about.html       About page in eight chapters: purpose, editor, ecosystem, principles, review status, change log
-about.css        Styles for about.html only (scoped to body.ab)
-about.js         About page motion: opening reveal, chapter reveals, principles highlight, index previews (off with reduced motion)
-content/about/changelog.json   Change log data (newest 3 shown)
-content/about/resources.json   Resource index for About chapter 04; render both with: node tools/about/build.mjs (--check in CI)
-img/about-cover.webp|.jpg      About page cover artwork
-404.html         Branded not-found page returning visitors to the homepage
-styles.css       Styles for 404.html (index and about use home.css)
-script.js        Motion controls and prompt-copy behaviour
-favicon.svg      Browser icon
-og.png           Social preview image
-sitemap.xml      Canonical public URLs
-robots.txt       Search crawler configuration
+index.html       Homepage: the opening film and question, the Daily Round, "What brings you here today?", literature, editor, latest changes
+about.html       About page in eight chapters, with a chapter rail, a working demonstration (02.1) and a review explorer (06)
+home.css         Shared base (tokens, header, footer, search, film) and homepage styles; loaded by index and about
+home-motion.css/.js  Homepage motion only (off with reduced motion)
+about.css/.js    About page styles and behaviour
+site.js          Shared behaviour: compact menu, local search (Ctrl+K, Cmd+K or /), film controls, sharing
+site-data.js     GENERATED runtime data for the Daily Round, journeys, previews and search. Do not edit
+content/site/registry.json     Single source of truth: resources, visitor pathways, topic journeys, Daily Round viva topics, feedback form
+content/about/changelog.json   Change log (homepage shows 3, About shows 3 with earlier entries on request); each entry has a type
+tools/site/build.mjs           Builds site-data.js and the generated blocks of index.html and about.html; --check in CI
+img/home-dark-*.webp|.jpg      Homepage opening plate (derived from the earlier homepage cover artwork)
+404.html, styles.css           Branded not-found page
+favicon.svg, og.png, og-home.jpg, sitemap.xml, robots.txt
 ```
+
+## Shared data: one registry, no duplicate lists
+
+`node tools/site/build.mjs` reads `content/site/registry.json` plus the files that already own each list, so nothing is typed twice:
+
+| List | Owned by |
+|---|---|
+| Atlas pages (title, description, approval) | `atlas/index.html` order and each `atlas/<slug>/index.html` |
+| Games | the `GAMES` list in `games/index.html` |
+| Finals formats and topics | `finals/index.html` |
+| Papers | published issues in `content/literature/*.json` |
+| Change log | `content/about/changelog.json` |
+
+Counts in summaries ("Six so far", "Eleven prompts", "Ten short games") are written by the build from these files. The build fails if a link or anchor points nowhere, a topic has fewer than two destinations, a Finals topic is not on /finals, or anything links /fellowship.
+
+### Add a resource, a topic journey or a viva topic
+
+1. Resource: add an entry to `resources` in the registry (with a 640 × 400 preview in `img/`). It appears in the homepage index, About chapter 04, the footer and search.
+2. Topic journey: add an entry to `topics` naming existing Atlas slugs, a Finals topic, game slugs and a regular expression for paper titles. Papers join automatically as new digest issues are published.
+3. Daily Round viva topic: add a topic exactly as written on /finals to `daily.viva_topics`.
+4. Run `node tools/site/build.mjs` and commit the regenerated `index.html`, `about.html` and `site-data.js`.
+
+New Atlas pages and games need no registry change: link the page from `atlas/index.html` or add it to the Arcade list, then rebuild. The literature workflows run the site build after each issue.
 
 ## Local preview
 

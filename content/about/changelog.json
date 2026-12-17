@@ -1,48 +1,57 @@
 {
-  "_note": "Source for the About page timeline (chapter 07). Newest first. Dates are Singapore dates of the public change, verified against the Git history. Run: node tools/about/build.mjs",
+  "_note": "Source for the change log on About (chapter 07) and the homepage. Newest first. Dates are Singapore dates of the public change, verified against the Git history. type: new | improvement | correction | editorial. Run: node tools/site/build.mjs",
   "entries": [
     {
       "date": "2026-12-17",
+      "type": "editorial",
       "title": "About page redesigned",
       "body": "This page rewritten as eight short chapters, with a resource index that grows as OrthoSG does and review status set out resource by resource."
     },
     {
       "date": "2026-12-16",
+      "type": "improvement",
       "title": "Research Studio, one-page hub",
       "body": "The studio simplified into a single page, with literature review and research-gap prompts added."
     },
     {
       "date": "2026-12-16",
+      "type": "improvement",
       "title": "Research Studio 3.0",
       "body": "The research playbook rebuilt as a studio: question builder, study design navigator, student pathways, planner and a prompt library. Prompt fields are no longer saved in the browser."
     },
     {
       "date": "2026-12-16",
+      "type": "new",
       "title": "Finals practice gets its own page",
       "body": "Eleven practice prompts for ChatGPT, Gemini and Claude moved to /finals, with a topic list taken from the core clinical curriculum."
     },
     {
       "date": "2026-12-16",
+      "type": "improvement",
       "title": "One shell across the site",
       "body": "The same safety banner, header and menu added to Atlas, Literature, Research and Arcade."
     },
     {
       "date": "2026-12-16",
+      "type": "new",
       "title": "Atlas, six pages",
       "body": "Elbow ossification, Salter–Harris, Gartland, DDH, Perthes and SCFE (with a 3D view), each approved before publication. Home and About pages redesigned; the old custom GPT link removed."
     },
     {
       "date": "2026-12-15",
+      "type": "new",
       "title": "Literature digest and the Arcade",
       "body": "A monthly digest of new paediatric orthopaedic papers, and an Arcade that grew to ten short clinical games."
     },
     {
       "date": "2026-12-14",
+      "type": "improvement",
       "title": "Research playbook 2.4",
       "body": "Planner, identifier paste check and a clearer step-by-step layout."
     },
     {
       "date": "2026-09-08",
+      "type": "editorial",
       "title": "One canonical website",
       "body": "Older standalone guide pages consolidated into orthosg.org."
     }
