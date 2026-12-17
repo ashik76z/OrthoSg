@@ -222,7 +222,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 .editor .kicker{color:var(--copper-lt);padding-top:14px}
 .ed-q{font-size:clamp(32px,3.8vw,54px);line-height:1.06;letter-spacing:-.025em;color:#fff;max-width:16em}
 .ed-body>p{margin:22px 0 0;font-size:18px;max-width:38em}
-.ed-sig{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-top:18px;border-top:1px solid var(--rule-d);max-width:38em}
+.ed-sig{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;padding-top:18px;border-top:1px solid var(--rule-d);max-width:38em}
 .ed-name{font:400 23px/1.2 var(--serif);color:#fff}
 .ed-role{font-size:14px;color:#93a3b4}
 .editor .arrow{color:var(--teal-lt)}
