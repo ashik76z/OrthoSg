@@ -10,6 +10,7 @@ It is a static HTML, CSS and JavaScript site with no build step, package depende
 index.html       Canonical landing page (Atlas question hero, daily picks, finals prompts)
 about.html       About page in eight chapters: purpose, editor, ecosystem, principles, review status, change log
 about.css        Styles for about.html only (scoped to body.ab)
+about.js         About page motion: opening reveal, chapter reveals, principles highlight, index previews (off with reduced motion)
 content/about/changelog.json   Change log data (newest 3 shown)
 content/about/resources.json   Resource index for About chapter 04; render both with: node tools/about/build.mjs (--check in CI)
 img/about-cover.webp|.jpg      About page cover artwork
