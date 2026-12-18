@@ -1,0 +1,290 @@
+{
+  "_note": "The 13 generic domains for /finals. Every topic on the page appears here exactly once; topic text must not change, because links elsewhere name topics by their exact text. Atlas and Arcade links must name pages that exist. tools/finals/build.mjs writes the topic list into finals/index.html and finals/domains.js.",
+  "domains": [
+    {
+      "id": "intro",
+      "title": "Intro to the MSK system",
+      "topics": [
+        "basic biomechanics",
+        "osteoporosis and fragility fractures",
+        "crystal arthropathy",
+        "rheumatoid arthritis of the hip and knee",
+        "intra-articular injection",
+        "AIDS and orthopaedics",
+        "joint arthroplasty techniques",
+        "revision joint arthroplasty",
+        "corrective osteotomy",
+        "arthroscopic procedures"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "paediatric",
+      "title": "Paediatric orthopaedics",
+      "topics": [
+        "paediatric radius fractures",
+        "supracondylar fractures of the humerus in children",
+        "humeral shaft fractures in children",
+        "femoral shaft fractures in children",
+        "tibial shaft fractures in children",
+        "transient synovitis versus septic arthritis of the hip",
+        "the child with a limp",
+        "hip pain in children",
+        "limb length discrepancy",
+        "intoeing gait",
+        "genu varum",
+        "congenital talipes equinovarus (clubfoot)",
+        "pes planus (flat foot)",
+        "torticollis",
+        "Perthes disease",
+        "slipped capital femoral epiphysis (SCFE)",
+        "developmental dysplasia of the hip (DDH)",
+        "cerebral palsy",
+        "adolescent idiopathic scoliosis",
+        "growth charts and assessment of bone age in children",
+        "limb lengthening and corrective procedures",
+        "Marfan syndrome",
+        "arthrogryposis",
+        "osteogenesis imperfecta"
+      ],
+      "atlas": [
+        "elbow-ossification",
+        "salter-harris",
+        "gartland",
+        "ddh",
+        "perthes",
+        "scfe"
+      ],
+      "games": [
+        "fracture-or-physis",
+        "c-arm-sniper",
+        "gait-detective",
+        "axis-hunter",
+        "cobb-angle-sniper",
+        "ponseti-sculptor",
+        "pavlik-fitter"
+      ]
+    },
+    {
+      "id": "hand",
+      "title": "Hand and nerve examination",
+      "topics": [
+        "distal radius fracture",
+        "common hand fractures",
+        "phalangeal and metacarpal fractures",
+        "scaphoid fracture",
+        "Colles’ fracture",
+        "flexor sheath tenosynovitis",
+        "pulp abscess and paronychia",
+        "ganglion and other hand nodules",
+        "carpal tunnel syndrome",
+        "cubital tunnel syndrome",
+        "De Quervain’s tenosynovitis",
+        "trigger finger and thumb",
+        "osteoarthritis of the hand",
+        "nerve and tendon injuries of the hand",
+        "lunate and perilunate dislocation",
+        "finger dislocation",
+        "mallet finger",
+        "finger amputation and preserving the amputated part",
+        "crush injury of the hand",
+        "digital nerve injury",
+        "the rheumatoid hand",
+        "neurilemmoma",
+        "congenital hand differences",
+        "brachial plexus injury",
+        "Dupuytren contracture",
+        "hydrocortisone and lignocaine injection"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "trauma",
+      "title": "Polytrauma and fractures",
+      "topics": [
+        "open extremity injury",
+        "long bone fractures",
+        "polytrauma and ATLS principles",
+        "open fracture classification and management",
+        "fracture complications",
+        "compartment syndrome",
+        "the ischaemic limb: thrombosis and embolism",
+        "fat embolism",
+        "principles of plaster techniques",
+        "fracture treatment and rehabilitation principles",
+        "occupational therapy and buddy splints in fracture care",
+        "principles of traction in orthopaedics",
+        "fragility fractures",
+        "periarticular and intra-articular fractures",
+        "pelvic fracture",
+        "stress fractures",
+        "delayed union",
+        "non-union",
+        "minimally invasive fracture surgery"
+      ],
+      "atlas": [],
+      "games": [
+        "cast-patrol",
+        "night-float"
+      ]
+    },
+    {
+      "id": "knee",
+      "title": "Knee",
+      "topics": [
+        "osteoarthritis of the knee",
+        "anterior and posterior cruciate ligament injuries",
+        "medial collateral ligament injury",
+        "anterior knee pain and chondromalacia patellae",
+        "meniscal tears",
+        "knee dislocation",
+        "tibial plateau fracture",
+        "avascular necrosis of the knee",
+        "Baker’s cyst",
+        "complex knee deformity",
+        "knee and ankle ligament reconstruction"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "oncology",
+      "title": "MSK oncology",
+      "topics": [
+        "red flags in evaluating musculoskeletal tumours",
+        "bone tumours: examination and plain radiographs",
+        "soft tissue tumours",
+        "common benign and malignant primary bone tumours and bone cysts",
+        "principles of biopsy for musculoskeletal tumours",
+        "primary tumours of the spine",
+        "limb salvage surgery for malignancy"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "foot-ankle",
+      "title": "Foot and ankle",
+      "topics": [
+        "ankle fracture",
+        "common foot fractures",
+        "recurrent ankle sprain and lateral ligament instability",
+        "hallux valgus",
+        "Charcot foot",
+        "Achilles tendinopathy",
+        "plantar fasciitis",
+        "diabetic foot management",
+        "toe infections",
+        "pilon fracture",
+        "posterior tibial tendon dysfunction"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "hip",
+      "title": "Hip",
+      "topics": [
+        "osteoarthritis of the hip",
+        "avascular necrosis of the hip",
+        "hip dysplasia in adults",
+        "systemic lupus erythematosus and the hip",
+        "neck of femur fracture",
+        "intertrochanteric fracture",
+        "hip dislocation",
+        "subtrochanteric fracture",
+        "hip abductor and adductor strain",
+        "snapping hip",
+        "surgical techniques for avascular necrosis"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "infection",
+      "title": "Osteoarticular infection",
+      "topics": [
+        "septic arthritis",
+        "cellulitis versus necrotising fasciitis",
+        "acute and chronic osteomyelitis",
+        "common amputations and stump care",
+        "infection in joint arthroplasty",
+        "antibiotic prophylaxis after joint replacement",
+        "implant infection",
+        "surgical management of osteomyelitis"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "lumbar",
+      "title": "Lumbar spine",
+      "topics": [
+        "lumbar spondylosis",
+        "lumbar radiculopathy",
+        "lumbar spinal stenosis",
+        "pathological back pain and red flags",
+        "cauda equina syndrome",
+        "ankylosing spondylitis",
+        "seronegative spondyloarthropathies",
+        "thoracic disc prolapse",
+        "senile kyphosis",
+        "principles of spinal decompression, fusion and instrumentation"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "cervical",
+      "title": "Cervical spine",
+      "topics": [
+        "cervical spondylosis",
+        "cervical radiculopathy",
+        "cervical myelopathy",
+        "whiplash cervical spine injury"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "spine-trauma",
+      "title": "Spine trauma and infection",
+      "topics": [
+        "traumatic spinal cord injury",
+        "compression and burst fractures of the spine",
+        "Chance fracture",
+        "spinal fracture dislocation",
+        "pathological spine fracture",
+        "spinal epidural abscess",
+        "spinal osteomyelitis"
+      ],
+      "atlas": [],
+      "games": []
+    },
+    {
+      "id": "shoulder",
+      "title": "Shoulder",
+      "topics": [
+        "anterior shoulder instability",
+        "shoulder dislocation",
+        "subacromial impingement",
+        "rotator cuff tear",
+        "frozen shoulder",
+        "proximal humerus fracture",
+        "clavicle fracture",
+        "biceps tendon rupture",
+        "acromioclavicular joint dislocation",
+        "shoulder arthroplasty",
+        "tennis elbow",
+        "golfer’s elbow",
+        "olecranon bursitis",
+        "elbow dislocation",
+        "adult elbow fractures"
+      ],
+      "atlas": [],
+      "games": []
+    }
+  ]
+}
