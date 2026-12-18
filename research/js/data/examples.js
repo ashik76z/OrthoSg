@@ -1,5 +1,5 @@
 // OrthoSG Research Studio — fictional worked project examples.
-// Every example is invented for teaching. No OrthoSG, KKH or other institutional datasets, manuscripts or results are used.
+// Every example is invented for teaching. No OrthoSG or institutional datasets, manuscripts or results are used.
 // Numbers that appear are illustrative planning figures, not findings.
 
 export const EXAMPLES = [
