@@ -1,0 +1,43 @@
+{
+  "week": 3,
+  "order": 1,
+  "slug": "paediatric-forearm-fractures",
+  "title": "Paediatric forearm fractures",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Never missing a Monteggia lesion, posterior interosseous nerve palsy, the Bado and Judet classifications, elastic nailing and intramedullary radial neck reduction, and the biomechanics, blood supply and remodelling limits of the paediatric forearm.",
+  "stem": "A 7-year-old falls onto an outstretched hand with pain and deformity of the right forearm. Forearm radiographs show a slightly angulated midshaft ulnar fracture with an apparently intact radius.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What is your immediate clinical and radiographic safety check, and which nerve is most at risk?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the Bado classification of Monteggia injuries and the Judet classification of radial neck fractures. How do you manage an unstable Bado Type I injury and a Judet Type IVb radial neck fracture?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the biomechanical basis of buckle, greenstick and plastic deformation fractures, and the principles of three-point moulding and elastic nailing in the forearm."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Contrast the growth contributions of the proximal and distal forearm physes, and describe the blood supply of the radial head and neck that shapes surgical management."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "What are the rules of forearm fracture remodelling, and why do loss of the radial bow and rotational malunion cause permanent loss of pronation and supination?"
+    }
+  ],
+  "distinction": "A 7-year-old presents eight weeks after a missed Bado Type I Monteggia injury with a persistent anterior radial head dislocation and a 12-degree ulnar malunion. Plan the reconstruction, weighing ulnar osteotomy, open reduction and annular ligament reconstruction.",
+  "safety_trap": "Casting an apparently isolated ulnar fracture without elbow views and a check of the radiocapitellar line.",
+  "references": []
+}

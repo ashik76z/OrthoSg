@@ -1,0 +1,68 @@
+{
+  "week": 9,
+  "order": 2,
+  "slug": "bone-and-joint-infection",
+  "title": "Bone and joint infection and septic hip sequelae",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Septic arthritis versus transient synovitis, the neonatal hip's vascular anatomy, emergency washout to prevent chondrolysis and avascular necrosis, and the classification and reconstruction of septic hip sequelae.",
+  "stem": "A 5-year-old boy has a painless Trendelenburg limp and 2.5 cm of true left leg shortening. He was treated overseas for neonatal sepsis at 2 weeks of age and has had no orthopaedic follow-up. The left hip has full flexion but limited abduction.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Had he presented as a neonate with pseudoparalysis of the left leg, what are the safety pitfalls in diagnosing and managing acute neonatal septic arthritis of the hip?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Radiographs show no left femoral head or neck. How do you classify septic hip sequelae, and how do you assess an acute irritable hip in an older child?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Contrast your immediate management of an acute septic hip in a 2-week-old with your management of this 5-year-old."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "MRI confirms no cartilaginous head or neck. What are the definitive surgical principles across the sequelae types, and which complications do you discuss with the family?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Why is the neonatal hip so vulnerable to rapid femoral head destruction and physeal arrest compared with an older child's?"
+    }
+  ],
+  "distinction": "An adolescent with an absent femoral head and neck has a 5 cm leg length discrepancy. Weigh a pelvic support osteotomy now against deferring to adult hip arthroplasty.",
+  "safety_trap": "Excluding neonatal septic arthritis because there is no fever, or treating an acute septic hip with antibiotics alone.",
+  "references": [
+    {
+      "label": "Orthobullets: Hip septic arthritis (paediatric)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/pediatrics/4032/hip-septic-arthritis--pediatric"
+    },
+    {
+      "label": "Orthobullets: Transient synovitis of the hip",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/pediatrics/4030/transient-synovitis-of-hip"
+    },
+    {
+      "label": "The sequelae of septic hip arthritis in children: a revised classification and case review (PMC)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12416003/"
+    },
+    {
+      "label": "Failed vascularised proximal fibular epiphyseal transfer for hip reconstruction following infection in children (PMC)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2726865/"
+    }
+  ]
+}

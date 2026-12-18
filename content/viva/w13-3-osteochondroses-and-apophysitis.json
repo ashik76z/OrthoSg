@@ -1,0 +1,68 @@
+{
+  "week": 13,
+  "order": 3,
+  "slug": "osteochondroses-and-apophysitis",
+  "title": "Osteochondroses and traction apophysitis",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Traction apophysitis (Osgood-Schlatter, Sinding-Larsen-Johansson, Sever) against compressive osteochondrosis (Kohler, Freiberg), red flags in a limping child, avoiding surgery on open physes, and joint-preserving osteotomy in Freiberg disease.",
+  "stem": "A 12-year-old boy who plays competitive football has four months of right anterior knee pain, worse with sprinting, jumping and kneeling. There is no trauma, fever or night pain. The tibial tuberosity is prominent and tender, resisted knee extension is painful, and the hip examination is normal.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Before diagnosing Osgood-Schlatter disease, which red-flag differentials must you exclude?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you distinguish traction apophysitis from true osteochondrosis across these five conditions, and which staging systems apply?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Outline your non-operative management for this boy, and contrast it with how you manage Kohler disease and early Freiberg disease."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "A 17-year-old with closed physes has disabling kneeling pain from an ununited ossicle, and a 15-year-old has stage III Freiberg disease despite six months of offloading. What are the surgical options and complications?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the histological and biomechanical differences between a traction apophysis and a pressure epiphysis, and why Kohler and Freiberg disease occur where they do."
+    }
+  ],
+  "distinction": "Why is excision contraindicated in a 12-year-old with Osgood-Schlatter disease, while timely osteotomy is favoured in an adolescent with stage III Freiberg disease?",
+  "safety_trap": "Diagnosing Osgood-Schlatter disease without examining the hip, or operating on an open tibial tubercle apophysis.",
+  "references": [
+    {
+      "label": "Orthobullets: Osgood-Schlatter disease",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/knee-and-sports/3029/osgood-schlatters-disease-tibial-tubercle-apophysitis"
+    },
+    {
+      "label": "Orthobullets: Sinding-Larsen-Johansson syndrome",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/knee-and-sports/3030/sinding-larsen-johansson-syndrome"
+    },
+    {
+      "label": "Orthobullets: Freiberg disease",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/foot-and-ankle/7018/freibergs-disease"
+    },
+    {
+      "label": "Evidence-based treatment algorithm for Freiberg disease (PMC)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10985393/"
+    }
+  ]
+}
