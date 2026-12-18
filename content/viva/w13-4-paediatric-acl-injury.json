@@ -1,0 +1,43 @@
+{
+  "week": 13,
+  "order": 4,
+  "slug": "paediatric-acl-injury",
+  "title": "ACL injury in children and adolescents",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Acute haemarthrosis, the locked bucket-handle meniscal tear and occult knee dislocation, skeletal maturity and the choice of physeal-sparing, physeal-respecting or transphyseal reconstruction, graft biology, tunnel placement and lateral extra-articular tenodesis.",
+  "stem": "A 16-year-old netball player has a non-contact pivoting injury with an audible pop, and her knee swells within two hours.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your immediate examination steps, and which injuries must you exclude?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you assess an acute ACL tear on MRI, and which associated lesions must you look for?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "MRI shows a complete ACL tear and a displaced bucket-handle medial meniscal tear with a 20-degree extension block. What is your immediate and preoperative plan?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "Compare your reconstruction strategy for a 12-year-old boy with open physes and a 17-year-old with closed physes."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Describe the functional anatomy of the ACL bundles and the biological phases of graft ligamentisation after reconstruction."
+    }
+  ],
+  "distinction": "A 13-year-old footballer with wide-open physes has a complete ACL tear and a repairable bucket-handle medial meniscal tear. His parents ask whether they can wait until he is 16. How do you weigh the risks and counsel them?",
+  "safety_trap": "Bracing until skeletal maturity in a child with a locked bucket-handle tear and ACL rupture.",
+  "references": []
+}

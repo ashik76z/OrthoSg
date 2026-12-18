@@ -1,0 +1,43 @@
+{
+  "week": 11,
+  "order": 3,
+  "slug": "brachial-plexus-birth-palsy",
+  "title": "Brachial plexus birth palsy",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Pre-ganglionic avulsion against post-ganglionic rupture, Horner syndrome and phrenic palsy, the Narakas classification and the three-month biceps milestone, nerve grafting against nerve transfer, and early posterior glenohumeral dysplasia.",
+  "stem": "A 4.2 kg infant was born by difficult vacuum-assisted delivery complicated by shoulder dystocia. On day 2 the Moro reflex is asymmetrical and the left arm lies adducted, internally rotated and pronated.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What immediate checks do you make to exclude associated life-threatening or skeletal injury, and how do you handle the limb in the first weeks?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Outline the Narakas classification, and explain how you distinguish a pre-ganglionic avulsion from a post-ganglionic rupture clinically and radiologically."
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Describe your rehabilitation plan from three weeks of age, and explain the significance of the three-month milestone."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "At five months an infant with a C5-C6 palsy still has no active elbow flexion or shoulder external rotation. Outline your reconstruction plan, comparing nerve grafting with nerve transfer."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the Seddon and Sunderland classifications, Wallerian degeneration, and why reconstruction delayed beyond 12 to 18 months fails to restore motor function."
+    }
+  ],
+  "distinction": "A 9-month-old with a persistent C5-C6 palsy has an external rotation contracture and posterior shoulder fullness, and ultrasound shows posterior humeral head subluxation with glenoid retroversion. Set out your combined neurological and musculoskeletal plan.",
+  "safety_trap": "Waiting past 12 months in an infant with no active elbow flexion, so that motor endplates are lost and the shoulder dislocates posteriorly.",
+  "references": []
+}
