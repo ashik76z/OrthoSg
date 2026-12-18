@@ -330,6 +330,13 @@ document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,canv
 
 const sha = (s) => "sha256-" + createHash("sha256").update(s).digest("base64");
 const csp = `default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src '${sha(css)}' 'self'; font-src 'self'; script-src '${sha(js)}' 'self'; base-uri 'none'; form-action 'none'`;
+const isHub = !/\/\d{4}-\d{2}$/.test(canonical);
+const pageTitle = isHub
+  ? "Monthly paediatric orthopaedic literature digest · OrthoSG"
+  : `Paediatric orthopaedic literature, ${fmtMonth(cur.issue_month)} · OrthoSG`;
+const pageDesc = isHub
+  ? "A monthly digest of new paediatric orthopaedic papers from PubMed, with study design, level of evidence, PICO and limitations. AI-assisted abstract summaries, not individually clinician reviewed."
+  : `Paediatric orthopaedic papers for ${fmtMonth(cur.issue_month)}: study design, level of evidence, PICO and limitations. AI-assisted abstract summaries, not individually clinician reviewed.`;
 const m = cur.audit_metadata;
 const range = `${fmtDate(m.window_from)} and ${fmtDate(m.window_to)}`;
 const levelSummary = [0,1,2,3,4].map((i) => `Level ${TIERNAME[i]}: ${arts.filter((a) => TIER[a.level_of_evidence] === i).length}`).join(". ");
@@ -341,9 +348,18 @@ return (`<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Paediatric orthopaedic literature, ${esc(fmtMonth(cur.issue_month))} · OrthoSG</title>
-<meta name="description" content="New paediatric orthopaedic papers from PubMed, each with study design, level of evidence, PICO and limitations. For healthcare professionals.">
+<title>${esc(pageTitle)}</title>
+<meta name="description" content="${esc(pageDesc)}">
 <link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OrthoSG">
+<meta property="og:title" content="${esc(pageTitle)}">
+<meta property="og:description" content="${esc(pageDesc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="https://www.orthosg.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${sample ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<style>${css}</style>
 <link rel="stylesheet" href="/shell.css">

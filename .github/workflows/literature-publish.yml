@@ -36,6 +36,6 @@ jobs:
         run: |
           git config user.name "orthosg-literature-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/literature literature index.html home.js about.html site-data.js
+          git add content/literature literature index.html home.js about.html site-data.js sitemap.xml
           git commit -m "Literature: clinical sign-off for ${GITHUB_HEAD_REF#literature/}"
           git push
