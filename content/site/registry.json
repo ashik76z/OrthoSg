@@ -1,5 +1,13 @@
 {
-  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). Never list /fellowship.",
+  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). Never list /fellowship.",
+  "nav": [
+    { "label": "Atlas", "href": "/atlas" },
+    { "label": "Finals", "href": "/finals" },
+    { "label": "Literature", "href": "/literature" },
+    { "label": "Research", "href": "/research" },
+    { "label": "Arcade", "href": "/games" },
+    { "label": "About", "href": "/about.html" }
+  ],
   "review_labels": {
     "ok": {
       "label": "Clinician approved",
