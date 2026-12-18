@@ -7,12 +7,15 @@
 //   site-data.js                      runtime data for the Daily Round, journeys, previews and search
 //   index.html  blocks: film, journey, round, paths, log, foot
 //   about.html  blocks: film, res, log, foot
+//   every public page: the shared header (safety banner, main navigation from registry "nav", search button)
+//                      via tools/site/shell.mjs; Home and About keep their own header with the same nav entries
 //   node tools/site/build.mjs           write
 //   node tools/site/build.mjs --check   fail if anything committed differs from the data, or a link points nowhere (CI)
 // Zero dependencies (Node 20+). Fails closed.
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { BANNER, NAV, sectionOf, shellHeader, homeNavLinks, SHELL_ASSETS } from "./shell.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CHECK = process.argv.includes("--check");
@@ -29,7 +32,6 @@ const MONTH = ["January", "February", "March", "April", "May", "June", "July", "
 const human = (d) => { const [y, m, day] = d.split("-").map(Number); return `${day} ${MON[m - 1]} ${y}`; };
 
 const reg = JSON.parse(rd("content/site/registry.json"));
-const BANNER = "Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.";
 const FORM = reg.feedback.form;
 const forbidden = (s) => /fellowship/i.test(String(s));
 
@@ -288,6 +290,15 @@ const splice = (text, name, body, file) => {
 };
 const keep = (text, a, b) => { const i = text.indexOf(a), j = text.indexOf(b); return i >= 0 && j > i ? text.slice(i, j + b.length) : null; };
 
+// Home and About: their own header styling, the shared nav entries, and the shared search assets
+const homeNav = (text, current, file) => {
+  const re = /(<nav aria-label="Main" id="main-nav">)[\s\S]*?(<\/nav>)/;
+  if (!re.test(text)) fail(`${file}: main nav not found`);
+  for (const a of ['<link rel="stylesheet" href="/search.css">', '<script src="/search.js" defer></script>'])
+    if (text.split(a).length !== 2) fail(`${file}: must load ${a} exactly once`);
+  return text.replace(re, (_, a, b) => `${a}\n${homeNavLinks(current)}\n    ${b}`);
+};
+
 const out = new Map();
 let home = rd("index.html");
 const litpick = keep(home, "<!-- litpick:start -->", "<!-- litpick:end -->") ?? fail("index.html: litpick markers (owned by tools/literature/build.mjs) not found");
@@ -303,6 +314,7 @@ home = splice(home, "round", roundHtml, "index.html");
 home = splice(home, "paths", pathsHtml, "index.html");
 home = splice(home, "log", logHome, "index.html");
 home = splice(home, "foot", foot, "index.html");
+home = homeNav(home, null, "index.html");
 out.set("index.html", home);
 
 let about = rd("about.html");
@@ -310,6 +322,7 @@ about = splice(about, "film", filmSvg("af"), "about.html");
 about = splice(about, "res", resAbout, "about.html");
 about = splice(about, "log", logAbout, "about.html");
 about = splice(about, "foot", foot, "about.html");
+about = homeNav(about, "/about.html", "about.html");
 out.set("about.html", about);
 out.set("site-data.js", dataJs);
 
@@ -374,6 +387,31 @@ ${smap.filter(([p]) => !seen.has(p) && seen.add(p)).map(([p, lm]) => {
 </urlset>
 `;
 out.set("sitemap.xml", smapXml);
+
+// ---------- the shared shell on every public page ----------
+// Every page except Home and About carries the shared header; all of them carry the exact banner.
+// Literature pages are written by tools/literature/build.mjs from the same shell.mjs, so this only checks them.
+const SKIP = new Set([".git", ".github", "node_modules", "tools", "content", "fellowship", "img", "fonts"]);
+const htmlFiles = (dir = "") => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) => {
+  const rel = dir ? `${dir}/${d.name}` : d.name;
+  if (d.isDirectory()) return SKIP.has(d.name) || d.name.startsWith(".") ? [] : htmlFiles(rel);
+  return d.name.endsWith(".html") ? [rel] : [];
+});
+const SHELL_RE = /<header class="osg-shell">[\s\S]*?<\/header>/;
+for (const f of htmlFiles().sort()) {
+  let h = out.get(f) ?? rd(f);
+  if (f === "index.html" || f === "about.html") { if (SHELL_RE.test(h)) fail(`${f}: keeps its own header`); }
+  else {
+    if ((h.match(/<header class="osg-shell">/g) ?? []).length !== 1) fail(`${f}: needs exactly one shared header (<header class="osg-shell">)`);
+    const next = h.replace(SHELL_RE, shellHeader(sectionOf(f)));
+    for (const a of SHELL_ASSETS) if (next.split(a).length !== 2) fail(`${f}: must load ${a} exactly once`);
+    if (f.startsWith("literature/")) { if (next !== h) fail(`${f}: shared header out of date; run node tools/literature/build.mjs`); continue; }
+    if (next !== h || out.has(f)) out.set(f, next);
+    h = next;
+  }
+  if (!h.includes(BANNER)) fail(`${f}: the safety banner is missing or altered`);
+}
+for (const n of NAV) if (!exists(n.href)) fail(`nav points nowhere: ${n.href}`);
 
 for (const [f, s] of out) if (forbidden(s.replace(/fellowship\s+page/gi, ""))) { /* pages may say nothing about it */ if (/\/fellowship/.test(s)) fail(`${f} links the unlisted fellowship page`); }
 

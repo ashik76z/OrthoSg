@@ -1,6 +1,7 @@
 // OrthoSG literature digest: validation and page rendering. Zero dependencies (Node 20+).
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { shellHeader, SHELL_ASSETS } from "../site/shell.mjs";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -362,21 +363,13 @@ return (`<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${sample ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<style>${css}</style>
-<link rel="stylesheet" href="/shell.css">
-<script src="/shell.js" defer></script>
+${SHELL_ASSETS.join("\n")}
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
 ${sample ? '<p class="draft">Draft issue. Not published.</p>' : ""}
 <a class="osg-skip" href="#main">Skip to content</a>
-<header class="osg-shell">
-  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
-  <div class="osg-bar">
-    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
-    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/atlas">Atlas</a><a href="/finals">Finals</a><a href="/literature" aria-current="page">Literature</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav>
-  </div>
-</header>
+${shellHeader("/literature")}
 <main id="main">
 <section class="w hero">
   <div>
