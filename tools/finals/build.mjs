@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 export const DOMAINS = [
   "Intro to the MSK system", "Paediatric orthopaedics", "Hand and nerve examination", "Polytrauma and fractures",
   "Knee", "MSK oncology", "Foot and ankle", "Hip", "Osteoarticular infection", "Lumbar spine", "Cervical spine",
-  "Spine trauma and infection", "Shoulder",
+  "Spine trauma and infection", "Shoulder and elbow",
 ];
 export const PLACEHOLDER = "a topic I will name in my first reply";
 // v4.3 strip list: institutions, course phases, teaching platforms, shared drives
