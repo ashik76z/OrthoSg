@@ -41,10 +41,10 @@
   "safety_trap": "Forceful closed reduction or internal rotation on a traction table for an acute slip.",
   "references": [
     {
-      "label": "Loder RT et al. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40",
+      "label": "Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40",
       "doi": "10.2106/00004623-199308000-00002",
-      "pmid": null,
-      "url": "https://doi.org/10.2106/00004623-199308000-00002"
+      "pmid": "8354671",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8354671/"
     }
   ]
 }
