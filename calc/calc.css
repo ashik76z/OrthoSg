@@ -1,0 +1,35 @@
+/* OrthoSG /tools teaching calculators. Tokens and base come from /finals/finals.css. */
+.c-limits{margin-bottom:8px}
+.c-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px auto 8px}
+.c-tabs a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-size:15px}
+.c-tabs a:hover{border-color:var(--teal)}
+.c-calc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px clamp(18px,3vw,36px);margin:20px auto;scroll-margin-top:calc(var(--osg-h,64px) + 16px)}
+.c-calc h2{font-size:clamp(26px,2.6vw,34px);line-height:1.15}
+.c-what{color:var(--muted);max-width:48em;margin:10px 0 18px}
+.c-form{display:grid;gap:14px}
+.c-form fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0}
+.c-form legend{font-weight:600;padding:0 6px}
+.c-form label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:44px;cursor:pointer}
+.c-form input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
+.c-note{font-size:14px;color:var(--muted);margin:4px 0 0}
+.c-out{margin:18px 0;padding:14px 18px;border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:0 12px 12px 0}
+.c-out p{margin:4px 0}
+.c-big{font-weight:600;font-variant-numeric:tabular-nums}
+.c-formula,.c-caveat{margin:12px 0}
+.c-formula p,.c-caveat p{margin:4px 0 0;max-width:52em}
+.c-label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.c-strong{border:1px solid var(--amber);border-radius:12px;padding:12px 16px;background:#fdf6ea}
+.c-src{font-size:14px;color:var(--muted);padding-left:20px;margin:16px 0 0}
+.c-src li{margin:4px 0}
+.c-src a{color:var(--teal-ink)}
+.c-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:20px;align-items:start}
+.c-fig{margin:0}
+.c-fig svg{width:100%;height:auto;display:block}
+.c-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.c-bone path{fill:#eef1ef;stroke:#9aa6ad;stroke-width:2}
+.c-pt circle{fill:#fff;stroke:var(--muted);stroke-width:2}
+.c-pt text{font:12px var(--sans);fill:var(--muted)}
+.c-pt.on circle{fill:var(--amber);stroke:#8a5a12}
+.c-pt.on text{fill:var(--ink);font-weight:700}
+@media (max-width:760px){.c-split{grid-template-columns:1fr}.c-calc{border-radius:14px}}
+@media (prefers-reduced-motion:no-preference){.c-pt circle{transition:fill .15s}}
