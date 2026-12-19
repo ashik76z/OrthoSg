@@ -14,7 +14,7 @@ ok('not in the sitemap or search index', () => {
 });
 ok('no other page links to it, and no /fellowships route exists', () => {
   assert.ok(!existsSync('fellowships'));
-  const skip = new Set(['.git', 'node_modules', 'fellowship', 'tools', '.github', 'content']);
+  const skip = new Set(['.git', 'node_modules', 'fellowship', 'tools', '.github', 'content', 'sw.js']); // sw.js lists it only to never cache it
   const walk = (d) => readdirSync(d).flatMap((x) => { const p = join(d, x); if (skip.has(x)) return []; return statSync(p).isDirectory() ? walk(p) : /\.(html|js|json|xml)$/.test(x) ? [p] : []; });
   for (const f of walk('.')) assert.ok(!/["'(]\/fellowship/.test(readFileSync(f, 'utf8')), f + ' links the fellowship page');
 });
