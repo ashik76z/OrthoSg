@@ -9,14 +9,14 @@ test('the centre-centre wire scores as a pass for every slip from 10 to 40 degre
   for (let s = 10; s <= 40; s++) {
     const i = P.idealSettings(s), sc = P.score(P.wire(i), i.depth, s);
     assert.ok(sc.apCentre && sc.latCentre && sc.tipOk && !sc.penetrated, 'slip ' + s);
-    assert.ok(Math.abs(sc.gap - P.TOL.tipTarget) <= 0.6, 'tip near 3 mm at slip ' + s);
+    assert.ok(Math.abs(sc.gap - P.TOL.tipTarget) <= 0.6 && sc.gap >= 5, 'tip at least 5 mm short at slip ' + s);
     assert.ok(sc.angleToPhysisNormal < 0.5);
   }
 });
 
-test('advancing 4 mm further goes through the joint', () => {
+test('advancing 8 mm further goes through the joint', () => {
   for (const s of [10, 25, 40]) {
-    const i = P.idealSettings(s), sc = P.score(P.wire(i), i.depth + 4, s);
+    const i = P.idealSettings(s), sc = P.score(P.wire(i), i.depth + 8, s);
     assert.equal(sc.penetrated, true); assert.ok(sc.gap < 0); assert.equal(sc.tipOk, false);
     assert.ok(sc.revealedAt.length > 0, 'some beam angle shows it');
   }
@@ -78,4 +78,16 @@ test('page: banner, noindex, draft notice, integer sliders only, no storage, no 
   assert.ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|innerHTML/.test(js));
   assert.ok(!/KKH|SingHealth|Duke-NUS|\bNUS\b|NTU|Panopto|Elentra/i.test(html + js));
   assert.ok(!readFileSync('sitemap.xml', 'utf8').includes('/lab/'));
+});
+
+test('margin is at least 5 mm: a tip 3 mm short now fails, 5 to 8 mm passes', () => {
+  assert.deepEqual([P.TOL.tipMin, P.TOL.tipMax], [5, 8]);
+  for (const s of [10, 25, 40]) {
+    const w = P.wire(P.idealSettings(s)), k = Math.hypot(w.entry.x, w.entry.y, w.entry.z);
+    const at = (gap) => P.score(w, k + P.R - gap, s);   // the ideal wire runs through the head centre
+    assert.equal(at(3).tipOk, false, '3 mm short fails at slip ' + s);
+    assert.equal(at(5.2).tipOk, true, '5 mm short passes at slip ' + s);
+    assert.equal(at(7.8).tipOk, true, '8 mm short passes at slip ' + s);
+    assert.equal(at(10).tipOk, false, '10 mm short fails at slip ' + s);
+  }
 });

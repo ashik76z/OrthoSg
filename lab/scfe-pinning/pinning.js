@@ -19,9 +19,10 @@
   const PHYSIS = 8;      // physis plane distance from head centre along the neck axis
   const NECK_R = 14;     // neck radius
   const ENTRY_X = 45;    // reference plane at the base of the neck: wire settings and depth are measured from here
-  // DRAFT tolerances, for the reviewer to set: centre zone = central third of the head diameter in each view;
-  // tip 1 to 5 mm short of the articular surface around Chlebeck's "about 3 mm".
-  const TOL = { centre: R / 3, tipMin: 1, tipMax: 5, tipTarget: 3 };
+  // Tolerances: centre zone = central third of the head diameter in each view (draft).
+  // Tip margin set by the site owner on 19 Dec 2026: at least 5 mm short of the articular surface (stricter than
+  // Chlebeck's "about 3 mm"). Upper limit 8 mm keeps the tip well past the physis on this schematic (draft).
+  const TOL = { centre: R / 3, tipMin: 5, tipMax: 8, tipTarget: 6 };
 
   const v = (x, y, z) => ({ x, y, z });
   const add = (a, b) => v(a.x + b.x, a.y + b.y, a.z + b.z);

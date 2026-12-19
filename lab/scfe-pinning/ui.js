@@ -67,7 +67,7 @@
     line(ul, sc.latCentre, `Lateral: wire passes ${sc.latOff} mm from the head centre (centre zone ${fix(P.TOL.centre)} mm).`);
     if (sc.penetrated) line(ul, false, `Tip is ${fix(-sc.gap)} mm through the articular surface.` + (sc.hiddenOnStandardViews ? ` It looks inside the head on both AP and lateral; it is seen outside only with the beam at ${sc.revealedAt[0]}° to ${sc.revealedAt[sc.revealedAt.length - 1]}°.` : ''));
     else if (!sc.crossesPhysis) line(ul, false, sc.neckBreach ? 'Tip has left the femoral neck.' : 'Tip has not crossed the physis yet.');
-    else line(ul, sc.tipOk, `Tip is ${sc.gap} mm short of the articular surface (target about ${P.TOL.tipTarget} mm; pass ${P.TOL.tipMin} to ${P.TOL.tipMax} mm).`);
+    else line(ul, sc.tipOk, `Tip is ${sc.gap} mm short of the articular surface (pass ${P.TOL.tipMin} to ${P.TOL.tipMax} mm; the technique paper describes about 3 mm, this page asks for at least 5).`);
     const p = document.createElement('p'); p.className = 'pn-angle';
     p.textContent = `Angle between the wire and the perpendicular to the physis: ${sc.angleToPhysisNormal}°. Shown for discussion, not scored.`;
     out.appendChild(p);
