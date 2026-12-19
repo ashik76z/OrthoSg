@@ -8,22 +8,27 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.orthosg.org/fellowship">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ink:#13232B;--bg:#F6F7F6;--paper:#fff;--line:#D7DEDC;--mute:#4A5862;--teal:#0B6E69;--teal2:#084E4A;--soft:#E6F1EF;--amber:#8A4B08;--peach:#FBEFE3;--pd:#6B3A06;--red:#9F2D20}
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url(/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* OrthoSG tokens (as finals.css and shell.css) */
+:root{--ink:#101820;--bg:#f7f8f6;--paper:#fff;--line:#d9dfe0;--mute:#4c5966;--teal:#087f78;--teal2:#06615c;--soft:#e3f1ef;--amber:#8a4b08;--peach:#fbefe3;--pd:#6b3a06;--red:#9f2d20;
+ --serif:"Newsreader",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}a:hover{color:var(--teal2)}
 h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.2}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
 h2{font-size:clamp(26px,3vw,34px)}h3{font-size:19px}
 p{margin:.5em 0}
 .w{max-width:1160px;margin:0 auto;padding-left:32px;padding-right:32px}
 .sec{padding-top:72px;padding-bottom:24px}
-.mono{font-family:'IBM Plex Mono',monospace}
-.kicker{margin:0 0 10px;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.mono{font-family:var(--mono)}
+.kicker{margin:0 0 10px;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
 .lead{font-size:17px;color:var(--mute);max-width:760px;margin-top:12px}
 .muted{color:var(--mute)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}
@@ -31,14 +36,17 @@ p{margin:.5em 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .row{display:flex;flex-wrap:wrap;gap:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font:600 15px 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
 .btn:hover{background:#000;color:#fff}.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:#fff;color:var(--ink)}
 .seg{display:inline-flex;padding:4px;border-radius:10px;background:#E2E7E5}
-.seg button{min-height:42px;padding:0 18px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.seg button{min-height:42px;padding:0 18px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:600 14px var(--sans);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .chip{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--teal2);font-size:14px;margin:0 6px 6px 0}
 ul.clean{margin:10px 0 0;padding-left:20px}ul.clean li{margin:4px 0}
-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:30;background:rgba(247,248,246,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.safety{margin:0;background:var(--ink);color:#f7f8f6;font-size:13px;line-height:1.4;text-align:center;padding:7px 18px}
+.brand .osg{font:600 22px/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}.brand .osg i{font-style:normal;color:var(--teal)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.inp:focus-visible,.gate input:focus-visible{outline:3px solid #2457d6;outline-offset:3px;border-radius:4px}
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none}.brand span{color:var(--mute);font-weight:500}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}nav::-webkit-scrollbar{display:none}
@@ -57,10 +65,10 @@ nav a:hover,nav a.on{background:var(--soft);color:var(--ink)}nav a.cta{backgroun
 .t thead th{background:#F1F4F3}.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}.t tbody th{font-weight:500}
 .plane{perspective:1600px;padding:8px 0}
 .plane>div{transform:rotateX(12deg);transform-style:preserve-3d;transform-origin:50% 50%}
-.raillab{display:flex;justify-content:space-between;gap:12px;font:12px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px}
+.raillab{display:flex;justify-content:space-between;gap:12px;font:12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px}
 .rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;transform-style:preserve-3d}
 .mo{min-height:100px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;transition:transform .25s ease,box-shadow .25s ease,opacity .25s;box-shadow:0 1px 2px rgba(19,35,43,.12)}
-.mo .m{font:12px 'IBM Plex Mono',monospace;color:var(--mute)}.mo .nm{margin-top:4px;font-weight:600;font-size:15px;line-height:1.25}.mo .tg{margin-top:6px;font-size:12px;font-weight:600;color:var(--amber)}
+.mo .m{font:12px var(--mono);color:var(--mute)}.mo .nm{margin-top:4px;font-weight:600;font-size:15px;line-height:1.25}.mo .tg{margin-top:6px;font-size:12px;font-weight:600;color:var(--amber)}
 .mo.off{background:#EDF0EF;opacity:.6}.mo.off .tg{color:var(--mute)}
 .mo.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateZ(22px) translateY(-4px);box-shadow:0 14px 24px rgba(19,35,43,.2);opacity:1}.mo.on .m,.mo.on .tg{color:#9FE0D8}
 .detail{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:20px}
@@ -69,22 +77,22 @@ nav a:hover,nav a.on{background:var(--soft);color:var(--ink)}nav a.cta{backgroun
 .esc li{padding:12px 14px;border-radius:8px;background:#fff;border:1px solid #E6CBB0;font-size:15px}.esc li.k{background:var(--peach);color:var(--pd);font-weight:600}
 .scn{display:flex;flex-direction:column;gap:12px}
 .scn .opts{display:flex;flex-wrap:wrap;gap:8px}
-.scn .opts button{flex:1 1 180px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.scn .opts button{flex:1 1 180px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font:500 14px var(--sans);cursor:pointer;color:var(--ink)}
 .scn .opts button:hover{border-color:var(--ink)}
 .fb{padding:12px 14px;border-radius:8px;font-size:14px}.fb.ok{background:var(--soft);color:var(--teal2)}.fb.no{background:#F8E1DD;color:var(--red)}
 .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:20px}
 .bk{border-radius:12px;padding:20px;border:1px solid var(--line);background:#fff}
-.bk h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}.bk h3 span{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.bk h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}.bk h3 span{font:500 13px var(--mono);color:var(--mute)}
 .bk ul{margin:12px 0 0;padding-left:18px;font-size:15px}.bk li{margin:5px 0}
 .bk.ok{border-top:4px solid var(--teal)}.bk.wait{border-top:4px dashed var(--mute);background:#FAFBFA}.bk.no{border-top:4px solid #D59A6A}
 .tl{display:grid;grid-template-columns:130px 1fr auto;gap:6px 20px;padding:14px 20px;border-bottom:1px solid #E7ECEA;align-items:start}
-.tl:last-child{border-bottom:0}.tl .a{font:14px 'IBM Plex Mono',monospace;color:var(--teal)}
+.tl:last-child{border-bottom:0}.tl .a{font:14px var(--mono);color:var(--teal)}
 .tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--teal2);white-space:nowrap}.tag.x{background:var(--ink);color:#fff}
 .dim{opacity:.4}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:600;font-size:17px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';position:absolute;right:4px;top:14px;font:20px 'IBM Plex Mono',monospace;color:var(--mute)}
+summary::after{content:'+';position:absolute;right:4px;top:14px;font:20px var(--mono);color:var(--mute)}
 details[open] summary::after{content:'\2212'}
 details p{margin:0 0 18px;color:var(--mute);max-width:760px}
 .gate{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;border-radius:8px;cursor:pointer}.gate:hover{background:#F6F8F7}
@@ -92,15 +100,16 @@ details p{margin:0 0 18px;color:var(--mute);max-width:760px}
 .gate b{display:block;font-weight:600}.gate small{font-size:14px;color:var(--mute)}
 .bar{height:8px;border-radius:99px;background:#E2E7E5;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);transition:width .2s}
 label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
-.inp{width:100%;min-height:44px;padding:10px 12px;border:1px solid #B9C4C1;border-radius:8px;font:15px 'IBM Plex Sans',sans-serif;background:#fff;color:var(--ink)}
-textarea.inp{min-height:260px;font:13px/1.55 'IBM Plex Mono',monospace;resize:vertical;background:#FAFBFA}
+.inp{width:100%;min-height:44px;padding:10px 12px;border:1px solid #B9C4C1;border-radius:8px;font:15px var(--sans);background:#fff;color:var(--ink)}
+textarea.inp{min-height:260px;font:13px/1.55 var(--mono);resize:vertical;background:#FAFBFA}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.steps li{counter-increment:s}.steps li::before{content:'0' counter(s);font:13px 'IBM Plex Mono',monospace;color:var(--teal)}
-footer{margin-top:72px;background:var(--ink);color:#C9D4D2;font-size:14px}footer a{color:#9FE0D8}
+.steps li{counter-increment:s}.steps li::before{content:'0' counter(s);font:13px var(--mono);color:var(--teal)}
+footer{margin-top:72px;background:var(--ink);color:#c9d2da;font-size:14px}footer a{color:#7fcfc7}
+.skip{position:fixed;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:80}.skip:focus{top:12px;color:#fff}
 @media(max-width:760px){.w{padding-left:20px;padding-right:20px}.rail{grid-template-columns:repeat(3,minmax(0,1fr))}.plane>div{transform:none}.mo.on{transform:translateY(-3px)}.detail{grid-template-columns:1fr}.tl{grid-template-columns:1fr}.hd nav{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
- header nav,.noprint,.seg,.scn .opts,#enq-actions,.notice{display:none!important}
+ header nav,.noprint,.seg,.scn .opts,#enq-actions,.notice,.safety{display:none!important}
  header{position:static;border:0}body{background:#fff;font-size:12pt}
  .hero,.card,.bk,.tw,.mile{border-color:#bbb!important;break-inside:avoid}
  .plane>div{transform:none!important}.mo{box-shadow:none!important}
@@ -111,9 +120,11 @@ footer{margin-top:72px;background:var(--ink);color:#C9D4D2;font-size:14px}footer
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header>
+<p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
 <div class="w hd">
-<a class="brand" href="#overview"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#0B6E69" stroke-width="1.8" aria-hidden="true"><path d="M14 3v22M8 7h12M7 13h14M8 19h12"/><circle cx="14" cy="25" r="1.5"/></svg>KKH Paediatric Orthopaedics <span>· Clinical Fellowship</span></a>
+<a class="brand" href="#overview"><span class="osg" aria-hidden="true">ortho<i>SG</i></span>KKH Paediatric Orthopaedics <span>· Clinical Fellowship</span></a>
 <nav aria-label="On this page">
 <a href="#overview">Overview</a><a href="#tracks">Tracks</a><a href="#pathway">Pathway</a><a href="#oncall">On-call</a><a href="#research">Research</a><a href="#assessment">Assessment</a><a href="#faq">FAQ</a><a href="#apply" class="cta">Enquire</a>
 </nav>
@@ -121,7 +132,7 @@ footer{margin-top:72px;background:var(--ink);color:#C9D4D2;font-size:14px}footer
 <div class="notice"><div class="w"><strong>Clinical Fellows only.</strong> This programme is for doctors with Singapore Medical Council (SMC) registration and KKH clinical privileges. It does not cover Clinical Observers, who have no hands-on clinical duties. This page is information only, not an offer or a guarantee of a place.</div></div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero" id="overview">
 <div class="w">
 <p class="kicker">KK Women's and Children's Hospital · SingHealth</p>
@@ -348,7 +359,7 @@ footer{margin-top:72px;background:var(--ink);color:#C9D4D2;font-size:14px}footer
 
 <footer><div class="w" style="padding-top:36px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
 <p style="margin:0;max-width:760px">Information for prospective applicants. It is not an offer or a guarantee of fellowship approval. The programme is for Clinical Fellows with valid SMC registration and institutional clinical privileges, not Clinical Observers.</p>
-<p class="mono" style="margin:0">Programme guide · Dec 2026 · <a href="/">orthosg.org</a></p>
+<p class="mono" style="margin:0">Programme guide · Dec 2026 · Hosted on <a href="/">orthosg.org</a></p>
 </div></footer>
 
 <script>
