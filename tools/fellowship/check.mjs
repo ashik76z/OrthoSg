@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const page = readFileSync('fellowship/index.html', 'utf8');
 let n = 0; const ok = (name, fn) => { fn(); n++; console.log('ok', name); };
 ok('noindex and its own canonical', () => { assert.match(page, /<meta name="robots" content="noindex">/); assert.match(page, /<link rel="canonical" href="https:\/\/www\.orthosg\.org\/fellowship">/); });
-ok('safety banner present', () => assert.ok(page.includes('Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.')));
+ok('programme banner present, with the no-patient-details line', () => assert.ok(page.includes('Programme information for prospective Clinical Fellows, not an offer of a place. Do not include patient details in your enquiry.')));
 ok('OrthoSG self-hosted fonts, no third-party font host', () => { assert.ok(!/fonts\.googleapis|fonts\.gstatic|IBM Plex/.test(page)); assert.match(page, /\/fonts\/manrope-latin-wght-normal\.woff2/); });
 ok('not in the sitemap or search index', () => {
   assert.ok(!readFileSync('sitemap.xml', 'utf8').includes('fellowship'));

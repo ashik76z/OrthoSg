@@ -122,7 +122,7 @@ footer{margin-top:72px;background:var(--ink);color:#c9d2da;font-size:14px}footer
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-<p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+<p class="safety">Programme information for prospective Clinical Fellows, not an offer of a place. Do not include patient details in your enquiry.</p>
 <div class="w hd">
 <a class="brand" href="#overview"><span class="osg" aria-hidden="true">ortho<i>SG</i></span>KKH Paediatric Orthopaedics <span>· Clinical Fellowship</span></a>
 <nav aria-label="On this page">
@@ -259,7 +259,7 @@ footer{margin-top:72px;background:var(--ink);color:#c9d2da;font-size:14px}footer
 <div class="tw" style="margin-top:20px" id="rtl"></div>
 
 <h2 style="margin-top:48px;font-size:24px">Which projects fit <span id="durtxt">12</span> months?</h2>
-<p class="lead">SingHealth CIRB review typically takes 6–12+ weeks, so the timeline limits what is realistic. The lists below regroup when you change the duration.</p>
+<p class="lead">Every fellowship project starts with CIRB approval or a CIRB waiver already in place, so your months go on the work itself. What still limits a project is how long its data collection and follow-up take. The lists below regroup when you change the duration.</p>
 <div class="buckets" id="buckets"></div>
 
 <div class="card" style="margin-top:24px;border-color:#E6CBB0;background:var(--peach)">
@@ -391,8 +391,8 @@ function pathway(){$('#p1').innerHTML=[0,1,2,3,4,5].map(tile).join('');$('#p2').
  '<div class="mile"><p class="mono" style="margin:0;font-size:12px;color:var(--teal2)">MILESTONE</p><p style="font-size:19px;font-weight:600;margin-top:6px">'+esc(M[i][1])+'</p><p class="muted" style="font-size:14px">Formal reviews cover all six core competencies and are led by your mentor and the Programme Director.</p></div>'}
 $('#pathway').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b){S.sel=+b.dataset.m;pathway()}});
 
-var R=[['Month 1','CITI/GCP, project selection, literature review and protocol outline, or selection of an existing CIRB-approved dataset or QI project',0],['Months 2–3','CIRB submission if a new protocol needs it; data collection',0],['Month 4','Data analysis and abstract drafting',0],['Month 5','Abstract finalised',0],['Month 6','Abstract submitted: exit deliverable at 6 months, mid-point milestone at 12',0],['Months 7–8','Full manuscript drafting, or start a second focused clinical/QI project',1],['Months 9–10','Co-author review, statistical refinement and revision',1],['Month 11','Manuscript finalised and submitted to a journal (or second abstract finalised)',1],['Month 12','Conference preparation, submission follow-up and dataset handover to the PI',1]];
-var P=[['Existing CIRB-approved departmental dataset','ok'],['CIRB-exempt clinical audit or QI project','ok'],['Retrospective case series','ok'],['Surgical technique description or modification','ok'],['Radiological analysis','ok'],['Complication or learning-curve analysis','ok'],['Survey-based study','ok'],['New prospective cohort or registry study (CIRB submitted in Months 1–2)','long'],['Systematic review or meta-analysis','long'],['3D printing/planning or approved AI modelling validation','long'],['Multi-phase QI cycles','long'],['Prospective randomised controlled trial','no'],['Multi-year long-term follow-up','no'],['Complex basic-science or biomechanical project','no']];
+var R=[['Month 1','CITI/GCP, project selection, literature review and protocol outline, or selection of an existing CIRB-approved dataset or QI project',0],['Months 2–3','Data collection under the project’s existing CIRB approval or waiver',0],['Month 4','Data analysis and abstract drafting',0],['Month 5','Abstract finalised',0],['Month 6','Abstract submitted: exit deliverable at 6 months, mid-point milestone at 12',0],['Months 7–8','Full manuscript drafting, or start a second focused clinical/QI project',1],['Months 9–10','Co-author review, statistical refinement and revision',1],['Month 11','Manuscript finalised and submitted to a journal (or second abstract finalised)',1],['Month 12','Conference preparation, submission follow-up and dataset handover to the PI',1]];
+var P=[['Existing CIRB-approved departmental dataset','ok'],['CIRB-exempt clinical audit or QI project','ok'],['Retrospective case series','ok'],['Surgical technique description or modification','ok'],['Radiological analysis','ok'],['Complication or learning-curve analysis','ok'],['Survey-based study','ok'],['New prospective cohort or registry study','long'],['Systematic review or meta-analysis','long'],['3D printing/planning or approved AI modelling validation','long'],['Multi-phase QI cycles','long'],['Prospective randomised controlled trial','no'],['Multi-year long-term follow-up','no'],['Complex basic-science or biomechanical project','no']];
 function research(){var six=S.dur===6;
  $('#rtl').innerHTML=R.map(function(r){return '<div class="tl'+(six&&r[2]?' dim':'')+'"><div class="a">'+r[0]+'</div><div>'+esc(r[1])+'</div><div><span class="tag'+(r[2]?' x':'')+'">'+(r[2]?'12-month only':'All fellows')+'</span></div></div>'}).join('');
  var ok=P.filter(function(p){return p[1]==='ok'||(!six&&p[1]==='long')}),wait=six?P.filter(function(p){return p[1]==='long'}):[],no=P.filter(function(p){return p[1]==='no'});
