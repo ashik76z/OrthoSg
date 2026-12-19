@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "lab/**", "tools/lab/**"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "lab/**", "tools/lab/**"]
 permissions:
   contents: read
 jobs:
@@ -23,5 +23,7 @@ jobs:
         run: node --test tools/lab/drills.test.mjs
       - name: "Open-licence film shortlist: licences, credits, nothing approved or shown yet"
         run: node tools/lab/films.test.mjs
+      - name: "Fellowship page stays unlisted: noindex, no links, not in sitemap, banner, own fonts"
+        run: node tools/fellowship/check.mjs
       - name: Scripts parse
         run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js; do node --check "$f"; done
