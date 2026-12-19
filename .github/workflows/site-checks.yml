@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/**", "content/finals/**", "tools/finals/**", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/**", "content/finals/**", "tools/finals/**", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**"]
 permissions:
   contents: read
 jobs:
@@ -23,5 +23,7 @@ jobs:
         run: node tools/finals/build.mjs --check
       - name: Finals domain tests
         run: node --test tools/finals/finals.test.mjs
+      - name: "Fellowship page stays unlisted: noindex, no links, not in sitemap, banner, own fonts"
+        run: node tools/fellowship/check.mjs
       - name: Scripts parse
         run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js finals/domains.js; do node --check "$f"; done
