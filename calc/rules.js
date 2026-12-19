@@ -1,5 +1,5 @@
 'use strict';
-// OrthoSG teaching calculators, Batch A. Pure functions only: no page, no storage, no network.
+// OrthoSG teaching calculators (Batch A and B, without the Paley multiplier). Pure functions only: no page, no storage, no network.
 // Every threshold and figure here is quoted from a source opened on 19 Dec 2026 (see SOURCES).
 // DRAFT FOR CLINICIAN REVIEW. Not for clinical decisions.
 (function (root) {
@@ -20,7 +20,12 @@
     schiro2015: { cite: 'Schir\u00f2 GR, Sessa S, Piccioli A, Maccauro G. Primary amputation vs limb salvage in mangled extremity: a systematic review of the current scoring system. BMC Musculoskelet Disord 2015;16:372.', pmid: '26796522', doi: '10.1186/s12891-015-0832-7' },
     bosse2001: { cite: 'Bosse MJ, MacKenzie EJ, Kellam JF, et al. A prospective evaluation of the clinical utility of the lower-extremity injury-severity scores. J Bone Joint Surg Am 2001;83(1):3-14.', pmid: '11205855', doi: '10.2106/00004623-200101000-00002' },
     fagelman2002: { cite: 'Fagelman MF, Epps HR, Rang M. Mangled extremity severity score in children. J Pediatr Orthop 2002;22(2):182-4.', pmid: '11856926', doi: null },
+    loder1993: { cite: 'Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40.', pmid: '8354671', doi: '10.2106/00004623-199308000-00002' },
+    lim2023: { cite: 'Lim JH, Song H, Kang GR, Kim S, Jung ST. Relationship between slip severity and BMI in patients with slipped capital femoral epiphysis treated with in situ screw fixation. J Pers Med 2023;13(4):604.', pmid: '37108990', doi: '10.3390/jpm13040604' },
+    enweluzo2024: { cite: 'Enweluzo GO, Ohadugha AG, Ezenwa-Ahanene IC, Udechukwu OI, Edem UI. Management outcome of congenital talipes equinovarus (clubfoot) using Ponseti protocol at Lagos University Teaching Hospital. J West Afr Coll Surg 2024;14(3):270-4.', pmid: '38988436', doi: '10.4103/jwas.jwas_106_23' },
+    goriainov2010: { cite: 'Goriainov V, Judd J, Uglow M. Does the Pirani score predict relapse in clubfoot? J Child Orthop 2010;4(5):439-44.', pmid: '21966308', doi: '10.1007/s11832-010-0287-1' },
   };
+
 
   const bool = (v) => v === true;
 
@@ -77,7 +82,41 @@
     return { complete: true, score, parts, atOrAboveJohansenThreshold: score >= 7 };
   }
 
-  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, MESS, kocher, ottawaAnkle, ottawaKnee, mess };
+  // Southwick slip angle (Lim 2023): head-shaft angle on the frog-leg lateral, minus the opposite normal hip,
+  // or minus a 12 degree control angle when both hips have slipped. Mild <30, moderate 30 to 50, severe >50.
+  const SOUTHWICK_CONTROL = 12;
+  const int = (v) => (Number.isInteger(v) ? v : null);
+  function southwick(i) {
+    const affected = int(i.affected);
+    const reference = i.bilateral === true ? SOUTHWICK_CONTROL : int(i.reference);
+    if (affected === null || reference === null || affected < 0 || affected > 90 || reference < 0 || reference > 90) return { valid: false };
+    const difference = affected - reference;
+    const grade = difference < 0 ? null : difference < 30 ? 'mild' : difference <= 50 ? 'moderate' : 'severe';
+    return { valid: true, reference, difference, grade };
+  }
+
+  // Loder 1993: unstable if the child cannot bear weight even with crutches
+  function loder(i) {
+    if (i.canBearWeight !== true && i.canBearWeight !== false) return { stability: null };
+    return i.canBearWeight
+      ? { stability: 'stable', osteonecrosis: '0 of 25 stable hips (0%)' }
+      : { stability: 'unstable', osteonecrosis: '14 of 30 unstable hips (47%)' };
+  }
+
+  // Pirani (as described by Enweluzo 2024): six signs, each 0, 0.5 or 1; hindfoot and midfoot 0 to 3; total 0 to 6.
+  // Scored in halves internally so totals never carry floating-point error.
+  const PIRANI_HINDFOOT = ['posteriorCrease', 'emptyHeel', 'rigidEquinus'];
+  const PIRANI_MIDFOOT = ['lateralBorder', 'medialCrease', 'talarHead'];
+  const HALVES = { '0': 0, '0.5': 1, '1': 2 };
+  function pirani(i) {
+    const all = [...PIRANI_HINDFOOT, ...PIRANI_MIDFOOT];
+    if (!all.every((k) => String(i[k]) in HALVES)) return { complete: false };
+    const sum = (keys) => keys.reduce((a, k) => a + HALVES[String(i[k])], 0) / 2;
+    const hindfoot = sum(PIRANI_HINDFOOT), midfoot = sum(PIRANI_MIDFOOT);
+    return { complete: true, hindfoot, midfoot, total: hindfoot + midfoot };
+  }
+
+  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, MESS, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, mess, southwick, loder, pirani };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_CALC = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

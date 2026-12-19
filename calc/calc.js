@@ -22,6 +22,7 @@
     form.querySelectorAll('input').forEach((i) => {
       if (i.type === 'checkbox') v[i.name] = i.checked;
       else if (i.type === 'radio' && i.checked) v[i.name] = i.value;
+      else if (i.type === 'range') v[i.name] = parseInt(i.value, 10);
     });
     return v;
   };
@@ -58,12 +59,35 @@
           ? 'This is at or above the threshold of 7 used in Johansen\u2019s series. Read the LEAP finding below before drawing anything from it.'
           : 'This is below the threshold of 7 used in Johansen\u2019s series.'));
     },
+    scfe(v, out) {
+      const r = C.southwick({ affected: v.affected, reference: v.reference, bilateral: v.bilateral });
+      const l = C.loder({ canBearWeight: v.canBearWeight === 'yes' ? true : v.canBearWeight === 'no' ? false : undefined });
+      document.getElementById('v-affected').textContent = v.affected;
+      document.getElementById('v-reference').textContent = v.reference;
+      const ref = document.querySelector('#scfe input[name="reference"]'); ref.disabled = !!v.bilateral;
+      document.getElementById('scfe-epi').setAttribute('transform', `rotate(${-v.affected} 110 60)`);
+      document.getElementById('scfe-lbl').textContent = `${v.affected}\u00b0`;
+      const lines = [];
+      if (!r.valid) lines.push(el('p', 'Set both angles to see the slip angle.'));
+      else if (r.grade === null) lines.push(el('p', `Slip angle ${r.difference}\u00b0: the slipped hip measures less than the reference. Recheck the measurement.`, 'c-big'));
+      else lines.push(el('p', `Slip angle ${r.difference}\u00b0 (${v.affected}\u00b0 minus ${r.reference}\u00b0): ${r.grade} by Southwick\u2019s grading.`, 'c-big'));
+      lines.push(el('p', l.stability
+        ? `Loder: ${l.stability}. In Loder\u2019s 1993 series, osteonecrosis developed in ${l.osteonecrosis}.`
+        : 'Choose a weight-bearing option to see Loder\u2019s stability.'));
+      put(out, ...lines);
+    },
+    pirani(v, out) {
+      const r = C.pirani(v);
+      if (!r.complete) { put(out, el('p', 'Score all six signs to see the total.')); return; }
+      put(out, el('p', `Pirani total ${r.total} of 6 (hindfoot ${r.hindfoot} of 3, midfoot ${r.midfoot} of 3).`, 'c-big'));
+    },
   };
 
   document.querySelectorAll('.c-form').forEach((form) => {
     const out = document.getElementById(form.getAttribute('aria-describedby'));
     const run = () => show[form.dataset.calc](read(form), out);
     form.addEventListener('change', run);
+    form.addEventListener('input', run);
     form.addEventListener('submit', (e) => e.preventDefault());
     run();
   });

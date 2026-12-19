@@ -33,3 +33,15 @@
 .c-pt.on text{fill:var(--ink);font-weight:700}
 @media (max-width:760px){.c-split{grid-template-columns:1fr}.c-calc{border-radius:14px}}
 @media (prefers-reduced-motion:no-preference){.c-pt circle{transition:fill .15s}}
+
+.c-range{flex-wrap:wrap;align-items:center}
+.c-range output{font-variant-numeric:tabular-nums;font-weight:700}
+.c-range input[type=range]{flex:1 1 100%;width:100%;height:28px;margin:4px 0 0;accent-color:var(--teal)}
+.c-group{font-weight:700;margin:6px 0 -4px}
+.c-pirani fieldset{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.c-pirani legend{flex:1 1 100%}
+.c-axis{stroke:#9aa6ad;stroke-width:6;stroke-linecap:round}
+.c-epi line{stroke:var(--teal-ink);stroke-width:3}
+.c-epi path{fill:var(--teal-soft);stroke:var(--teal-ink);stroke-width:2}
+.c-ang{font:600 16px var(--sans);fill:var(--ink)}
+@media (prefers-reduced-motion:no-preference){#scfe-epi{transition:transform .12s}}

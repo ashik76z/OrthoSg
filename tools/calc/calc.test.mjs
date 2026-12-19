@@ -81,10 +81,51 @@ test("page: exact banner, noindex, no free text, no storage, no unlisted links, 
   assert.ok(page.includes("Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data."));
   assert.match(page, /<meta name="robots" content="noindex">/);
   const types = [...page.matchAll(/<input type="([a-z]+)"/g)].map((m) => m[1]);
-  assert.ok(types.length > 0 && types.every((t) => t === "checkbox" || t === "radio"), types.join());
+  assert.ok(types.length > 0 && types.every((t) => ["checkbox", "radio", "range"].includes(t)), types.join());
+  // sliders are whole degrees only
+  for (const m of page.matchAll(/<input type="range"[^>]*>/g)) assert.match(m[0], /step="1"/);
   assert.ok(!/<textarea|<select/.test(page));
   const js = readFileSync(join(ROOT, "calc/calc.js"), "utf8") + readFileSync(join(ROOT, "calc/rules.js"), "utf8");
   assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon/.test(js));
   assert.ok(!/\/fellowship|href="\/viva/.test(page));
   assert.ok(!/\b(KKH|SingHealth|Duke-NUS|NUS|NUH|YLLSoM|NTU|Panopto|Elentra)\b/.test(page + js));
+});
+
+test("Southwick: boundaries at 30 and 50 degrees", () => {
+  const g = (affected, reference) => C.southwick({ affected, reference }).grade;
+  assert.equal(g(39, 10), "mild"); // 29
+  assert.equal(g(40, 10), "moderate"); // 30
+  assert.equal(g(60, 10), "moderate"); // 50
+  assert.equal(g(61, 10), "severe"); // 51
+  assert.equal(g(10, 10), "mild"); // 0
+  assert.equal(g(5, 10), null); // below the reference
+});
+
+test("Southwick: bilateral uses the 12 degree control and ignores the reference slider", () => {
+  const r = C.southwick({ affected: 42, reference: 30, bilateral: true });
+  assert.equal(r.reference, 12); assert.equal(r.difference, 30); assert.equal(r.grade, "moderate");
+});
+
+test("Southwick: whole degrees from 0 to 90 only", () => {
+  for (const bad of [-1, 91, 40.5, "40", null, undefined]) assert.equal(C.southwick({ affected: bad, reference: 10 }).valid, false, String(bad));
+  assert.equal(C.southwick({ affected: 90, reference: 0 }).grade, "severe");
+});
+
+test("Loder: stable, unstable or not yet chosen", () => {
+  assert.equal(C.loder({ canBearWeight: true }).stability, "stable");
+  assert.equal(C.loder({ canBearWeight: false }).stability, "unstable");
+  assert.match(C.loder({ canBearWeight: false }).osteonecrosis, /14 of 30/);
+  assert.equal(C.loder({}).stability, null);
+  assert.equal(C.loder({ canBearWeight: "yes" }).stability, null);
+});
+
+test("Pirani: totals from 0 to 6 in halves, with the two sub-scores", () => {
+  const all = (v) => Object.fromEntries([...C.PIRANI_HINDFOOT, ...C.PIRANI_MIDFOOT].map((k) => [k, v]));
+  assert.deepEqual(C.pirani(all("0")), { complete: true, hindfoot: 0, midfoot: 0, total: 0 });
+  assert.deepEqual(C.pirani(all("1")), { complete: true, hindfoot: 3, midfoot: 3, total: 6 });
+  assert.equal(C.pirani(all("0.5")).total, 3);
+  const mixed = { ...all("0.5"), posteriorCrease: "1", medialCrease: "0" };
+  assert.deepEqual(C.pirani(mixed), { complete: true, hindfoot: 2, midfoot: 1, total: 3 });
+  assert.equal(C.pirani({ ...all("1"), talarHead: undefined }).complete, false);
+  assert.equal(C.pirani({ ...all("1"), talarHead: "2" }).complete, false);
 });

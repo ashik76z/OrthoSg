@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teaching calculators · OrthoSG</title>
-<meta name="description" content="Teaching explorers for four orthopaedic decision rules and scores: the Kocher criteria, the Ottawa ankle and knee rules, and the Mangled Extremity Severity Score.">
+<meta name="description" content="Teaching explorers for six orthopaedic decision rules and scores: the Kocher criteria, the Ottawa ankle and knee rules, the Mangled Extremity Severity Score, SCFE slip angle and stability, and the Pirani clubfoot score.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7f8f6">
 <link rel="canonical" href="https://www.orthosg.org/tools">
@@ -36,7 +36,7 @@
 <main id="main">
 <section class="wrap intro" aria-labelledby="title">
   <h1 id="title">Teaching calculators</h1>
-  <p class="lede">Four decision rules and scores from orthopaedic exams, laid out so you can see how each one works: what goes in, what comes out, where the numbers come from and where they fail.</p>
+  <p class="lede">Six decision rules and scores from orthopaedic exams, laid out so you can see how each one works: what goes in, what comes out, where the numbers come from and where they fail.</p>
 </section>
 <section class="wrap limits c-limits" aria-label="Limits">
   <p><strong>Draft for clinician review.</strong> These explorers teach how published rules are built. They do not make clinical decisions, nothing you tick is stored or sent, and every figure shown belongs to the study it came from, not to the child or adult in front of you.</p>
@@ -44,7 +44,7 @@
 <noscript><p class="wrap">This page needs JavaScript to work the calculators. The rules and their sources are listed under each heading.</p></noscript>
 
 <nav class="wrap c-tabs" aria-label="Calculators">
-  <a href="#kocher">Kocher criteria</a><a href="#ottawa-ankle">Ottawa ankle rules</a><a href="#ottawa-knee">Ottawa knee rule</a><a href="#mess">MESS</a>
+  <a href="#kocher">Kocher criteria</a><a href="#ottawa-ankle">Ottawa ankle rules</a><a href="#ottawa-knee">Ottawa knee rule</a><a href="#mess">MESS</a><a href="#scfe">SCFE slip angle and stability</a><a href="#pirani">Pirani score</a>
 </nav>
 
 <section class="wrap c-calc" id="kocher" aria-labelledby="h-kocher">
@@ -153,6 +153,55 @@
   <div class="c-formula"><span class="c-label">How it works</span><p>Add the four components. In Johansen&rsquo;s retrospective and prospective series, a score of 7 or more predicted amputation in every case. Points as tabulated by Schir&ograve; and colleagues (2015).</p></div>
   <div class="c-caveat c-strong"><span class="c-label">Where it fails</span><p>The prospective LEAP evaluation of 556 high-energy injuries did not validate the MESS or four other scores as predictors of amputation: low scores pointed towards salvage, but scores at or above the threshold had low sensitivity. Scores should never be the sole basis for amputation. Evidence in children is limited: in one series of 36 children, the MESS agreed with the treating surgeon in 63% of amputations.</p></div>
   <ol class="c-src" data-src="johansen1990 schiro2015 bosse2001 fagelman2002"></ol>
+</section>
+<section class="wrap c-calc" id="scfe" aria-labelledby="h-scfe">
+  <h2 id="h-scfe">SCFE: Southwick slip angle and Loder stability</h2>
+  <p class="c-what">Two separate questions about a slipped capital femoral epiphysis. How far has it slipped, measured on the frog-leg lateral? And is it stable, judged by whether the child can bear weight?</p>
+  <div class="c-split">
+    <form class="c-form" data-calc="scfe" aria-describedby="out-scfe">
+      <fieldset><legend>Southwick head-shaft angle (frog-leg lateral)</legend>
+        <label class="c-range">Slipped hip: <output id="v-affected">40</output>&deg;<input type="range" name="affected" min="0" max="90" step="1" value="40"></label>
+        <label class="c-range">Opposite, normal hip: <output id="v-reference">10</output>&deg;<input type="range" name="reference" min="0" max="40" step="1" value="10"></label>
+        <label><input type="checkbox" name="bilateral"> Both hips have slipped: use the 12&deg; control angle instead</label>
+      </fieldset>
+      <fieldset><legend>Loder stability</legend>
+        <label><input type="radio" name="canBearWeight" value="yes"> Can bear weight, with or without crutches</label>
+        <label><input type="radio" name="canBearWeight" value="no"> Cannot bear weight, even with crutches</label>
+      </fieldset>
+    </form>
+    <figure class="c-fig">
+      <svg viewBox="0 0 220 220" role="img" aria-labelledby="scfe-t">
+        <title id="scfe-t">Schematic of the head-shaft angle: the shaft axis and the line perpendicular to the epiphyseal base</title>
+        <line class="c-axis" x1="110" y1="210" x2="110" y2="60"/>
+        <g id="scfe-epi" class="c-epi"><line x1="60" y1="60" x2="160" y2="60"/><path d="M70 60a40 40 0 0 1 80 0z"/></g>
+        <text class="c-ang" x="120" y="200" id="scfe-lbl">40&deg;</text>
+      </svg>
+      <figcaption>Schematic, not to scale: the epiphysis tilts by the slipped hip&rsquo;s angle.</figcaption>
+    </figure>
+  </div>
+  <div class="c-out" id="out-scfe" aria-live="polite"></div>
+  <div class="c-formula"><span class="c-label">How it works</span><p>Slip angle: the Southwick head-shaft angle of the slipped hip minus that of the normal opposite hip, or minus a 12&deg; control angle when both hips have slipped. Under 30&deg; is mild, 30&deg; to 50&deg; moderate, over 50&deg; severe. Stability: unstable if the child cannot bear weight even with crutches.</p></div>
+  <div class="c-caveat"><span class="c-label">Where it fails</span><p>Severity and stability answer different questions. In Loder&rsquo;s series, osteonecrosis developed in 14 of 30 unstable hips (47%) and none of 25 stable hips; slip angle alone does not carry that risk. Measurement depends on a true frog-leg lateral, and the reference angle changes when both hips are affected.</p></div>
+  <ol class="c-src" data-src="lim2023 loder1993"></ol>
+</section>
+
+<section class="wrap c-calc" id="pirani" aria-labelledby="h-pirani">
+  <h2 id="h-pirani">Pirani clubfoot score</h2>
+  <p class="c-what">Six clinical signs of contracture in an idiopathic clubfoot, three in the hindfoot and three in the midfoot. Each scores 0 (normal), 0.5 (moderately abnormal) or 1 (severely abnormal).</p>
+  <form class="c-form c-pirani" data-calc="pirani" aria-describedby="out-pirani">
+    <p class="c-group">Hindfoot contracture score</p>
+    <fieldset><legend>Posterior crease</legend><label><input type="radio" name="posteriorCrease" value="0"> 0</label><label><input type="radio" name="posteriorCrease" value="0.5"> 0.5</label><label><input type="radio" name="posteriorCrease" value="1"> 1</label></fieldset>
+    <fieldset><legend>Emptiness of the heel</legend><label><input type="radio" name="emptyHeel" value="0"> 0</label><label><input type="radio" name="emptyHeel" value="0.5"> 0.5</label><label><input type="radio" name="emptyHeel" value="1"> 1</label></fieldset>
+    <fieldset><legend>Rigidity of the equinus</legend><label><input type="radio" name="rigidEquinus" value="0"> 0</label><label><input type="radio" name="rigidEquinus" value="0.5"> 0.5</label><label><input type="radio" name="rigidEquinus" value="1"> 1</label></fieldset>
+    <p class="c-group">Midfoot contracture score</p>
+    <fieldset><legend>Curvature of the lateral border</legend><label><input type="radio" name="lateralBorder" value="0"> 0</label><label><input type="radio" name="lateralBorder" value="0.5"> 0.5</label><label><input type="radio" name="lateralBorder" value="1"> 1</label></fieldset>
+    <fieldset><legend>Severity of the medial crease</legend><label><input type="radio" name="medialCrease" value="0"> 0</label><label><input type="radio" name="medialCrease" value="0.5"> 0.5</label><label><input type="radio" name="medialCrease" value="1"> 1</label></fieldset>
+    <fieldset><legend>Position of the lateral part of the head of the talus</legend><label><input type="radio" name="talarHead" value="0"> 0</label><label><input type="radio" name="talarHead" value="0.5"> 0.5</label><label><input type="radio" name="talarHead" value="1"> 1</label></fieldset>
+  </form>
+  <div class="c-out" id="out-pirani" aria-live="polite"></div>
+  <div class="c-formula"><span class="c-label">How it works</span><p>Hindfoot score (0 to 3) plus midfoot score (0 to 3) gives the total (0 to 6). A normal foot scores 0.</p></div>
+  <div class="c-caveat"><span class="c-label">Where it fails</span><p>The score describes severity at one visit; it is not a treatment rule. In one audit of 80 clubfeet, the median total at presentation was 5.0 in feet that later relapsed and 3.5 in those that did not. In another series, relapse was 2% in feet whose families kept to the foot-abduction brace and 69% in those who did not.</p></div>
+  <ol class="c-src" data-src="enweluzo2024 goriainov2010"></ol>
 </section>
 </main>
 </body>
