@@ -356,13 +356,27 @@ for (const a of atlas) {
     isPartOf: { "@type": "WebSite", name: "OrthoSG", url: `${SITE}/` } };
   seoPage(f, h, `${card(h, { title: `${a.title} · OrthoSG Atlas`, desc: a.desc, url, type: "article" })}\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`);
 }
+// Section pages: a CollectionPage or LearningResource that lists only live, listed pages (never /fellowship or drafts).
+const ldTag = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const site = { "@type": "WebSite", name: "OrthoSG", url: `${SITE}/` };
+const learners = { "@type": "Audience", audienceType: "Medical students and orthopaedic trainees" };
 {
-  const f = "atlas/index.html", h = rd(f);
-  seoPage(f, h, card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/), desc: metaOf(h, /<meta name="description" content="([^"]+)"/), url: `${SITE}/atlas` }));
+  const f = "atlas/index.html", h = rd(f), desc = metaOf(h, /<meta name="description" content="([^"]+)"/);
+  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: `${SITE}/atlas`, name: "OrthoSG Atlas", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site,
+    hasPart: atlas.map((a) => ({ "@type": "MedicalWebPage", name: a.title, url: `${SITE}${a.href}` })) };
+  seoPage(f, h, `${card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/), desc, url: `${SITE}/atlas` })}\n${ldTag(ld)}`);
 }
 {
-  const f = "games/index.html", h = rd(f);
-  seoPage(f, h, card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/), desc: metaOf(h, /<meta name="description" content="([^"]+)"/), url: `${SITE}/games` }));
+  const f = "games/index.html", h = rd(f), desc = metaOf(h, /<meta name="description" content="([^"]+)"/);
+  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: `${SITE}/games`, name: "OrthoSG Arcade", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site,
+    hasPart: games.map((g) => ({ "@type": "LearningResource", learningResourceType: "Game", name: g.name, url: `${SITE}/games/${g.slug}.html` })) };
+  seoPage(f, h, `${card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/), desc, url: `${SITE}/games` })}\n${ldTag(ld)}`);
+}
+{
+  const f = "finals/index.html", h = rd(f);
+  const ld = { "@context": "https://schema.org", "@type": "LearningResource", url: `${SITE}/finals`, name: metaOf(h, /<meta property="og:title" content="([^"]+)"/) || "Orthopaedic finals practice prompts",
+    description: metaOf(h, /<meta name="description" content="([^"]+)"/), learningResourceType: "Practice prompts", educationalLevel: "Undergraduate medical", inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site };
+  seoPage(f, h, ldTag(ld));
 }
 for (const g of games) {
   const f = `games/${g.slug}.html`, h = rd(f);
