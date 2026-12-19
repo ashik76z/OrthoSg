@@ -76,6 +76,17 @@
         : 'Choose a weight-bearing option to see Loder\u2019s stability.'));
       put(out, ...lines);
     },
+    paley(v, out) {
+      document.getElementById('v-age').textContent = v.age;
+      document.getElementById('v-lld').textContent = v.lldMm;
+      if (!v.sex) { put(out, el('p', 'Choose boy or girl to see the multiplier.')); return; }
+      const r = C.paleyCongenital({ sex: v.sex, age: v.age, lldMm: v.lldMm });
+      if (!r.valid) { put(out, el('p', 'Set the age and discrepancy to see the prediction.')); return; }
+      if (r.multiplier === null) { put(out, el('p', 'The table used here gives no multiplier for girls after 14 years.', 'c-big')); return; }
+      put(out,
+        el('p', `Predicted discrepancy at maturity: ${r.predictedMm} mm (${v.lldMm} mm \u00d7 ${r.multiplier.toFixed(2)}).`, 'c-big'),
+        el('p', 'Multiplier not yet checked against Paley\u2019s 2000 table.'));
+    },
     pirani(v, out) {
       const r = C.pirani(v);
       if (!r.complete) { put(out, el('p', 'Score all six signs to see the total.')); return; }

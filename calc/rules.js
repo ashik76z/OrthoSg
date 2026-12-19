@@ -1,5 +1,5 @@
 'use strict';
-// OrthoSG teaching calculators (Batch A and B, without the Paley multiplier). Pure functions only: no page, no storage, no network.
+// OrthoSG teaching calculators (Batch A and B). Pure functions only: no page, no storage, no network.
 // Every threshold and figure here is quoted from a source opened on 19 Dec 2026 (see SOURCES).
 // DRAFT FOR CLINICIAN REVIEW. Not for clinical decisions.
 (function (root) {
@@ -23,6 +23,8 @@
     loder1993: { cite: 'Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40.', pmid: '8354671', doi: '10.2106/00004623-199308000-00002' },
     lim2023: { cite: 'Lim JH, Song H, Kang GR, Kim S, Jung ST. Relationship between slip severity and BMI in patients with slipped capital femoral epiphysis treated with in situ screw fixation. J Pers Med 2023;13(4):604.', pmid: '37108990', doi: '10.3390/jpm13040604' },
     enweluzo2024: { cite: 'Enweluzo GO, Ohadugha AG, Ezenwa-Ahanene IC, Udechukwu OI, Edem UI. Management outcome of congenital talipes equinovarus (clubfoot) using Ponseti protocol at Lagos University Teaching Hospital. J West Afr Coll Surg 2024;14(3):270-4.', pmid: '38988436', doi: '10.4103/jwas.jwas_106_23' },
+    paley2000: { cite: 'Paley D, Bhave A, Herzenberg JE, Bowen JR. Multiplier method for predicting limb-length discrepancy. J Bone Joint Surg Am 2000;82(10):1432-46.', pmid: '11057472', doi: '10.2106/00004623-200010000-00010' },
+    mills2016: { cite: 'Mills G, Nelson S. An improved spreadsheet for calculating limb length discrepancy and epiphysiodesis timing using the multiplier method. J Child Orthop 2016;10(4):313-9.', pmid: '27357078', doi: '10.1007/s11832-016-0754-4' },
     goriainov2010: { cite: 'Goriainov V, Judd J, Uglow M. Does the Pirani score predict relapse in clubfoot? J Child Orthop 2010;4(5):439-44.', pmid: '21966308', doi: '10.1007/s11832-010-0287-1' },
   };
 
@@ -116,7 +118,23 @@
     return { complete: true, hindfoot, midfoot, total: hindfoot + midfoot };
   }
 
-  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, MESS, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, mess, southwick, loder, pirani };
+  // Paley multiplier, congenital LLD only: discrepancy at maturity = current discrepancy x multiplier (Paley 2000 abstract).
+  // Whole-year multipliers copied from Mills and Nelson 2016, Table 1 ("from the Multiplier app"), opened 19 Dec 2026.
+  // UNVERIFIED against Paley 2000's own table, which could not be opened. Girls: Table 1 gives no value after 14.
+  const PALEY_MULTIPLIER = {
+    boys:  [5.08, 3.24, 2.59, 2.23, 2.00, 1.82, 1.67, 1.57, 1.47, 1.38, 1.31, 1.24, 1.18, 1.13, 1.08, 1.04, 1.01, 1.00],
+    girls: [4.63, 2.97, 2.39, 2.05, 1.83, 1.66, 1.51, 1.43, 1.33, 1.26, 1.19, 1.13, 1.07, 1.03, 1.00],
+  };
+  function paleyCongenital(i) {
+    const table = PALEY_MULTIPLIER[i.sex];
+    const age = int(i.age), lld = int(i.lldMm);
+    if (!table || age === null || lld === null || age < 0 || age > 17 || lld < 0 || lld > 200) return { valid: false };
+    const m = table[age];
+    if (m === undefined) return { valid: true, multiplier: null };
+    return { valid: true, multiplier: m, predictedMm: Math.round(lld * m) };
+  }
+
+  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, MESS, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, mess, southwick, loder, pirani, PALEY_MULTIPLIER, paleyCongenital };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_CALC = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

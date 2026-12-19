@@ -45,3 +45,4 @@
 .c-epi path{fill:var(--teal-soft);stroke:var(--teal-ink);stroke-width:2}
 .c-ang{font:600 16px var(--sans);fill:var(--ink)}
 @media (prefers-reduced-motion:no-preference){#scfe-epi{transition:transform .12s}}
+.c-flag{border:1px solid var(--amber);background:#fdf6ea;border-radius:12px;padding:10px 14px;margin:0 0 16px;max-width:52em}

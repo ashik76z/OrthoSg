@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teaching calculators · OrthoSG</title>
-<meta name="description" content="Teaching explorers for six orthopaedic decision rules and scores: the Kocher criteria, the Ottawa ankle and knee rules, the Mangled Extremity Severity Score, SCFE slip angle and stability, and the Pirani clubfoot score.">
+<meta name="description" content="Teaching explorers for six orthopaedic decision rules and scores: the Kocher criteria, the Ottawa ankle and knee rules, the Mangled Extremity Severity Score, SCFE slip angle and stability, the Pirani clubfoot score and the Paley multiplier.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7f8f6">
 <link rel="canonical" href="https://www.orthosg.org/tools">
@@ -36,7 +36,7 @@
 <main id="main">
 <section class="wrap intro" aria-labelledby="title">
   <h1 id="title">Teaching calculators</h1>
-  <p class="lede">Six decision rules and scores from orthopaedic exams, laid out so you can see how each one works: what goes in, what comes out, where the numbers come from and where they fail.</p>
+  <p class="lede">Seven decision rules and scores from orthopaedic exams, laid out so you can see how each one works: what goes in, what comes out, where the numbers come from and where they fail.</p>
 </section>
 <section class="wrap limits c-limits" aria-label="Limits">
   <p><strong>Draft for clinician review.</strong> These explorers teach how published rules are built. They do not make clinical decisions, nothing you tick is stored or sent, and every figure shown belongs to the study it came from, not to the child or adult in front of you.</p>
@@ -44,7 +44,7 @@
 <noscript><p class="wrap">This page needs JavaScript to work the calculators. The rules and their sources are listed under each heading.</p></noscript>
 
 <nav class="wrap c-tabs" aria-label="Calculators">
-  <a href="#kocher">Kocher criteria</a><a href="#ottawa-ankle">Ottawa ankle rules</a><a href="#ottawa-knee">Ottawa knee rule</a><a href="#mess">MESS</a><a href="#scfe">SCFE slip angle and stability</a><a href="#pirani">Pirani score</a>
+  <a href="#kocher">Kocher criteria</a><a href="#ottawa-ankle">Ottawa ankle rules</a><a href="#ottawa-knee">Ottawa knee rule</a><a href="#mess">MESS</a><a href="#scfe">SCFE slip angle and stability</a><a href="#pirani">Pirani score</a><a href="#paley">Paley multiplier</a>
 </nav>
 
 <section class="wrap c-calc" id="kocher" aria-labelledby="h-kocher">
@@ -202,6 +202,25 @@
   <div class="c-formula"><span class="c-label">How it works</span><p>Hindfoot score (0 to 3) plus midfoot score (0 to 3) gives the total (0 to 6). A normal foot scores 0.</p></div>
   <div class="c-caveat"><span class="c-label">Where it fails</span><p>The score describes severity at one visit; it is not a treatment rule. In one audit of 80 clubfeet, the median total at presentation was 5.0 in feet that later relapsed and 3.5 in those that did not. In another series, relapse was 2% in feet whose families kept to the foot-abduction brace and 69% in those who did not.</p></div>
   <ol class="c-src" data-src="enweluzo2024 goriainov2010"></ol>
+</section>
+<section class="wrap c-calc" id="paley" aria-labelledby="h-paley">
+  <h2 id="h-paley">Paley multiplier: congenital limb-length discrepancy at maturity</h2>
+  <p class="c-what">In a congenital discrepancy the short limb grows in proportion to the long one, so the discrepancy at skeletal maturity is the current discrepancy times a multiplier for age and sex.</p>
+  <p class="c-flag"><strong>Unverified values.</strong> The multipliers here are copied from a 2016 paper that reproduces the Multiplier app&rsquo;s table. They have not been checked against Paley&rsquo;s own 2000 table, which could not be opened.</p>
+  <form class="c-form" data-calc="paley" aria-describedby="out-paley">
+    <fieldset><legend>Child</legend>
+      <label><input type="radio" name="sex" value="boys"> Boy</label>
+      <label><input type="radio" name="sex" value="girls"> Girl</label>
+      <label class="c-range">Age in whole years: <output id="v-age">8</output><input type="range" name="age" min="0" max="17" step="1" value="8"></label>
+    </fieldset>
+    <fieldset><legend>Current discrepancy</legend>
+      <label class="c-range">Limb-length discrepancy now: <output id="v-lld">20</output>&nbsp;mm<input type="range" name="lldMm" min="0" max="200" step="1" value="20"></label>
+    </fieldset>
+  </form>
+  <div class="c-out" id="out-paley" aria-live="polite"></div>
+  <div class="c-formula"><span class="c-label">How it works</span><p>Discrepancy at maturity = current discrepancy &times; multiplier for age and sex. This applies to congenital discrepancies, where the proportion of growth stays constant. Developmental discrepancies, such as after a growth arrest, use a different formula with growth inhibition and are not built here.</p></div>
+  <div class="c-caveat"><span class="c-label">Where it fails</span><p>The multiplier uses chronological age. Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. Whole years are used here, so a child just short of a birthday is given the younger multiplier. This explorer does not time an epiphysiodesis.</p></div>
+  <ol class="c-src" data-src="paley2000 mills2016"></ol>
 </section>
 </main>
 </body>

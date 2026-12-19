@@ -129,3 +129,29 @@ test("Pirani: totals from 0 to 6 in halves, with the two sub-scores", () => {
   assert.equal(C.pirani({ ...all("1"), talarHead: undefined }).complete, false);
   assert.equal(C.pirani({ ...all("1"), talarHead: "2" }).complete, false);
 });
+
+test("Paley: whole-year multipliers as copied from Mills and Nelson 2016, Table 1", () => {
+  assert.equal(C.PALEY_MULTIPLIER.boys.length, 18); // 0 to 17
+  assert.equal(C.PALEY_MULTIPLIER.girls.length, 15); // 0 to 14
+  assert.equal(C.PALEY_MULTIPLIER.boys[0], 5.08); assert.equal(C.PALEY_MULTIPLIER.girls[0], 4.63);
+  assert.equal(C.PALEY_MULTIPLIER.boys[8], 1.47); assert.equal(C.PALEY_MULTIPLIER.girls[8], 1.33);
+  assert.equal(C.PALEY_MULTIPLIER.boys[17], 1.00); assert.equal(C.PALEY_MULTIPLIER.girls[14], 1.00);
+  for (const k of ["boys", "girls"]) { // multipliers never rise with age and never fall below 1
+    const t = C.PALEY_MULTIPLIER[k];
+    t.forEach((m, i) => { assert.ok(m >= 1); if (i) assert.ok(m <= t[i - 1], `${k} ${i}`); });
+  }
+});
+
+test("Paley: congenital prediction and its edges", () => {
+  assert.deepEqual(C.paleyCongenital({ sex: "girls", age: 8, lldMm: 20 }), { valid: true, multiplier: 1.33, predictedMm: 27 });
+  assert.equal(C.paleyCongenital({ sex: "boys", age: 0, lldMm: 10 }).predictedMm, 51);
+  assert.equal(C.paleyCongenital({ sex: "boys", age: 17, lldMm: 30 }).predictedMm, 30);
+  assert.equal(C.paleyCongenital({ sex: "girls", age: 15, lldMm: 30 }).multiplier, null);
+  assert.equal(C.paleyCongenital({ sex: "boys", age: 5, lldMm: 0 }).predictedMm, 0);
+  for (const bad of [{ sex: "x", age: 5, lldMm: 10 }, { sex: "boys", age: 18, lldMm: 10 }, { sex: "boys", age: 5.5, lldMm: 10 }, { sex: "boys", age: 5, lldMm: 201 }, { sex: "boys", age: -1, lldMm: 10 }])
+    assert.equal(C.paleyCongenital(bad).valid, false, JSON.stringify(bad));
+});
+
+test("Paley: the page says the values are unverified", () => {
+  assert.match(page, /Unverified values\./);
+});
