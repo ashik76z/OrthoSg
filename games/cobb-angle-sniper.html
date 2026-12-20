@@ -54,6 +54,11 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .fb{max-width:560px;margin:10px auto;font-size:14px;min-height:40px}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 .key{max-width:560px;margin:4px auto;font-size:12px;color:var(--muted)}
 .key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
+.lightbox #cv{touch-action:none}
+.lightbox .loupe{inset:auto;border-radius:50%;border:3px solid #ffcf5a;box-shadow:0 4px 18px #000a;pointer-events:none;z-index:3;cursor:none}
+.rv{font-size:14px;margin:10px 0}.rv summary{cursor:pointer;font-weight:bold;color:var(--green)}.rv li{margin:8px 0}
+@media(max-width:600px){.lightbox img{max-height:60vh}}
+@media(pointer:coarse){.kh{display:none}}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
@@ -70,14 +75,15 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 </header>
 
 <main>
-<div class="hud"><div><b>Film</b><span id="rnd">1/6</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Last error</b><span id="err">–</span></div><div><b>Time</b><span id="time">0</span>s</div></div>
+<div class="hud"><div><b>Film</b><span id="rnd">1/6</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Last error</b><span id="err">–</span></div><div><b>Streak</b><span id="stk">0</span></div><div><b>Time</b><span id="time">0</span>s</div></div>
 <p class="step" id="step">Tap the <u>upper</u> end vertebra of the main curve.</p>
-<div class="lightbox" id="box"><img id="film" alt="Synthetic PA standing spine radiograph"><canvas id="cv"></canvas></div>
+<div class="lightbox" id="box"><img id="film" alt="Synthetic PA standing spine radiograph"><canvas id="cv" tabindex="0" role="application" aria-roledescription="film" aria-label="Spine film. Tap or click a vertebra to pick it; press and hold to magnify. Keyboard: up and down arrows move between vertebrae, Enter picks."></canvas><canvas id="lp" class="loupe" hidden aria-hidden="true"></canvas></div>
 <p class="key"><i style="background:#ffcf5a"></i>your Cobb lines <i style="background:#45d6c8"></i>true end vertebrae</p>
+<p class="key">Touch: press and hold to magnify, slide, release to pick.<span class="kh"> Keys: ↑/↓ vertebra · Enter pick · U undo · 1 under 10° · 2 10° or more · N next · C compare.</span></p>
 <div class="row" id="cls" hidden><button class="btn alt" data-c="0">Under 10°: not scoliosis</button><button class="btn" data-c="1">10° or more: scoliosis</button></div>
-<div class="row"><button class="btn alt" id="undo">Undo tap</button><button class="btn" id="nextb" hidden>Next film</button></div>
+<div class="row"><button class="btn alt" id="undo">Undo tap</button><button class="btn alt" id="cmp" hidden aria-pressed="false" aria-label="Hide or show my lines">Hide mine</button><button class="btn" id="nextb" hidden>Next film</button></div>
 <p class="fb" id="fb"></p>
-<div class="panel" id="intro"><h2>Cobb Angle Sniper</h2><p class="muted">Six synthetic standing spine films. Tap the most tilted vertebra at the top of the main curve, then the most tilted at the bottom. Your Cobb lines draw themselves along those endplates. Then decide whether the curve meets the 10° definition of scoliosis. Choosing the end vertebrae is where most measurement error comes from.</p><button class="btn" id="go">Read films</button> <button class="btn alt" id="wk">Weekly set</button></div>
+<div class="panel" id="intro"><h2>Cobb Angle Sniper</h2><p class="muted">Six synthetic standing spine films. Tap the most tilted vertebra at the top of the main curve, then the most tilted at the bottom. Your Cobb lines draw themselves along those endplates. Then decide whether the curve meets the 10° definition of scoliosis. Choosing the end vertebrae is where most measurement error comes from.</p><div id="modes"></div><p class="muted" style="font-size:13px">Practice reads every film once and does not record a personal best. The weekly set is the same six films for everyone this week.</p><button class="btn" id="go">Read films</button> <button class="btn alt" id="wk">Weekly set</button></div>
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
@@ -123,24 +129,71 @@ const SRC = {
 };
 const Shell = {
   slug:"",muted:false,ctx:null,
+  GAMES:[["ortho-connections","Ortho Connections"],["cast-patrol","Cast Patrol"],["c-arm-sniper","C-Arm Sniper"],["night-float","Night Float"],["fracture-or-physis","Fracture or Physis?"],["gait-detective","Gait Detective"],["cobb-angle-sniper","Cobb Angle Sniper"],["axis-hunter","Axis Hunter"],["ponseti-sculptor","Ponseti Sculptor"],["pavlik-fitter","Pavlik Fitter"]],
   store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  /* This visit only: sessionStorage is cleared when the tab closes, so nothing here carries over to a later visit. */
+  visit(k,v){try{if(v===undefined)return sessionStorage.getItem("orthosg-visit-"+k);sessionStorage.setItem("orthosg-visit-"+k,v)}catch(e){return null}},
+  reduced(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},
   init(slug,title){
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    if(!document.getElementById("arcade-v2")){const css=document.createElement("style");css.id="arcade-v2";css.textContent=
+      ".sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}"+
+      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:32px}"+
+      ".btn:focus-visible,.pill:focus-visible,a:focus-visible,button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d35e37;outline-offset:2px}"+
+      ".osg-next{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.osg-next a{color:var(--green);font-weight:bold}"+
+      ".osg-rank{display:inline-block;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
+      ".osg-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.osg-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:osgfall 1.6s ease-in forwards}"+
+      "@keyframes osgfall{to{transform:translate3d(var(--dx),105vh,0) rotate(540deg);opacity:.2}}"+
+      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px Arial;cursor:pointer;min-height:40px}"+
+      ".osg-modes button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}"+
+      ".osg-paused{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:45;padding:16px}"+
+      "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}";
+      document.head.appendChild(css)}
     const top=document.createElement("section");top.setAttribute("aria-label","Game header");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
-      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
     const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);
     document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
-    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+    const t=document.createElement("div");t.className="toast";t.id="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);
+    const sr=document.createElement("div");sr.className="sr-only";sr.id="osg-sr";sr.setAttribute("aria-live","assertive");sr.setAttribute("aria-atomic","true");document.body.appendChild(sr);
   },
   best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
   record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
-    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
-  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
+    this.visit("played",(+(this.visit("played")||0))+1);const done=(this.visit("games")||"").split(",").filter(Boolean);if(!done.includes(this.slug)){done.push(this.slug);this.visit("games",done.join(","))}
+    return isNew},
+  /* Screen-reader announcement; visible text stays where the game puts it. */
+  say(m){const el=document.getElementById("osg-sr");if(!el)return;el.textContent="";setTimeout(()=>{el.textContent=String(m).replace(/<[^>]*>/g,"")},30)},
+  beep(type){if(this.muted)return;
+    try{if(navigator.vibrate&&matchMedia("(pointer:coarse)").matches){const v={good:12,bad:[30,40,30],win:[20,40,60],zap:8}[type];if(v)navigator.vibrate(v)}}catch(e){}
+    try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
     const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
     o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
   toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  celebrate(){if(this.reduced())return;const box=document.createElement("div");box.className="osg-confetti";box.setAttribute("aria-hidden","true");
+    const cols=["#d35e37","#105647","#c98a00","#1f8a5b","#7fd1ff"];for(let i=0;i<36;i++){const c=document.createElement("i");c.style.left=(Math.random()*100)+"vw";c.style.background=cols[i%cols.length];
+      c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.animationDelay=(Math.random()*.35)+"s";box.appendChild(c)}
+    document.body.appendChild(box);setTimeout(()=>box.remove(),2200);this.toast("New personal best",2200)},
+  /* Training-grade label for an end screen: frac is the game's own 0-1 performance measure. */
+  rank(frac){const R=["Medical student","House officer","Medical officer","Resident","Senior resident","Consultant"];
+    const i=Math.max(0,Math.min(R.length-1,Math.floor((+frac||0)*R.length)));return '<span class="osg-rank">'+R[i]+'</span>'},
+  next(){const i=this.GAMES.findIndex(g=>g[0]===this.slug),done=(this.visit("games")||"").split(",");
+    for(let k=1;k<=this.GAMES.length;k++){const g=this.GAMES[(Math.max(i,0)+k)%this.GAMES.length];if(g[0]!==this.slug&&!done.includes(g[0]))return g}
+    return this.GAMES[(Math.max(i,0)+1)%this.GAMES.length]},
+  /* Footer for an end screen: games played this visit and a link to a game not yet played this visit. */
+  endExtras(){const n=+(this.visit("played")||0),g=this.next();
+    return '<p class="osg-next">'+(n?"This visit: "+n+" game"+(n===1?"":"s")+" finished. ":"")+'Up next: <a href="/games/'+g[0]+'.html">'+g[1]+'</a> · <a href="/games">All games</a></p>'},
+  /* Move keyboard and screen-reader focus to a freshly drawn panel. */
+  focus(el){if(!el)return;const h=el.querySelector("h2,h3")||el;if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}
+    try{el.scrollIntoView({behavior:this.reduced()?"auto":"smooth",block:"nearest"})}catch(e){}},
+  /* Calls pause() when the tab is hidden, so timed games do not run on in the background. */
+  pauseOnHide(pause){document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()})},
+  /* Mode picker: opts=[{id,label}], returns HTML; onPick(id) is called on click. Choice lasts this visit only. */
+  modes(key,opts,def,onPick){const cur=this.visit("mode-"+this.slug+"-"+key)||def;const id="m"+Math.random().toString(36).slice(2,7);
+    setTimeout(()=>{const box=document.getElementById(id);if(!box)return;box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));this.visit("mode-"+this.slug+"-"+key,b.dataset.v);onPick&&onPick(b.dataset.v)})},0);
+    return '<div class="osg-modes" role="group" aria-label="'+key+'" id="'+id+'">'+opts.map(o=>'<button type="button" data-v="'+o.id+'" aria-pressed="'+(o.id===cur?"true":"false")+'">'+o.label+'</button>').join("")+'</div>'},
+  mode(key,def){return this.visit("mode-"+this.slug+"-"+key)||def},
   share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
     const done=()=>this.toast("Result copied — paste into your group chat");
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
@@ -154,8 +207,8 @@ const Shell = {
   cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
 };
 
-const box=document.getElementById("box"),img=document.getElementById("film"),cv=document.getElementById("cv"),g=cv.getContext("2d");
-let DATA=null,S=null;
+const box=document.getElementById("box"),img=document.getElementById("film"),cv=document.getElementById("cv"),g=cv.getContext("2d"),lp=document.getElementById("lp");
+let DATA=null,S=null,aim=null;
 const ASSET="/games/assets/films/";
 async function load(){if(DATA)return DATA;const r=await fetch(ASSET+"films.json");DATA=await r.json();return DATA}
 function rngS(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -168,42 +221,93 @@ function hit(p){const vs=S.f.vertebrae;let best=-1,bd=1e9;vs.forEach((v,i)=>{con
 function endplate(v,top,col,len){const a=-v.tilt*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a),oy=(top?-1:1)*v.h/2;
   const cx=v.x-Math.sin(a)*oy,cy=v.y+Math.cos(a)*oy;g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(cx-ux*len,cy-uy*len);g.lineTo(cx+ux*len,cy+uy*len);g.stroke();return{cx,cy,ux,uy}}
 function outline(v,col){g.save();g.translate(v.x,v.y);g.rotate(-v.tilt*Math.PI/180);g.strokeStyle=col;g.lineWidth=2.5;g.strokeRect(-v.w/2-3,-v.h/2-3,v.w+6,v.h+6);g.restore()}
-function draw(){g.clearRect(0,0,cv.width,cv.height);if(!S||!S.f)return;const vs=S.f.vertebrae;
-  S.taps.forEach(i=>outline(vs[i],"#ffcf5a"));
-  if(S.taps.length===2){const a=endplate(vs[S.taps[0]],true,"#ffcf5a",170),b=endplate(vs[S.taps[1]],false,"#ffcf5a",170);
-    g.fillStyle="#ffcf5a";g.font="bold 30px Arial";g.fillText(S.meas.toFixed(1)+"°",Math.max(a.cx,b.cx)+70,(a.cy+b.cy)/2)}
+function txt(t,x,y,col,px){g.font="bold "+px+"px Arial";g.lineJoin="round";g.lineWidth=6;g.strokeStyle="#050807";g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)}
+function draw(){g.clearRect(0,0,cv.width,cv.height);if(!S||!S.f)return;const vs=S.f.vertebrae,mine=!S.reveal||S.mine;
+  if(S.hov>=0&&!S.reveal){g.setLineDash([7,5]);outline(vs[S.hov],"#ffffff");g.setLineDash([])}
+  if(mine)S.taps.forEach(i=>outline(vs[i],"#ffcf5a"));
+  if(mine&&S.taps.length===2){const a=endplate(vs[S.taps[0]],true,"#ffcf5a",170),b=endplate(vs[S.taps[1]],false,"#ffcf5a",170);
+    txt(S.meas.toFixed(1)+"°",Math.max(a.cx,b.cx)+70,(a.cy+b.cy)/2,"#ffcf5a",30)}
   if(S.reveal){const iu=vs.findIndex(v=>v.level===S.f.upper),il=vs.findIndex(v=>v.level===S.f.lower);outline(vs[iu],"#45d6c8");outline(vs[il],"#45d6c8");
-    endplate(vs[iu],true,"#45d6c8",130);endplate(vs[il],false,"#45d6c8",130);g.fillStyle="#45d6c8";g.font="bold 26px Arial";g.fillText("true "+S.f.cobb+"° ("+S.f.upper+"–"+S.f.lower+")",20,cv.height-70)}}
-cv.addEventListener("pointerdown",e=>{if(!S||!S.on||S.taps.length>=2||S.reveal)return;const i=hit(toFilm(e));if(i<0){Shell.toast("Tap on a vertebral body");return}
-  if(S.taps.length===1&&i<=S.taps[0]){Shell.toast("The lower end vertebra must sit below the upper one");return}
-  S.taps.push(i);Shell.beep("tick");
-  if(S.taps.length===1)step.innerHTML="Now tap the <u>lower</u> end vertebra.";
-  else{const vs=S.f.vertebrae;S.meas=Math.abs(vs[S.taps[0]].tilt-vs[S.taps[1]].tilt);step.textContent="Measured "+S.meas.toFixed(1)+"°. Does this film show scoliosis?";cls.hidden=false}
-  draw()});
-undo.onclick=()=>{if(!S||S.reveal)return;S.taps.pop();cls.hidden=true;step.innerHTML=S.taps.length?"Now tap the <u>lower</u> end vertebra.":"Tap the <u>upper</u> end vertebra of the main curve.";draw()};
+    endplate(vs[iu],true,"#45d6c8",130);endplate(vs[il],false,"#45d6c8",130);txt("true "+S.f.cobb+"° ("+S.f.upper+"–"+S.f.lower+")",20,cv.height-70,"#45d6c8",26);
+    if(mine)txt("yours "+S.meas.toFixed(1)+"° ("+vs[S.taps[0]].level+"–"+vs[S.taps[1]].level+")",20,cv.height-110,"#ffcf5a",26)}}
+/* Magnifier: a round loupe above the finger (or the keyboard cursor) showing the film and overlay at 3x. */
+function loupe(p){if(!p){lp.hidden=true;return}const r=cv.getBoundingClientRect();if(!r.width)return;
+  const k=r.width/cv.width,D=Math.round(Math.min(140,r.width*.45)),Z=3,dpr=Math.min(devicePixelRatio||1,3),s=D/(k*Z),q=(img.naturalWidth||cv.width)/cv.width;
+  lp.hidden=false;lp.style.width=lp.style.height=D+"px";if(lp.width!==Math.round(D*dpr))lp.width=lp.height=Math.round(D*dpr);
+  const c=lp.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle="#050807";c.fillRect(0,0,D,D);
+  try{c.drawImage(img,(p.x-s/2)*q,(p.y-s/2)*q,s*q,s*q,0,0,D,D)}catch(_){}c.drawImage(cv,p.x-s/2,p.y-s/2,s,s,0,0,D,D);
+  c.strokeStyle="#fff";c.lineWidth=1.5;c.beginPath();[[0,-1],[0,1],[-1,0],[1,0]].forEach(([a,b])=>{c.moveTo(D/2+a*4,D/2+b*4);c.lineTo(D/2+a*14,D/2+b*14)});c.stroke();
+  const x=p.x*k,y=p.y*k;let top=y-D-34;if(top<4)top=Math.min(r.height-D-4,y+34);lp.style.left=Math.max(4,Math.min(r.width-D-4,x-D/2))+"px";lp.style.top=top+"px"}
+function ready(){return S&&S.on&&!S.reveal&&S.taps.length<2}
+function stepText(){return S.taps.length?"Upper: "+S.f.vertebrae[S.taps[0]].level+". Now tap the <u>lower</u> end vertebra.":"Tap the <u>upper</u> end vertebra of the main curve."}
+function choose(i){if(!ready())return;if(i<0){Shell.toast("Tap on a vertebral body");draw();return}
+  if(S.taps.length===1&&i<=S.taps[0]){Shell.toast("The lower end vertebra must sit below the upper one");Shell.say("The lower end vertebra must sit below the upper one");draw();return}
+  S.taps.push(i);S.kc=i;S.hov=-1;Shell.beep("tick");
+  if(S.taps.length===1)step.innerHTML=stepText();
+  else{const vs=S.f.vertebrae;S.meas=Math.abs(vs[S.taps[0]].tilt-vs[S.taps[1]].tilt);step.textContent="Measured "+S.meas.toFixed(1)+"°. Does this film show scoliosis?";cls.hidden=false;try{cls.scrollIntoView({block:"nearest"})}catch(_){}}
+  Shell.say(step.textContent);draw()}
+cv.addEventListener("pointerdown",e=>{if(!ready())return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  aim={p:toFilm(e),touch:e.pointerType!=="mouse"};S.hov=hit(aim.p);draw();loupe(aim.touch?aim.p:null)});
+cv.addEventListener("pointermove",e=>{if(!S||!S.on||S.reveal)return;const p=toFilm(e);
+  if(aim){aim.p=p;S.hov=hit(p);draw();loupe(aim.touch?p:null)}else if(e.pointerType==="mouse"&&S.taps.length<2){const h=hit(p);if(h!==S.hov){S.hov=h;draw()}}});
+cv.addEventListener("pointerup",e=>{if(!aim)return;const i=hit(toFilm(e));aim=null;loupe(null);S.hov=-1;choose(i)});
+cv.addEventListener("pointercancel",()=>{aim=null;loupe(null);if(S){S.hov=-1;draw()}});
+cv.addEventListener("pointerleave",()=>{if(!aim&&S&&S.hov>=0&&document.activeElement!==cv){S.hov=-1;draw()}});
+cv.addEventListener("keydown",e=>{if(!ready())return;const n=S.f.vertebrae.length;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const d=e.key==="ArrowDown"?1:-1;
+    S.kc=S.hov>=0?Math.max(0,Math.min(n-1,S.hov+d)):S.kc>=0?Math.max(0,Math.min(n-1,S.kc+d)):(d>0?0:n-1);S.hov=S.kc;
+    const v=S.f.vertebrae[S.kc];draw();loupe({x:v.x,y:v.y});Shell.say(v.level)}
+  else if((e.key==="Enter"||e.key===" ")&&S.hov>=0){e.preventDefault();const i=S.hov;loupe(null);choose(i)}});
+cv.addEventListener("blur",()=>{if(!aim){loupe(null);if(S&&S.hov>=0){S.hov=-1;draw()}}});
+undo.onclick=()=>{if(!S||!S.on||S.reveal||!S.taps.length)return;S.taps.pop();cls.hidden=true;step.innerHTML=stepText();Shell.say("Undone. "+step.textContent);draw()};
+cmp.onclick=()=>{if(!S||!S.reveal)return;S.mine=!S.mine;cmp.textContent=S.mine?"Hide mine":"Show mine";cmp.setAttribute("aria-pressed",S.mine?"false":"true");draw()};
 cls.querySelectorAll("button").forEach(b=>b.onclick=()=>classify(+b.dataset.c));
-function classify(c){if(S.reveal||S.taps.length<2)return;const f=S.f,e=Math.abs(S.meas-f.cobb),truthC=f.cobb>=10?1:0;
+function classify(c){if(!S||!S.on||S.reveal||S.taps.length<2)return;const f=S.f,e=Math.abs(S.meas-f.cobb),truthC=f.cobb>=10?1:0;
   let pts=Math.max(0,Math.round(60-e*6));if(e<=5)pts+=20;const ok=c===truthC;if(ok)pts+=20;S.score+=pts;S.errs.push(e);
-  S.log.push(e<=5&&ok?"🎯":ok?"🟨":"🟥");S.reveal=true;cls.hidden=true;nextb.hidden=false;err.textContent=e.toFixed(1)+"°";
-  const iu=S.taps[0],il=S.taps[1],vs=f.vertebrae,rightEnds=vs[iu].level===f.upper&&vs[il].level===f.lower;
-  fb.className="fb "+(e<=5&&ok?"good":"bad");
-  fb.innerHTML=(rightEnds?"Correct end vertebrae. ":"True end vertebrae: "+f.upper+" and "+f.lower+" (the most tilted above and below the apex). ")+
+  S.log.push(e<=5&&ok?"🎯":ok?"🟨":"🟥");S.reveal=true;S.mine=true;cls.hidden=true;nextb.hidden=false;err.textContent=e.toFixed(1)+"°";
+  const iu=S.taps[0],il=S.taps[1],vs=f.vertebrae,rightEnds=vs[iu].level===f.upper&&vs[il].level===f.lower,hitIt=e<=5&&ok;
+  S.streak=hitIt?S.streak+1:0;stk.textContent=S.streak+(S.streak>=3?" 🔥":"");
+  fb.className="fb "+(hitIt?"good":"bad");
+  fb.innerHTML=(hitIt?"✓ ":"✗ ")+(rightEnds?"Correct end vertebrae. ":"True end vertebrae: "+f.upper+" and "+f.lower+" (the most tilted above and below the apex). ")+
    "Error "+e.toFixed(1)+"°"+(e<=5?", within the ~5° that experienced observers vary by when choosing their own end vertebrae. ":". ")+
    (ok?"":"True Cobb "+f.cobb+"°: "+(truthC?"meets":"below")+" the 10° definition. ")+Shell.cite("MORRISSY")+" "+Shell.cite("COBBDEF");
-  Shell.beep(ok&&e<=5?"good":"bad");score.textContent=S.score;draw()}
-nextb.onclick=()=>{S.i++;if(S.i>=S.set.length)return over();show()};
-function show(){S.f=S.set[S.i];S.taps=[];S.reveal=false;nextb.hidden=true;cls.hidden=true;fb.textContent="";step.innerHTML="Tap the <u>upper</u> end vertebra of the main curve.";
+  S.hist.push({n:S.i+1,f,miss:!hitIt,html:fb.innerHTML});
+  step.textContent=(hitIt?"✓ On target. ":"✗ Not quite. ")+"Teal shows the true end vertebrae.";
+  cmp.hidden=false;cmp.textContent="Hide mine";cmp.setAttribute("aria-pressed","false");nextb.textContent=S.i+1>=S.set.length?"See results":"Next film";
+  Shell.say((hitIt?"Correct. ":"Incorrect. ")+fb.textContent+" Score "+S.score+".");
+  Shell.beep(ok&&e<=5?"good":"bad");score.textContent=S.score;draw();try{nextb.focus({preventScroll:true})}catch(_){}}
+nextb.onclick=()=>{if(!S||!S.on||!S.reveal)return;S.i++;if(S.i>=S.set.length)return over();show()};
+function show(){S.f=S.set[S.i];S.taps=[];S.reveal=false;S.hov=-1;S.kc=-1;aim=null;loupe(null);nextb.hidden=true;cls.hidden=true;cmp.hidden=true;fb.textContent="";fb.className="fb";step.innerHTML=stepText();
   rnd.textContent=(S.i+1)+"/"+S.set.length;img.onload=size;img.src=ASSET+S.f.img;if(img.complete)size()}
-async function begin(weekly){intro.style.display="none";end.innerHTML="";const d=await load();
-  const r=weekly?rngS(sgtWeek()*131+7):Math.random;S={on:true,weekly,i:0,set:pick(d.spine,6,r),score:0,errs:[],log:[],t0:performance.now()};score.textContent=0;err.textContent="–";show();tick()}
+async function begin(weekly,list){intro.style.display="none";end.innerHTML="";const d=await load();
+  const mode=list?"miss":weekly?"std":Shell.mode("Mode","std");
+  const r=weekly?rngS(sgtWeek()*131+7):Math.random,set=list||(mode==="all"?pick(d.spine,d.spine.length,r):pick(d.spine,6,r));
+  S={on:true,weekly,mode,i:0,set,score:0,errs:[],log:[],hist:[],streak:0,hov:-1,kc:-1,t0:performance.now()};score.textContent=0;err.textContent="–";stk.textContent=0;show();tick();
+  if(mode!=="std")Shell.toast(mode==="miss"?"Practising your misses: no best recorded":"Practice: every film, no best recorded",2400);
+  try{document.querySelector(".hud").scrollIntoView({block:"start",behavior:Shell.reduced()?"auto":"smooth"})}catch(_){}
+  try{cv.focus({preventScroll:true})}catch(_){}}
 function tick(){if(!S||!S.on)return;time.textContent=Math.floor((performance.now()-S.t0)/1000);requestAnimationFrame(tick)}
-function over(){S.on=false;const mean=S.errs.reduce((a,b)=>a+b,0)/S.errs.length,pb=Shell.record(S.score);Shell.beep("win");
+function over(){S.on=false;nextb.hidden=true;cmp.hidden=true;cls.hidden=true;loupe(null);
+  const rec=S.mode==="std",n=S.errs.length,mean=S.errs.reduce((a,b)=>a+b,0)/n,pb=rec?Shell.record(S.score):false;Shell.beep("win");
   const text="Cobb Angle Sniper "+(S.weekly?"· week "+sgtWeek()+" ":"")+"📐 "+S.score+" pts · mean error "+mean.toFixed(1)+"°\n"+S.log.join("");
-  end.innerHTML='<div class="panel"><h2>Films reported</h2><p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · mean error '+mean.toFixed(1)+'° · '+S.errs.filter(e=>e<=5).length+'/'+S.errs.length+' within expert variability</p><p style="font-size:22px">'+S.log.join("")+'</p>'+Shell.shareButtons(text)+'<button class="btn alt" onclick="begin(false)">New set</button></div>';
-  end.scrollIntoView({behavior:"smooth"})}
+  const within=S.errs.filter(e=>e<=5).length,miss=S.hist.filter(h=>h.miss);
+  end.innerHTML='<div class="panel"><h2>Films reported</h2>'+Shell.rank(S.score/(100*n))+'<p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · mean error '+mean.toFixed(1)+'° · '+within+'/'+n+' within expert variability'+(rec?"":" · practice, no best recorded")+'</p><p style="font-size:22px" aria-label="'+(n-miss.length)+' of '+n+' films on target">'+S.log.join("")+'</p>'+
+    (rec?Shell.shareButtons(text):"")+'<button class="btn alt" id="again">New set</button>'+(miss.length?'<button class="btn alt" id="pm">Practise your misses ('+miss.length+')</button>':"")+'<button class="btn alt" id="chm">Change mode</button>'+
+    (miss.length?'<details class="rv" open><summary>Review your misses</summary><ol>'+miss.map(h=>'<li><b>Film '+h.n+'</b> (true Cobb '+h.f.cobb+'°, '+h.f.upper+'–'+h.f.lower+'): '+h.html+'</li>').join("")+'</ol></details>':'<p class="rv">No misses this round.</p>')+Shell.endExtras()+'</div>';
+  const pn=end.firstChild,list=miss.map(h=>h.f);
+  pn.querySelector("#again").onclick=()=>begin(false);pn.querySelector("#chm").onclick=()=>{end.innerHTML="";intro.style.display="";Shell.focus(intro)};
+  if(miss.length)pn.querySelector("#pm").onclick=()=>begin(false,list);
+  Shell.say("Films reported. Score "+S.score+". Mean error "+mean.toFixed(1)+" degrees. "+within+" of "+n+" within expert variability.");Shell.focus(pn)}
+document.addEventListener("keydown",e=>{if(!S||!S.on||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tag=t&&t.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable))return;const k=e.key.toLowerCase(),btn=tag==="BUTTON"||tag==="A";
+  if((k==="u"||k==="backspace")&&!S.reveal){e.preventDefault();undo.onclick()}
+  else if((k==="1"||k==="2")&&!cls.hidden)classify(k==="1"?0:1);
+  else if((k==="n"||(k==="enter"&&!btn))&&!nextb.hidden){e.preventDefault();nextb.onclick()}
+  else if(k==="c"&&S.reveal)cmp.onclick()});
 go.onclick=()=>begin(false);wk.onclick=()=>begin(true);
 addEventListener("resize",draw);
 Shell.init("cobb-angle-sniper","Cobb Angle Sniper");
+document.getElementById("modes").innerHTML=Shell.modes("Mode",[{id:"std",label:"Standard: 6 films"},{id:"all",label:"Practice: every film"}],"std");
 Shell.sources(["COBBDEF","MORRISSY"],"Films are synthetic, procedurally rendered with known ground truth; they are not patient radiographs. Arcade scores are not a competency assessment.");
 if(new URLSearchParams(location.search).get("mode")==="weekly")begin(true);
 </script></body></html>

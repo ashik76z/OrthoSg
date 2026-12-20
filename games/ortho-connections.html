@@ -56,6 +56,9 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .c0{background:#f2d675}.c1{background:#9fd08a}.c2{background:#9bbce8}.c3{background:#c7a3dc}
 .dots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green);margin-right:6px}
 .dots span.gone{background:#cfd8d3}
+.note{background:#fff;border-left:4px solid var(--green);border-radius:8px;padding:8px 12px;font-size:14px}
+.keys{font-size:13px}@media(pointer:coarse){.keys{display:none}}
+.tile[aria-pressed=true]::after{content:" ✓"}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
@@ -75,9 +78,11 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 <main>
 <p class="muted" id="sub"></p>
 <div id="solved"></div>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid" role="group" aria-label="Puzzle tiles"></div>
 <p class="dots" id="dots">Mistakes left: </p>
-<div><button class="btn" id="submit" disabled>Submit</button><button class="btn alt" id="shuf">Shuffle</button><button class="btn alt" id="clear">Deselect</button><button class="btn alt" id="prac">Practice puzzle</button></div>
+<div><button class="btn" id="submit" disabled>Submit</button><button class="btn alt" id="shuf">Shuffle</button><button class="btn alt" id="clear">Deselect</button><button class="btn alt" id="hint" hidden>Hint</button><button class="btn alt" id="prac">Practice puzzle</button><button class="btn alt" id="today" hidden>Today’s puzzle</button></div>
+<p class="note" id="note" role="status" hidden></p>
+<p class="muted keys">Keys: arrows move between tiles · Space or Enter picks a tile · S submits · D deselects. Practice puzzles are not scored and offer hints.</p>
 <div id="end"></div>
 <div class="panel" style="margin-top:18px"><h2>How to play</h2><p class="muted">Find four groups of four that share a clinical link. Pick four tiles and submit. Four mistakes ends the puzzle. Watch for decoys: “Radial” and “Radial head” rarely sit together. A new daily puzzle unlocks at midnight SGT.</p></div>
 </main>
@@ -124,24 +129,71 @@ const SRC = {
 };
 const Shell = {
   slug:"",muted:false,ctx:null,
+  GAMES:[["ortho-connections","Ortho Connections"],["cast-patrol","Cast Patrol"],["c-arm-sniper","C-Arm Sniper"],["night-float","Night Float"],["fracture-or-physis","Fracture or Physis?"],["gait-detective","Gait Detective"],["cobb-angle-sniper","Cobb Angle Sniper"],["axis-hunter","Axis Hunter"],["ponseti-sculptor","Ponseti Sculptor"],["pavlik-fitter","Pavlik Fitter"]],
   store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  /* This visit only: sessionStorage is cleared when the tab closes, so nothing here carries over to a later visit. */
+  visit(k,v){try{if(v===undefined)return sessionStorage.getItem("orthosg-visit-"+k);sessionStorage.setItem("orthosg-visit-"+k,v)}catch(e){return null}},
+  reduced(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},
   init(slug,title){
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    if(!document.getElementById("arcade-v2")){const css=document.createElement("style");css.id="arcade-v2";css.textContent=
+      ".sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}"+
+      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:32px}"+
+      ".btn:focus-visible,.pill:focus-visible,a:focus-visible,button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d35e37;outline-offset:2px}"+
+      ".osg-next{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.osg-next a{color:var(--green);font-weight:bold}"+
+      ".osg-rank{display:inline-block;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
+      ".osg-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.osg-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:osgfall 1.6s ease-in forwards}"+
+      "@keyframes osgfall{to{transform:translate3d(var(--dx),105vh,0) rotate(540deg);opacity:.2}}"+
+      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px Arial;cursor:pointer;min-height:40px}"+
+      ".osg-modes button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}"+
+      ".osg-paused{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:45;padding:16px}"+
+      "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}";
+      document.head.appendChild(css)}
     const top=document.createElement("section");top.setAttribute("aria-label","Game header");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
-      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
     const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);
     document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
-    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+    const t=document.createElement("div");t.className="toast";t.id="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);
+    const sr=document.createElement("div");sr.className="sr-only";sr.id="osg-sr";sr.setAttribute("aria-live","assertive");sr.setAttribute("aria-atomic","true");document.body.appendChild(sr);
   },
   best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
   record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
-    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
-  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
+    this.visit("played",(+(this.visit("played")||0))+1);const done=(this.visit("games")||"").split(",").filter(Boolean);if(!done.includes(this.slug)){done.push(this.slug);this.visit("games",done.join(","))}
+    return isNew},
+  /* Screen-reader announcement; visible text stays where the game puts it. */
+  say(m){const el=document.getElementById("osg-sr");if(!el)return;el.textContent="";setTimeout(()=>{el.textContent=String(m).replace(/<[^>]*>/g,"")},30)},
+  beep(type){if(this.muted)return;
+    try{if(navigator.vibrate&&matchMedia("(pointer:coarse)").matches){const v={good:12,bad:[30,40,30],win:[20,40,60],zap:8}[type];if(v)navigator.vibrate(v)}}catch(e){}
+    try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
     const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
     o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
   toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  celebrate(){if(this.reduced())return;const box=document.createElement("div");box.className="osg-confetti";box.setAttribute("aria-hidden","true");
+    const cols=["#d35e37","#105647","#c98a00","#1f8a5b","#7fd1ff"];for(let i=0;i<36;i++){const c=document.createElement("i");c.style.left=(Math.random()*100)+"vw";c.style.background=cols[i%cols.length];
+      c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.animationDelay=(Math.random()*.35)+"s";box.appendChild(c)}
+    document.body.appendChild(box);setTimeout(()=>box.remove(),2200);this.toast("New personal best",2200)},
+  /* Training-grade label for an end screen: frac is the game's own 0-1 performance measure. */
+  rank(frac){const R=["Medical student","House officer","Medical officer","Resident","Senior resident","Consultant"];
+    const i=Math.max(0,Math.min(R.length-1,Math.floor((+frac||0)*R.length)));return '<span class="osg-rank">'+R[i]+'</span>'},
+  next(){const i=this.GAMES.findIndex(g=>g[0]===this.slug),done=(this.visit("games")||"").split(",");
+    for(let k=1;k<=this.GAMES.length;k++){const g=this.GAMES[(Math.max(i,0)+k)%this.GAMES.length];if(g[0]!==this.slug&&!done.includes(g[0]))return g}
+    return this.GAMES[(Math.max(i,0)+1)%this.GAMES.length]},
+  /* Footer for an end screen: games played this visit and a link to a game not yet played this visit. */
+  endExtras(){const n=+(this.visit("played")||0),g=this.next();
+    return '<p class="osg-next">'+(n?"This visit: "+n+" game"+(n===1?"":"s")+" finished. ":"")+'Up next: <a href="/games/'+g[0]+'.html">'+g[1]+'</a> · <a href="/games">All games</a></p>'},
+  /* Move keyboard and screen-reader focus to a freshly drawn panel. */
+  focus(el){if(!el)return;const h=el.querySelector("h2,h3")||el;if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}
+    try{el.scrollIntoView({behavior:this.reduced()?"auto":"smooth",block:"nearest"})}catch(e){}},
+  /* Calls pause() when the tab is hidden, so timed games do not run on in the background. */
+  pauseOnHide(pause){document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()})},
+  /* Mode picker: opts=[{id,label}], returns HTML; onPick(id) is called on click. Choice lasts this visit only. */
+  modes(key,opts,def,onPick){const cur=this.visit("mode-"+this.slug+"-"+key)||def;const id="m"+Math.random().toString(36).slice(2,7);
+    setTimeout(()=>{const box=document.getElementById(id);if(!box)return;box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));this.visit("mode-"+this.slug+"-"+key,b.dataset.v);onPick&&onPick(b.dataset.v)})},0);
+    return '<div class="osg-modes" role="group" aria-label="'+key+'" id="'+id+'">'+opts.map(o=>'<button type="button" data-v="'+o.id+'" aria-pressed="'+(o.id===cur?"true":"false")+'">'+o.label+'</button>').join("")+'</div>'},
+  mode(key,def){return this.visit("mode-"+this.slug+"-"+key)||def},
   share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
     const done=()=>this.toast("Result copied — paste into your group chat");
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
@@ -173,45 +225,82 @@ const EMO=["🟨","🟩","🟦","🟪"],EPOCH=Date.UTC(2026,11,15);
 function sgtDay(){return Math.floor((Date.now()+8*3600e3-EPOCH)/864e5)}
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let G,tiles,sel,mistakes,solved,history,daily,num;
-function start(isDaily,seed){
+let G,tiles,sel,mistakes,solved,history,daily,num,guessed,hints,over;
+const $=id=>document.getElementById(id);
+function start(isDaily,seed,forced){
   daily=isDaily;num=sgtDay()+1;const r=rng(seed);
-  G=shuffle(POOL.map((g,i)=>i),r).slice(0,4).map((i,k)=>({...POOL[i],c:k}));
-  tiles=shuffle(G.flatMap(g=>g.w.map(w=>({w,g:g.c}))),r);sel=[];mistakes=0;solved=[];history=[];
-  document.getElementById("sub").textContent=daily?"Daily puzzle #"+num+" · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Singapore"}):"Practice puzzle (not scored)";
-  document.getElementById("end").innerHTML="";document.getElementById("solved").innerHTML="";
-  if(daily){const prev=Shell.store("orthosg-conn-"+num);if(prev){const p=JSON.parse(prev);history=p.h;mistakes=p.m;G.forEach(g=>showSolved(g));tiles=[];render();finish(p.win,true);return}}
+  const pick=forced&&forced.length?forced.concat(shuffle(POOL.map((g,i)=>i).filter(i=>!forced.includes(i)),r)).slice(0,4):shuffle(POOL.map((g,i)=>i),r).slice(0,4);
+  G=pick.map((i,k)=>({...POOL[i],c:k,pi:i}));
+  tiles=shuffle(G.flatMap(g=>g.w.map(w=>({w,g:g.c}))),r);sel=[];mistakes=0;solved=[];history=[];guessed=[];hints=0;over=false;
+  $("sub").textContent=daily?"Daily puzzle #"+num+" · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Singapore"}):forced?"Practice: your missed groups (not scored)":"Practice puzzle (not scored)";
+  $("end").innerHTML="";$("solved").innerHTML="";$("note").hidden=true;$("hint").hidden=daily;$("today").hidden=daily;$("prac").textContent=daily?"Practice puzzle":"New practice puzzle";
+  if(daily){const prev=Shell.store("orthosg-conn-"+num);if(prev){const p=JSON.parse(prev);history=p.h;mistakes=p.m;G.forEach(g=>showSolved(g));tiles=[];finish(p.win,true);render();return}}
   render()}
 function render(){
-  const grid=document.getElementById("grid");grid.innerHTML="";
-  tiles.forEach(t=>{const b=document.createElement("button");b.className="tile"+(sel.includes(t)?" sel":"");b.textContent=t.w;
-    b.onclick=()=>{if(sel.includes(t))sel=sel.filter(x=>x!==t);else if(sel.length<4)sel.push(t);Shell.beep("tick");render()};grid.appendChild(b)});
-  document.getElementById("dots").innerHTML="Mistakes left: "+[0,1,2,3].map(i=>'<span class="'+(i<4-mistakes?"":"gone")+'"></span>').join("");
-  document.getElementById("submit").disabled=sel.length!==4;}
-function showSolved(g){const d=document.createElement("div");d.className="solved c"+g.c;
-  d.innerHTML="<h3>"+g.n+"</h3><p>"+g.w.join(" · ")+"</p><small>"+g.x+" "+g.s.map(k=>Shell.cite(k)).join(" ")+"</small>";
-  document.getElementById("solved").appendChild(d)}
-document.getElementById("submit").onclick=()=>{
-  if(sel.length!==4)return;const gs=sel.map(t=>t.g);history.push(gs.map(i=>EMO[i]).join(""));
+  const grid=$("grid"),a=document.activeElement,ft=a&&a._t?a._t:null,fi=ft?[...grid.children].indexOf(a):-1;
+  grid.innerHTML="";
+  tiles.forEach(t=>{const b=document.createElement("button");b.type="button";b._t=t;b.className="tile"+(sel.includes(t)?" sel":"");b.textContent=t.w;b.setAttribute("aria-pressed",sel.includes(t)?"true":"false");
+    b.onclick=()=>{if(over)return;if(sel.includes(t))sel=sel.filter(x=>x!==t);else if(sel.length<4)sel.push(t);else{Shell.toast("Four tiles chosen: submit or deselect");return}Shell.beep("tick");render()};grid.appendChild(b)});
+  if(fi>=0){const kids=[...grid.children],nb=kids.find(b=>b._t===ft)||kids[Math.min(fi,kids.length-1)];if(nb)nb.focus()}
+  const left=4-mistakes;
+  $("dots").innerHTML="Mistakes left: "+left+' <b aria-hidden="true">'+[0,1,2,3].map(i=>'<span class="'+(i<left?"":"gone")+'"></span>').join("")+"</b>"+(over?"":" · Groups found: "+solved.length+" of 4 · Selected: "+sel.length+" of 4");
+  $("submit").disabled=over||sel.length!==4;$("shuf").disabled=$("clear").disabled=$("hint").disabled=over;}
+function showSolved(g,revealed){const d=document.createElement("div");d.className="solved c"+g.c;
+  d.innerHTML="<h3>"+g.n+(revealed?" · revealed":"")+"</h3><p>"+g.w.join(" · ")+"</p><small>"+g.x+" "+g.s.map(k=>Shell.cite(k)).join(" ")+"</small>";
+  $("solved").appendChild(d)}
+function submit(){
+  if(over||sel.length!==4)return;
+  const key=sel.map(t=>t.w).sort().join("|");if(guessed.includes(key)){Shell.toast("Already guessed");Shell.say("Already guessed. No mistake counted.");return}
+  guessed.push(key);
+  const gs=sel.map(t=>t.g);history.push(gs.map(i=>EMO[i]).join(""));
   const same=gs.every(x=>x===gs[0]);
   if(same){const g=G[gs[0]];solved.push(g);tiles=tiles.filter(t=>!sel.includes(t));sel=[];showSolved(g);Shell.beep("good");
+    Shell.say("Correct: "+g.n+". "+solved.length+" of 4 groups found.");
     if(solved.length===4)finish(true);render();return}
   const counts={};gs.forEach(x=>counts[x]=(counts[x]||0)+1);
-  mistakes++;Shell.beep("bad");Shell.toast(Math.max(...Object.values(counts))===3?"One away…":"Not a group");
-  const grid=document.getElementById("grid");grid.classList.add("shake");setTimeout(()=>grid.classList.remove("shake"),300);
-  if(mistakes>=4){G.filter(g=>!solved.includes(g)).forEach(showSolved);tiles=[];sel=[];render();finish(false);return}
-  render()};
-document.getElementById("shuf").onclick=()=>{shuffle(tiles,Math.random);render()};
-document.getElementById("clear").onclick=()=>{sel=[];render()};
-document.getElementById("prac").onclick=()=>start(false,Math.floor(Math.random()*1e9));
-function finish(win,replay){
+  mistakes++;Shell.beep("bad");const near=Math.max(...Object.values(counts))===3;Shell.toast(near?"One away…":"Not a group");
+  Shell.say((near?"One away. ":"Not a group. ")+(4-mistakes)+" mistake"+(4-mistakes===1?"":"s")+" left.");
+  const grid=$("grid");grid.classList.remove("shake");void grid.offsetWidth;grid.classList.add("shake");setTimeout(()=>grid.classList.remove("shake"),300);
+  if(mistakes>=4){const miss=G.filter(g=>!solved.includes(g));miss.forEach(g=>showSolved(g,true));tiles=[];sel=[];finish(false,false,miss);render();return}
+  render()}
+function hint(){if(daily||over)return;const left=G.filter(g=>!solved.includes(g));if(!left.length)return;const g=left[hints%left.length];hints++;
+  const n=$("note");n.innerHTML="Hint: one group is <b>"+g.n+"</b>";n.hidden=false;Shell.say("Hint: one group is "+g.n)}
+function nextIn(){const ms=864e5-((Date.now()+8*3600e3)%864e5);return Math.floor(ms/36e5)+" h "+Math.floor(ms%36e5/6e4)+" min"}
+$("submit").onclick=submit;
+$("shuf").onclick=()=>{if(over)return;shuffle(tiles,Math.random);render();Shell.say("Tiles shuffled")};
+$("clear").onclick=()=>{sel=[];render()};
+$("hint").onclick=hint;
+/* Leaving an unfinished daily for a practice puzzle keeps its progress for this page view. */
+let stash=null;
+function practise(forced){if(daily&&!over)stash={num,G,tiles,mistakes,solved,history,guessed};start(false,Math.floor(Math.random()*1e9),forced)}
+function today(){const s=stash;stash=null;start(true,sgtDay()*7919+17);
+  if(s&&s.num===num&&!over){G=s.G;tiles=s.tiles;mistakes=s.mistakes;solved=s.solved;history=s.history;guessed=s.guessed;sel=[];solved.forEach(g=>showSolved(g));render()}}
+$("prac").onclick=()=>practise();
+$("today").onclick=today;
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||"")||e.target.isContentEditable||document.querySelector("dialog[open]"))return;
+  const a=document.activeElement;
+  if(a&&a._t&&/^Arrow/.test(e.key)){const kids=[...$("grid").children],j=kids.indexOf(a)+{ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[e.key];if(kids[j]){kids[j].focus();e.preventDefault()}return}
+  const k=e.key.toLowerCase();if(k==="s"&&!over&&sel.length===4){e.preventDefault();submit()}else if(k==="d"&&!over){sel=[];render()}});
+function finish(win,replay,miss){
+  over=true;
   if(daily&&!replay){Shell.store("orthosg-conn-"+num,JSON.stringify({h:history,m:mistakes,win}));
     if(win)Shell.record(mistakes,true);
     const st=+(Shell.store("orthosg-conn-streak")||0),last=+(Shell.store("orthosg-conn-last")||-9);
     Shell.store("orthosg-conn-streak",win?(last===num-1?st+1:1):0);Shell.store("orthosg-conn-last",num)}
   if(win&&!replay)Shell.beep("win");
   const text="Ortho Connections"+(daily?" #"+num:" (practice)")+"\n"+history.join("\n")+"\n"+(win?"Solved, "+mistakes+" mistake"+(mistakes===1?"":"s"):"Out of guesses");
-  document.getElementById("end").innerHTML='<div class="panel"><h2>'+(win?"Solved":"Puzzle over")+'</h2><p class="muted">'+(daily?"Streak: "+(Shell.store("orthosg-conn-streak")||0)+" · come back tomorrow for #"+(num+1):"Practice round")+'</p><pre style="font-size:20px;line-height:1.15">'+history.join("\n")+'</pre>'+Shell.shareButtons(text)+'</div>'}
+  const found=win?4:solved.length,known=win||!replay,ms=mistakes+" mistake"+(mistakes===1?"":"s");
+  const sum=win?"Solved with "+ms+".":"Out of guesses."+(replay?"":" Groups found: "+found+" of 4.");
+  const end=$("end");
+  end.innerHTML='<div class="panel"><h2>'+(win?"Solved":"Puzzle over")+'</h2>'+(known?Shell.rank(win?(5-mistakes)/5:found/6):"")+
+   '<p class="muted">'+sum+(!daily&&hints?" Hints used: "+hints+".":"")+'</p>'+
+   '<p class="muted">'+(daily?"Streak: "+(Shell.store("orthosg-conn-streak")||0)+" · come back tomorrow for #"+(num+1)+" (in "+nextIn()+")":"Practice round")+'</p><pre style="font-size:20px;line-height:1.15" aria-label="Your guesses as coloured squares">'+history.join("\n")+'</pre>'+
+   (miss&&miss.length?'<h3 style="font:bold 13px monospace;text-transform:uppercase;letter-spacing:1px">Review your misses</h3><ul>'+miss.map(g=>"<li><b>"+g.n+"</b>: "+g.w.join(" · ")+". "+g.x+" "+g.s.map(k=>Shell.cite(k)).join(" ")+"</li>").join("")+"</ul>":"")+
+   Shell.shareButtons(text)+'<div>'+(miss&&miss.length?'<button type="button" class="btn" id="retry">Practise the missed groups</button>':"")+'<button type="button" class="btn alt" id="again">'+(daily?"Try a practice puzzle":"Another practice puzzle")+'</button></div>'+Shell.endExtras()+'</div>';
+  $("again").onclick=()=>practise();
+  if(miss&&miss.length)$("retry").onclick=()=>practise(miss.map(g=>g.pi));
+  if(!replay){Shell.say((win?"Solved. ":"Puzzle over. ")+sum);Shell.focus(end.firstChild)}}
 Shell.init("ortho-connections","Ortho Connections");
 Shell.sources(["PATEL","PONSETI","KOCHER","CAIRD","SHAW","BAE","PECK","BOAST11","BABAL","BOAST4","BOAST10","SKAGGS"]);
 start(true,sgtDay()*7919+17);

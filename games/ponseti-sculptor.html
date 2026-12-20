@@ -59,6 +59,12 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .ctrl .btn.on{outline:3px solid #d99025}
 .fb{min-height:44px;font-size:14px}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 .nogl{padding:30px;color:#e8eeeb}
+.ctrl .btn.hint{outline:3px dashed #45d6c8;outline-offset:2px}
+.keys{font-size:13px;margin:6px 0 0}
+details.kb{margin:8px 0;font-size:14px}details.kb summary{cursor:pointer;color:var(--green);font-weight:bold;min-height:32px}
+details.kb .btn{font-size:14px}
+.review li{margin:6px 0}
+@media(max-width:600px){.views{top:auto;bottom:10px;flex-direction:row}.stage3d{height:min(48vh,420px)}.ctrl .btn{min-height:48px}}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
@@ -76,8 +82,8 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 
 <main>
 <div class="hud"><div><b>Cast</b><span id="castn">0</span></div><div><b>Errors</b><span id="errs">0</span></div><div><b>Session budget</b><span id="budget">–</span></div><div><b>Score</b><span id="score">–</span></div></div>
-<div class="stage3d" id="host"><div class="gauges" id="gauges"></div><div class="views"><button class="pill" data-v="top">Top</button><button class="pill" data-v="front">Front</button><button class="pill" data-v="side">Medial</button></div></div>
-<p class="fb" id="fb">Tap the foot to place your thumb as the fulcrum, then hold a manoeuvre button.</p>
+<div class="stage3d" id="host"><div class="gauges" id="gauges"></div><div class="views"><button type="button" class="pill" data-v="top" aria-label="Top view">Top</button><button type="button" class="pill" data-v="front" aria-label="Front view">Front</button><button type="button" class="pill" data-v="side" aria-label="Medial view">Medial</button><button type="button" class="pill" data-v="reset" aria-label="Reset view">Reset</button></div></div>
+<p class="fb" id="fb" aria-live="polite">Tap the foot to place your thumb as the fulcrum, then hold a manoeuvre button.</p>
 <div class="ctrl">
 <button class="btn" id="bSup">Hold: supinate forefoot (lift 1st ray)</button>
 <button class="btn" id="bAbd">Hold: abduct forefoot</button>
@@ -85,8 +91,10 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 <button class="btn alt" id="bCast">Apply cast (end session)</button>
 <button class="btn alt" id="bTen">Achilles tenotomy</button>
 <button class="btn" id="bFin" hidden>Final cast → brace</button>
+<button class="btn alt" id="bHint" hidden>Hint (H)</button>
 </div>
-<div class="panel" id="intro"><h2>Ponseti Sculptor</h2><p class="muted">A right clubfoot on a training manikin. Correct it session by session, as in serial casting. Each session the soft tissues allow only so much stretch; then you cast and the gain is kept. Find the right fulcrum, put the manoeuvres in the right order, and finish in as few casts as you can without forcing anything.</p><button class="btn" id="go">Begin first session</button></div>
+<details class="kb"><summary>No mouse or touch? Place your thumb with buttons</summary><div id="thumbBtns"></div></details>
+<div class="panel" id="intro"><h2>Ponseti Sculptor</h2><p class="muted">A right clubfoot on a training manikin. Correct it session by session, as in serial casting. Each session the soft tissues allow only so much stretch; then you cast and the gain is kept. Find the right fulcrum, put the manoeuvres in the right order, and finish in as few casts as you can without forcing anything.</p><p class="muted keys">Keys: hold 1, 2 or 3 for the manoeuvres · C cast · T tenotomy · F final cast · H hint (practice). Tab to the 3D view to turn it with the arrow keys; + and − zoom, 0 resets. Drag to turn, pinch or scroll to zoom.</p><button class="btn" id="go">Begin first session</button></div>
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
@@ -132,24 +140,71 @@ const SRC = {
 };
 const Shell = {
   slug:"",muted:false,ctx:null,
+  GAMES:[["ortho-connections","Ortho Connections"],["cast-patrol","Cast Patrol"],["c-arm-sniper","C-Arm Sniper"],["night-float","Night Float"],["fracture-or-physis","Fracture or Physis?"],["gait-detective","Gait Detective"],["cobb-angle-sniper","Cobb Angle Sniper"],["axis-hunter","Axis Hunter"],["ponseti-sculptor","Ponseti Sculptor"],["pavlik-fitter","Pavlik Fitter"]],
   store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  /* This visit only: sessionStorage is cleared when the tab closes, so nothing here carries over to a later visit. */
+  visit(k,v){try{if(v===undefined)return sessionStorage.getItem("orthosg-visit-"+k);sessionStorage.setItem("orthosg-visit-"+k,v)}catch(e){return null}},
+  reduced(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},
   init(slug,title){
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    if(!document.getElementById("arcade-v2")){const css=document.createElement("style");css.id="arcade-v2";css.textContent=
+      ".sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}"+
+      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:32px}"+
+      ".btn:focus-visible,.pill:focus-visible,a:focus-visible,button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d35e37;outline-offset:2px}"+
+      ".osg-next{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.osg-next a{color:var(--green);font-weight:bold}"+
+      ".osg-rank{display:inline-block;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
+      ".osg-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.osg-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:osgfall 1.6s ease-in forwards}"+
+      "@keyframes osgfall{to{transform:translate3d(var(--dx),105vh,0) rotate(540deg);opacity:.2}}"+
+      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px Arial;cursor:pointer;min-height:40px}"+
+      ".osg-modes button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}"+
+      ".osg-paused{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:45;padding:16px}"+
+      "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}";
+      document.head.appendChild(css)}
     const top=document.createElement("section");top.setAttribute("aria-label","Game header");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
-      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
     const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);
     document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
-    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+    const t=document.createElement("div");t.className="toast";t.id="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);
+    const sr=document.createElement("div");sr.className="sr-only";sr.id="osg-sr";sr.setAttribute("aria-live","assertive");sr.setAttribute("aria-atomic","true");document.body.appendChild(sr);
   },
   best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
   record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
-    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
-  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
+    this.visit("played",(+(this.visit("played")||0))+1);const done=(this.visit("games")||"").split(",").filter(Boolean);if(!done.includes(this.slug)){done.push(this.slug);this.visit("games",done.join(","))}
+    return isNew},
+  /* Screen-reader announcement; visible text stays where the game puts it. */
+  say(m){const el=document.getElementById("osg-sr");if(!el)return;el.textContent="";setTimeout(()=>{el.textContent=String(m).replace(/<[^>]*>/g,"")},30)},
+  beep(type){if(this.muted)return;
+    try{if(navigator.vibrate&&matchMedia("(pointer:coarse)").matches){const v={good:12,bad:[30,40,30],win:[20,40,60],zap:8}[type];if(v)navigator.vibrate(v)}}catch(e){}
+    try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
     const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
     o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
   toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  celebrate(){if(this.reduced())return;const box=document.createElement("div");box.className="osg-confetti";box.setAttribute("aria-hidden","true");
+    const cols=["#d35e37","#105647","#c98a00","#1f8a5b","#7fd1ff"];for(let i=0;i<36;i++){const c=document.createElement("i");c.style.left=(Math.random()*100)+"vw";c.style.background=cols[i%cols.length];
+      c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.animationDelay=(Math.random()*.35)+"s";box.appendChild(c)}
+    document.body.appendChild(box);setTimeout(()=>box.remove(),2200);this.toast("New personal best",2200)},
+  /* Training-grade label for an end screen: frac is the game's own 0-1 performance measure. */
+  rank(frac){const R=["Medical student","House officer","Medical officer","Resident","Senior resident","Consultant"];
+    const i=Math.max(0,Math.min(R.length-1,Math.floor((+frac||0)*R.length)));return '<span class="osg-rank">'+R[i]+'</span>'},
+  next(){const i=this.GAMES.findIndex(g=>g[0]===this.slug),done=(this.visit("games")||"").split(",");
+    for(let k=1;k<=this.GAMES.length;k++){const g=this.GAMES[(Math.max(i,0)+k)%this.GAMES.length];if(g[0]!==this.slug&&!done.includes(g[0]))return g}
+    return this.GAMES[(Math.max(i,0)+1)%this.GAMES.length]},
+  /* Footer for an end screen: games played this visit and a link to a game not yet played this visit. */
+  endExtras(){const n=+(this.visit("played")||0),g=this.next();
+    return '<p class="osg-next">'+(n?"This visit: "+n+" game"+(n===1?"":"s")+" finished. ":"")+'Up next: <a href="/games/'+g[0]+'.html">'+g[1]+'</a> · <a href="/games">All games</a></p>'},
+  /* Move keyboard and screen-reader focus to a freshly drawn panel. */
+  focus(el){if(!el)return;const h=el.querySelector("h2,h3")||el;if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}
+    try{el.scrollIntoView({behavior:this.reduced()?"auto":"smooth",block:"nearest"})}catch(e){}},
+  /* Calls pause() when the tab is hidden, so timed games do not run on in the background. */
+  pauseOnHide(pause){document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()})},
+  /* Mode picker: opts=[{id,label}], returns HTML; onPick(id) is called on click. Choice lasts this visit only. */
+  modes(key,opts,def,onPick){const cur=this.visit("mode-"+this.slug+"-"+key)||def;const id="m"+Math.random().toString(36).slice(2,7);
+    setTimeout(()=>{const box=document.getElementById(id);if(!box)return;box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));this.visit("mode-"+this.slug+"-"+key,b.dataset.v);onPick&&onPick(b.dataset.v)})},0);
+    return '<div class="osg-modes" role="group" aria-label="'+key+'" id="'+id+'">'+opts.map(o=>'<button type="button" data-v="'+o.id+'" aria-pressed="'+(o.id===cur?"true":"false")+'">'+o.label+'</button>').join("")+'</div>'},
+  mode(key,def){return this.visit("mode-"+this.slug+"-"+key)||def},
   share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
     const done=()=>this.toast("Result copied — paste into your group chat");
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
@@ -169,9 +224,30 @@ Shell.sources(["DIETZ","RADLER","PONSETI"],"Foot geometry is a stylised training
 <script type="module">
 import {stage,skin,webglOK} from "/games/assets/vendor/stage3d.js";
 const host=document.getElementById("host"),fb=document.getElementById("fb");
-if(!webglOK()){host.innerHTML='<p class="nogl">This game needs WebGL, which this browser has not made available.</p>'}
+const NOGL="This game needs WebGL, which this browser has not made available.";
+const nogl=m=>{host.innerHTML='<p class="nogl">'+m+'</p>';const g=document.getElementById("go");g.disabled=true;fb.textContent=""};
+const LIFT=0.75;let S3=null;if(webglOK()){try{S3=stage(host,{target:[0.75,0.35+LIFT,0],dist:3.3,yaw:-0.9,pitch:0.42})}catch(e){S3=null}}
+if(!S3){nogl(NOGL+" Try another browser, or switch on hardware acceleration in its settings.")}
 else{
-const LIFT=0.75;const S3=stage(host,{target:[0.75,0.35+LIFT,0],dist:3.3,yaw:-0.9,pitch:0.42}),{THREE,scene}=S3;
+const {THREE,scene,renderer,el}=S3,coarse=matchMedia("(pointer:coarse)").matches;
+// phones: cap pixel ratio and shadow size; render only when something changes
+if(coarse){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth,host.clientHeight,false);scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow)o.shadow.mapSize.set(1024,1024)})}
+let need=4;const wake=(n=2)=>{need=Math.max(need,n)},rr=renderer.render.bind(renderer);
+renderer.render=(sc,c)=>{if(need>0||S3.orbit.drag){need--;rr(sc,c)}};new ResizeObserver(()=>wake()).observe(host);
+el.addEventListener("webglcontextlost",e=>{e.preventDefault();st.on=false;st.hold=null;host.insertAdjacentHTML("beforeend",'<p class="nogl" style="position:absolute;inset:auto 0 0 0;background:#101820e6;margin:0">The 3D view stopped because the graphics reset. Reload the page to continue.</p>')});
+const home={yaw:S3.orbit.yaw,pitch:S3.orbit.pitch,dist:S3.orbit.dist};
+const zoom=f=>{S3.orbit.dist=Math.max(home.dist*0.55,Math.min(home.dist*1.6,S3.orbit.dist*f));S3.place();wake()};
+el.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.1:1/1.1)},{passive:false});
+const pts=new Map();let pinch=0,noPick=false;const pd=()=>{const [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+el.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){S3.orbit.drag=null;noPick=true;pinch=pd()}});
+addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&pinch){const d=pd();zoom(pinch/d);pinch=d}});
+const ptUp=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size)setTimeout(()=>{noPick=false},0)};addEventListener("pointerup",ptUp);addEventListener("pointercancel",ptUp);
+el.tabIndex=0;el.setAttribute("role","application");el.setAttribute("aria-label","3D view of the clubfoot. Arrow keys turn it, plus and minus zoom, 0 resets. The C, A, V and E gauges describe the deformity in text.");
+el.addEventListener("keydown",e=>{const o=S3.orbit,k=e.key;
+  if(k==="ArrowLeft")o.yaw+=0.12;else if(k==="ArrowRight")o.yaw-=0.12;else if(k==="ArrowUp")o.pitch=Math.min(1.35,o.pitch+0.08);else if(k==="ArrowDown")o.pitch=Math.max(0.05,o.pitch-0.08);
+  else if(k==="+"||k==="=")return e.preventDefault(),zoom(1/1.1);else if(k==="-"||k==="_")return e.preventDefault(),zoom(1.1);else if(k==="0")return e.preventDefault(),resetView();else return;
+  e.preventDefault();S3.place();wake()});
+function resetView(){S3.view(home.yaw,home.pitch,home.dist);wake()}
 // ---------- foot: sphere deformed into a foot, skinned by linear blend between hindfoot and forefoot frames
 const geo=new THREE.SphereGeometry(1,96,64);const base=geo.attributes.position.array.slice();const sArr=new Float32Array(geo.attributes.position.count);
 const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -189,7 +265,7 @@ const castMat=new THREE.MeshStandardMaterial({color:0xf2efe6,roughness:0.95,tran
 const castShell=new THREE.Mesh(new THREE.CapsuleGeometry(0.34,2.0,8,24),castMat);castShell.position.set(0.55,0.75+LIFT,0);castShell.rotation.z=0.55;scene.add(castShell);
 const thumb=new THREE.Mesh(new THREE.SphereGeometry(0.06,24,16),new THREE.MeshStandardMaterial({color:0xd99025,emissive:0x4a2a00}));thumb.visible=false;scene.add(thumb);
 // ---------- state (degrees). add>0 = adducted; target abduction -50 (foot abducted ~50° from the frontal plane of the tibia)
-const st={cav:25,add:35,eq:40,dfGain:0,ten:false,session:1,budget:{cav:15,abd:20,df:5},fulcrum:null,errors:0,on:false,done:false,hold:null};
+const st={cav:25,add:35,eq:40,dfGain:0,ten:false,session:1,budget:{cav:15,abd:20,df:5},fulcrum:null,errors:0,on:false,done:false,hold:null,mode:"std",log:[]};
 const varus=()=>30*Math.max(0,Math.min(1,(st.add+50)/85));
 const equinus=()=>st.ten?-15:Math.max(-15,st.eq-15*Math.max(0,Math.min(1,(35-st.add)/85))-st.dfGain);
 const A=new THREE.Vector3(0.36,0.42+LIFT,0),T=new THREE.Vector3(0.62,0.34+LIFT,0),M=new THREE.Vector3(0.82,0.24+LIFT,0);
@@ -204,20 +280,28 @@ function deform(){frames();const p=geo.attributes.position.array;
   geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();
   toes.children.forEach((t,k)=>{t.position.copy(toeBase[k]).applyMatrix4(Mf);t.quaternion.setFromRotationMatrix(new THREE.Matrix4().extractRotation(Mf)).multiply(new THREE.Quaternion().setFromAxisAngle(Z,Math.PI/2))});
   leg.position.set(A.x-0.04,A.y-0.12,0);
-  if(st.fulcrum){thumb.position.copy(st.fulcrum.p).applyMatrix4(st.fulcrum.m==="h"?Mh:Mf)}gauges()}
+  if(st.fulcrum){thumb.position.copy(st.fulcrum.p).applyMatrix4(st.fulcrum.m==="h"?Mh:Mf)}gauges();wake()}
 // landmarks in the undeformed foot frame
 const L={talar:{p:new THREE.Vector3(0.66,0.36+LIFT,0.2),m:"h",name:"lateral head of the talus"},heel:{p:new THREE.Vector3(0.06,0.2+LIFT,0),m:"h",name:"heel"},
   medmid:{p:new THREE.Vector3(0.85,0.25+LIFT,-0.24),m:"f",name:"medial midfoot"},fore:{p:new THREE.Vector3(1.35,0.22+LIFT,0),m:"f",name:"forefoot"}};
-S3.el.addEventListener("pointerup",e=>{if(!st.on||S3.orbit.drag&&S3.orbit.drag.moved)return;const h=S3.pick(e,[foot]);if(!h)return;
+S3.el.addEventListener("pointerup",e=>{if(!st.on||noPick||S3.orbit.drag&&S3.orbit.drag.moved)return;const h=S3.pick(e,[foot]);if(!h)return;
   frames();let best=null,bd=1e9;for(const k in L){const q=L[k].p.clone().applyMatrix4(L[k].m==="h"?Mh:Mf),d=q.distanceTo(h.point);if(d<bd){bd=d;best=k}}
+  placeThumb(best)});
+function placeThumb(best){if(!st.on)return;frames();
   if(best==="heel"){err("Never touch the heel. The fulcrum is the lateral head of the talus, so the calcaneus can abduct beneath it.","DIETZ");return}
   st.fulcrum=L[best];thumb.visible=true;deform();
-  fb.className="fb "+(best==="talar"?"good":"bad");fb.innerHTML=best==="talar"?"Thumb on the lateral head of the talus: correct fulcrum. ":"Thumb on the "+L[best].name+". The Ponseti fulcrum is the lateral head of the talus. "+Shell.cite("DIETZ")});
+  fb.className="fb "+(best==="talar"?"good":"bad");fb.innerHTML=best==="talar"?"Thumb on the lateral head of the talus: correct fulcrum. ":"Thumb on the "+L[best].name+". The Ponseti fulcrum is the lateral head of the talus. "+Shell.cite("DIETZ");Shell.say((best==="talar"?"Correct. ":"Incorrect. ")+fb.textContent)}
+document.getElementById("thumbBtns").innerHTML=Object.keys(L).map(k=>'<button type="button" class="btn alt" data-k="'+k+'">'+L[k].name+'</button>').join("");
+document.querySelectorAll("#thumbBtns .btn").forEach(b=>b.onclick=()=>placeThumb(b.dataset.k));
 function gauges(){const rows=[["C · cavus",st.cav,25,v=>v<=3],["A · adductus",st.add,35,v=>v<=-45,true],["V · heel varus",varus(),30,v=>v<=2],["E · equinus",equinus(),40,v=>v<=-10,true]];
   document.getElementById("gauges").innerHTML=rows.map(([n,val,mx,ok,signed])=>{const pct=signed?Math.max(0,Math.min(100,(val+50)/(mx+50)*100)):Math.max(0,val/mx*100);
-    return '<div class="'+(ok(val)?"done":"")+'">'+n+' '+(signed&&val<0?(n.startsWith("A")?"abducted ":"dorsiflexed ")+Math.abs(val).toFixed(0):val.toFixed(0))+'°<i><b style="width:'+pct+'%"></b></i></div>'}).join("");
-  document.getElementById("budget").textContent="C "+st.budget.cav.toFixed(0)+" · A "+st.budget.abd.toFixed(0)+"°"}
-function err(msg,src){st.errors++;document.getElementById("errs").textContent=st.errors;fb.className="fb bad";fb.innerHTML="✗ "+msg+" "+Shell.cite(src);Shell.beep("bad");st.hold=null;document.querySelectorAll(".ctrl .btn").forEach(b=>b.classList.remove("on"))}
+    return '<div class="'+(ok(val)?"done":"")+'">'+(ok(val)?"✓ ":"")+n+' '+(signed&&val<0?(n.startsWith("A")?"abducted ":"dorsiflexed ")+Math.abs(val).toFixed(0):val.toFixed(0))+'°<i><b style="width:'+pct+'%"></b></i></div>'}).join("");
+  document.getElementById("budget").textContent="C "+st.budget.cav.toFixed(0)+" · A "+st.budget.abd.toFixed(0)+"°";if(st.mode==="practice")showHint(false)}
+// practice mode: point at the next useful control (follows the game's own rules; no new teaching text)
+function nextStep(){if(!st.fulcrum||st.fulcrum!==L.talar)return null;if(st.cav>3)return st.budget.cav>0?"bSup":"bCast";if(st.add>-45)return st.budget.abd>0?"bAbd":"bCast";return st.ten?"bFin":"bTen"}
+function showHint(say){if(!st.on)return;const id=nextStep();document.querySelectorAll(".ctrl .btn").forEach(b=>b.classList.toggle("hint",b.id===id));if(!say)return;
+  const m=id?"Hint: next, use “"+document.getElementById(id).textContent+"”.":"Hint: Set the fulcrum first: thumb on the lateral head of the talus.";fb.className="fb";fb.textContent=m;Shell.say(m)}
+function err(msg,src){st.errors++;st.log.push([msg,src]);Shell.say("Incorrect. "+msg);document.getElementById("errs").textContent=st.errors;fb.className="fb bad";fb.innerHTML="✗ "+msg+" "+Shell.cite(src);Shell.beep("bad");st.hold=null;document.querySelectorAll(".ctrl .btn").forEach(b=>b.classList.remove("on"))}
 const rate=14;
 S3.onFrame(dt=>{if(!st.on||!st.hold)return;const d=rate*dt;
   if(st.hold==="sup"){if(st.budget.cav<=0){fb.textContent="Tissues at their limit for this session. Cast to hold the gain.";return}const k=Math.min(d,st.budget.cav,st.cav);st.cav-=k;st.budget.cav-=k;if(st.cav<=0.01){fb.className="fb good";fb.textContent="Cavus corrected: the forefoot is now aligned with the hindfoot."}}
@@ -227,20 +311,35 @@ S3.onFrame(dt=>{if(!st.on||!st.hold)return;const d=rate*dt;
   if(st.hold==="df"){if(st.add>-40&&!st.ten)return err("Dorsiflexing before full abduction risks breaking the midfoot (rocker-bottom). The equinus comes last.","DIETZ");
     const k=Math.min(d*0.5,5-st.dfGain);st.dfGain+=Math.max(0,k);if(st.dfGain>=5)fb.textContent="The ankle equinus is fixed. Residual equinus after full abduction usually needs an Achilles tenotomy."}
   deform()});
-function holdBtn(id,key){const b=document.getElementById(id);const on=e=>{e.preventDefault();if(!st.on)return;st.hold=key;b.classList.add("on")},off=()=>{if(st.hold===key)st.hold=null;b.classList.remove("on")};
-  b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off)}
+const HB={};
+function holdBtn(id,key){const b=document.getElementById(id);const on=e=>{e&&e.preventDefault();if(!st.on)return;st.hold=key;b.classList.add("on")},off=()=>{if(st.hold===key)st.hold=null;b.classList.remove("on")};HB[key]={on,off};
+  b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);b.addEventListener("contextmenu",e=>e.preventDefault());
+  b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)on()}});b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")off()});b.addEventListener("blur",off)}
 holdBtn("bSup","sup");holdBtn("bAbd","abd");holdBtn("bDf","df");
+const releaseAll=()=>Object.values(HB).forEach(h=>h.off());addEventListener("blur",releaseAll);
+const KH={"1":"sup","2":"abd","3":"df"},KC={c:"bCast",t:"bTen",f:"bFin",h:"bHint"};
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable],[role=dialog]")))return;const k=e.key.toLowerCase();
+  if(KH[k]){e.preventDefault();if(!e.repeat)HB[KH[k]].on();return}
+  if(KC[k]&&!e.repeat){const b=document.getElementById(KC[k]);if(!b.hidden&&st.on){e.preventDefault();b.click()}}});
+addEventListener("keyup",e=>{if(KH[e.key])HB[KH[e.key]].off()});
+document.getElementById("bHint").onclick=()=>showHint(true);
 document.getElementById("bCast").onclick=()=>{if(!st.on)return;st.session++;document.getElementById("castn").textContent=st.session-1;st.budget={cav:15,abd:20,df:5};st.fulcrum=null;thumb.visible=false;
-  castMat.opacity=0.95;Shell.beep("good");fb.className="fb";fb.textContent="Cast applied and changed after 5–7 days. Session "+st.session+": place your thumb again.";
-  let t=0;const fade=dt=>{t+=dt;if(t>1.2)castMat.opacity=Math.max(0,castMat.opacity-dt*1.5)};S3.onFrame(fade);gauges()};
+  castMat.opacity=0.95;Shell.beep("good");fb.className="fb";fb.textContent="Cast applied and changed after 5–7 days. Session "+st.session+": place your thumb again.";Shell.say(fb.textContent);
+  releaseAll();fadeT=0;wake();gauges()};
+let fadeT=-1;S3.onFrame(dt=>{if(fadeT<0)return;fadeT+=dt;wake();if(fadeT>1.2){castMat.opacity=Math.max(0,castMat.opacity-dt*1.5);if(castMat.opacity<=0)fadeT=-1}});
 document.getElementById("bTen").onclick=()=>{if(!st.on||st.ten)return;
   if(st.add>-45||st.cav>3)return err("Tenotomy comes only after full abduction (about 50°) with cavus, adductus and varus corrected.","DIETZ");
-  st.ten=true;deform();fb.className="fb good";fb.innerHTML="Percutaneous Achilles tenotomy: ankle dorsiflexes past 15°. "+Shell.cite("DIETZ");Shell.beep("good");document.getElementById("bFin").hidden=false};
+  st.ten=true;deform();fb.className="fb good";fb.innerHTML="Percutaneous Achilles tenotomy: ankle dorsiflexes past 15°. "+Shell.cite("DIETZ");Shell.say("Correct. "+fb.textContent);Shell.beep("good");document.getElementById("bFin").hidden=false;if(st.mode==="practice")showHint(false)};
 document.getElementById("bFin").onclick=finish;
-function finish(){st.on=false;const casts=st.session-1,score=Math.max(0,1000-150*st.errors-60*Math.max(0,casts-5));document.getElementById("score").textContent=score;const pb=Shell.record(score);Shell.beep("win");
-  const em="🦶 casts "+casts+" · errors "+st.errors;document.getElementById("end").innerHTML='<div class="panel"><h2>Corrected</h2><p class="muted">Score '+score+(pb?" · new personal best":"")+'. '+casts+' corrective casts before tenotomy; most idiopathic clubfeet need 4–7 sessions.</p><p>Next: final cast for three weeks, then a foot abduction brace 23 hours a day for 3 months, and at night and naps until about age 4–5. Bracing is what prevents relapse. '+Shell.cite("DIETZ")+' '+Shell.cite("RADLER")+'</p>'+Shell.shareButtons("Ponseti Sculptor "+em+" · "+score+" pts")+'<button class="btn alt" onclick="location.reload()">New foot</button></div>';document.getElementById("end").scrollIntoView({behavior:"smooth"})}
-document.querySelectorAll(".views .pill").forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==="top")S3.view(-Math.PI/2,1.3,3.6);if(v==="front")S3.view(-Math.PI/2+Math.PI/2*0+Math.PI*0.5,0.25,4);if(v==="side")S3.view(Math.PI,0.2,4)});
-document.getElementById("go").onclick=()=>{document.getElementById("intro").style.display="none";st.on=true;document.getElementById("castn").textContent=0;fb.className="fb";fb.textContent="Session 1. Tap the foot where your thumb should sit as the fulcrum.";deform()};
+function finish(){if(!st.on)return;releaseAll();st.on=false;document.getElementById("bFin").hidden=true;document.querySelectorAll(".ctrl .btn").forEach(b=>b.classList.remove("hint"));
+  const prac=st.mode==="practice",casts=st.session-1,score=Math.max(0,1000-150*st.errors-60*Math.max(0,casts-5));document.getElementById("score").textContent=score;const pb=prac?false:Shell.record(score);Shell.beep("win");
+  const seen=new Map();st.log.forEach(([m,s])=>{const k=m+"|"+s;seen.set(k,[m,s,(seen.get(k)||[0,0,0])[2]+1])});
+  const review=seen.size?'<h3>Review your errors</h3><ol class="review">'+[...seen.values()].map(([m,s,n])=>'<li>'+m+' '+Shell.cite(s)+(n>1?' <span class="muted">(×'+n+')</span>':'')+'</li>').join("")+'</ol>':'<p class="muted">No errors this run.</p>';
+  const em="🦶 casts "+casts+" · errors "+st.errors;document.getElementById("end").innerHTML='<div class="panel"><h2>Corrected</h2>'+Shell.rank(score/1000)+'<p class="muted">Score '+score+(pb?" · new personal best":"")+(prac?" · practice run, no best recorded":"")+'. '+casts+' corrective casts before tenotomy; most idiopathic clubfeet need 4–7 sessions.</p><p>Next: final cast for three weeks, then a foot abduction brace 23 hours a day for 3 months, and at night and naps until about age 4–5. Bracing is what prevents relapse. '+Shell.cite("DIETZ")+' '+Shell.cite("RADLER")+'</p>'+review+Shell.shareButtons("Ponseti Sculptor "+em+" · "+score+" pts")+'<button class="btn alt" onclick="location.reload()">New foot</button>'+Shell.endExtras()+'</div>';
+  Shell.focus(document.querySelector("#end .panel"));Shell.say("Corrected. Score "+score+". "+casts+" casts, "+st.errors+" errors.")}
+document.querySelectorAll(".views .pill").forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==="top")S3.view(-Math.PI/2,1.3,3.6);if(v==="front")S3.view(-Math.PI/2+Math.PI/2*0+Math.PI*0.5,0.25,4);if(v==="side")S3.view(Math.PI,0.2,4);if(v==="reset")resetView();wake()});
+document.getElementById("go").insertAdjacentHTML("beforebegin",Shell.modes("Mode",[{id:"std",label:"Standard"},{id:"practice",label:"Practice: hints, no best recorded"}],"std"));
+document.getElementById("go").onclick=()=>{document.getElementById("intro").style.display="none";st.mode=Shell.mode("Mode","std");document.getElementById("bHint").hidden=st.mode!=="practice";st.on=true;document.getElementById("castn").textContent=0;fb.className="fb";fb.textContent="Session 1. Tap the foot where your thumb should sit as the fulcrum.";deform();Shell.say(fb.textContent);try{el.focus({preventScroll:true})}catch(e){}};
 window.__ps={st,deform,L,varus,equinus};deform();
 }
 </script></body></html>

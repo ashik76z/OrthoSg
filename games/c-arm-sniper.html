@@ -53,6 +53,11 @@ canvas{width:100%;max-width:560px;aspect-ratio:1;background:#0b0f0e;border-radiu
 .ctl .btn{width:100%;margin:6px 0}
 .log{font-size:13px;margin-top:8px}.log div{margin:3px 0}
 .flash{animation:fl .5s}@keyframes fl{0%{filter:brightness(2.2)}100%{filter:none}}
+.ctl input[type=range]{height:32px;accent-color:var(--green)}
+.kh{font-size:12px;margin:6px 0}
+.rv{font-size:14px;padding-left:20px}.rv li{margin:6px 0}
+@media(max-width:720px){.hud{gap:6px}.hud div{padding:6px 9px}.hud b{letter-spacing:0}canvas{max-width:min(100%,44vh);margin:0 auto}.ctl{display:flex;flex-direction:column}.ctl .btns{order:1}.ctl>p,.ctl .log{order:2}.ctl label{margin-top:4px}.ctl input[type=range]{height:28px}.ctl .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.ctl .btns .btn{margin:0;padding:10px 8px;font-size:14px}}
+@media(pointer:coarse){.kh{display:none}}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
@@ -69,19 +74,22 @@ canvas{width:100%;max-width:560px;aspect-ratio:1;background:#0b0f0e;border-radiu
 </header>
 
 <main>
-<div class="hud"><div><b>Case</b><span id="case">1/3</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Fluoro shots</b><span id="shots">0</span></div><div><b>Wires</b><span id="wires">0/3</span></div><div><b>Time</b><span id="time">90</span>s</div></div>
+<div class="hud"><div><b>Case</b><span id="case">1/3</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Fluoro shots</b><span id="shots">0</span></div><div><b>Wires</b><span id="wires">0/3</span></div><div><b>Time</b><span id="time">90 s</span></div></div>
 <div class="stage">
-<canvas id="cv" width="600" height="600" aria-label="Stylised AP fluoroscopy of a paediatric distal humerus"></canvas>
+<canvas id="cv" width="600" height="600" role="img" aria-label="Stylised AP fluoroscopy of a paediatric distal humerus"></canvas>
 <div class="ctl">
 <label for="entry">Entry point on lateral condyle</label><input type="range" id="entry" min="0" max="100" value="45">
 <label for="ang">Wire angle (°)</label><input type="range" id="ang" min="15" max="80" value="48"><div class="muted" id="angv"></div>
 <p class="muted" style="font-size:13px">Or drag on the image to aim. The planned track shows only on a fluoro shot. Each shot adds dose.</p>
-<button class="btn" id="shot">📸 Fluoro shot</button>
+<div class="btns"><button class="btn" id="shot">📸 Fluoro shot</button>
 <button class="btn" id="drive" style="background:#b3261e">Drive K-wire</button>
 <button class="btn alt" id="accept">Accept construct</button>
+<button class="btn" id="nextc" hidden>Next case</button>
+<button class="btn alt" id="pauseb" hidden>Pause</button></div>
+<p class="muted kh">Keys: ←/→ angle · ↑/↓ entry (Shift for bigger steps) · F fluoro · Space drive · Enter accept · P or Esc pause</p>
 <div class="log" id="log"></div>
 </div></div>
-<div class="panel" id="intro"><h2>C-Arm Sniper</h2><p class="muted">Pin three displaced supracondylar fractures with lateral-entry K-wires in 90 seconds. Cross the fracture, engage the proximal cortex, spread your wires widely at the fracture line, and keep clear of the joint and the ulnar nerve. Plan first: every fluoro shot costs points.</p><button class="btn" id="go">Scrub in</button></div>
+<div class="panel" id="intro"><h2>C-Arm Sniper</h2><p class="muted">Pin three displaced supracondylar fractures with lateral-entry K-wires in 90 seconds. Cross the fracture, engage the proximal cortex, spread your wires widely at the fracture line, and keep clear of the joint and the ulnar nerve. Plan first: every fluoro shot costs points.</p><div id="modes"></div><p class="muted" style="font-size:13px">Modes change only the clock. Practice has no clock and pauses after each case so you can study your construct; only Standard records a personal best.</p><button class="btn" id="go">Scrub in</button></div>
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
@@ -127,24 +135,71 @@ const SRC = {
 };
 const Shell = {
   slug:"",muted:false,ctx:null,
+  GAMES:[["ortho-connections","Ortho Connections"],["cast-patrol","Cast Patrol"],["c-arm-sniper","C-Arm Sniper"],["night-float","Night Float"],["fracture-or-physis","Fracture or Physis?"],["gait-detective","Gait Detective"],["cobb-angle-sniper","Cobb Angle Sniper"],["axis-hunter","Axis Hunter"],["ponseti-sculptor","Ponseti Sculptor"],["pavlik-fitter","Pavlik Fitter"]],
   store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  /* This visit only: sessionStorage is cleared when the tab closes, so nothing here carries over to a later visit. */
+  visit(k,v){try{if(v===undefined)return sessionStorage.getItem("orthosg-visit-"+k);sessionStorage.setItem("orthosg-visit-"+k,v)}catch(e){return null}},
+  reduced(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},
   init(slug,title){
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    if(!document.getElementById("arcade-v2")){const css=document.createElement("style");css.id="arcade-v2";css.textContent=
+      ".sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}"+
+      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:32px}"+
+      ".btn:focus-visible,.pill:focus-visible,a:focus-visible,button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d35e37;outline-offset:2px}"+
+      ".osg-next{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.osg-next a{color:var(--green);font-weight:bold}"+
+      ".osg-rank{display:inline-block;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
+      ".osg-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.osg-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:osgfall 1.6s ease-in forwards}"+
+      "@keyframes osgfall{to{transform:translate3d(var(--dx),105vh,0) rotate(540deg);opacity:.2}}"+
+      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px Arial;cursor:pointer;min-height:40px}"+
+      ".osg-modes button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}"+
+      ".osg-paused{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:45;padding:16px}"+
+      "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}";
+      document.head.appendChild(css)}
     const top=document.createElement("section");top.setAttribute("aria-label","Game header");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
-      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
     const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);
     document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
-    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+    const t=document.createElement("div");t.className="toast";t.id="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);
+    const sr=document.createElement("div");sr.className="sr-only";sr.id="osg-sr";sr.setAttribute("aria-live","assertive");sr.setAttribute("aria-atomic","true");document.body.appendChild(sr);
   },
   best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
   record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
-    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
-  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
+    this.visit("played",(+(this.visit("played")||0))+1);const done=(this.visit("games")||"").split(",").filter(Boolean);if(!done.includes(this.slug)){done.push(this.slug);this.visit("games",done.join(","))}
+    return isNew},
+  /* Screen-reader announcement; visible text stays where the game puts it. */
+  say(m){const el=document.getElementById("osg-sr");if(!el)return;el.textContent="";setTimeout(()=>{el.textContent=String(m).replace(/<[^>]*>/g,"")},30)},
+  beep(type){if(this.muted)return;
+    try{if(navigator.vibrate&&matchMedia("(pointer:coarse)").matches){const v={good:12,bad:[30,40,30],win:[20,40,60],zap:8}[type];if(v)navigator.vibrate(v)}}catch(e){}
+    try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
     const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
     o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
   toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  celebrate(){if(this.reduced())return;const box=document.createElement("div");box.className="osg-confetti";box.setAttribute("aria-hidden","true");
+    const cols=["#d35e37","#105647","#c98a00","#1f8a5b","#7fd1ff"];for(let i=0;i<36;i++){const c=document.createElement("i");c.style.left=(Math.random()*100)+"vw";c.style.background=cols[i%cols.length];
+      c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.animationDelay=(Math.random()*.35)+"s";box.appendChild(c)}
+    document.body.appendChild(box);setTimeout(()=>box.remove(),2200);this.toast("New personal best",2200)},
+  /* Training-grade label for an end screen: frac is the game's own 0-1 performance measure. */
+  rank(frac){const R=["Medical student","House officer","Medical officer","Resident","Senior resident","Consultant"];
+    const i=Math.max(0,Math.min(R.length-1,Math.floor((+frac||0)*R.length)));return '<span class="osg-rank">'+R[i]+'</span>'},
+  next(){const i=this.GAMES.findIndex(g=>g[0]===this.slug),done=(this.visit("games")||"").split(",");
+    for(let k=1;k<=this.GAMES.length;k++){const g=this.GAMES[(Math.max(i,0)+k)%this.GAMES.length];if(g[0]!==this.slug&&!done.includes(g[0]))return g}
+    return this.GAMES[(Math.max(i,0)+1)%this.GAMES.length]},
+  /* Footer for an end screen: games played this visit and a link to a game not yet played this visit. */
+  endExtras(){const n=+(this.visit("played")||0),g=this.next();
+    return '<p class="osg-next">'+(n?"This visit: "+n+" game"+(n===1?"":"s")+" finished. ":"")+'Up next: <a href="/games/'+g[0]+'.html">'+g[1]+'</a> · <a href="/games">All games</a></p>'},
+  /* Move keyboard and screen-reader focus to a freshly drawn panel. */
+  focus(el){if(!el)return;const h=el.querySelector("h2,h3")||el;if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}
+    try{el.scrollIntoView({behavior:this.reduced()?"auto":"smooth",block:"nearest"})}catch(e){}},
+  /* Calls pause() when the tab is hidden, so timed games do not run on in the background. */
+  pauseOnHide(pause){document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()})},
+  /* Mode picker: opts=[{id,label}], returns HTML; onPick(id) is called on click. Choice lasts this visit only. */
+  modes(key,opts,def,onPick){const cur=this.visit("mode-"+this.slug+"-"+key)||def;const id="m"+Math.random().toString(36).slice(2,7);
+    setTimeout(()=>{const box=document.getElementById(id);if(!box)return;box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));this.visit("mode-"+this.slug+"-"+key,b.dataset.v);onPick&&onPick(b.dataset.v)})},0);
+    return '<div class="osg-modes" role="group" aria-label="'+key+'" id="'+id+'">'+opts.map(o=>'<button type="button" data-v="'+o.id+'" aria-pressed="'+(o.id===cur?"true":"false")+'">'+o.label+'</button>').join("")+'</div>'},
+  mode(key,def){return this.visit("mode-"+this.slug+"-"+key)||def},
   share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
     const done=()=>this.toast("Result copied — paste into your group chat");
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
@@ -205,15 +260,18 @@ function draw(preview){
   g.fillStyle="#9fb3ad";g.font="bold 14px monospace";g.fillText("LATERAL",18,300);g.fillText("MEDIAL",516,300);g.fillText("AP · "+S.c.name,18,580);
   g.fillStyle="#d35e37";g.font="11px monospace";g.fillText("ulnar n.",ULNAR.x-18,ULNAR.y+40)}
 function log(m,cls){const d=document.createElement("div");d.innerHTML=m;if(cls)d.style.color=cls;document.getElementById("log").prepend(d)}
-function hud(){caseEl.textContent=(S.i+1)+"/3";score.textContent=S.score;shots.textContent=S.shots;wires.textContent=S.wires.length+"/3";time.textContent=Math.max(0,Math.ceil(S.left))}
-const caseEl=document.getElementById("case");
-function shot(){if(!S||!S.on)return;S.shots++;S.caseShots++;Shell.beep("zap");cv.classList.remove("flash");void cv.offsetWidth;cv.classList.add("flash");S.preview=performance.now()+1300;hud()}
-function drive(){if(!S||!S.on||S.wires.length>=3)return;const w=trace(entryPt(),+ang.value);S.wires.push(w);S.shots++;S.caseShots++;Shell.beep("tick");
+/* Modes change only the clock; the K-wire rules and scoring are the same in all three. */
+const MODES={std:{t:90,label:"Standard: 90 s"},hard:{t:60,label:"Hard: 60 s"},prac:{t:0,label:"Practice: no clock"}};
+function hud(){caseEl.textContent=(S.i+1)+"/3";score.textContent=S.score;shots.textContent=S.shots;wires.textContent=S.wires.length+"/3";time.textContent=S.timed===false?"Off":Math.max(0,Math.ceil(S.left))+" s"}
+const caseEl=document.getElementById("case"),pauseB=document.getElementById("pauseb"),nextc=document.getElementById("nextc");
+function busy(){return!S||!S.on||S.paused||S.wait}
+function shot(){if(busy())return;S.shots++;S.caseShots++;Shell.beep("zap");cv.classList.remove("flash");void cv.offsetWidth;cv.classList.add("flash");S.preview=performance.now()+1300;hud()}
+function drive(){if(busy()||S.wires.length>=3)return;const w=trace(entryPt(),+ang.value);S.wires.push(w);S.shots++;S.caseShots++;Shell.beep("tick");
   const notes=[];if(!w.exit)notes.push("no far cortex");else if(!w.proximal)notes.push("exits distal to fracture — no proximal hold");
   if(w.ulnar)notes.push("⚠ ulnar nerve zone");if(w.articular)notes.push("entered through articular cartilage");
-  log("Wire "+S.wires.length+": "+(notes.length?notes.join(", "):"crosses fracture, engages proximal cortex"),notes.length?"#b3261e":"#1f8a5b");
-  hud();if(S.wires.length===3)setTimeout(accept,500)}
-function accept(){if(!S||!S.on)return;if(S.wires.length<2){Shell.toast("BOAST 11: at least two K-wires engaging the proximal cortex");return}
+  const m="Wire "+S.wires.length+": "+(notes.length?notes.join(", "):"crosses fracture, engages proximal cortex");log((notes.length?"✗ ":"✓ ")+m,notes.length?"#b3261e":"#1f8a5b");Shell.say(m);
+  hud();if(S.wires.length===3){const run=S,ci=S.i;setTimeout(()=>{if(S===run&&S.i===ci&&!busy()&&S.wires.length===3)accept()},500)}}
+function accept(){if(busy())return;if(S.wires.length<2){Shell.toast("BOAST 11: at least two K-wires engaging the proximal cortex");Shell.say("BOAST 11: at least two K-wires engaging the proximal cortex");return}
   let pts=0;const good=S.wires.filter(w=>w.proximal&&!w.ulnar);
   S.wires.forEach(w=>{if(w.proximal)pts+=30;if(w.ulnar)pts-=50;if(w.articular)pts-=20});
   const xs=good.map(w=>w.crossX).filter(x=>x!==null),fw=440-188,spread=xs.length>1?(Math.max(...xs)-Math.min(...xs))/fw:0;
@@ -222,26 +280,53 @@ function accept(){if(!S||!S.on)return;if(S.wires.length<2){Shell.toast("BOAST 11
   else{if(spread>=.35){pts+=40;lines.push("Wide spread at fracture ("+Math.round(spread*100)+"% of width) ✓")}else lines.push("Wires bunched at fracture ("+Math.round(spread*100)+"%) — maximise separation");
     if(good.some(w=>w.medial)){pts+=20;lines.push("Medial column engaged ✓")}else lines.push("Medial column not engaged")}
   const dose=Math.max(0,S.caseShots-S.wires.length-1)*5;pts-=dose;if(dose)lines.push("Extra screening: −"+dose);
-  S.score+=Math.max(0,pts);S.results.push({pts:Math.max(0,pts),good:good.length,spread});
-  log("<b>Case "+(S.i+1)+": +"+Math.max(0,pts)+"</b> · "+lines.join(" · "));Shell.beep(pts>=100?"win":"good");
-  if(S.i===2)return finish();S.i++;S.c=CASES[S.i];S.wires=[];S.caseShots=0;hud()}
-function finish(){S.on=false;const pb=Shell.record(S.score);
+  S.score+=Math.max(0,pts);S.results.push({pts:Math.max(0,pts),good:good.length,spread,name:S.c.name,lines});
+  log("<b>Case "+(S.i+1)+": +"+Math.max(0,pts)+"</b> · "+lines.join(" · "));Shell.say("Case "+(S.i+1)+": plus "+Math.max(0,pts)+". "+lines.join(". "));Shell.beep(pts>=100?"win":"good");
+  if(S.i===2)return finish();
+  if(S.mode==="prac"){S.wait=true;nextc.hidden=false;hud();try{nextc.focus({preventScroll:true})}catch(_){}return}
+  nextCase()}
+function nextCase(){if(!S||!S.on)return;S.wait=false;S.preview=0;nextc.hidden=true;S.i++;S.c=CASES[S.i];S.wires=[];S.caseShots=0;hud()}
+function finish(){S.on=false;S.paused=false;S.wait=false;S.preview=0;nextc.hidden=true;pauseB.hidden=true;const pz=document.getElementById("pz");if(pz)pz.remove();
+  const rec=S.mode==="std",pb=rec?Shell.record(S.score):false;
   const em=S.results.map(r=>r.pts>=120?"🎯":r.pts>=70?"🦴":"💥").join("");
   const text="C-Arm Sniper 📸 "+S.score+" pts · "+S.shots+" shots\n"+em;
-  end.innerHTML='<div class="panel"><h2>Construct review</h2><p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · '+S.shots+' fluoro shots</p><p style="font-size:22px">'+em+'</p>'+
-  '<p class="muted" style="font-size:14px">Lateral-entry wires spread widely at the fracture and engaging both columns proximally are the core technique points; medial wires raise ulnar nerve risk and need a documented protective technique. Screen only as needed.</p>'+Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Next list</button></div>'}
-function begin(){intro.style.display="none";end.innerHTML="";document.getElementById("log").innerHTML="";
-  S={on:true,i:0,c:CASES[0],wires:[],shots:0,caseShots:0,score:0,left:90,results:[],preview:0};hud();requestAnimationFrame(loop)}
-function loop(now){if(!S.on){draw(false);return}const dt=(now-(S.last||now))/1000;S.last=now;S.left-=dt;
-  if(S.left<=0){log("Time up — list overran");if(S.wires.length>=2)accept();S.on=false;finish();return}
-  angv.textContent=ang.value+"° from horizontal";draw(now<S.preview);hud();requestAnimationFrame(loop)}
-function aimFrom(ev){if(!S||!S.on)return;const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*600/r.width,y=(ev.clientY-r.top)*600/r.height,e=entryPt();
+  end.innerHTML='<div class="panel"><h2>Construct review</h2>'+Shell.rank(S.score/450)+'<p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · '+S.shots+' fluoro shots'+(rec?"":" · "+MODES[S.mode].label.split(":")[0]+" run, no best recorded")+'</p><p style="font-size:22px">'+em+'</p>'+
+  '<ol class="rv">'+S.results.map((r,i)=>'<li><b>Case '+(i+1)+' · '+r.name+': +'+r.pts+'</b> · '+r.lines.join(" · ")+'</li>').join("")+(S.results.length<3?'<li>'+(3-S.results.length)+' case'+(S.results.length===2?"":"s")+' not finished before time ran out.</li>':"")+'</ol>'+
+  '<p class="muted" style="font-size:14px">Lateral-entry wires spread widely at the fracture and engaging both columns proximally are the core technique points; medial wires raise ulnar nerve risk and need a documented protective technique. Screen only as needed.</p>'+(rec?Shell.shareButtons(text):"")+'<button class="btn alt" id="again">Next list</button><button class="btn alt" id="chm">Change mode</button>'+Shell.endExtras()+'</div>';
+  const pn=end.firstChild;pn.querySelector("#again").onclick=()=>begin();pn.querySelector("#chm").onclick=()=>{end.innerHTML="";intro.style.display="";Shell.focus(intro)};
+  Shell.say("Construct review. Score "+S.score+", "+S.shots+" fluoro shots.");Shell.focus(pn)}
+function begin(){intro.style.display="none";end.innerHTML="";document.getElementById("log").innerHTML="";const mode=MODES[Shell.mode("Mode","std")]?Shell.mode("Mode","std"):"std",M=MODES[mode];
+  const run=S={on:true,mode,timed:M.t>0,i:0,c:CASES[0],wires:[],shots:0,caseShots:0,score:0,left:M.t||90,results:[],preview:0,paused:false,wait:false};
+  pauseB.hidden=!S.timed;nextc.hidden=true;hud();if(mode!=="std")Shell.toast(M.label+" · no best recorded",2400);
+  try{document.querySelector(".hud").scrollIntoView({block:"start",behavior:Shell.reduced()?"auto":"smooth"})}catch(_){}
+  requestAnimationFrame(t=>loop(t,run))}
+function loop(now,run){if(S!==run)return;if(!S.on){draw(false);return}const dt=(now-(S.last||now))/1000;S.last=now;
+  if(S.timed&&!S.paused){S.left-=dt;if(S.left<=0){S.left=0;log("Time up — list overran");if(S.wires.length>=2)accept();if(S.on)finish();draw(false);return}}
+  angv.textContent=ang.value+"° from horizontal";draw(now<S.preview);hud();requestAnimationFrame(t=>loop(t,run))}
+function pause(on){if(!S||!S.on||!S.timed||S.paused===on)return;S.paused=on;let o=document.getElementById("pz");
+  if(on){o=document.createElement("div");o.id="pz";o.className="osg-paused";o.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pzh" style="background:var(--bg);max-width:420px;width:100%"><h2 id="pzh">Paused</h2><p class="muted">The clock has stopped. Press Resume, P or Escape to carry on.</p><button class="btn" id="pzr">Resume</button></div>';
+    document.body.appendChild(o);const r=o.querySelector("#pzr");r.onclick=()=>pause(false);try{r.focus()}catch(_){}pauseB.textContent="Resume";Shell.say("Paused")}
+  else{if(o)o.remove();pauseB.textContent="Pause";try{pauseB.focus({preventScroll:true})}catch(_){}Shell.say("Resumed")}}
+function aimFrom(ev){if(busy())return;const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*600/r.width,y=(ev.clientY-r.top)*600/r.height,e=entryPt();
   const d=Math.round(Math.atan2(e.y-y,x-e.x)*180/Math.PI);ang.value=Math.max(15,Math.min(80,d))}
-cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);aimFrom(e)});cv.addEventListener("pointermove",e=>{if(e.buttons)aimFrom(e)});
+cv.addEventListener("pointerdown",e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}aimFrom(e)});cv.addEventListener("pointermove",e=>{if(e.buttons)aimFrom(e)});
 document.getElementById("shot").onclick=shot;document.getElementById("drive").onclick=drive;document.getElementById("accept").onclick=accept;
-document.addEventListener("keydown",e=>{if(e.key==="f")shot();if(e.key===" "){e.preventDefault();drive()}});
+nextc.onclick=nextCase;pauseB.onclick=()=>pause(!S.paused);
+document.addEventListener("keydown",e=>{if(!S||!S.on||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tag=t&&t.tagName,k=e.key;
+  if(tag==="TEXTAREA"||tag==="SELECT"||(tag==="INPUT"&&t.type!=="range")||(t&&t.isContentEditable))return;const btn=tag==="BUTTON"||tag==="A";
+  if(k==="p"||k==="P"||k==="Escape"){if(S.timed){e.preventDefault();pause(!S.paused)}return}
+  if(S.paused)return;
+  if(k==="f"||k==="F")shot();
+  else if(k===" "&&!btn){e.preventDefault();drive()}
+  else if(k==="Enter"&&!btn){e.preventDefault();S.wait?nextCase():accept()}
+  else if((k==="n"||k==="N")&&S.wait)nextCase();
+  else if(tag!=="INPUT"&&/^Arrow/.test(k)&&!S.wait){e.preventDefault();const st=e.shiftKey?5:1;
+    if(k==="ArrowLeft"||k==="ArrowRight")ang.value=Math.max(15,Math.min(80,+ang.value+(k==="ArrowRight"?st:-st)));
+    else entry.value=Math.max(0,Math.min(100,+entry.value+(k==="ArrowDown"?2*st:-2*st)))}});
+Shell.pauseOnHide(()=>pause(true));
 go.onclick=begin;
 Shell.init("c-arm-sniper","C-Arm Sniper");
+document.getElementById("modes").innerHTML=Shell.modes("Mode",[{id:"std",label:MODES.std.label},{id:"hard",label:MODES.hard.label},{id:"prac",label:MODES.prac.label}],"std");
 S={on:false,i:0,c:CASES[0],wires:[],shots:0,caseShots:0,score:0,left:90,results:[]};draw(false);
 Shell.sources(["SKAGGS","BOAST11","BABAL","AAOS_SCH"],"Geometry is stylised; the dose counter is a teaching proxy, not a dosimetry model.");
 </script></body></html>

@@ -55,6 +55,11 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .fb{max-width:420px;margin:10px auto;min-height:60px;font-size:14px}
 .fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 .q{max-width:420px;margin:0 auto 8px;font-weight:bold}
+.nextw{max-width:420px;margin:0 auto 10px}.nextw .btn{width:100%;margin:0}
+#modebox .osg-modes button{min-height:44px}
+.keys{font-size:13px;color:var(--muted);margin:8px 0 0}
+.hud .pill{align-self:center;min-height:44px}
+@media(max-width:600px){.film{max-width:min(420px,46vh)}.fb{min-height:40px}}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
@@ -71,13 +76,14 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 </header>
 
 <main>
-<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Combo ×</b><span id="mult">1</span></div><div><b>Correct</b><span id="corr">0</span></div><div><b>Time</b><span id="time">60</span>s</div></div>
+<div class="panel" id="intro"><h2>Fracture or Physis?</h2><p class="muted">Sixty seconds of stylised paediatric elbow and wrist schematics, with the reference lines drawn in. Decide whether each one is normal growth or an injury. Streaks build a combo. A wrong call freezes play for two seconds while the trap is explained.</p><div id="modebox"></div><p class="muted" id="modeinfo"></p><button class="btn" id="go">Start blitz</button><p class="keys">Keys: ← or 1 normal, → or 2 injury, P or Esc pause, Enter next (practice).</p></div>
+<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Combo ×</b><span id="mult">1</span></div><div><b>Correct</b><span id="corr">0</span></div><div id="timebox"><b>Time</b><span id="time">60</span>s</div><div id="progbox" hidden><b>Film</b><span id="prog">0/12</span></div><button type="button" class="pill" id="pauseb" hidden aria-keyshortcuts="P">Pause (P)</button></div>
 <p class="q" id="q">Normal growth or injury?</p>
 <div class="film"><span class="lbl" id="view"></span><div id="svg"></div></div>
-<div class="timer"><b id="bar" style="width:100%"></b></div>
-<div class="ans"><button class="btn" id="bn">Normal / physis<br><small>← key</small></button><button class="btn inj" id="bi">Injury<br><small>→ key</small></button></div>
+<div class="timer" id="timerbar"><b id="bar" style="width:100%"></b></div>
+<div class="ans"><button class="btn" id="bn" aria-keyshortcuts="ArrowLeft 1">Normal / physis<br><small>← or 1</small></button><button class="btn inj" id="bi" aria-keyshortcuts="ArrowRight 2">Injury<br><small>→ or 2</small></button></div>
 <p class="fb" id="fb"></p>
-<div class="panel" id="intro"><h2>Fracture or Physis?</h2><p class="muted">Sixty seconds of stylised paediatric elbow and wrist schematics, with the reference lines drawn in. Decide whether each one is normal growth or an injury. Streaks build a combo. A wrong call freezes play for two seconds while the trap is explained.</p><button class="btn" id="go">Start blitz</button></div>
+<div class="nextw" id="nextw" hidden><button class="btn" id="nextb">Next film (Enter)</button></div>
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
@@ -123,24 +129,71 @@ const SRC = {
 };
 const Shell = {
   slug:"",muted:false,ctx:null,
+  GAMES:[["ortho-connections","Ortho Connections"],["cast-patrol","Cast Patrol"],["c-arm-sniper","C-Arm Sniper"],["night-float","Night Float"],["fracture-or-physis","Fracture or Physis?"],["gait-detective","Gait Detective"],["cobb-angle-sniper","Cobb Angle Sniper"],["axis-hunter","Axis Hunter"],["ponseti-sculptor","Ponseti Sculptor"],["pavlik-fitter","Pavlik Fitter"]],
   store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
+  /* This visit only: sessionStorage is cleared when the tab closes, so nothing here carries over to a later visit. */
+  visit(k,v){try{if(v===undefined)return sessionStorage.getItem("orthosg-visit-"+k);sessionStorage.setItem("orthosg-visit-"+k,v)}catch(e){return null}},
+  reduced(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},
   init(slug,title){
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
+    if(!document.getElementById("arcade-v2")){const css=document.createElement("style");css.id="arcade-v2";css.textContent=
+      ".sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}"+
+      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:32px}"+
+      ".btn:focus-visible,.pill:focus-visible,a:focus-visible,button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d35e37;outline-offset:2px}"+
+      ".osg-next{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.osg-next a{color:var(--green);font-weight:bold}"+
+      ".osg-rank{display:inline-block;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
+      ".osg-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.osg-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:osgfall 1.6s ease-in forwards}"+
+      "@keyframes osgfall{to{transform:translate3d(var(--dx),105vh,0) rotate(540deg);opacity:.2}}"+
+      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px Arial;cursor:pointer;min-height:40px}"+
+      ".osg-modes button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}"+
+      ".osg-paused{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:45;padding:16px}"+
+      "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}";
+      document.head.appendChild(css)}
     const top=document.createElement("section");top.setAttribute("aria-label","Game header");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
-      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
     const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);
     document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
-    const t=document.createElement("div");t.className="toast";t.id="toast";document.body.appendChild(t);
+    const t=document.createElement("div");t.className="toast";t.id="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);
+    const sr=document.createElement("div");sr.className="sr-only";sr.id="osg-sr";sr.setAttribute("aria-live","assertive");sr.setAttribute("aria-atomic","true");document.body.appendChild(sr);
   },
   best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
   record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
-    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score}return isNew},
-  beep(type){if(this.muted)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
+    this.visit("played",(+(this.visit("played")||0))+1);const done=(this.visit("games")||"").split(",").filter(Boolean);if(!done.includes(this.slug)){done.push(this.slug);this.visit("games",done.join(","))}
+    return isNew},
+  /* Screen-reader announcement; visible text stays where the game puts it. */
+  say(m){const el=document.getElementById("osg-sr");if(!el)return;el.textContent="";setTimeout(()=>{el.textContent=String(m).replace(/<[^>]*>/g,"")},30)},
+  beep(type){if(this.muted)return;
+    try{if(navigator.vibrate&&matchMedia("(pointer:coarse)").matches){const v={good:12,bad:[30,40,30],win:[20,40,60],zap:8}[type];if(v)navigator.vibrate(v)}}catch(e){}
+    try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
     const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f={good:660,bad:160,tick:440,win:880,zap:1200}[type]||440;
     o.type=type==="bad"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,this.ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+(type==="win"?.35:.12));o.connect(g).connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+.4)}catch(e){}},
   toast(m,ms){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(this._t);this._t=setTimeout(()=>t.classList.remove("on"),ms||1800)},
+  celebrate(){if(this.reduced())return;const box=document.createElement("div");box.className="osg-confetti";box.setAttribute("aria-hidden","true");
+    const cols=["#d35e37","#105647","#c98a00","#1f8a5b","#7fd1ff"];for(let i=0;i<36;i++){const c=document.createElement("i");c.style.left=(Math.random()*100)+"vw";c.style.background=cols[i%cols.length];
+      c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.animationDelay=(Math.random()*.35)+"s";box.appendChild(c)}
+    document.body.appendChild(box);setTimeout(()=>box.remove(),2200);this.toast("New personal best",2200)},
+  /* Training-grade label for an end screen: frac is the game's own 0-1 performance measure. */
+  rank(frac){const R=["Medical student","House officer","Medical officer","Resident","Senior resident","Consultant"];
+    const i=Math.max(0,Math.min(R.length-1,Math.floor((+frac||0)*R.length)));return '<span class="osg-rank">'+R[i]+'</span>'},
+  next(){const i=this.GAMES.findIndex(g=>g[0]===this.slug),done=(this.visit("games")||"").split(",");
+    for(let k=1;k<=this.GAMES.length;k++){const g=this.GAMES[(Math.max(i,0)+k)%this.GAMES.length];if(g[0]!==this.slug&&!done.includes(g[0]))return g}
+    return this.GAMES[(Math.max(i,0)+1)%this.GAMES.length]},
+  /* Footer for an end screen: games played this visit and a link to a game not yet played this visit. */
+  endExtras(){const n=+(this.visit("played")||0),g=this.next();
+    return '<p class="osg-next">'+(n?"This visit: "+n+" game"+(n===1?"":"s")+" finished. ":"")+'Up next: <a href="/games/'+g[0]+'.html">'+g[1]+'</a> · <a href="/games">All games</a></p>'},
+  /* Move keyboard and screen-reader focus to a freshly drawn panel. */
+  focus(el){if(!el)return;const h=el.querySelector("h2,h3")||el;if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}
+    try{el.scrollIntoView({behavior:this.reduced()?"auto":"smooth",block:"nearest"})}catch(e){}},
+  /* Calls pause() when the tab is hidden, so timed games do not run on in the background. */
+  pauseOnHide(pause){document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()})},
+  /* Mode picker: opts=[{id,label}], returns HTML; onPick(id) is called on click. Choice lasts this visit only. */
+  modes(key,opts,def,onPick){const cur=this.visit("mode-"+this.slug+"-"+key)||def;const id="m"+Math.random().toString(36).slice(2,7);
+    setTimeout(()=>{const box=document.getElementById(id);if(!box)return;box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));this.visit("mode-"+this.slug+"-"+key,b.dataset.v);onPick&&onPick(b.dataset.v)})},0);
+    return '<div class="osg-modes" role="group" aria-label="'+key+'" id="'+id+'">'+opts.map(o=>'<button type="button" data-v="'+o.id+'" aria-pressed="'+(o.id===cur?"true":"false")+'">'+o.label+'</button>').join("")+'</div>'},
+  mode(key,def){return this.visit("mode-"+this.slug+"-"+key)||def},
   share(text){const url="https://www.orthosg.org/games/"+this.slug+".html";const full=text+"\n"+url;
     const done=()=>this.toast("Result copied — paste into your group chat");
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(done,()=>this.waFallback(full));else this.waFallback(full)},
@@ -210,27 +263,58 @@ const ITEMS=[
  {v:"Lateral wrist · age 12",d:()=>wristLat({slip:1}),a:1,x:"Widened physis with the epiphysis displaced dorsally: a physeal (Salter-Harris) injury.",s:["SALTER92"]},
  {v:"AP elbow · age 10",d:()=>elbowAP({c:"CRIT"}),a:0,x:"Medial epicondyle in its normal place before the trochlea appears: normal CRITOE sequence.",s:["PATEL"]}];
 let st;
+const MODES=[{id:"practice",label:"Practice"},{id:"std",label:"Standard"},{id:"hard",label:"Hard"}],
+  MODE_INFO={practice:"Practice: no timer. Each of the 12 films once; the explanation stays up until you press Next. No best recorded.",std:"Standard: the sixty-second blitz. Your personal best is recorded.",hard:"Hard: forty seconds instead of sixty. No best recorded."},
+  SECS={std:60,hard:40};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function next(){if(!st.deck.length)st.deck=shuffle(ITEMS.slice());st.cur=st.deck.pop();st.t0=performance.now();
-  document.getElementById("svg").innerHTML=st.cur.d();view.textContent=st.cur.v}
-function hud(){score.textContent=st.score;mult.textContent=st.mult;corr.textContent=st.ok;time.textContent=Math.max(0,Math.ceil(st.left))}
-function answer(a){if(!st||!st.on||st.pause)return;const c=st.cur,fb=document.getElementById("fb");
-  if(a===c.a){st.ok++;st.score+=10*st.mult;st.mult=Math.min(8,st.mult+1);st.log.push("🟩");fb.className="fb good";fb.innerHTML="✓ "+c.x;Shell.beep("good");next()}
-  else{st.mult=1;st.log.push("🟥");fb.className="fb bad";fb.innerHTML="✗ "+c.x+" "+c.s.map(Shell.cite).join(" ");Shell.beep("bad");st.pause=true;st.misses.push(c);
-    setTimeout(()=>{st.pause=false;if(st.on)next()},2000)}
-  st.n++;hud()}
-bn.onclick=()=>answer(0);bi.onclick=()=>answer(1);
-document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")answer(0);if(e.key==="ArrowRight")answer(1)});
-function loop(now){if(!st.on)return;const dt=Math.min(.1,(now-(st.last||now))/1000);st.last=now;if(!st.pause)st.left-=dt;
-  bar.style.width=Math.max(0,st.left/60*100)+"%";hud();if(st.left<=0)return over();requestAnimationFrame(loop)}
-function begin(){intro.style.display="none";end.innerHTML="";fb.textContent="";st={on:true,score:0,mult:1,ok:0,n:0,left:60,log:[],misses:[],deck:[],pause:false};next();hud();requestAnimationFrame(loop)}
-function over(){st.on=false;const pb=Shell.record(st.score);Shell.beep("win");
-  const acc=st.n?Math.round(st.ok/st.n*100):0,uniq=[...new Set(st.misses)];
-  const text="Fracture or Physis? 🦴 "+st.score+" pts · "+st.ok+"/"+st.n+" ("+acc+"%)\n"+st.log.slice(-30).join("");
-  end.innerHTML='<div class="panel"><h2>Time</h2><p class="muted">Score '+st.score+(pb?" · new personal best":"")+' · accuracy '+acc+'%</p><p style="font-size:18px">'+st.log.join("")+'</p>'+
-   (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Traps to revisit</h3><ul>'+uniq.map(c=>"<li><b>"+c.v+"</b> — "+c.x+" "+c.s.map(Shell.cite).join(" ")+"</li>").join("")+"</ul>":"")+
-   Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Play again</button></div>'}
-go.onclick=begin;
+function next(){if(!st.deck.length){if(st.mode==="practice")return over();st.deck=shuffle(ITEMS.slice())}st.cur=st.deck.pop();st.t0=performance.now();st.wait=false;
+  document.getElementById("svg").innerHTML=st.cur.d();view.textContent=st.cur.v;nextw.hidden=true;ansOn(true);hud()}
+function ansOn(on){bn.disabled=bi.disabled=!on}
+function hud(){score.textContent=st.score;mult.textContent=st.mult;corr.textContent=st.ok;time.textContent=Math.max(0,Math.ceil(st.left));prog.textContent=Math.min(st.n+(st.wait?0:1),st.total)+"/"+st.total}
+function answer(a){if(!st||!st.on||st.paused||st.wait||st.freeze>0)return;const c=st.cur,fb=document.getElementById("fb");
+  if(a===c.a){st.ok++;st.score+=10*st.mult;st.mult=Math.min(8,st.mult+1);st.log.push("🟩");fb.className="fb good";fb.innerHTML="✓ Correct. "+c.x;Shell.beep("good");Shell.say("Correct. "+c.x)}
+  else{st.mult=1;st.log.push("🟥");fb.className="fb bad";fb.innerHTML="✗ Incorrect. "+c.x+" "+c.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. "+c.x);st.misses.push(c)}
+  st.n++;
+  if(st.mode==="practice"){st.wait=true;ansOn(false);nextb.textContent=st.deck.length?"Next film (Enter)":"See results (Enter)";nextw.hidden=false;nextb.focus({preventScroll:true})}
+  else if(a===c.a)next();else{st.freeze=2;ansOn(false)}
+  hud()}
+bn.onclick=()=>answer(0);bi.onclick=()=>answer(1);nextb.onclick=()=>{if(st&&st.on&&st.wait)next()};
+pauseb.onclick=()=>setPause(!(st&&st.paused));
+function setPause(on){if(!st||!st.on||st.mode==="practice"||st.paused===on)return;st.paused=on;let ov=document.getElementById("pz");
+  if(on){ov=document.createElement("div");ov.id="pz";ov.className="osg-paused";ov.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pzh"><h2 id="pzh">Paused</h2><p class="muted">The clock has stopped. Press Resume, P or Esc to carry on.</p><button class="btn" id="pzr">Resume</button></div>';
+    document.body.appendChild(ov);document.getElementById("pzr").onclick=()=>setPause(false);document.getElementById("pzr").focus();Shell.say("Paused")}
+  else{if(ov)ov.remove();st.last=0;pauseb.focus({preventScroll:true});Shell.say("Resumed")}
+  pauseb.textContent=on?"Resume (P)":"Pause (P)"}
+Shell.pauseOnHide(()=>setPause(true));
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  if(e.key==="p"||e.key==="P"||e.key==="Escape"){if(st&&st.on&&st.mode!=="practice"){e.preventDefault();setPause(!st.paused)}return}
+  if(st&&st.paused)return;
+  if(e.key==="ArrowLeft"||e.key==="1")answer(0);if(e.key==="ArrowRight"||e.key==="2")answer(1);
+  if(e.key==="Enter"&&st&&st.on&&st.wait&&!(e.target.closest&&e.target.closest("button,a,summary"))){e.preventDefault();next()}});
+function loop(now){if(!st.on)return;const dt=Math.min(.1,(now-(st.last||now))/1000);st.last=now;
+  if(!st.paused){if(st.freeze>0){st.freeze-=dt;if(st.freeze<=0){st.freeze=0;if(st.on)next()}}else st.left-=dt}
+  bar.style.width=Math.max(0,st.left/st.secs*100)+"%";hud();if(st.left<=0)return over();requestAnimationFrame(loop)}
+function begin(mode,deck){mode=mode||Shell.mode("level","std");const pr=mode==="practice",secs=SECS[mode]||60;
+  intro.style.display="none";end.innerHTML="";fb.textContent="";fb.className="fb";const old=document.getElementById("pz");if(old)old.remove();
+  st={on:true,mode,retry:!!deck,secs,score:0,mult:1,ok:0,n:0,left:secs,log:[],misses:[],deck:pr?shuffle((deck||ITEMS).slice()):[],total:pr?(deck||ITEMS).length:0,paused:false,freeze:0,wait:false};
+  timebox.hidden=timerbar.hidden=pauseb.hidden=pr;progbox.hidden=!pr;pauseb.textContent="Pause (P)";
+  next();hud();Shell.say((pr?"Practice":mode==="hard"?"Hard":"Standard")+" started. "+st.cur.v);
+  try{document.querySelector(".hud").scrollIntoView({behavior:Shell.reduced()?"auto":"smooth",block:"start"})}catch(e){}
+  if(!pr)requestAnimationFrame(loop)}
+function over(){if(!st.on)return;st.on=false;st.freeze=0;ansOn(false);nextw.hidden=true;pauseb.hidden=true;const pz=document.getElementById("pz");if(pz)pz.remove();
+  const ranked=st.mode==="std"&&!st.retry,pb=ranked&&Shell.record(st.score);Shell.beep("win");
+  const acc=st.n?Math.round(st.ok/st.n*100):0,uniq=[...new Set(st.misses)],pr=st.mode==="practice";
+  const frac=st.n?st.ok/st.n*(pr?1:Math.min(1,st.n/(st.secs/3))):0;
+  const text="Fracture or Physis? 🦴 "+(pr?"practice · ":st.mode==="hard"?"hard · ":"")+st.score+" pts · "+st.ok+"/"+st.n+" ("+acc+"%)\n"+st.log.slice(-30).join("");
+  end.innerHTML='<div class="panel"><h2>'+(pr?"Practice complete":"Time")+'</h2>'+Shell.rank(frac)+'<p class="muted">Score '+st.score+(pb?" · new personal best":"")+' · '+st.ok+' of '+st.n+' correct · accuracy '+acc+'%'+(ranked?"":" · "+(pr?"practice":"hard mode")+", no best recorded")+'</p><p style="font-size:18px" aria-hidden="true">'+st.log.join("")+'</p>'+
+   (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul>'+uniq.map(c=>"<li><b>"+c.v+"</b> (answer: "+(c.a?"injury":"normal")+") — "+c.x+" "+c.s.map(Shell.cite).join(" ")+"</li>").join("")+"</ul>":'<p>No misses this run.</p>')+
+   Shell.shareButtons(text)+'<button class="btn alt" id="again">Play again</button>'+(uniq.length?'<button class="btn alt" id="redo">Practise your misses ('+uniq.length+')</button>':'')+'<button class="btn alt" id="chg">Change mode</button>'+Shell.endExtras()+'</div>';
+  document.getElementById("again").onclick=()=>begin(st.mode);const rd=document.getElementById("redo");if(rd)rd.onclick=()=>begin("practice",uniq);
+  document.getElementById("chg").onclick=()=>{end.innerHTML="";intro.style.display="";Shell.focus(intro)};
+  Shell.say((pr?"Practice complete. ":"Time. ")+"Score "+st.score+". "+st.ok+" of "+st.n+" correct.");Shell.focus(end.firstChild)}
+function modeInfo(){modeinfo.textContent=MODE_INFO[Shell.mode("level","std")]}
+go.onclick=()=>begin();
 Shell.init("fracture-or-physis","Fracture or Physis?");
+modebox.innerHTML=Shell.modes("level",MODES,"std",modeInfo);modeInfo();
 Shell.sources(["HERMAN09","AAOS_SCH","RAMIREZ","KUNKEL","PATEL","PLINT","SALTER92"],"Images are stylised schematics drawn in code, not radiographs, and are not diagnostic references.");
 </script></body></html>
