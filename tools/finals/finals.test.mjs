@@ -4,13 +4,13 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { load, DOMAINS, PLACEHOLDER, dec, selectHtml } from "./build.mjs";
+import { load, DOMAINS, PLACEHOLDER, TIERS, dec, selectHtml } from "./build.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const rd = (p) => readFileSync(join(ROOT, p), "utf8");
 const ds = load();
 const page = rd("finals/index.html");
-const options = [...page.match(/<select id="topic">[\s\S]*?<\/select>/)[0].matchAll(/<option>([^<]+)<\/option>/g)].map((m) => dec(m[1]));
+const options = [...page.match(/<select id="topic">[\s\S]*?<\/select>/)[0].matchAll(/<option(?: value="([^"]+)"[^>]*)?>([^<]+)<\/option>/g)].map((m) => dec(m[1] ?? m[2]));
 
 test("13 domains in the curriculum order", () => {
   assert.deepEqual(ds.map((d) => d.title), DOMAINS);
@@ -48,4 +48,34 @@ test("generated files hold no institutional names", () => {
   const leak = /\b(KKH|SingHealth|Duke-NUS|NUS|NUH|YLLSoM|NTU|LKC|Panopto|Elentra)\b/;
   assert.ok(!leak.test(rd("finals/domains.js")));
   assert.ok(!leak.test(selectHtml(ds)));
+});
+
+test("every topic keeps its priority tier from the original list, highest priority first in each domain", () => {
+  const src = JSON.parse(rd("content/finals/domains.json"));
+  const counts = Object.fromEntries(TIERS.map((t) => [t, 0]));
+  for (const d of ds) {
+    const ranks = d.topics.map((t) => TIERS.indexOf(d.tiers[t]));
+    assert.ok(ranks.every((r) => r >= 0), d.id);
+    assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), `${d.id} is not ordered by tier`);
+    for (const t of d.topics) counts[d.tiers[t]]++;
+  }
+  assert.deepEqual(counts, { "must know, must see": 85, "must know, good to see": 46, "good to know": 32 });
+  assert.equal(Object.keys(src.tiers).length, 163);
+});
+
+test("the dropdown keeps exact topic text as the value and shows the tier in the label", () => {
+  const html = selectHtml(ds);
+  assert.match(html, /<option value="Perthes disease" data-tier="must know, good to see">Perthes disease · must know<\/option>/);
+  const js = rd("finals/finals.js");
+  assert.match(js, /const DUE = \[1, 3, 10\]/);
+  assert.match(js, /keepBox && keepBox\.checked/, "progress is stored only after opting in");
+});
+
+test("can't-miss topics are real topics, flagged in the dropdown and suggested first", () => {
+  const src = JSON.parse(rd("content/finals/domains.json"));
+  const all = new Set(ds.flatMap((d) => d.topics));
+  assert.ok(src.cant_miss.length >= 10);
+  for (const t of src.cant_miss) assert.ok(all.has(t), t);
+  assert.match(selectHtml(ds), /compartment syndrome · must see · can’t miss<\/option>/);
+  assert.match(rd("finals/finals.js"), /can’t-miss topic not yet practised/);
 });

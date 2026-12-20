@@ -65,7 +65,7 @@ const fh = rd("finals/index.html");
 const formats = [...fh.matchAll(/id="t-([a-z]+)"[^>]*><span class="f-name">([^<]+)<\/span><span class="f-for">([^<]+)<\/span>/g)]
   .map((m) => ({ id: m[1], name: dec(m[2]), for: dec(m[3]), href: `/finals#${m[1]}` }));
 if (formats.length < 2) fail("finals/index.html: formats not found");
-const topicsAvail = new Set([...fh.matchAll(/<option>([^<]+)<\/option>/g)].map((m) => dec(m[1])));
+const topicsAvail = new Set([...fh.matchAll(/<option(?: value="([^"]+)"[^>]*)?>([^<]+)<\/option>/g)].map((m) => dec(m[1] ?? m[2])));
 const vivaHref = (t) => { if (!topicsAvail.has(t)) fail(`finals topic not on /finals: "${t}"`); return `/finals?topic=${encodeURIComponent(t).replace(/%20/g, "+")}#viva`; };
 for (const t of reg.daily.viva_topics) vivaHref(t);
 
