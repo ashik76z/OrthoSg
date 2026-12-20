@@ -103,8 +103,12 @@
     return out;
   }
 
-  /** project a 3D point into a 2D view: 'ap' gives (x, y), 'lat' gives (x, z) */
-  function project(p, view) { return view === 'ap' ? { u: p.x, w: p.y } : { u: p.x, w: p.z }; }
+  /** project a 3D point into a 2D view: 'ap' gives (x, y), 'lat' gives (x, z); a number is a beam rotated that many degrees
+   *  from AP towards lateral and gives (x, y cos r - z sin r), the same plane looksInside() measures in */
+  function project(p, view) {
+    if (typeof view === 'number') { const r = rad(view); return { u: p.x, w: p.y * Math.cos(r) - p.z * Math.sin(r) }; }
+    return view === 'ap' ? { u: p.x, w: p.y } : { u: p.x, w: p.z };
+  }
   /** the physis rim (circle where the physis plane meets the head), sampled for drawing */
   function physisRim(slipDeg, n = 48) {
     const a = neckAxis(slipDeg), c = scale(a, PHYSIS), rr = Math.sqrt(R * R - PHYSIS * PHYSIS);
@@ -128,7 +132,92 @@
     return { seed, slip, grade: slip < 30 ? 'mild' : slip <= 50 ? 'moderate' : 'severe' };
   }
 
-  const api = { SOURCES, R, PHYSIS, NECK_R, ENTRY_X, TOL, neckAxis, wire, idealSettings, viewOffset, score, looksInside, revealingAngles, project, physisRim, makeCase, rng };
+  // ---- Practice mechanics: tallies and wording for the Learn and Test modes. Teaching mechanics, not clinical rules. ----
+  const AIM_KEYS = ['apY', 'apDeg', 'latZ', 'latDeg'];
+  const PASS_DEPTH = 20;  // the depth slider's minimum: at or below this the wire is back at the neck base (withdrawn)
+  const ARC_MAX = 175;    // the beam-angle slider's maximum (the arc runs 0 to 175 degrees in 5-degree steps)
+
+  /** wire-pass tally at the start of an attempt: a wire already past the neck base counts as the first pass */
+  function passStart(depth) { return { passes: depth > PASS_DEPTH ? 1 : 0, open: false, reaimed: false }; }
+  /** next wire-pass tally after an event.
+   *  { type: 'aim', depth }: an aim slider moved. With the wire past the neck base this means withdrawing and re-passing it,
+   *    so it counts a new pass; further aim moves count with that same pass until the wire is moved or an image is taken.
+   *    With the wire withdrawn it is free, but the next advance past the neck base counts as a new pass.
+   *  { type: 'depth', from, to }: the wire moved. Advancing past the neck base counts the first pass, or a new pass after re-aiming.
+   *  { type: 'image' }: an image was taken; the next re-aim counts as a new pass. */
+  function passStep(st, ev) {
+    const s = { passes: st.passes, open: st.open, reaimed: st.reaimed };
+    if (!ev) return s;
+    if (ev.type === 'aim') {
+      if (ev.depth > PASS_DEPTH) { if (!s.open) { s.passes += 1; s.open = true; s.reaimed = false; } }
+      else { s.open = false; s.reaimed = true; }
+    } else if (ev.type === 'depth') {
+      if (ev.from <= PASS_DEPTH && ev.to > PASS_DEPTH && (s.passes === 0 || s.reaimed)) { s.passes += 1; s.reaimed = false; }
+      if (ev.from !== ev.to) s.open = false;
+    } else if (ev.type === 'image') s.open = false;
+    return s;
+  }
+
+  /** milliseconds as mm:ss (minutes keep counting past 59) */
+  function formatTime(ms) {
+    const t = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  }
+
+  /** the placement criteria the page scores, in report order */
+  const CRITERIA = [
+    { key: 'ap', label: 'AP centre' },
+    { key: 'lat', label: 'Lateral centre' },
+    { key: 'tip', label: `Tip ${TOL.tipMin} to ${TOL.tipMax} mm short` },
+    { key: 'joint', label: 'Joint not entered' },
+  ];
+  /** pass or fail of each placement criterion, from score(); `all` is true only when every one passes */
+  function placementResult(sc) {
+    const ok = !!(sc && sc.valid);
+    const r = { ap: ok && !!sc.apCentre, lat: ok && !!sc.latCentre, tip: ok && !!sc.tipOk, joint: ok && !sc.penetrated };
+    r.all = r.ap && r.lat && r.tip && r.joint;
+    return r;
+  }
+  /** one row of the session history for a Test attempt */
+  function attemptSummary({ cas, sc, images, passes, ms }) {
+    return { seed: cas.seed, slip: cas.slip, grade: cas.grade, ...placementResult(sc),
+      images: images | 0, passes: passes | 0, ms: Math.max(0, ms | 0), time: formatTime(ms) };
+  }
+
+  /** beam angles seen since the wire last moved: widen the span to include `rot` */
+  function arcVisit(span, rot) { return span ? { lo: Math.min(span.lo, rot), hi: Math.max(span.hi, rot) } : { lo: rot, hi: rot }; }
+  /** the Learn-mode step guide: five steps, each done when the page's existing scoring says so.
+   *  Step 4 (screen through the arc) is done when the whole arc on this page (0 to 175 degrees) has been viewed since the wire
+   *  last moved and the tip has not gone through the joint. Step 5 is done once Check placement shows every criterion passing. */
+  function guideSteps(sc, { arc, checked } = {}) {
+    const ok = !!(sc && sc.valid);
+    const done = [ok && !!sc.apCentre, ok && !!sc.latCentre, ok && !!sc.tipOk,
+      ok && !sc.penetrated && !!arc && arc.lo <= 0 && arc.hi >= ARC_MAX, !!checked && placementResult(sc).all];
+    const current = done.indexOf(false);
+    return { done, current: current < 0 ? done.length : current, count: done.filter(Boolean).length };
+  }
+
+  /** a number with its unit in words for screen readers: sayNumber(-15, 'mm') is 'minus 15 millimetres' */
+  function sayNumber(n, unit) {
+    const words = { mm: ['millimetre', 'millimetres'], deg: ['degree', 'degrees'] }[unit] || [unit, unit];
+    const a = Math.abs(n);
+    return (n < 0 ? 'minus ' : '') + a + ' ' + (a === 1 ? words[0] : words[1]);
+  }
+  /** a text description of one image of the wire (view 'ap', 'lat' or a beam angle in degrees), from the schematic geometry */
+  function describeImage(w, depth, view) {
+    const tip = add(w.entry, scale(w.dir, depth));
+    const q = project(tip, view);
+    const name = view === 'ap' ? 'AP image' : view === 'lat' ? 'Lateral image' : `Image at beam ${view}°`;
+    const dirs = view === 'lat' ? ['anterior to', 'posterior to'] : ['above', 'below'];
+    const off = Math.round(q.w), d = Math.hypot(q.u, q.w), edge = Math.round(Math.abs(R - d));
+    const across = off === 0 ? 'on the head centre line' : `${Math.abs(off)} mm ${off > 0 ? dirs[0] : dirs[1]} the head centre line`;
+    const within = edge === 0 ? 'on the head outline' : `${edge} mm ${d <= R ? 'inside' : 'outside'} the head outline`;
+    const line = typeof view === 'number' ? '' : `; the wire line passes ${Math.round(viewOffset(w, view))} mm from the head centre`;
+    return `${name}: tip ${across}, ${within}${line}.`;
+  }
+
+  const api = { SOURCES, R, PHYSIS, NECK_R, ENTRY_X, TOL, neckAxis, wire, idealSettings, viewOffset, score, looksInside, revealingAngles, project, physisRim, makeCase, rng,
+    AIM_KEYS, PASS_DEPTH, ARC_MAX, passStart, passStep, formatTime, CRITERIA, placementResult, attemptSummary, arcVisit, guideSteps, sayNumber, describeImage };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_PIN = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

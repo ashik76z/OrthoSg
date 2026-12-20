@@ -1,6 +1,7 @@
 'use strict';
 // OrthoSG SCFE pinning simulator page. Draws two schematic fluoroscopy views and a rotating screening view.
-// Inputs are integer sliders only. Nothing is stored or sent. DRAFT FOR CLINICIAN REVIEW.
+// Two modes: Learn (views follow the wire, with a step guide) and Test (views show only the last image taken; images,
+// wire passes and time are counted). Inputs are integer sliders only. Nothing is stored or sent. DRAFT FOR CLINICIAN REVIEW.
 (function () {
   const P = window.OSG_PIN; if (!P) return;
   const NS = 'http://www.w3.org/2000/svg';
@@ -8,8 +9,22 @@
   const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
   const fix = (n) => (Math.round(n * 10) / 10).toString();
 
-  const S = { seed: 1, cas: P.makeCase(1), apY: -15, apDeg: 0, latZ: 20, latDeg: 0, depth: 40, rot: 0, showIdeal: false, checked: false };
+  const S = { seed: 1, cas: P.makeCase(1), apY: -15, apDeg: 0, latZ: 20, latDeg: 0, depth: 40, rot: 0, showIdeal: false, checked: false, mode: 'learn', arc: null };
   const SLIDERS = ['apY', 'apDeg', 'latZ', 'latDeg', 'depth', 'rot'];
+  const WIRE_KEYS = ['apY', 'apDeg', 'latZ', 'latDeg', 'depth'];
+  const UNITS = { apY: 'mm', apDeg: 'deg', latZ: 'mm', latDeg: 'deg', depth: 'mm', rot: 'deg' };
+  const TEST_BUTTONS = ['pn-shot-ap', 'pn-shot-lat', 'pn-shot-arc', 'pn-check'];
+  // a Test attempt starts with the aim at the page defaults and the wire back at the neck base
+  const START = { apY: -15, apDeg: 0, latZ: 20, latDeg: 0, depth: P.PASS_DEPTH, rot: 0 };
+  // the Test attempt in progress: images taken, wire-pass tally, start and end time, last image of each view, done once checked
+  let T = null;
+  const history = [];   // this session's Test attempts, in memory only
+  let sayTimer = 0, clock = 0;
+
+  const HELP = {
+    learn: 'Learn: the views follow the wire as you move it, and the step guide ticks each step when the page\u2019s scoring says it is met.',
+    test: `Test: the views show only the last image you took. Images, wire passes and time are counted. A wire pass is counted when the wire first goes past the neck base, and again when you change the aim with the wire more than ${P.PASS_DEPTH} mm past the neck base, because the wire has to be withdrawn and passed again. Aim changes in a row count as one pass until you take an image or move the wire. Changing the aim with the wire back at ${P.PASS_DEPTH} mm is free, but advancing it again counts a new pass. No published target is used for images, passes or time; compare with your own previous attempts.`,
+  };
 
   // view basis: 'ap' (x, y), 'lat' (x, z), or a beam rotation in degrees (x, y cos r - z sin r)
   function proj(p, view) {
@@ -18,9 +33,17 @@
     const r = (view * Math.PI) / 180; return [p.x, -(p.y * Math.cos(r) - p.z * Math.sin(r))];
   }
   const pt = (p, view) => proj(p, view).map(fix).join(',');
+  const settings = (o) => ({ apY: o.apY, apDeg: o.apDeg, latZ: o.latZ, latDeg: o.latDeg, depth: o.depth });
 
-  function draw(svg, view, label) {
+  /** draw one view. `set` holds the wire settings and depth to show, or is null for an empty image; `ideal` overlays the centre-centre wire */
+  function draw(svg, view, label, set, ideal) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.parentNode.classList.toggle('pn-off', !set);
+    if (!set) {
+      const e = el('text', { x: 10, y: 2, class: 'pn-empty', 'text-anchor': 'middle' }, svg); e.textContent = 'No image yet';
+      const t = el('text', { x: -46, y: -50, class: 'pn-label' }, svg); t.textContent = label;
+      return;
+    }
     const a = P.neckAxis(S.cas.slip);
     const L = (P.ENTRY_X + 14) / a.x;
     const base = { x: a.x * L, y: a.y * L, z: a.z * L };
@@ -30,13 +53,13 @@
     el('polygon', { points: [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]].map((q) => q.map(fix).join(',')).join(' '), class: 'pn-bone' }, svg);
     el('circle', { cx: 0, cy: 0, r: P.R, class: 'pn-head' }, svg);
     el('polyline', { points: P.physisRim(S.cas.slip).concat([P.physisRim(S.cas.slip)[0]]).map((q) => pt(q, view)).join(' '), class: 'pn-physis' }, svg);
-    if (S.showIdeal) {
+    if (ideal) {
       const i = P.idealSettings(S.cas.slip), w = P.wire(i);
       const t = { x: w.entry.x + w.dir.x * i.depth, y: w.entry.y + w.dir.y * i.depth, z: w.entry.z + w.dir.z * i.depth };
       el('line', { x1: proj(w.entry, view)[0], y1: proj(w.entry, view)[1], x2: proj(t, view)[0], y2: proj(t, view)[1], class: 'pn-ideal' }, svg);
     }
-    const w = P.wire(S), back = { x: w.entry.x - w.dir.x * 16, y: w.entry.y - w.dir.y * 16, z: w.entry.z - w.dir.z * 16 };
-    const tip = { x: w.entry.x + w.dir.x * S.depth, y: w.entry.y + w.dir.y * S.depth, z: w.entry.z + w.dir.z * S.depth };
+    const w = P.wire(set), back = { x: w.entry.x - w.dir.x * 16, y: w.entry.y - w.dir.y * 16, z: w.entry.z - w.dir.z * 16 };
+    const tip = { x: w.entry.x + w.dir.x * set.depth, y: w.entry.y + w.dir.y * set.depth, z: w.entry.z + w.dir.z * set.depth };
     const [bx, by] = proj(back, view), [tx, ty] = proj(tip, view);
     el('line', { x1: fix(bx), y1: fix(by), x2: fix(tx), y2: fix(ty), class: 'pn-wire' }, svg);
     const inside = typeof view === 'number' ? P.looksInside(tip, view) : P.looksInside(tip, view === 'ap' ? 0 : 90);
@@ -45,18 +68,54 @@
     const m = el('text', { x: 64, y: -50, class: 'pn-label', 'text-anchor': 'end' }, svg); m.textContent = view === 'lat' ? 'anterior ↑' : 'lateral →';
   }
 
+  const describe = (set, view) => P.describeImage(P.wire(set), set.depth, view);
+  function arcRead(set, rot) {
+    if (!set) return 'No image at this angle yet.';
+    const sc = P.score(P.wire(set), set.depth, S.cas.slip);
+    if (!sc.penetrated) return 'Tip is inside the bone.';
+    return P.looksInside(sc.tip, rot) ? 'At this angle the tip looks inside the head.' : 'At this angle the tip is seen outside the head.';
+  }
+
   function render() {
-    for (const k of SLIDERS) { $('pn-' + k + '-v').textContent = S[k]; }
+    for (const k of SLIDERS) { $('pn-' + k + '-v').textContent = S[k]; $('pn-' + k).setAttribute('aria-valuetext', P.sayNumber(S[k], UNITS[k])); }
     $('pn-case').textContent = `Slip angle ${S.cas.slip}° (${S.cas.grade}, schematic case ${S.seed})`;
-    draw($('pn-ap'), 'ap', 'AP');
-    draw($('pn-lat'), 'lat', 'Frog lateral');
-    draw($('pn-arc'), S.rot, `Beam ${S.rot}°`);
+    const live = settings(S), test = S.mode === 'test';
     const sc = P.score(P.wire(S), S.depth, S.cas.slip);
-    const tipLooks = P.looksInside(sc.tip, S.rot);
-    $('pn-arc-read').textContent = sc.penetrated ? (tipLooks ? 'At this angle the tip looks inside the head.' : 'At this angle the tip is seen outside the head.') : 'Tip is inside the bone.';
-    if (S.checked) report(sc); else $('pn-out').textContent = '';
+    let apSet = live, latSet = live, arcSet = live, arcRot = S.rot, ideal = S.showIdeal, sfx = '';
+    if (test && !T.done) { apSet = T.snap.ap; latSet = T.snap.lat; arcSet = T.snap.arc; arcRot = T.snap.arc ? T.snap.arc.rot : S.rot; ideal = false; }
+    else if (test) { ideal = true; sfx = ' (after check)'; }   // the reveal: final placement with the centre-centre wire
+    draw($('pn-ap'), 'ap', 'AP' + sfx, apSet, ideal);
+    draw($('pn-lat'), 'lat', 'Frog lateral' + sfx, latSet, ideal);
+    draw($('pn-arc'), arcRot, `Beam ${arcRot}°`, arcSet, false);
+    $('pn-ap').setAttribute('aria-label', apSet ? describe(apSet, 'ap') : 'AP view: no image yet.');
+    $('pn-lat').setAttribute('aria-label', latSet ? describe(latSet, 'lat') : 'Frog-lateral view: no image yet.');
+    $('pn-arc').setAttribute('aria-label', arcSet ? describe(arcSet, arcRot) : 'Screening view: no image yet.');
+    $('pn-arc-read').textContent = arcRead(arcSet, arcRot);
+    if (test) renderTest(); else { renderGuide(sc); if (S.checked) report(sc); else $('pn-out').textContent = ''; }
     const detail = { S: { ...S }, sc }; window.__osgPinLast = detail;
     document.dispatchEvent(new CustomEvent('osg-pin-change', { detail }));
+  }
+
+  function renderGuide(sc) {
+    const g = P.guideSteps(sc, { arc: S.arc, checked: S.checked });
+    const n = g.done.length;
+    $('pn-guide-prog').textContent = g.current < n ? `Step ${g.current + 1} of ${n}. ${g.count} of ${n} done.` : `All ${n} steps done.`;
+    $('pn-guide-bar').value = g.count;
+    [...$('pn-steps').children].forEach((li, i) => {
+      li.classList.toggle('done', g.done[i]); li.classList.toggle('now', i === g.current);
+      if (i === g.current) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('.pn-tick').textContent = g.done[i] ? '✓' : String(i + 1);
+      li.querySelector('.pn-state').textContent = g.done[i] ? '(done)' : '(not done yet)';
+    });
+  }
+
+  function renderTest() {
+    $('pn-images').textContent = T.images;
+    $('pn-passes').textContent = T.pass.passes;
+    $('pn-time').textContent = P.formatTime((T.done ? T.end : Date.now()) - T.start);
+    for (const k of SLIDERS) $('pn-' + k).disabled = T.done;
+    for (const id of TEST_BUTTONS) $(id).disabled = T.done;
+    $('pn-retry').hidden = !T.done;
   }
 
   function line(list, ok, text) { const li = document.createElement('li'); li.className = ok ? 'ok' : 'no'; li.textContent = (ok ? '✓ ' : '✗ ') + text; list.appendChild(li); }
@@ -71,6 +130,88 @@
     const p = document.createElement('p'); p.className = 'pn-angle';
     p.textContent = `Angle between the wire and the perpendicular to the physis: ${sc.angleToPhysisNormal}°. Shown for discussion, not scored.`;
     out.appendChild(p);
+    return out;
+  }
+
+  /** Test: the summary card after Check placement */
+  function summary(sc, row) {
+    const out = report(sc);
+    const h = document.createElement('h3'); h.className = 'pn-sum-h';
+    h.textContent = row.all ? 'Placement passed every check' : 'Placement did not pass every check';
+    out.insertBefore(h, out.firstChild);
+    const dl = document.createElement('dl'); dl.className = 'pn-sum';
+    for (const [k, v] of [['Images used', row.images], ['Wire passes', row.passes], ['Time to check', row.time]]) {
+      const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = String(v); dl.append(dt, dd);
+    }
+    out.appendChild(dl);
+    const n = document.createElement('p'); n.className = 'pn-note';
+    n.textContent = 'The dashed gold line on the AP and lateral views is the centre-centre wire. No published target is used for images, passes or time; compare with your own previous attempts below.';
+    out.appendChild(n);
+  }
+
+  function renderHistory() {
+    const tb = $('pn-hist-b'); tb.textContent = '';
+    history.forEach((r, i) => {
+      const tr = document.createElement('tr');
+      const cells = [String(i + 1), `${r.seed} (slip ${r.slip}°)`, ...P.CRITERIA.map((c) => (r[c.key] ? 'Pass' : 'Fail')), String(r.images), String(r.passes), r.time];
+      cells.forEach((c, j) => {
+        const td = document.createElement(j === 0 ? 'th' : 'td'); if (j === 0) td.scope = 'row';
+        td.textContent = c; if (c === 'Pass' || c === 'Fail') td.className = c === 'Pass' ? 'ok' : 'no';
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    $('pn-hist').hidden = history.length === 0;
+  }
+
+  // screen-reader descriptions: a visually hidden live region; debounced in Learn, once per image in Test
+  function say(text) { $('pn-sr').textContent = text; }
+  function sayLater(kind) {
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => { const set = settings(S); say(kind === 'rot' ? describe(set, S.rot) : `${describe(set, 'ap')} ${describe(set, 'lat')}`); }, 600);
+  }
+
+  function setSliders(vals) { for (const k in vals) { S[k] = vals[k]; $('pn-' + k).value = String(vals[k]); } }
+  function startAttempt() {
+    setSliders(START);
+    S.checked = false; S.showIdeal = false; S.arc = null; $('pn-ideal').setAttribute('aria-pressed', 'false');
+    T = { images: 0, pass: P.passStart(S.depth), start: Date.now(), end: 0, snap: { ap: null, lat: null, arc: null }, done: false };
+    $('pn-out').textContent = '';
+    clearInterval(clock); clock = setInterval(() => { if (T && !T.done) $('pn-time').textContent = P.formatTime(Date.now() - T.start); }, 1000);
+  }
+  function setMode(mode) {
+    if (mode === S.mode) return;
+    S.mode = mode;
+    $('pn').dataset.mode = mode;
+    $('pn-mode-learn').setAttribute('aria-pressed', String(mode === 'learn'));
+    $('pn-mode-test').setAttribute('aria-pressed', String(mode === 'test'));
+    $('pn-mode-help').textContent = HELP[mode];
+    if (mode === 'test') startAttempt();
+    else {   // leaving Test abandons the attempt in progress; finished attempts stay in the history
+      clearInterval(clock); T = null; S.checked = false; S.arc = null;
+      for (const k of SLIDERS) $('pn-' + k).disabled = false;
+      for (const id of TEST_BUTTONS) $(id).disabled = false;
+      $('pn-retry').hidden = true;
+    }
+    render();
+  }
+  function shoot(view) {
+    if (!T || T.done) return;
+    T.images += 1; T.pass = P.passStep(T.pass, { type: 'image' });
+    const set = settings(S);
+    if (view === 'arc') T.snap.arc = { ...set, rot: S.rot }; else T.snap[view] = set;
+    render();
+    say(`Image ${T.images} taken. ${describe(set, view === 'arc' ? S.rot : view)}`);
+  }
+  function check() {
+    const sc = P.score(P.wire(S), S.depth, S.cas.slip);
+    if (S.mode === 'learn') { S.checked = true; render(); return; }
+    if (!T || T.done) return;
+    T.done = true; T.end = Date.now(); clearInterval(clock);
+    const row = P.attemptSummary({ cas: S.cas, sc, images: T.images, passes: T.pass.passes, ms: T.end - T.start });
+    history.push(row);
+    render(); summary(sc, row); renderHistory();
+    $('pn-out').focus();
   }
 
   function sources() {
@@ -85,11 +226,33 @@
   }
 
   function init() {
-    for (const k of SLIDERS) $('pn-' + k).addEventListener('input', (e) => { S[k] = parseInt(e.target.value, 10); S.checked = false; render(); });
-    $('pn-check').addEventListener('click', () => { S.checked = true; render(); });
-    $('pn-ideal').addEventListener('click', (e) => { S.showIdeal = !S.showIdeal; e.currentTarget.setAttribute('aria-pressed', String(S.showIdeal)); render(); });
-    $('pn-new').addEventListener('click', () => { S.seed = (S.seed % 999) + 1; S.cas = P.makeCase(S.seed); S.checked = false; S.showIdeal = false; $('pn-ideal').setAttribute('aria-pressed', 'false'); render(); });
+    for (const k of SLIDERS) $('pn-' + k).addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10), from = S[k];
+      S[k] = v; S.checked = false;
+      if (S.mode === 'test' && T && !T.done) {
+        if (P.AIM_KEYS.includes(k)) T.pass = P.passStep(T.pass, { type: 'aim', depth: S.depth });
+        else if (k === 'depth') T.pass = P.passStep(T.pass, { type: 'depth', from, to: v });
+      }
+      if (WIRE_KEYS.includes(k)) S.arc = null;                        // the wire moved: the arc needs screening again
+      if (k === 'rot') S.arc = P.arcVisit(S.arc || P.arcVisit(null, from), v);
+      render();
+      if (S.mode === 'learn') sayLater(k === 'rot' ? 'rot' : 'wire');
+    });
+    $('pn-check').addEventListener('click', check);
+    $('pn-ideal').addEventListener('click', (e) => { if (S.mode !== 'learn') return; S.showIdeal = !S.showIdeal; e.currentTarget.setAttribute('aria-pressed', String(S.showIdeal)); render(); });
+    $('pn-new').addEventListener('click', () => {
+      S.seed = (S.seed % 999) + 1; S.cas = P.makeCase(S.seed); S.checked = false; S.showIdeal = false; S.arc = null; $('pn-ideal').setAttribute('aria-pressed', 'false');
+      if (S.mode === 'test') startAttempt();
+      render();
+    });
+    $('pn-retry').addEventListener('click', () => { startAttempt(); render(); $('pn-shot-ap').focus(); });
+    $('pn-mode-learn').addEventListener('click', () => setMode('learn'));
+    $('pn-mode-test').addEventListener('click', () => setMode('test'));
+    $('pn-shot-ap').addEventListener('click', () => shoot('ap'));
+    $('pn-shot-lat').addEventListener('click', () => shoot('lat'));
+    $('pn-shot-arc').addEventListener('click', () => shoot('arc'));
     $('pn-3d').addEventListener('click', (e) => { e.currentTarget.disabled = true; import('/lab/scfe-pinning/view3d.js').then((m) => m.mount($('pn-3d-host'), P)).catch(() => { $('pn-3d-host').textContent = 'The 3D view could not load on this device. The two flat views show everything you need.'; }); });
+    $('pn-mode-help').textContent = HELP.learn;
     sources(); render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
