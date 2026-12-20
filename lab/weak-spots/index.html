@@ -39,7 +39,7 @@
   <p class="lede">Flag the viva cards, calculators and drills you find hardest. Each day it lines up the ones you are closest to forgetting. Try each from memory first, then open it to check and rate how it went: the schedule spaces the next review to match.</p>
 </section>
 <section class="wrap limits" aria-label="Privacy">
-  <p><strong>Draft for review.</strong> Off until you turn it on. It keeps only which activities you flagged, a memory estimate and review dates for each, the days you reviewed and your settings, in this browser. No answers, no notes and no patient details are kept, and nothing is sent anywhere. Most linked pages are still drafts.</p>
+  <p><strong>Draft for review.</strong> Off until you turn it on. It keeps only which activities you flagged, a memory estimate and review dates for each, the days you reviewed, a weekly summary and your settings, in this browser. No answers, no notes and no patient details are kept, and nothing is sent anywhere. Most linked pages are still drafts.</p>
 </section>
 <noscript><p class="wrap">This page needs JavaScript.</p></noscript>
 
@@ -74,6 +74,11 @@
       <div class="ws-mix" id="ws-mix" aria-hidden="true"></div>
       <p class="ws-note" id="ws-mix-key"></p>
       <p class="ws-exam-line" id="ws-exam-line"></p>
+      <p class="ws-note" id="ws-week"></p>
+      <p class="ws-nudge" id="ws-nudge" hidden>You have not saved a backup for a while. Browsers can clear saved data. <button type="button" class="ws-btn alt" id="ws-nudge-btn">Save backup file</button></p>
+      <table class="ws-kinds" id="ws-kinds" hidden><caption>By type of activity</caption>
+        <thead><tr><th scope="col">Type</th><th scope="col">Flagged</th><th scope="col">Secure</th><th scope="col">Recall today</th></tr></thead><tbody id="ws-kinds-body"></tbody></table>
+      <div id="ws-trend-wrap" hidden><h3 class="ws-h3">Week by week</h3><ul class="ws-trend" id="ws-trend"></ul></div>
     </section>
 
     <section id="ws-focus-wrap" aria-labelledby="ws-focus-h" hidden>
@@ -85,6 +90,7 @@
     <section aria-labelledby="ws-due-h">
       <h2 id="ws-due-h" tabindex="-1">Due today</h2>
       <p class="ws-note">Weakest first. Try it from memory, open it to check, then rate it. Keys 1 to 4 rate the row you are on.</p>
+      <dl class="ws-legend"><div><dt>Forgot</dt><dd>could not do it</dd></div><div><dt>Shaky</dt><dd>did it, but slowly or with a mistake</dd></div><div><dt>Got it</dt><dd>did it correctly</dd></div><div><dt>Easy</dt><dd>quick and sure</dd></div></dl>
       <p class="ws-empty" id="ws-due-empty" hidden></p>
       <ul class="ws-list" id="ws-due"></ul>
       <button type="button" class="ws-btn alt" id="ws-more" hidden></button>
@@ -108,11 +114,13 @@
       <h2 id="ws-set-h">Settings</h2>
       <div class="ws-settings">
         <label class="ws-field" for="ws-exam">Exam date (optional) <input type="date" id="ws-exam"></label>
-        <label class="ws-field" for="ws-ret">Target recall
-          <select id="ws-ret"><option value="0.85">85%: fewer reviews</option><option value="0.9">90%: balanced</option><option value="0.95">95%: more reviews</option></select></label>
         <label class="ws-field" for="ws-daily">Daily limit
           <select id="ws-daily"><option value="10">10 a day</option><option value="20">20 a day</option><option value="40">40 a day</option><option value="200">No limit</option></select></label>
       </div>
+      <details class="ws-group"><summary>More settings</summary>
+        <label class="ws-field" for="ws-ret">Target recall
+          <select id="ws-ret"><option value="0.85">85%: fewer reviews</option><option value="0.9">90%: balanced (recommended)</option><option value="0.95">95%: more reviews</option></select></label>
+      </details>
       <p class="ws-note">The schedule uses the FSRS-4.5 memory model with its published default settings. With an exam date, no review is scheduled after it.</p>
     </section>
 
@@ -122,6 +130,7 @@
         <button type="button" class="ws-btn alt" id="ws-copy-md">Copy study plan</button>
         <button type="button" class="ws-btn alt" id="ws-copy-link">Copy share link</button>
         <button type="button" class="ws-btn alt" id="ws-backup">Save backup file</button>
+        <button type="button" class="ws-btn alt" id="ws-remind">Add a daily reminder to my calendar</button>
         <label class="ws-btn alt ws-file" for="ws-restore">Restore from backup<input type="file" id="ws-restore" accept="application/json,.json"></label>
         <button type="button" class="ws-btn alt ws-danger" id="ws-forget">Forget everything</button>
       </div>

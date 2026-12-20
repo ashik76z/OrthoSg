@@ -55,3 +55,16 @@ a.ws-name{color:var(--teal-ink)}
   .ws-col .ws-cold{font-size:10px}
 }
 @media (prefers-reduced-motion:no-preference){.ws-btn{transition:border-color .15s}}
+.ws-legend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.3rem 0 .6rem;font-size:14px}
+.ws-legend div{display:flex;gap:.35rem}.ws-legend dt{font-weight:700}.ws-legend dd{margin:0;color:var(--muted)}
+.ws-nudge{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0 0;padding:.6rem .8rem;border-radius:10px;background:#fbeede;border:1px solid #efc58a}
+.ws-kinds{border-collapse:collapse;margin-top:.8rem;font-size:15px;min-width:min(100%,28rem)}
+.ws-kinds caption{text-align:left;font-weight:600;padding-bottom:.3rem}
+.ws-kinds th,.ws-kinds td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid var(--line)}
+.ws-kinds thead th{font-size:13px;color:var(--muted);font-weight:600}
+.ws-h3{font:600 16px/1.3 var(--sans);margin:.9rem 0 .3rem}
+.ws-trend{list-style:none;padding:0;margin:0;display:grid;gap:.3rem;font-size:14px}
+.ws-trow{display:grid;grid-template-columns:6.5em minmax(40px,1fr) auto;gap:.6rem;align-items:center}
+.ws-tbar{display:block;height:10px;border-radius:999px;background:var(--cobalt)}
+.ws-tday,.ws-tval{color:var(--muted)}
+@media (max-width:640px){.ws-trow{grid-template-columns:5.5em 1fr}.ws-tval{grid-column:1/-1}}

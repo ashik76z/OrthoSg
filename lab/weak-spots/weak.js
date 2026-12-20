@@ -9,7 +9,7 @@
 (function (root) {
   const KEY = 'osg-weak-v2', OLD = 'osg-weak-v1', OPT = 'osg-weak-optin';
   const KINDS = ['viva', 'tool', 'drill', 'sim', 'finals'];
-  const MAX = 200, MAX_DAYS = 400, MAX_INTERVAL = 365;
+  const MAX = 200, MAX_DAYS = 400, MAX_INTERVAL = 365, MAX_WEEKS = 52;
   const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
   const DAY = /^\d{4}-\d{2}-\d{2}$/;
   const W = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
@@ -171,11 +171,55 @@
     if (s && (s.exam === '' || isDay(s.exam))) o.exam = s.exam;
     return o;
   }
+  /** weekly snapshots for the progress-over-time view: week start, typical hold in days (median stability), secure count, total */
+  function cleanHist(h) {
+    if (!Array.isArray(h)) return [];
+    const seen = new Set(), out = [];
+    for (const e of h) {
+      if (!e || !isDay(e.w) || seen.has(e.w) || ![e.h, e.s, e.n].every((x) => Number.isInteger(x) && x >= 0) || e.h > 36500 || e.s > e.n || e.n > MAX) continue;
+      seen.add(e.w); out.push({ w: e.w, h: e.h, s: e.s, n: e.n });
+    }
+    return out.sort((a, b) => (a.w < b.w ? -1 : 1)).slice(-MAX_WEEKS);
+  }
   /** the whole saved state; anything unknown is dropped */
   function cleanState(x) {
-    if (Array.isArray(x)) return { items: clean(x), days: [], settings: cleanSettings() };
-    if (!x || typeof x !== 'object') return { items: [], days: [], settings: cleanSettings() };
-    return { items: clean(x.items), days: (Array.isArray(x.days) ? x.days.filter(isDay) : []).sort().slice(-MAX_DAYS), settings: cleanSettings(x.settings) };
+    const empty = { items: [], days: [], settings: cleanSettings(), hist: [], backup: '' };
+    if (Array.isArray(x)) return { ...empty, items: clean(x) };
+    if (!x || typeof x !== 'object') return empty;
+    return { items: clean(x.items), days: (Array.isArray(x.days) ? x.days.filter(isDay) : []).sort().slice(-MAX_DAYS), settings: cleanSettings(x.settings),
+      hist: cleanHist(x.hist), backup: isDay(x.backup) ? x.backup : '' };
+  }
+  /** Monday of the week a day falls in */
+  function weekStart(day) { const dow = (new Date(day + 'T00:00:00Z').getUTCDay() + 6) % 7; return addDays(day, -dow); }
+  /** record how long reviewed topics typically hold (median stability, days) and the secure count; one entry per week */
+  function snapshot(state, day) {
+    const st = state.items.filter((x) => x.reps).map((x) => x.s).sort((a, b) => a - b);
+    if (!st.length) return state.hist || [];
+    const mid = st.length % 2 ? st[(st.length - 1) / 2] : (st[st.length / 2 - 1] + st[st.length / 2]) / 2;
+    const e = { w: weekStart(day), h: Math.round(mid), s: summary(state.items, day).by.secure, n: state.items.length };
+    return cleanHist((state.hist || []).filter((h) => h.w !== e.w).concat(e));
+  }
+  /** strength by kind of activity */
+  function byKind(list, day) {
+    const out = {};
+    for (const e of list) {
+      const o = out[e.kind] || (out[e.kind] = { n: 0, secure: 0, sum: 0, k: 0 });
+      o.n++; if (strength(e) === 'secure') o.secure++;
+      const r = recall(e, day); if (r != null) { o.sum += r; o.k++; }
+    }
+    for (const k in out) { out[k].recall = out[k].k ? out[k].sum / out[k].k : null; delete out[k].sum; delete out[k].k; }
+    return out;
+  }
+  /** review days in the 7 days ending today, against a goal of 5 */
+  function week(days, day) { const set = new Set(days || []); let n = 0; for (let i = 0; i < 7; i++) if (set.has(addDays(day, -i))) n++; return { n, goal: 5 }; }
+  /** suggest a backup once there is something worth keeping and none in the last 14 days */
+  function backupDue(state, day) { return state.items.length >= 5 && (state.days || []).length >= 3 && (!state.backup || daysBetween(state.backup, day) >= 14); }
+  /** a calendar file with a daily reminder at 20:00 local time; nothing about the learner is in it */
+  function reminderIcs(day, url) {
+    const d = day.replace(/-/g, '');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OrthoSG//Weak spots//EN', 'BEGIN:VEVENT', 'UID:weak-spots-' + d + '@orthosg.org', 'DTSTAMP:' + d + 'T000000Z',
+      'DTSTART:' + d + 'T200000', 'DURATION:PT15M', 'RRULE:FREQ=DAILY', 'SUMMARY:Review my weak spots (OrthoSG)', 'DESCRIPTION:' + url, 'URL:' + url,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Review my weak spots', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
   }
 
   /** share format: w=viva:slug,drill:klein (ids only, no progress) */
@@ -203,7 +247,7 @@
   function merge(a, b) {
     const by = new Map(a.items.map((e) => [key(e), e]));
     for (const e of b.items) { const o = by.get(key(e)); if (!o || (e.last || '') > (o.last || '')) by.set(key(e), e); }
-    return cleanState({ items: [...by.values()], days: a.days.concat(b.days), settings: a.settings });
+    return cleanState({ items: [...by.values()], days: a.days.concat(b.days), settings: a.settings, hist: (b.hist || []).filter((h) => !(a.hist || []).some((x) => x.w === h.w)).concat(a.hist || []), backup: a.backup });
   }
 
   /** Markdown study plan from a catalogue (label lookup); unknown ids are listed by id */
@@ -244,7 +288,8 @@
   }
 
   const api = { KEY, OLD, OPT, KINDS, MAX, W, GRADES, RETENTIONS, DEFAULTS, validRef, clean, cleanState, cleanSettings, flag, review, preview, remove, due, focus,
-    forecast, summary, strength, recall, examRisk, logDay, streak, toParam, fromParam, toBackup, fromBackup, merge, toMarkdown, store, addDays, daysBetween, today, R, intervalFor };
+    forecast, summary, strength, recall, examRisk, logDay, streak, toParam, fromParam, toBackup, fromBackup, merge, toMarkdown, store, addDays, daysBetween, today, R, intervalFor,
+    weekStart, snapshot, byKind, week, backupDue, reminderIcs };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_WEAK = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

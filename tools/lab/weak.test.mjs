@@ -127,11 +127,36 @@ test('storage is untouched until opt-in, migrates v1, and forget clears every ke
   s.optIn(); ls.setItem(W.OLD, JSON.stringify([{ kind: 'drill', id: 'klein', box: 1, due: D }]));
   const st = s.load(); assert.equal(st.items[0].reps, 1); assert.equal(st.items[0].s, 2);
   assert.equal(s.save({ ...st, extra: 'x' }), true); assert.equal(ls.getItem(W.OLD), null);
-  assert.deepEqual(Object.keys(JSON.parse(ls.getItem(W.KEY))).sort(), ['days', 'items', 'settings']);
+  assert.deepEqual(Object.keys(JSON.parse(ls.getItem(W.KEY))).sort(), ['backup', 'days', 'hist', 'items', 'settings']);
   ls.setItem(W.KEY, '{broken'); assert.deepEqual(s.load().items, []);
   s.forget(); assert.equal(ls.m.size, 0);
   const blocked = W.store({ getItem() { throw new Error('x'); }, setItem() { throw new Error('x'); }, removeItem() { throw new Error('x'); } });
   assert.equal(blocked.optedIn(), false); blocked.optIn(); blocked.forget(); assert.deepEqual(blocked.load().items, []);
+});
+
+test('weekly snapshot keeps one entry a week of typical hold and secure count; bad entries are dropped', () => {
+  let st = W.cleanState({ items: W.review(W.flag([], ref('drill', 'cobb'), D), ref('drill', 'cobb'), 3, D, S()) });
+  assert.equal(W.weekStart(D), '2026-12-14');
+  st.hist = W.snapshot(st, D); st.hist = W.snapshot(st, '2026-12-20');
+  assert.deepEqual(st.hist, [{ w: '2026-12-14', h: 4, s: 0, n: 1 }]);
+  assert.deepEqual(W.cleanState({ hist: [{ w: 'x', h: 1, s: 0, n: 1 }, { w: D, h: 2, s: 5, n: 1 }, { w: D, h: 2, s: 0, n: 1, note: 'x' }] }).hist, [{ w: D, h: 2, s: 0, n: 1 }]);
+  assert.deepEqual(W.snapshot(W.cleanState({ items: W.flag([], ref('drill', 'cobb'), D) }), D), [], 'no snapshot until something is reviewed');
+});
+
+test('by type, weekly goal and backup reminder', () => {
+  const items = W.review(W.flag(W.flag([], ref('drill', 'cobb'), D), ref('tool', 'mess'), D), ref('drill', 'cobb'), 3, D, S());
+  const k = W.byKind(items, D); assert.equal(k.drill.n, 1); assert.equal(k.drill.recall, 1); assert.equal(k.tool.recall, null);
+  assert.deepEqual(W.week(['2026-12-12', '2026-12-14', D], D), { n: 2, goal: 5 });
+  const many = Array.from({ length: 5 }, (_, i) => W.flag([], ref('viva', 'v' + i), D)[0]);
+  assert.equal(W.backupDue({ items: many, days: ['2026-12-17', '2026-12-18', D], backup: '' }, D), true);
+  assert.equal(W.backupDue({ items: many, days: ['2026-12-17', '2026-12-18', D], backup: '2026-12-10' }, D), false);
+  assert.equal(W.backupDue({ items: many, days: [D], backup: '' }, D), false);
+});
+
+test('calendar reminder is a daily 8 pm event that carries only the page address', () => {
+  const ics = W.reminderIcs(D, 'https://www.orthosg.org/lab/weak-spots/');
+  assert.match(ics, /RRULE:FREQ=DAILY/); assert.match(ics, /DTSTART:20261219T200000\r\n/); assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
+  assert.ok(!/ATTENDEE|ORGANIZER|cobb/i.test(ics));
 });
 
 test('catalogue: 26 viva cards, 7 calculators, 6 drills, 1 simulator, all valid and unique', () => {

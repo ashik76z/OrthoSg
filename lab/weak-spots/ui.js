@@ -12,6 +12,7 @@
   const label = (r) => (C.get(r) || {}).label || r.id;
   const KIND = { viva: 'Viva card', tool: 'Calculator', drill: 'Line drill', sim: 'Simulator', finals: 'Finals topic' };
   const STATE = { new: 'New', learning: 'Learning', steady: 'Steady', secure: 'Secure' };
+  const MEANS = { 1: 'could not do it', 2: 'did it, but slowly or with a mistake', 3: 'did it correctly', 4: 'did it quickly and was sure' };
   const commit = () => { st.save(state); render(); };
   const say = (t) => { $('ws-msg').textContent = t; };
   const pct = (x) => Math.round(x * 100) + '%';
@@ -46,6 +47,7 @@
     const d = day(), before = W.due(state.items, d).findIndex((e) => e.kind === r.kind && e.id === r.id);
     state.items = W.review(state.items, r, g, d, state.settings);
     state.days = W.logDay(state.days, d);
+    state.hist = W.snapshot(state, d);
     const e = state.items.find((x) => x.kind === r.kind && x.id === r.id);
     commit();
     say(`${label(r)}: ${W.GRADES[g].toLowerCase()}. Next review ${nice(e.due)}.`);
@@ -67,11 +69,36 @@
       const seg = mk('span', 'ws-seg ws-' + key); seg.style.flexGrow = String(s.by[key]); bar.append(seg);
     }
     $('ws-mix-key').textContent = ['secure', 'steady', 'learning', 'new'].map((x) => `${STATE[x]} ${s.by[x]}`).join(' · ');
+    const wk = W.week(state.days, d);
+    $('ws-week').textContent = `This week you reviewed on ${wk.n} of 7 days. Aim for ${wk.goal}.`;
+    renderKinds(d); renderTrend();
+    $('ws-nudge').hidden = !W.backupDue(state, d);
     const ex = state.settings.exam;
     if (ex && ex >= d) {
       const left = W.daysBetween(d, ex), risk = W.examRisk(state.items, state.settings);
       $('ws-exam-line').textContent = `${left === 0 ? 'Exam today' : left + (left === 1 ? ' day' : ' days') + ' to your exam'}. ${risk ? risk + (risk === 1 ? ' topic still needs' : ' topics still need') + ' reviews to hold until then; the schedule fits them in before the date.' : 'Every flagged topic should hold until then.'}`;
     } else $('ws-exam-line').textContent = ex ? 'Your exam date has passed. Change it in Settings.' : 'Add an exam date in Settings and every review is fitted in before it.';
+  }
+
+  function renderKinds(d) {
+    const k = W.byKind(state.items, d), tb = $('ws-kinds-body'); tb.replaceChildren();
+    const kinds = Object.keys(k);
+    $('ws-kinds').hidden = kinds.length < 2;
+    for (const kind of kinds) {
+      const tr = mk('tr'), th = mk('th', null, KIND[kind] + 's'); th.setAttribute('scope', 'row');
+      tr.append(th, mk('td', null, String(k[kind].n)), mk('td', null, String(k[kind].secure)), mk('td', null, k[kind].recall == null ? '–' : pct(k[kind].recall)));
+      tb.append(tr);
+    }
+  }
+  function renderTrend() {
+    const h = state.hist || [];
+    $('ws-trend-wrap').hidden = h.length < 2;
+    const max = Math.max(1, ...h.map((x) => x.h));
+    $('ws-trend').replaceChildren(...h.slice(-8).map((x) => {
+      const li = mk('li', 'ws-trow'), bar = mk('span', 'ws-tbar'); bar.style.width = Math.max(2, (x.h / max) * 100) + '%';
+      li.append(mk('span', 'ws-tday', 'w/c ' + nice(x.w).replace(/^\w+ /, '')), bar, mk('span', 'ws-tval', `topics hold about ${span(x.h)} · ${x.s} of ${x.n} secure`));
+      return li;
+    }));
   }
 
   function renderFocus(d) {
@@ -83,11 +110,17 @@
   function renderDue(d) {
     const all = W.due(state.items, d), cap = state.settings.daily, list = showAll ? all : all.slice(0, cap);
     $('ws-due-empty').hidden = all.length > 0;
-    $('ws-due-empty').textContent = state.items.length ? 'Nothing due. Your next reviews are under Coming up.' : 'Nothing flagged yet. Pick a few topics under Flag topics.';
+    const doneToday = state.items.filter((e) => e.last === d).length;
+    const next = state.items.filter((e) => e.due > d).map((e) => e.due).sort()[0];
+    const nextN = next ? state.items.filter((e) => e.due === next).length : 0;
+    $('ws-due-empty').textContent = !state.items.length ? 'Nothing flagged yet. Pick a few topics under Flag topics.'
+      : doneToday ? `Done for today: you reviewed ${doneToday} ${doneToday === 1 ? 'topic' : 'topics'}.${next ? ` Next: ${nextN} on ${nice(next)}.` : ''}`
+      : `Nothing due today.${next ? ` Next: ${nextN} on ${nice(next)}.` : ''}`;
     $('ws-due').replaceChildren(...list.map((e) => {
       const p = W.preview(e, d, state.settings);
       const acts = [1, 2, 3, 4].map((g) => {
-        const b = btn(`${W.GRADES[g]} · ${span(p[g])}`, () => grade(e, g), 'ws-btn alt ws-g' + g, `${W.GRADES[g]}: ${label(e)}, next review in ${span(p[g])}`);
+        const b = btn(`${W.GRADES[g]} · ${span(p[g])}`, () => grade(e, g), 'ws-btn alt ws-g' + g, `${W.GRADES[g]} (${MEANS[g]}): ${label(e)}, next review in ${span(p[g])}`);
+        b.title = `${W.GRADES[g]}: you ${MEANS[g]}`;
         if (g === 1) b.classList.add('ws-grade');
         b.dataset.g = String(g);
         return b;
@@ -152,6 +185,7 @@
     const blob = new Blob([W.toBackup(state, day())], { type: 'application/json' }), a = mk('a');
     a.href = URL.createObjectURL(blob); a.download = 'orthosg-weak-spots-' + day() + '.json';
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    state.backup = day(); commit();
     say('Backup saved as a file. Open this page in another browser and choose Restore to carry on there.');
   }
   function restore(file) {
@@ -184,6 +218,13 @@
     $('ws-copy-md').addEventListener('click', () => copy(W.toMarkdown(state.items, label, day(), state.settings), 'Study plan copied.'));
     $('ws-copy-link').addEventListener('click', () => copy(location.origin + location.pathname + '?w=' + encodeURIComponent(W.toParam(state.items)), 'Share link copied. It lists topics only, not your progress.'));
     $('ws-backup').addEventListener('click', download);
+    $('ws-nudge-btn').addEventListener('click', download);
+    $('ws-remind').addEventListener('click', () => {
+      const blob = new Blob([W.reminderIcs(day(), location.origin + location.pathname)], { type: 'text/calendar' }), a = mk('a');
+      a.href = URL.createObjectURL(blob); a.download = 'orthosg-weak-spots-reminder.ics';
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      say('Reminder file saved. Open it to add a daily 8 pm reminder to your calendar; change the time there if you like.');
+    });
     $('ws-restore').addEventListener('change', (e) => { restore(e.target.files && e.target.files[0]); e.target.value = ''; });
     $('ws-forget').addEventListener('click', () => {
       if (!window.confirm('Clear every flagged topic, your schedule and your streak from this browser? A backup file is the only way to get them back.')) return;
