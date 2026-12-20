@@ -516,10 +516,11 @@ test("Epiphysiodesis: no multiplier, no discrepancy, no solution and invalid inp
   assert.deepEqual(C.EPI_KAPPA, { femur: 0.71, tibia: 0.57, both: 0.67 });
 });
 
-test("Epiphysiodesis: page part is flagged as a teaching draft, keeps the two caveats, sliders in range", () => {
+test("Epiphysiodesis: page part is a teaching walk-through with no draft flag, keeps the two caveats, sliders in range", () => {
   const part = page.slice(page.indexOf('id="epi"'), page.indexOf("</section>", page.indexOf('id="epi"')));
   assert.ok(part.length > 0);
-  assert.match(part, /Draft for clinician review\./);
+  assert.doesNotMatch(part, /Draft for clinician review/);
+  assert.match(part, /A teaching walk-through of the timing arithmetic/);
   assert.doesNotMatch(part, /Unverified values/);
   assert.match(part, /Mills and Nelson suggest using skeletal age after 10 years\./);
   assert.match(part, /Mills and Nelson note that clinical judgement must still decide which epiphysiodesis, if any, is appropriate\./);
