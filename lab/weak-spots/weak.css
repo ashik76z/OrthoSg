@@ -1,4 +1,5 @@
 /* OrthoSG weak spots */
+.ws [hidden]{display:none!important} /* class display rules must not override the hidden attribute */
 .ws{display:grid;gap:1rem;padding-bottom:4rem}
 .ws h2{font-size:24px;margin:1.2rem 0 .3rem}
 .ws section>h2:first-child{margin-top:.6rem}

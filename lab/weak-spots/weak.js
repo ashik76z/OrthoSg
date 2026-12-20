@@ -122,9 +122,9 @@
       return a.due < b.due ? -1 : a.due > b.due ? 1 : 0;
     });
   }
-  /** the few items to work on first, among everything flagged */
+  /** the few items to work on first, among everything flagged and not already reviewed today */
   function focus(list, day, n = 3) {
-    return list.filter((e) => e.reps).map((e) => ({ e, r: recall(e, day) })).sort((a, b) => a.r - b.r).slice(0, n).map((x) => x.e);
+    return list.filter((e) => e.reps && e.last !== day).map((e) => ({ e, r: recall(e, day) })).sort((a, b) => a.r - b.r).slice(0, n).map((x) => x.e);
   }
   /** how many reviews fall on each of the next n days (overdue counts today) */
   function forecast(list, day, n = 14) {
