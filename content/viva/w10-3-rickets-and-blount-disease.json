@@ -1,0 +1,43 @@
+{
+  "week": 10,
+  "order": 3,
+  "slug": "rickets-and-blount-disease",
+  "title": "Rickets and Blount's disease",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Physiological bowing versus Blount's disease and rickets, metabolic work-up before surgery, the metaphyseal-diaphyseal angle and Langenskiöld stages, bracing, osteotomy and guided growth, and the basic science of triplanar deformity and physeal failure.",
+  "stem": "A 2.5-year-old has progressive, severe bilateral genu varum and a waddling gait.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How do you tell physiological bowing from infantile Blount's disease and rickets, which metabolic tests must come before any surgical plan, and which safety steps matter during a proximal tibial osteotomy?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you measure the metaphyseal-diaphyseal angle, what are the Langenskiöld stages, and how does management change with age and stage?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Why is Blount's disease a triplanar deformity, and how do mechanical axis shift and joint contact stresses perpetuate posteromedial growth arrest?"
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Contrast the physeal biology and matrix failure in active rickets with that in infantile Blount's disease."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the mechanobiology of tension-band guided growth, and contrast its reversibility with permanent epiphysiodesis."
+    }
+  ],
+  "distinction": "An 8-year-old with neglected Langenskiöld stage V disease has a 45% posteromedial physeal bar, varus, procurvatum, internal torsion and 3.5 cm of shortening. Plan the reconstruction, weighing bar resection against gradual correction and lengthening in a hexapod frame.",
+  "safety_trap": "An acute proximal tibial osteotomy without fibular release or anterior compartment fasciotomy.",
+  "references": []
+}

@@ -1,0 +1,43 @@
+{
+  "week": 5,
+  "order": 2,
+  "slug": "non-accidental-injury",
+  "title": "Non-accidental injury: the orthopaedic perspective",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Fractures in non-ambulant infants, the TEN-4 bruising rule, objective documentation and safeguarding escalation, fracture patterns by specificity for abuse, the skeletal survey with its two-week repeat, and the basic science of rib fractures, metaphyseal lesions and fracture dating.",
+  "stem": "A 4-month-old is brought in with an isolated undisplaced midshaft femoral fracture. The caregivers say the infant rolled off a 30 cm sofa.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your immediate clinical checks, safeguarding steps and documentation rules?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Classify fracture patterns by their specificity for physical abuse, describe the imaging and laboratory work-up for suspected non-accidental injury, and outline the fracture management."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the material properties of infant bone and the loading that produces posterior rib fractures compared with anterior or lateral rib fractures."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the microscopic plane of cleavage of the classic metaphyseal lesion, and explain why it is so specific to infant abuse."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Describe the histological stages of paediatric fracture healing, how you date fractures radiographically, and why fractures at different stages of healing matter."
+    }
+  ],
+  "distinction": "The parents of an 8-month-old with several unexplained healing fractures and blue sclerae present a genetic report showing a collagen gene variant of unknown significance and demand discharge. How do you handle the clinical, diagnostic and safeguarding issues?",
+  "safety_trap": "Discharging an infant with an unexplained femoral fracture because the explanation sounded plausible.",
+  "references": []
+}
