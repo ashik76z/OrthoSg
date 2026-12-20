@@ -1,0 +1,36 @@
+{
+  "slug": "perthes-disease",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:3ed817bd4c709980a0ad062c539b0fd15a5eec8b099422c96a98e81fb6785753"
+  },
+  "prompts": {
+    "q2": {
+      "pass": "Names the four modified lateral pillar groups (A, B, B/C border and C) and says that pillar group and age at onset are the strongest predictors of outcome.",
+      "higher": "Uses the prospective evidence: with onset after age 8 and a group B or B/C border hip, surgery did better than non-operative care, with femoral varus and innominate osteotomy doing equally well; group B under 8 did well whatever the treatment; group C did poorly whatever the treatment. Notes that treatment was not randomised, and that a nationwide Norwegian study found femoral varus osteotomy better than physiotherapy or an abduction orthosis in children over six with more than half the head necrotic, with no treatment effect under six.",
+      "unsourced": "The Waldenström stages have no checked source on this card yet.",
+      "pmids": [
+        "15466719",
+        "15466720",
+        "18827249"
+      ]
+    },
+    "q5": {
+      "pass": "Defines hinge abduction as a femoral head deformed by the disease that fails to slide within the acetabulum, and says it is confirmed by arthrography.",
+      "higher": "Links hinge abduction to pain and shortening, and to femoral abduction-extension osteotomy, which one series reported with satisfactory results in 26 hips.",
+      "unsourced": "Creeping substitution has no checked source on this card yet.",
+      "pmids": [
+        "3941142"
+      ]
+    },
+    "distinction": {
+      "pass": "Confirms hinge abduction on arthrography before choosing any osteotomy.",
+      "higher": "Proposes a femoral abduction-extension (valgus-extension) osteotomy, cites the reported satisfactory results, explains it to the family as a procedure for pain and shortening, and weighs it against a shelf or Chiari procedure.",
+      "unsourced": "The shelf and Chiari options have no checked source on this card yet.",
+      "pmids": [
+        "3941142"
+      ]
+    }
+  }
+}

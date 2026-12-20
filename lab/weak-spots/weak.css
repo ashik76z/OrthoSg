@@ -1,0 +1,17 @@
+/* OrthoSG weak spots */
+.ws{display:grid;gap:.8rem}
+.ws h2{font-size:22px;margin:.8rem 0 .2rem}
+.ws-list{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.ws-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.ws-kind{font-size:13px;color:var(--muted);min-width:7.5em}
+.ws-name{font-weight:600;color:var(--ink)}
+a.ws-name{color:var(--teal-ink)}
+.ws-draft,.ws-when{font-size:13px;color:var(--muted)}
+.ws-acts{margin-left:auto;display:flex;gap:.4rem}
+.ws-btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+.ws-btn.alt{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.ws-bar{display:flex;flex-wrap:wrap;gap:.5rem}
+.ws-card{border:1px solid var(--teal);border-radius:12px;padding:.8rem 1rem}
+.ws-group summary{cursor:pointer;font-weight:600;padding:.4rem 0}
+.ws-export{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem;font-size:14px}
+.ws-msg:empty{display:none}

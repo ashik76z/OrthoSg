@@ -1,0 +1,116 @@
+{
+  "week": 6,
+  "order": 1,
+  "slug": "slipped-capital-femoral-epiphysis",
+  "title": "Slipped capital femoral epiphysis",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:143ee3edf12e3876ffb046d0965952cc08b62191c81df8fb7b8661491e145c9c"
+  },
+  "exam_angle": "Stable and unstable slips, referred knee pain and Drehmann's sign, in-situ single screw fixation without forceful reduction, prophylactic contralateral fixation, and the basic science of physeal shear, the retinacular blood supply, chondrolysis and cam impingement.",
+  "stem": "A 13-year-old boy with obesity has six weeks of vague right knee pain and an antalgic, externally rotated gait. After a trip yesterday he cannot bear weight on the right leg, even with crutches.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What is your immediate clinical and radiographic assessment, and which diagnostic mistake must you avoid?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you grade slip severity, how do you perform percutaneous in-situ single screw fixation, and when do you fix the other hip prophylactically?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the forces across the proximal femoral physis during the adolescent growth spurt, and how obesity and femoral neck geometry lead to physeal failure."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "In which physeal zone does the slip occur, and what is the blood supply of the femoral head that makes treatment so vulnerable to avascular necrosis?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the pathophysiology and consequences of chondrolysis and cam-type femoroacetabular impingement after a slip."
+    }
+  ],
+  "distinction": "A 13-year-old has an acute-on-chronic severe unstable slip with a 65-degree slip angle. Weigh in-situ fixation against a modified Dunn procedure, considering avascular necrosis rates, the learning curve and restoration of anatomy.",
+  "safety_trap": "Forceful closed reduction or internal rotation on a traction table for an acute slip.",
+  "references": [
+    {
+      "label": "Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40",
+      "doi": "10.2106/00004623-199308000-00002",
+      "pmid": "8354671",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8354671/",
+      "for": [
+        "q1",
+        "q2"
+      ],
+      "kind": "landmark",
+      "strength": "strong"
+    },
+    {
+      "label": "Sankar WN, Vanderhave KL, Matheney T, Herrera-Soto JA, Karlen JW. The modified Dunn procedure for unstable slipped capital femoral epiphysis: a multicenter perspective. J Bone Joint Surg Am 2013;95(7):585-91",
+      "doi": "10.2106/JBJS.L.00203",
+      "pmid": "23553292",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23553292/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Multicentre series of 27 unstable slips treated by trained surgeons: anatomy restored (mean slip angle 6 degrees) but 26% osteonecrosis and 15% implant failure, with poor function in hips that developed osteonecrosis.",
+      "strength": "strong"
+    },
+    {
+      "label": "Gautier E, Ganz K, Krügel N, Gill T, Ganz R. Anatomy of the medial femoral circumflex artery and its surgical implications. J Bone Joint Surg Br 2000;82(5):679-83",
+      "doi": "10.1302/0301-620x.82b5.10426",
+      "pmid": "10963165",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10963165/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Cadaver injection study showing the deep branch of the medial femoral circumflex artery is the main supply to the femoral head, entering the capsule posteriorly and running as retinacular vessels on the posterosuperior neck, which explains its vulnerability.",
+      "strength": "partial"
+    },
+    {
+      "label": "Rab GT. The geometry of slipped capital femoral epiphysis: implications for movement, impingement, and corrective osteotomy. J Pediatr Orthop 1999;19(4):419-24",
+      "doi": "10.1097/00004694-199907000-00001",
+      "pmid": "10412987",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10412987/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Three-dimensional model showing that posterior epiphyseal slip produces anterior metaphyseal impingement that worsens with slip angle and sitting, and that remodelled metaphysis brought into the joint may damage acetabular cartilage.",
+      "strength": "partial"
+    },
+    {
+      "label": "Mathew SE, Larson AN. Natural History of Slipped Capital Femoral Epiphysis. J Pediatr Orthop 2019;39(Issue 6, Supplement 1 Suppl 1):S23-S27",
+      "doi": "10.1097/BPO.0000000000001369",
+      "pmid": "31169643",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31169643/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review of long-term SCFE outcomes noting that better fluoroscopy and avoiding pin penetration have cut chondrolysis, while avascular necrosis after unstable slips is the leading route to arthroplasty and arthritis follows the residual deformity.",
+      "strength": "partial"
+    },
+    {
+      "label": "Pritchett JW, Perdue KD. Mechanical factors in slipped capital femoral epiphysis. J Pediatr Orthop 1988;8(4):385-8",
+      "doi": "10.1097/01241398-198807000-00001",
+      "pmid": "3392189",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3392189/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Three-dimensional force analysis of 50 SCFE and 50 normal hips: higher body weight, a lower neck-shaft to physis angle and relative retroversion raise shear stress at the proximal femoral physis enough to explain shear failure in obese adolescents.",
+      "strength": "strong"
+    }
+  ]
+}

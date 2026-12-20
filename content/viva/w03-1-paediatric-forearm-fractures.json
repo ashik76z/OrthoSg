@@ -1,0 +1,106 @@
+{
+  "week": 3,
+  "order": 1,
+  "slug": "paediatric-forearm-fractures",
+  "title": "Paediatric forearm fractures",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:02268e188d9462cfc6e484dbb8272b60e62ed4dc993f5e66a666bea7d8537899"
+  },
+  "exam_angle": "Never missing a Monteggia lesion, posterior interosseous nerve palsy, the Bado and Judet classifications, elastic nailing and intramedullary radial neck reduction, and the biomechanics, blood supply and remodelling limits of the paediatric forearm.",
+  "stem": "A 7-year-old falls onto an outstretched hand with pain and deformity of the right forearm. Forearm radiographs show a slightly angulated midshaft ulnar fracture with an apparently intact radius.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What is your immediate clinical and radiographic safety check, and which nerve is most at risk?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the Bado classification of Monteggia injuries and the Judet classification of radial neck fractures. How do you manage an unstable Bado Type I injury and a Judet Type IVb radial neck fracture?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the biomechanical basis of buckle, greenstick and plastic deformation fractures, and the principles of three-point moulding and elastic nailing in the forearm."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Contrast the growth contributions of the proximal and distal forearm physes, and describe the blood supply of the radial head and neck that shapes surgical management."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "What are the rules of forearm fracture remodelling, and why do loss of the radial bow and rotational malunion cause permanent loss of pronation and supination?"
+    }
+  ],
+  "distinction": "A 7-year-old presents eight weeks after a missed Bado Type I Monteggia injury with a persistent anterior radial head dislocation and a 12-degree ulnar malunion. Plan the reconstruction, weighing ulnar osteotomy, open reduction and annular ligament reconstruction.",
+  "safety_trap": "Casting an apparently isolated ulnar fracture without elbow views and a check of the radiocapitellar line.",
+  "references": [
+    {
+      "label": "Nakamura K, Hirachi K, Uchiyama S, Takahara M, Minami A, et al. Long-term clinical and radiographic outcomes after open reduction for missed Monteggia fracture-dislocations in children. J Bone Joint Surg Am 2009;91(6):1394-404",
+      "doi": "10.2106/JBJS.H.00644",
+      "pmid": "19487517",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19487517/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "22 missed Monteggia injuries treated by open reduction, posterior-bending elongation ulnar osteotomy and annular ligament reconstruction; good long-term results when done before age 12 or within three years of injury.",
+      "strength": "strong"
+    },
+    {
+      "label": "Metaizeau JP, Lascombes P, Lemelle JL, Finlayson D, Prevot J. Reduction and fixation of displaced radial neck fractures by closed intramedullary pinning. J Pediatr Orthop 1993;13(3):355-60",
+      "doi": "10.1097/01241398-199305000-00015",
+      "pmid": "8496371",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8496371/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Describes the closed retrograde intramedullary wire (Metaizeau) technique for severely tilted radial neck fractures, including those over 80 degrees, avoiding open reduction of the joint.",
+      "strength": "strong"
+    },
+    {
+      "label": "Ring D, Jupiter JB, Waters PM. Monteggia fractures in children and adults. J Am Acad Orthop Surg 1998;6(4):215-24",
+      "doi": "10.5435/00124635-199807000-00003",
+      "pmid": "9682084",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9682084/",
+      "for": [
+        "q1",
+        "q2",
+        "distinction"
+      ],
+      "kind": "review",
+      "support": "Stable anatomic reduction of the ulna reduces the radial head; unstable complete ulnar fractures need fixation; late reconstruction of chronic Monteggia lesions in children is complex and unpredictable, so early recognition is key.",
+      "strength": "strong"
+    },
+    {
+      "label": "Currey JD, Butler G. The mechanical properties of bone tissue in children. J Bone Joint Surg Am 1975;57(6):810-4",
+      "doi": null,
+      "pmid": "1158919",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1158919/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Children's cortical bone is less stiff and less mineralised but absorbs much more energy and deflects further before failure, with a rough greenstick fracture surface, the material basis of incomplete and plastic forearm fractures.",
+      "strength": "partial"
+    },
+    {
+      "label": "Lynch KA, Wesolowski M, Cappello T. Coronal Remodeling Potential of Pediatric Distal Radius Fractures. J Pediatr Orthop 2020;40(10):556-561",
+      "doi": "10.1097/BPO.0000000000001580",
+      "pmid": "32427798",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32427798/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "In 36 children aged 4 to 12, coronal angulation of distal radius fractures remodelled at about 2 degrees per month, so angulation under about 24 degrees did not need remanipulation near the active distal physis.",
+      "strength": "partial"
+    }
+  ]
+}
