@@ -55,6 +55,11 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .fb{max-width:420px;margin:10px auto;min-height:60px;font-size:14px}
 .fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 .q{max-width:420px;margin:0 auto 8px;font-weight:bold}
+.nextw{max-width:420px;margin:0 auto 10px}.nextw .btn{width:100%;margin:0}
+#modebox .osg-modes button{min-height:44px}
+.keys{font-size:13px;color:var(--muted);margin:8px 0 0}
+.hud .pill{align-self:center;min-height:44px}
+@media(max-width:600px){.film{max-width:min(420px,46vh)}.fb{min-height:40px}}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
@@ -71,13 +76,14 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 </header>
 
 <main>
-<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Combo ×</b><span id="mult">1</span></div><div><b>Correct</b><span id="corr">0</span></div><div><b>Time</b><span id="time">60</span>s</div></div>
+<div class="panel" id="intro"><h2>Fracture or Physis?</h2><p class="muted">Sixty seconds of stylised paediatric elbow and wrist schematics, with the reference lines drawn in. Decide whether each one is normal growth or an injury. Streaks build a combo. A wrong call freezes play for two seconds while the trap is explained.</p><div id="modebox"></div><p class="muted" id="modeinfo"></p><button class="btn" id="go">Start blitz</button><p class="keys">Keys: ← or 1 normal, → or 2 injury, P or Esc pause, Enter next (practice).</p></div>
+<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Combo ×</b><span id="mult">1</span></div><div><b>Correct</b><span id="corr">0</span></div><div id="timebox"><b>Time</b><span id="time">60</span>s</div><div id="progbox" hidden><b>Film</b><span id="prog">0/12</span></div><button type="button" class="pill" id="pauseb" hidden aria-keyshortcuts="P">Pause (P)</button></div>
 <p class="q" id="q">Normal growth or injury?</p>
 <div class="film"><span class="lbl" id="view"></span><div id="svg"></div></div>
-<div class="timer"><b id="bar" style="width:100%"></b></div>
-<div class="ans"><button class="btn" id="bn">Normal / physis<br><small>← key</small></button><button class="btn inj" id="bi">Injury<br><small>→ key</small></button></div>
+<div class="timer" id="timerbar"><b id="bar" style="width:100%"></b></div>
+<div class="ans"><button class="btn" id="bn" aria-keyshortcuts="ArrowLeft 1">Normal / physis<br><small>← or 1</small></button><button class="btn inj" id="bi" aria-keyshortcuts="ArrowRight 2">Injury<br><small>→ or 2</small></button></div>
 <p class="fb" id="fb"></p>
-<div class="panel" id="intro"><h2>Fracture or Physis?</h2><p class="muted">Sixty seconds of stylised paediatric elbow and wrist schematics, with the reference lines drawn in. Decide whether each one is normal growth or an injury. Streaks build a combo. A wrong call freezes play for two seconds while the trap is explained.</p><button class="btn" id="go">Start blitz</button></div>
+<div class="nextw" id="nextw" hidden><button class="btn" id="nextb">Next film (Enter)</button></div>
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
@@ -257,27 +263,58 @@ const ITEMS=[
  {v:"Lateral wrist · age 12",d:()=>wristLat({slip:1}),a:1,x:"Widened physis with the epiphysis displaced dorsally: a physeal (Salter-Harris) injury.",s:["SALTER92"]},
  {v:"AP elbow · age 10",d:()=>elbowAP({c:"CRIT"}),a:0,x:"Medial epicondyle in its normal place before the trochlea appears: normal CRITOE sequence.",s:["PATEL"]}];
 let st;
+const MODES=[{id:"practice",label:"Practice"},{id:"std",label:"Standard"},{id:"hard",label:"Hard"}],
+  MODE_INFO={practice:"Practice: no timer. Each of the 12 films once; the explanation stays up until you press Next. No best recorded.",std:"Standard: the sixty-second blitz. Your personal best is recorded.",hard:"Hard: forty seconds instead of sixty. No best recorded."},
+  SECS={std:60,hard:40};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function next(){if(!st.deck.length)st.deck=shuffle(ITEMS.slice());st.cur=st.deck.pop();st.t0=performance.now();
-  document.getElementById("svg").innerHTML=st.cur.d();view.textContent=st.cur.v}
-function hud(){score.textContent=st.score;mult.textContent=st.mult;corr.textContent=st.ok;time.textContent=Math.max(0,Math.ceil(st.left))}
-function answer(a){if(!st||!st.on||st.pause)return;const c=st.cur,fb=document.getElementById("fb");
-  if(a===c.a){st.ok++;st.score+=10*st.mult;st.mult=Math.min(8,st.mult+1);st.log.push("🟩");fb.className="fb good";fb.innerHTML="✓ "+c.x;Shell.beep("good");next()}
-  else{st.mult=1;st.log.push("🟥");fb.className="fb bad";fb.innerHTML="✗ "+c.x+" "+c.s.map(Shell.cite).join(" ");Shell.beep("bad");st.pause=true;st.misses.push(c);
-    setTimeout(()=>{st.pause=false;if(st.on)next()},2000)}
-  st.n++;hud()}
-bn.onclick=()=>answer(0);bi.onclick=()=>answer(1);
-document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")answer(0);if(e.key==="ArrowRight")answer(1)});
-function loop(now){if(!st.on)return;const dt=Math.min(.1,(now-(st.last||now))/1000);st.last=now;if(!st.pause)st.left-=dt;
-  bar.style.width=Math.max(0,st.left/60*100)+"%";hud();if(st.left<=0)return over();requestAnimationFrame(loop)}
-function begin(){intro.style.display="none";end.innerHTML="";fb.textContent="";st={on:true,score:0,mult:1,ok:0,n:0,left:60,log:[],misses:[],deck:[],pause:false};next();hud();requestAnimationFrame(loop)}
-function over(){st.on=false;const pb=Shell.record(st.score);Shell.beep("win");
-  const acc=st.n?Math.round(st.ok/st.n*100):0,uniq=[...new Set(st.misses)];
-  const text="Fracture or Physis? 🦴 "+st.score+" pts · "+st.ok+"/"+st.n+" ("+acc+"%)\n"+st.log.slice(-30).join("");
-  end.innerHTML='<div class="panel"><h2>Time</h2><p class="muted">Score '+st.score+(pb?" · new personal best":"")+' · accuracy '+acc+'%</p><p style="font-size:18px">'+st.log.join("")+'</p>'+
-   (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Traps to revisit</h3><ul>'+uniq.map(c=>"<li><b>"+c.v+"</b> — "+c.x+" "+c.s.map(Shell.cite).join(" ")+"</li>").join("")+"</ul>":"")+
-   Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Play again</button></div>'}
-go.onclick=begin;
+function next(){if(!st.deck.length){if(st.mode==="practice")return over();st.deck=shuffle(ITEMS.slice())}st.cur=st.deck.pop();st.t0=performance.now();st.wait=false;
+  document.getElementById("svg").innerHTML=st.cur.d();view.textContent=st.cur.v;nextw.hidden=true;ansOn(true);hud()}
+function ansOn(on){bn.disabled=bi.disabled=!on}
+function hud(){score.textContent=st.score;mult.textContent=st.mult;corr.textContent=st.ok;time.textContent=Math.max(0,Math.ceil(st.left));prog.textContent=Math.min(st.n+(st.wait?0:1),st.total)+"/"+st.total}
+function answer(a){if(!st||!st.on||st.paused||st.wait||st.freeze>0)return;const c=st.cur,fb=document.getElementById("fb");
+  if(a===c.a){st.ok++;st.score+=10*st.mult;st.mult=Math.min(8,st.mult+1);st.log.push("🟩");fb.className="fb good";fb.innerHTML="✓ Correct. "+c.x;Shell.beep("good");Shell.say("Correct. "+c.x)}
+  else{st.mult=1;st.log.push("🟥");fb.className="fb bad";fb.innerHTML="✗ Incorrect. "+c.x+" "+c.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. "+c.x);st.misses.push(c)}
+  st.n++;
+  if(st.mode==="practice"){st.wait=true;ansOn(false);nextb.textContent=st.deck.length?"Next film (Enter)":"See results (Enter)";nextw.hidden=false;nextb.focus({preventScroll:true})}
+  else if(a===c.a)next();else{st.freeze=2;ansOn(false)}
+  hud()}
+bn.onclick=()=>answer(0);bi.onclick=()=>answer(1);nextb.onclick=()=>{if(st&&st.on&&st.wait)next()};
+pauseb.onclick=()=>setPause(!(st&&st.paused));
+function setPause(on){if(!st||!st.on||st.mode==="practice"||st.paused===on)return;st.paused=on;let ov=document.getElementById("pz");
+  if(on){ov=document.createElement("div");ov.id="pz";ov.className="osg-paused";ov.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pzh"><h2 id="pzh">Paused</h2><p class="muted">The clock has stopped. Press Resume, P or Esc to carry on.</p><button class="btn" id="pzr">Resume</button></div>';
+    document.body.appendChild(ov);document.getElementById("pzr").onclick=()=>setPause(false);document.getElementById("pzr").focus();Shell.say("Paused")}
+  else{if(ov)ov.remove();st.last=0;pauseb.focus({preventScroll:true});Shell.say("Resumed")}
+  pauseb.textContent=on?"Resume (P)":"Pause (P)"}
+Shell.pauseOnHide(()=>setPause(true));
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  if(e.key==="p"||e.key==="P"||e.key==="Escape"){if(st&&st.on&&st.mode!=="practice"){e.preventDefault();setPause(!st.paused)}return}
+  if(st&&st.paused)return;
+  if(e.key==="ArrowLeft"||e.key==="1")answer(0);if(e.key==="ArrowRight"||e.key==="2")answer(1);
+  if(e.key==="Enter"&&st&&st.on&&st.wait&&!(e.target.closest&&e.target.closest("button,a,summary"))){e.preventDefault();next()}});
+function loop(now){if(!st.on)return;const dt=Math.min(.1,(now-(st.last||now))/1000);st.last=now;
+  if(!st.paused){if(st.freeze>0){st.freeze-=dt;if(st.freeze<=0){st.freeze=0;if(st.on)next()}}else st.left-=dt}
+  bar.style.width=Math.max(0,st.left/st.secs*100)+"%";hud();if(st.left<=0)return over();requestAnimationFrame(loop)}
+function begin(mode,deck){mode=mode||Shell.mode("level","std");const pr=mode==="practice",secs=SECS[mode]||60;
+  intro.style.display="none";end.innerHTML="";fb.textContent="";fb.className="fb";const old=document.getElementById("pz");if(old)old.remove();
+  st={on:true,mode,retry:!!deck,secs,score:0,mult:1,ok:0,n:0,left:secs,log:[],misses:[],deck:pr?shuffle((deck||ITEMS).slice()):[],total:pr?(deck||ITEMS).length:0,paused:false,freeze:0,wait:false};
+  timebox.hidden=timerbar.hidden=pauseb.hidden=pr;progbox.hidden=!pr;pauseb.textContent="Pause (P)";
+  next();hud();Shell.say((pr?"Practice":mode==="hard"?"Hard":"Standard")+" started. "+st.cur.v);
+  try{document.querySelector(".hud").scrollIntoView({behavior:Shell.reduced()?"auto":"smooth",block:"start"})}catch(e){}
+  if(!pr)requestAnimationFrame(loop)}
+function over(){if(!st.on)return;st.on=false;st.freeze=0;ansOn(false);nextw.hidden=true;pauseb.hidden=true;const pz=document.getElementById("pz");if(pz)pz.remove();
+  const ranked=st.mode==="std"&&!st.retry,pb=ranked&&Shell.record(st.score);Shell.beep("win");
+  const acc=st.n?Math.round(st.ok/st.n*100):0,uniq=[...new Set(st.misses)],pr=st.mode==="practice";
+  const frac=st.n?st.ok/st.n*(pr?1:Math.min(1,st.n/(st.secs/3))):0;
+  const text="Fracture or Physis? 🦴 "+(pr?"practice · ":st.mode==="hard"?"hard · ":"")+st.score+" pts · "+st.ok+"/"+st.n+" ("+acc+"%)\n"+st.log.slice(-30).join("");
+  end.innerHTML='<div class="panel"><h2>'+(pr?"Practice complete":"Time")+'</h2>'+Shell.rank(frac)+'<p class="muted">Score '+st.score+(pb?" · new personal best":"")+' · '+st.ok+' of '+st.n+' correct · accuracy '+acc+'%'+(ranked?"":" · "+(pr?"practice":"hard mode")+", no best recorded")+'</p><p style="font-size:18px" aria-hidden="true">'+st.log.join("")+'</p>'+
+   (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul>'+uniq.map(c=>"<li><b>"+c.v+"</b> (answer: "+(c.a?"injury":"normal")+") — "+c.x+" "+c.s.map(Shell.cite).join(" ")+"</li>").join("")+"</ul>":'<p>No misses this run.</p>')+
+   Shell.shareButtons(text)+'<button class="btn alt" id="again">Play again</button>'+(uniq.length?'<button class="btn alt" id="redo">Practise your misses ('+uniq.length+')</button>':'')+'<button class="btn alt" id="chg">Change mode</button>'+Shell.endExtras()+'</div>';
+  document.getElementById("again").onclick=()=>begin(st.mode);const rd=document.getElementById("redo");if(rd)rd.onclick=()=>begin("practice",uniq);
+  document.getElementById("chg").onclick=()=>{end.innerHTML="";intro.style.display="";Shell.focus(intro)};
+  Shell.say((pr?"Practice complete. ":"Time. ")+"Score "+st.score+". "+st.ok+" of "+st.n+" correct.");Shell.focus(end.firstChild)}
+function modeInfo(){modeinfo.textContent=MODE_INFO[Shell.mode("level","std")]}
+go.onclick=()=>begin();
 Shell.init("fracture-or-physis","Fracture or Physis?");
+modebox.innerHTML=Shell.modes("level",MODES,"std",modeInfo);modeInfo();
 Shell.sources(["HERMAN09","AAOS_SCH","RAMIREZ","KUNKEL","PATEL","PLINT","SALTER92"],"Images are stylised schematics drawn in code, not radiographs, and are not diagnostic references.");
 </script></body></html>

@@ -60,6 +60,11 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .zone{height:10px;background:#cfd8d3;border-radius:5px;overflow:hidden;margin:8px 0}.zone b{display:block;height:100%;background:var(--ok);width:0}
 .fb{min-height:44px;font-size:14px}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 .nogl{padding:30px;color:#e8eeeb}
+.sl input{height:44px}.sl>div.hint{outline:3px dashed #45d6c8;outline-offset:4px;border-radius:6px}
+.hud .pill{align-self:center;min-height:44px}
+.keys{font-size:13px;margin:6px 0 0}
+.review li{margin:6px 0}
+@media(max-width:600px){.views{top:auto;bottom:10px;flex-direction:row}.stage3d{height:min(44vh,380px)}}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
@@ -76,15 +81,16 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 </header>
 
 <main>
-<div class="hud"><div><b>Time in safe zone</b><span id="pct">0</span>%</div><div><b>Clock</b><span id="clk">45</span>s</div><div><b>Warnings</b><span id="warn">0</span></div></div>
-<div class="stage3d" id="host"><div class="read" id="read"></div><div class="views"><button class="pill" data-v="side">Side</button><button class="pill" data-v="foot">From feet</button></div></div>
+<div class="hud"><div><b>Time in safe zone</b><span id="pct">0</span>%</div><div><b>Clock</b><span id="clk">45</span>s</div><div><b>Warnings</b><span id="warn">0</span></div><button type="button" class="pill" id="pause" hidden aria-keyshortcuts="P">Pause (P)</button></div>
+<div class="stage3d" id="host"><div class="read" id="read"></div><div class="views"><button type="button" class="pill" data-v="side" aria-label="Side view">Side</button><button type="button" class="pill" data-v="foot" aria-label="View from the feet">From feet</button><button type="button" class="pill" data-v="reset" aria-label="Reset view">Reset</button></div></div>
 <div class="zone"><b id="zbar"></b></div>
 <div class="sl">
 <div><label for="fs">Anterior (flexion) straps</label><input type="range" id="fs" min="50" max="140" value="70"><span class="muted" id="fsv"></span></div>
 <div><label for="ps">Posterior (abduction-limit) straps</label><input type="range" id="ps" min="-20" max="80" value="-15"><span class="muted" id="psv"></span></div>
 </div>
-<p class="fb" id="fb"></p>
-<div class="panel" id="intro"><h2>Pavlik Fitter</h2><p class="muted">A kicking infant manikin in a Pavlik harness. The anterior straps set hip flexion; the posterior straps stop the hips adducting. Gravity and the baby's own kicking do the rest. Keep both hips in the safe zone for 45 seconds while straps slip and the baby moves. Over-tightening is as dangerous as slack straps.</p><button class="btn" id="go">Fit the harness</button></div>
+<p class="fb" id="fb" aria-live="polite"></p>
+<div class="osg-paused" id="paused" hidden role="dialog" aria-modal="true" aria-labelledby="pzh"><div class="panel" style="background:var(--bg);max-width:420px;width:100%"><h2 id="pzh">Paused</h2><p class="muted">The clock and the baby are on hold.</p><button type="button" class="btn" id="resume">Resume (P)</button></div></div>
+<div class="panel" id="intro"><h2>Pavlik Fitter</h2><p class="muted">A kicking infant manikin in a Pavlik harness. The anterior straps set hip flexion; the posterior straps stop the hips adducting. Gravity and the baby's own kicking do the rest. Keep both hips in the safe zone for 45 seconds while straps slip and the baby moves. Over-tightening is as dangerous as slack straps.</p><p class="muted keys">Keys: 1 or 2 picks a strap slider, then the arrow keys adjust it · P or Esc pauses. Drag the 3D view to turn it, pinch or scroll to zoom; Tab to it for arrow-key turning.</p><button class="btn" id="go">Fit the harness</button></div>
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
@@ -214,9 +220,30 @@ Shell.sources(["MERCHANT","ATALAR","MUBARAK81","MULPURI"],"The infant is a styli
 <script type="module">
 import {stage,skin,webglOK} from "/games/assets/vendor/stage3d.js";
 const host=document.getElementById("host");
-if(!webglOK()){host.innerHTML='<p class="nogl">This game needs WebGL, which this browser has not made available.</p>'}
+const NOGL="This game needs WebGL, which this browser has not made available.";
+const nogl=m=>{host.innerHTML='<p class="nogl">'+m+'</p>';document.getElementById("go").disabled=true};
+let S3=null;if(webglOK()){try{S3=stage(host,{target:[0.35,0.45,0],dist:3.6,yaw:0.75,pitch:0.55})}catch(e){S3=null}}
+if(!S3){nogl(NOGL+" Try another browser, or switch on hardware acceleration in its settings.")}
 else{
-const S3=stage(host,{target:[0.35,0.45,0],dist:3.6,yaw:0.75,pitch:0.55}),{THREE,scene}=S3;
+const {THREE,scene,renderer,el}=S3,coarse=matchMedia("(pointer:coarse)").matches;
+// phones: cap pixel ratio and shadow size; stop drawing when paused or finished unless the view moves
+if(coarse){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth,host.clientHeight,false);scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow)o.shadow.mapSize.set(1024,1024)})}
+let need=4;const wake=(n=2)=>{need=Math.max(need,n)},rr=renderer.render.bind(renderer);
+renderer.render=(sc,c)=>{if(!(st.paused||st.done)||need>0||S3.orbit.drag){need--;rr(sc,c)}};new ResizeObserver(()=>wake()).observe(host);
+el.addEventListener("webglcontextlost",e=>{e.preventDefault();st.on=false;host.insertAdjacentHTML("beforeend",'<p class="nogl" style="position:absolute;inset:auto 0 0 0;background:#101820e6;margin:0">The 3D view stopped because the graphics reset. Reload the page to continue.</p>')});
+const home={yaw:S3.orbit.yaw,pitch:S3.orbit.pitch,dist:S3.orbit.dist};
+const zoom=f=>{S3.orbit.dist=Math.max(home.dist*0.55,Math.min(home.dist*1.6,S3.orbit.dist*f));S3.place();wake()};
+el.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.1:1/1.1)},{passive:false});
+const pts=new Map();let pinch=0;const pd=()=>{const [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+el.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){S3.orbit.drag=null;pinch=pd()}});
+addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&pinch){const d=pd();zoom(pinch/d);pinch=d}});
+const ptUp=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0};addEventListener("pointerup",ptUp);addEventListener("pointercancel",ptUp);
+el.tabIndex=0;el.setAttribute("role","application");el.setAttribute("aria-label","3D view of the infant in a Pavlik harness. Arrow keys turn it, plus and minus zoom, 0 resets. The hip readings are shown as text.");
+el.addEventListener("keydown",e=>{const o=S3.orbit,k=e.key;
+  if(k==="ArrowLeft")o.yaw+=0.12;else if(k==="ArrowRight")o.yaw-=0.12;else if(k==="ArrowUp")o.pitch=Math.min(1.35,o.pitch+0.08);else if(k==="ArrowDown")o.pitch=Math.max(0.05,o.pitch-0.08);
+  else if(k==="+"||k==="=")return e.preventDefault(),zoom(1/1.1);else if(k==="-"||k==="_")return e.preventDefault(),zoom(1.1);else if(k==="0")return e.preventDefault(),resetView();else return;
+  e.preventDefault();S3.place();wake()});
+function resetView(){S3.view(home.yaw,home.pitch,home.dist);wake()}
 const SK=skin(THREE,0xe7bfa6),STRAP=new THREE.MeshStandardMaterial({color:0x2c5f8a,roughness:0.85}),VEL=new THREE.MeshStandardMaterial({color:0xdfe6ea,roughness:0.9});
 const up=new THREE.Vector3(0,1,0);
 function seg(r,mat){const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,1,10,24),mat);m.castShadow=true;scene.add(m);return m}
@@ -233,9 +260,11 @@ const legs=[-1,1].map(s=>({s,hip:new THREE.Vector3(0.12,Y0+0.02,s*0.16),thigh:se
   stir:new THREE.Mesh(new THREE.TorusGeometry(0.1,0.03,10,32),VEL),ant:seg(0.018,STRAP),post:seg(0.018,STRAP),flex:0,abd:0}));
 legs.forEach(l=>{l.foot.scale.set(1.6,0.7,0.9);l.foot.castShadow=true;scene.add(l.foot);scene.add(l.stir)});
 // ---------- simulation
-const st={on:false,t:0,F:70,P:-15,inZone:0,total:0,warn:0,events:[],flags:{},last:""};
+const st={on:false,t:0,F:70,P:-15,inZone:0,total:0,warn:0,events:[],flags:{},last:"",mode:"std",speed:1,paused:false,done:false,issueT:{},issueM:{}};
 const fs=document.getElementById("fs"),ps=document.getElementById("ps");
-fs.oninput=()=>{st.F=+fs.value};ps.oninput=()=>{st.P=+ps.value};
+fs.oninput=()=>{st.F=+fs.value;wake()};ps.oninput=()=>{st.P=+ps.value;wake()};
+// practice hint: which slider controls the current problem (anterior straps = flexion, posterior straps = abduction limit, as in the intro)
+const HINT={low:"fs",high:"fs",fnp:"fs",avn:"ps",add:"ps"};
 function pose(l,dt){const kick=Math.sin(st.t*2.1+l.s*1.7)*7+Math.sin(st.t*5.3+l.s)*3;
   l.flex+=((st.F+kick)-l.flex)*Math.min(1,dt*4);
   const grav=50*Math.sin(Math.min(Math.PI/2,l.flex*Math.PI/180));            // gravity falls the flexed hip into abduction
@@ -254,21 +283,37 @@ function judge(l){const out=[];if(l.flex<90)out.push(["low","Flexion under 90°:
   if(st.P>60)out.push(["avn","Abduction forced beyond 60° by tight posterior straps: risk of avascular necrosis."]);
   if(st.P<-5)out.push(["add","Posterior straps slack: the hip can adduct past neutral and may redislocate."]);return out}
 const EVENTS=[[12,"A parent re-applied the harness and the anterior straps slipped.",()=>{st.F-=28;fs.value=st.F}],[24,"Posterior straps were tightened to stop the kicking.",()=>{st.P=72;ps.value=st.P}],[35,"Night-time: someone over-tightened the anterior straps.",()=>{st.F=136;fs.value=st.F}]];
-S3.onFrame(dt=>{st.t+=dt;legs.forEach(l=>pose(l,dt));
+S3.onFrame(dt=>{if(st.paused||st.done)return;dt*=st.speed;st.t+=dt;legs.forEach(l=>pose(l,dt));
   const issues=[...new Map(legs.flatMap(judge).map(x=>[x[0],x])).values()];
   document.getElementById("read").innerHTML=legs.map(l=>'<div class="'+(l.flex>=90&&l.flex<=110&&l.abd<=60&&st.P>=-5?"ok":"bad")+'">'+(l.s<0?"R":"L")+" hip · flexion "+l.flex.toFixed(0)+"° · abduction "+l.abd.toFixed(0)+"°</div>").join("");
-  document.getElementById("fsv").textContent=" target "+st.F+"°";document.getElementById("psv").textContent=st.P<0?" slack":" stops adduction at "+st.P+"°";
-  if(!st.on)return;st.total+=dt;if(!issues.length)st.inZone+=dt;
-  EVENTS.forEach((e,i)=>{if(!st.flags["e"+i]&&st.total>=e[0]){st.flags["e"+i]=1;e[2]();Shell.toast(e[1],2600);Shell.beep("zap")}});
+  const fv=" target "+st.F+"°",pv=st.P<0?" slack":" stops adduction at "+st.P+"°";document.getElementById("fsv").textContent=fv;document.getElementById("psv").textContent=pv;
+  if(fs.getAttribute("aria-valuetext")!==fv.trim())fs.setAttribute("aria-valuetext",fv.trim());if(ps.getAttribute("aria-valuetext")!==pv.trim())ps.setAttribute("aria-valuetext",pv.trim());
+  if(!st.on)return;st.total+=dt;if(!issues.length)st.inZone+=dt;issues.forEach(x=>{st.issueT[x[0]]=(st.issueT[x[0]]||0)+dt;st.issueM[x[0]]=x[1]});
+  if(st.mode==="practice"){const h=issues.length?HINT[issues[0][0]]:"";[fs,ps].forEach(i=>i.parentNode.classList.toggle("hint",i.id===h))}
+  EVENTS.forEach((e,i)=>{if(!st.flags["e"+i]&&st.total>=e[0]){st.flags["e"+i]=1;e[2]();Shell.toast(e[1],2600*(st.mode==="practice"?2:1));Shell.beep("zap")}});
   const msg=issues.length?issues[0][1]:"Both hips in the safe zone.";
-  if(msg!==st.last){st.last=msg;const fb=document.getElementById("fb");fb.className="fb "+(issues.length?"bad":"good");fb.textContent=msg;
-    if(issues.length&&["fnp","avn"].includes(issues[0][0])){st.warn++;document.getElementById("warn").textContent=st.warn;Shell.beep("bad")}}
+  if(msg!==st.last){st.last=msg;const fb=document.getElementById("fb");fb.className="fb "+(issues.length?"bad":"good");fb.textContent=(issues.length?"✗ ":"✓ ")+msg+(st.mode==="practice"&&issues.length?" Adjust: "+document.querySelector('label[for="'+HINT[issues[0][0]]+'"]').textContent+".":"");
+    if(issues.length&&["fnp","avn"].includes(issues[0][0])){st.warn++;document.getElementById("warn").textContent=st.warn;Shell.beep("bad");Shell.say("Warning. "+msg)}}
   const pct=Math.round(st.inZone/Math.max(0.01,st.total)*100);document.getElementById("pct").textContent=pct;document.getElementById("zbar").style.width=pct+"%";
   document.getElementById("clk").textContent=Math.max(0,Math.ceil(45-st.total));if(st.total>=45)finish(pct)});
-function finish(pct){st.on=false;const score=Math.max(0,pct*10-st.warn*60),pb=Shell.record(score);Shell.beep("win");
-  document.getElementById("end").innerHTML='<div class="panel"><h2>Clinic review</h2><p class="muted">'+pct+'% of the time in the safe zone · '+st.warn+' high-risk moments · score '+score+(pb?" · new personal best":"")+'</p><p>Keep the hips flexed to about 100° with abduction no more than 60°; never force abduction. In practice, reduction is confirmed on ultrasound and the infant is examined out of the harness often: failure to reduce must be recognised early. '+Shell.cite("MERCHANT")+' '+Shell.cite("MUBARAK81")+' '+Shell.cite("ATALAR")+'</p>'+Shell.shareButtons("Pavlik Fitter 🍼 "+pct+"% in safe zone · "+st.warn+" warnings · "+score+" pts")+'<button class="btn alt" onclick="location.reload()">Fit again</button></div>';document.getElementById("end").scrollIntoView({behavior:"smooth"})}
-document.querySelectorAll(".views .pill").forEach(b=>b.onclick=()=>{if(b.dataset.v==="side")S3.view(0.05,0.25,3.6);else S3.view(Math.PI/2,0.35,3.2)});
-document.getElementById("go").onclick=()=>{document.getElementById("intro").style.display="none";st.on=true;st.total=0;st.inZone=0};
+function finish(pct){if(st.done)return;st.on=false;st.done=true;wake();document.getElementById("pause").hidden=true;[fs,ps].forEach(i=>i.parentNode.classList.remove("hint"));
+  const prac=st.mode==="practice",score=Math.max(0,pct*10-st.warn*60),pb=prac?false:Shell.record(score);Shell.beep("win");
+  const ks=Object.keys(st.issueT).filter(k=>st.issueT[k]>=0.5).sort((a,b)=>st.issueT[b]-st.issueT[a]);
+  const review=ks.length?'<h3>Review: time out of the safe zone</h3><ol class="review">'+ks.map(k=>'<li>'+st.issueM[k]+' <span class="muted">('+Math.round(st.issueT[k])+' s)</span></li>').join("")+'</ol>':'<p class="muted">No time out of the safe zone.</p>';
+  document.getElementById("end").innerHTML='<div class="panel"><h2>Clinic review</h2>'+Shell.rank(score/1000)+'<p class="muted">'+pct+'% of the time in the safe zone · '+st.warn+' high-risk moments · score '+score+(pb?" · new personal best":"")+(prac?" · practice run, no best recorded":"")+'</p><p>Keep the hips flexed to about 100° with abduction no more than 60°; never force abduction. In practice, reduction is confirmed on ultrasound and the infant is examined out of the harness often: failure to reduce must be recognised early. '+Shell.cite("MERCHANT")+' '+Shell.cite("MUBARAK81")+' '+Shell.cite("ATALAR")+'</p>'+review+Shell.shareButtons("Pavlik Fitter 🍼 "+pct+"% in safe zone · "+st.warn+" warnings · "+score+" pts")+'<button class="btn alt" onclick="location.reload()">Fit again</button>'+Shell.endExtras()+'</div>';
+  Shell.focus(document.querySelector("#end .panel"));Shell.say("Clinic review. "+pct+" percent of the time in the safe zone, "+st.warn+" high-risk moments, score "+score+".")}
+// pause: button, P or Escape, and automatically when the tab is hidden
+const pz=document.getElementById("paused"),pb=document.getElementById("pause");
+function setPause(on){if(!st.on||st.done)on=false;st.paused=on;pz.hidden=!on;pb.textContent=on?"Resume (P)":"Pause (P)";wake();if(on){document.getElementById("resume").focus()}else pb.focus()}
+pb.onclick=()=>setPause(!st.paused);document.getElementById("resume").onclick=()=>setPause(false);Shell.pauseOnHide(()=>{if(st.on&&!st.paused)setPause(true)});
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("[role=dialog],dialog")&&!pz.contains(e.target)))return;const k=e.key.toLowerCase();
+  if((k==="p"||k==="escape")&&st.on){e.preventDefault();setPause(!st.paused);return}
+  if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;
+  if(k==="1"||k==="2"){e.preventDefault();(k==="1"?fs:ps).focus()}});
+document.querySelectorAll(".views .pill").forEach(b=>b.onclick=()=>{if(b.dataset.v==="side")S3.view(0.05,0.25,3.6);else if(b.dataset.v==="reset")resetView();else S3.view(Math.PI/2,0.35,3.2);wake()});
+document.getElementById("go").insertAdjacentHTML("beforebegin",Shell.modes("Mode",[{id:"std",label:"Standard"},{id:"practice",label:"Practice: half speed, hints, no best recorded"}],"std"));
+document.getElementById("go").onclick=()=>{document.getElementById("intro").style.display="none";st.mode=Shell.mode("Mode","std");st.speed=st.mode==="practice"?0.5:1;st.on=true;st.total=0;st.inZone=0;st.issueT={};st.issueM={};st.last="";
+  pb.hidden=false;Shell.say("Fitting started. Keep both hips in the safe zone for 45 seconds."+(st.mode==="practice"?" Practice: half speed.":""));fs.focus({preventScroll:true})};
 window.__pf={st,legs};
 }
 </script></body></html>

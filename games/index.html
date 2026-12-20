@@ -64,6 +64,7 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .list p{margin:0;color:var(--muted);font-size:14px}
 .list .t{font:bold 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green);text-align:right}
 .rv{color:var(--accent)}
+.done{color:var(--ok);font-size:18px}.visit{margin:14px 0 0;color:var(--muted);font-size:14px}.visit .btn{margin-left:4px}
 @media(max-width:560px){.list a{grid-template-columns:48px 1fr}.list .n,.list .t{display:none}.list svg{width:40px;height:40px}}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
@@ -237,5 +238,9 @@ const w=sgtWeek(),live=GAMES.filter(g=>!g.review),feat=live[w%live.length],weekl
 const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Singapore"});
 document.getElementById("week").innerHTML='<div><small>Week of '+fmt(mondayOf(w))+' · featured</small><h2>'+feat.n+'</h2><p>'+feat.d+'</p><a class="btn" href="/games/'+feat.s+'.html">Play this week’s game</a>'+
  '<div class="gauntlet"><b>Weekly set</b>: everyone gets the same films this week, so scores compare fairly.<ol>'+weekly.map(g=>'<li><a href="/games/'+g.s+'.html?mode=weekly">'+g.n+'</a>'+(g.review?' <span class="rv">(in review)</span>':'')+'</li>').join("")+'<li><a href="/games/ortho-connections.html">Ortho Connections</a>: today’s grid</li></ol></div></div>'+svg(feat.i);
-document.getElementById("list").innerHTML=GAMES.map((g,k)=>{const b=Shell.store("orthosg-best-"+g.s);return '<li><a href="/games/'+g.s+'.html"><span class="n">'+String(k+1).padStart(2,"0")+'</span>'+svg(g.i)+'<span><h3>'+g.n+'</h3><p>'+g.d+'</p></span><span class="t">'+g.t+(g.review?'<br><span class="rv">in review</span>':'')+(b!==null&&b!==undefined?'<br>best '+b:'')+'</span></a></li>'}).join("");
+const played=(Shell.visit("games")||"").split(",").filter(Boolean),fresh=live.filter(g=>!played.includes(g.s));
+document.getElementById("list").innerHTML=GAMES.map((g,k)=>{const b=Shell.store("orthosg-best-"+g.s),p=played.includes(g.s);return '<li><a href="/games/'+g.s+'.html"'+(p?' aria-label="'+g.n+', played this visit"':'')+'><span class="n">'+(p?'<span class="done" aria-hidden="true">✓</span>':String(k+1).padStart(2,"0"))+'</span>'+svg(g.i)+'<span><h3>'+g.n+'</h3><p>'+g.d+'</p></span><span class="t">'+g.t+(g.review?'<br><span class="rv">in review</span>':'')+(b!==null&&b!==undefined?'<br>best '+b:'')+'</span></a></li>'}).join("");
+const pick=(fresh.length?fresh:live)[Math.floor(Math.random()*(fresh.length?fresh:live).length)],vis=document.createElement("p");vis.className="visit";
+vis.innerHTML=(played.length?'This visit: '+played.length+' of '+GAMES.length+' games played. ':'')+'<a class="btn alt" href="/games/'+pick.s+'.html">'+(played.length?'Try one you haven’t played':'Surprise me')+'</a>';
+document.getElementById("list").before(vis);
 </script></body></html>

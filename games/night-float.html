@@ -56,6 +56,11 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .bleep .clock{font:bold 14px monospace;min-width:42px;text-align:right}
 .bleep.urgent .clock{color:var(--bad)}
 .bleep.busy{opacity:.55}
+.hud .btn{margin:0;padding:8px 16px}
+.queue{align-content:start}@media(max-width:600px){.bleep{grid-template-columns:1fr auto;gap:4px 10px}.bleep .src{grid-column:1/-1}}
+.bleep kbd{display:inline-block;min-width:18px;margin-right:6px;padding:0 4px;border:1px solid var(--line);border-radius:4px;font:bold 11px monospace;color:var(--ink);text-align:center}.bleep kbd:empty{display:none}
+.keys{font-size:13px}@media(pointer:coarse){.bleep kbd,.keys{display:none}}
+.note{background:#fff;border-left:4px solid var(--green);border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:14px}.note a{color:var(--green)}
 .you{background:var(--deep);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px;min-height:44px}
 .you i{display:block;height:6px;background:#ffffff33;border-radius:3px;margin-top:6px;overflow:hidden}.you i b{display:block;height:100%;background:#ffcf5a}
 </style><link rel="stylesheet" href="/shell.css">
@@ -74,12 +79,13 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 </header>
 
 <main>
-<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Shift clock</b><span id="clock">22:00</span></div><div><b>Done</b><span id="done">0</span></div></div>
-<div class="meters"><div class="meter">Patient safety<i><b id="safe" style="width:100%"></b></i></div><div class="meter">Registrar patience<i><b id="pat" style="width:100%"></b></i></div></div>
-<div class="you" id="you">You are free. Tap a bleep to take it.</div>
-<div class="queue" id="queue"></div>
-<div class="panel" id="intro"><h2>Night Float</h2><p class="muted">Two minutes of a paediatric ortho night. Bleeps pile up; you can do one thing at a time. Expired red bleeps hurt patient safety. Paperwork left to rot, or chosen while a red bleep waits, drains your registrar’s patience. Either meter at zero ends the night.</p><button class="btn" id="go">Take the bleep</button></div>
+<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Shift clock</b><span id="clock">22:00</span></div><div><b>Done</b><span id="done">0</span></div><div><b>Mode</b><span id="modeN">–</span></div><button type="button" class="btn alt" id="pz" hidden aria-keyshortcuts="P Escape">Pause</button></div>
+<div class="panel" id="intro"><h2>Night Float</h2><p class="muted">Two minutes of a paediatric ortho night. Bleeps pile up; you can do one thing at a time. Expired red bleeps hurt patient safety. Paperwork left to rot, or chosen while a red bleep waits, drains your registrar’s patience. Either meter at zero ends the night.</p><p class="muted" style="margin:10px 0 0">Mode:</p><div id="modes"></div><p class="muted keys">Keys: 1–9 take a bleep (1 is the bleep closest to expiring) · P or Esc pauses.</p><button class="btn" id="go">Take the bleep</button></div>
 <div id="end"></div>
+<div class="meters"><div class="meter">Patient safety <span id="safeN">100%</span><i role="progressbar" aria-label="Patient safety" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><b id="safe" style="width:100%"></b></i></div><div class="meter">Registrar patience <span id="patN">100%</span><i role="progressbar" aria-label="Registrar patience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><b id="pat" style="width:100%"></b></i></div></div>
+<div class="you" id="you">You are free. Tap a bleep to take it.</div>
+<p class="note" id="note" role="status" hidden></p>
+<div class="queue" id="queue" role="group" aria-label="Bleeps, closest to expiring first"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
 const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
@@ -217,40 +223,74 @@ const TASKS=[
  {p:3,who:"Parent",t:"Phone update requested on tomorrow’s plan",s:null},
  {p:3,who:"Clinic",t:"Imaging request form for Friday clinic",s:null}];
 const LIFE={1:13,2:24,3:40},WORK={1:2.8,2:2.3,3:1.8},PTS={1:30,2:15,3:8};
+/* Pace only: Practice slows the bleeps and never ends the night early; Hard brings them faster. Priorities, penalties and points are identical in every mode. */
+const PACE={practice:{life:1.6,gap:1.4},standard:{life:1,gap:1},hard:{life:.85,gap:.7}},MNAME={practice:"Practice",standard:"Standard",hard:"Hard"},TAG={1:"Red",2:"Amber",3:"Green"};
+const MODES=[{id:"practice",label:"Practice: slower, no early end"},{id:"standard",label:"Standard"},{id:"hard",label:"Hard: faster bleeps"}];
 let N,uid=0;
-function spawn(){const t=TASKS[Math.floor(Math.random()*TASKS.length)];N.q.push({...t,id:uid++,life:LIFE[t.p],left:LIFE[t.p]});Shell.beep(t.p===1?"zap":"tick")}
-function take(id){if(!N.on||N.busy)return;const k=N.q.find(x=>x.id===id);if(!k)return;
-  if(k.p===3&&N.q.some(x=>x.p===1)){N.pat-=14;N.safe-=4;Shell.toast("Registrar: “Why are you doing paperwork with a red bleep waiting?”",2200);Shell.beep("bad")}
-  N.busy={k,left:WORK[k.p],total:WORK[k.p]};N.q=N.q.filter(x=>x!==k);render()}
+const $=id=>document.getElementById(id);
+function note(h){const n=$("note");n.innerHTML=h||"";n.hidden=!h}
+function teach(lead,k){return k.teach?"<b>"+lead+": "+k.t+"</b> — "+k.teach+(k.s?" "+Shell.cite(k.s):""):""}
+function spawn(){const t=TASKS[Math.floor(Math.random()*TASKS.length)],l=LIFE[t.p]*N.pace.life;N.q.push({...t,id:uid++,life:l,left:l});Shell.beep(t.p===1?"zap":"tick");if(t.p===1)Shell.say("New red bleep, "+t.who+": "+t.t)}
+function take(id){if(!N||!N.on||N.paused)return;if(N.busy){Shell.toast("Finish your current task first");return}const k=N.q.find(x=>x.id===id);if(!k)return;let m="";
+  if(k.p===3&&N.q.some(x=>x.p===1)){N.pat-=14;N.safe-=4;Shell.toast("Registrar: “Why are you doing paperwork with a red bleep waiting?”",2200);Shell.beep("bad");m="Registrar: why are you doing paperwork with a red bleep waiting? "}
+  N.busy={k,left:WORK[k.p],total:WORK[k.p]};N.q=N.q.filter(x=>x!==k);Shell.say(m+"Working: "+k.t);render()}
+function meter(id,v){v=Math.max(0,Math.round(v));const b=$(id);b.style.width=v+"%";b.style.background=v<35?"#b3261e":v<65?"#c98a00":"#1f8a5b";b.parentNode.setAttribute("aria-valuenow",v);$(id+"N").textContent=v+"%"}
 function render(){
-  safe.style.width=Math.max(0,N.safe)+"%";safe.style.background=N.safe<35?"#b3261e":N.safe<65?"#c98a00":"#1f8a5b";
-  pat.style.width=Math.max(0,N.pat)+"%";pat.style.background=N.pat<35?"#b3261e":N.pat<65?"#c98a00":"#1f8a5b";
-  score.textContent=N.score;done.textContent=N.done;
-  const mins=Math.floor(N.t/120*600);clock.textContent=String((22+Math.floor(mins/60))%24).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");
-  you.innerHTML=N.busy?"Working: "+N.busy.k.t+'<i><b style="width:'+(100-100*N.busy.left/N.busy.total)+'%"></b></i>':"You are free. Tap a bleep to take it.";
-  const qd=document.getElementById("queue");qd.innerHTML="";
-  N.q.slice().sort((a,b)=>a.left-b.left).forEach(k=>{const b=document.createElement("button");b.className="bleep p"+k.p+(k.left<4?" urgent":"")+(N.busy?" busy":"");
-    b.dataset.id=k.id;b.innerHTML='<span class="src">'+k.who+'</span><span>'+k.t+'</span><span class="clock">'+Math.ceil(k.left)+'s</span>';qd.appendChild(b)})}
-document.getElementById("queue").addEventListener("pointerdown",e=>{const b=e.target.closest(".bleep");if(b)take(+b.dataset.id)});
-function loop(now){if(!N.on)return;const dt=Math.min(.1,(now-(N.last||now))/1000);N.last=now;N.t+=dt;N.spawnIn-=dt;
-  if(N.spawnIn<=0){spawn();N.spawnIn=Math.max(2.1,5.2-N.t*.028)*(0.7+Math.random()*.6)}
-  if(N.busy){N.busy.left-=dt;if(N.busy.left<=0){const k=N.busy.k;N.score+=PTS[k.p];N.done++;N.log.push(k.p===1?"🟥":k.p===2?"🟧":"🟩");Shell.beep("good");N.busy=null}}
+  meter("safe",N.safe);meter("pat",N.pat);
+  $("score").textContent=N.score;$("done").textContent=N.done;
+  const mins=Math.floor(N.t/120*600);$("clock").textContent=String((22+Math.floor(mins/60))%24).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");
+  $("you").innerHTML=N.busy?"Working: "+N.busy.k.t+'<i><b style="width:'+(100-100*N.busy.left/N.busy.total)+'%"></b></i>':N.on?"You are free. Tap a bleep to take it.":"";
+  /* Update bleeps in place so a focused bleep keeps keyboard focus between frames. */
+  const qd=$("queue"),a=document.activeElement,ai=a&&a.parentNode===qd?[...qd.children].indexOf(a):-1;
+  const want=N.q.slice().sort((x,y)=>x.left-y.left),ids=new Set(want.map(k=>k.id));
+  [...qd.children].forEach(b=>{if(!ids.has(+b.dataset.id))b.remove()});
+  want.forEach((k,i)=>{let b=qd.querySelector('[data-id="'+k.id+'"]');
+    if(!b){b=document.createElement("button");b.type="button";b.dataset.id=k.id;b.innerHTML='<span class="src"><kbd></kbd>'+TAG[k.p]+" · "+k.who+'</span><span>'+k.t+'</span><span class="clock"></span>'}
+    b.className="bleep p"+k.p+(k.left<4?" urgent":"")+(N.busy?" busy":"");b.firstChild.firstChild.textContent=i<9?i+1:"";b.lastChild.textContent=Math.ceil(k.left)+"s";
+    if(qd.children[i]!==b)qd.insertBefore(b,qd.children[i]||null)});
+  if(ai>=0&&!qd.contains(a)&&qd.children.length)qd.children[Math.min(ai,qd.children.length-1)].focus({preventScroll:true})}
+$("queue").addEventListener("pointerdown",e=>{if(e.button>0)return;const b=e.target.closest(".bleep");if(b)take(+b.dataset.id)});
+$("queue").addEventListener("click",e=>{if(e.detail!==0)return;const b=e.target.closest(".bleep");if(b)take(+b.dataset.id)});
+function loop(now){if(!N.on||N.paused)return;const dt=Math.min(.1,(now-(N.last||now))/1000);N.last=now;N.t+=dt;N.spawnIn-=dt;
+  if(N.spawnIn<=0){spawn();N.spawnIn=Math.max(2.1,5.2-N.t*.028)*(0.7+Math.random()*.6)*N.pace.gap}
+  if(N.busy){N.busy.left-=dt;if(N.busy.left<=0){const k=N.busy.k;N.score+=PTS[k.p];N.done++;N.by[k.p]++;N.log.push(k.p===1?"🟥":k.p===2?"🟧":"🟩");Shell.beep("good");N.busy=null;Shell.say("Done: "+k.t);if(N.mode==="practice"&&k.teach)note(teach("Done",k))}}
   N.q.forEach(k=>k.left-=dt);
-  N.q.filter(k=>k.left<=0).forEach(k=>{N.log.push("💥");
-    if(k.p===1){N.safe-=32;N.missed.push(k);Shell.toast("Missed: "+k.t,2200)}else if(k.p===2){N.safe-=10;N.pat-=6;if(k.s)N.missed.push(k)}else{N.pat-=12}Shell.beep("bad")});
+  N.q.filter(k=>k.left<=0).forEach(k=>{N.log.push("💥");N.lost[k.p]++;
+    if(k.p===1){N.safe-=32;N.missed.push(k);Shell.toast("Missed: "+k.t,2200)}else if(k.p===2){N.safe-=10;N.pat-=6;if(k.s)N.missed.push(k)}else{N.pat-=12}Shell.beep("bad");Shell.say("Missed: "+k.t);
+    if(N.mode==="practice"&&k.teach)note(teach("Missed",k))});
   N.q=N.q.filter(k=>k.left>0);
-  if(N.safe<=0||N.pat<=0)return over(N.safe<=0?"Patient safety collapsed.":"Your registrar has stopped answering your calls.");
-  if(N.t>=120)return over(null);if(now-(N.drawn||0)>90){N.drawn=now;render()}requestAnimationFrame(loop)}
-function begin(){intro.style.display="none";end.innerHTML="";N={on:true,q:[],busy:null,safe:100,pat:100,score:0,done:0,t:0,spawnIn:.5,log:[],missed:[]};spawn();requestAnimationFrame(loop)}
-function over(reason){N.on=false;N.busy=null;if(!reason)N.score+=Math.round(N.safe+N.pat);render();document.getElementById("queue").innerHTML="";
-  const pb=Shell.record(N.score);Shell.beep(reason?"bad":"win");
+  if(N.safe<=0||N.pat<=0){if(N.mode!=="practice")return over(N.safe<=0?"Patient safety collapsed.":"Your registrar has stopped answering your calls.");
+    N.safe=Math.max(0,N.safe);N.pat=Math.max(0,N.pat);if(!N.floor){N.floor=1;Shell.toast("Practice: a meter hit zero, but the night carries on",2600)}}
+  if(N.t>=120)return over(null);if(now-(N.drawn||0)>90){N.drawn=now;render()}N.raf=requestAnimationFrame(loop)}
+function pause(){if(!N||!N.on||N.paused)return;N.paused=true;cancelAnimationFrame(N.raf);
+  const o=document.createElement("div");o.className="osg-paused";o.id="pausebox";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Paused");
+  o.innerHTML='<div class="panel" style="max-width:420px;width:100%;background:var(--bg)"><h2>Paused</h2><p class="muted">The shift clock and every bleep are frozen. Press P, Esc or Resume to carry on.</p><button type="button" class="btn" id="resume">Resume</button></div>';
+  document.body.appendChild(o);$("resume").onclick=resume;$("resume").focus();$("pz").textContent="Resume";Shell.say("Paused")}
+function resume(){if(!N||!N.paused)return;N.paused=false;const o=$("pausebox");if(o)o.remove();$("pz").textContent="Pause";N.last=null;Shell.say("Resumed");
+  const b=$("queue").firstChild;if(b)b.focus({preventScroll:true});N.raf=requestAnimationFrame(loop)}
+document.addEventListener("keydown",e=>{
+  if(!N||!N.on||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||"")||document.querySelector("dialog[open]"))return;
+  if(e.key==="p"||e.key==="P"||e.key==="Escape"){e.preventDefault();N.paused?resume():pause();return}
+  if(!N.paused&&/^[1-9]$/.test(e.key)){const b=$("queue").children[+e.key-1];if(b){e.preventDefault();take(+b.dataset.id)}}});
+function begin(){if(N&&N.on)return;const m=Shell.mode("pace","standard");$("intro").hidden=true;$("end").innerHTML="";note("");
+  N={on:true,paused:false,mode:PACE[m]?m:"standard",q:[],busy:null,safe:100,pat:100,score:0,done:0,t:0,spawnIn:.5,log:[],missed:[],by:{1:0,2:0,3:0},lost:{1:0,2:0,3:0}};N.pace=PACE[N.mode];
+  $("modeN").textContent=MNAME[N.mode];$("pz").hidden=false;$("pz").textContent="Pause";$("queue").innerHTML="";spawn();render();
+  const b=$("queue").firstChild;if(b)b.focus({preventScroll:true});Shell.say(MNAME[N.mode]+" night started. Bleeps are listed closest to expiring first.");N.raf=requestAnimationFrame(loop)}
+function over(reason){N.on=false;N.paused=false;cancelAnimationFrame(N.raf);const o=$("pausebox");if(o)o.remove();N.busy=null;if(!reason)N.score+=Math.round(N.safe+N.pat);render();$("queue").innerHTML="";$("pz").hidden=true;
+  const std=N.mode==="standard",pb=std&&Shell.record(N.score);Shell.beep(reason?"bad":"win");
   const uniq=[...new Map(N.missed.map(k=>[k.t,k])).values()];
-  const text="Night Float 📟 "+N.score+" pts · "+N.done+" tasks · "+(reason?"handed over early":"made it to 08:00")+"\n"+N.log.slice(-24).join("");
-  end.innerHTML='<div class="panel"><h2>'+(reason?"Night over":"Handover at 08:00")+'</h2>'+(reason?"<p><b>"+reason+"</b></p>":'<p class="muted">Bonus for safety and patience left.</p>')+
-   '<p class="muted">Score '+N.score+(pb?" · new personal best":"")+'</p>'+
+  const text="Night Float"+(std?"":" ("+MNAME[N.mode]+")")+" 📟 "+N.score+" pts · "+N.done+" tasks · "+(reason?"handed over early":"made it to 08:00")+"\n"+N.log.slice(-24).join("");
+  const frac=reason?.5*Math.min(1,N.t/120):.5+.5*(Math.max(0,N.safe)+Math.max(0,N.pat))/200,e=$("end");
+  e.innerHTML='<div class="panel"><h2>'+(reason?"Night over":"Handover at 08:00")+'</h2>'+Shell.rank(frac)+(reason?"<p><b>"+reason+"</b></p>":'<p class="muted">Bonus for safety and patience left.</p>')+
+   '<p class="muted">Score '+N.score+(pb?" · new personal best":"")+(std?"":" · "+MNAME[N.mode]+" mode: not recorded as a best")+'</p>'+
+   '<p class="muted">Done: '+N.by[1]+" red · "+N.by[2]+" amber · "+N.by[3]+" green. Expired: "+N.lost[1]+" red · "+N.lost[2]+" amber · "+N.lost[3]+' green.</p>'+
    (uniq.length?'<h3 style="font:bold 13px monospace;text-transform:uppercase;letter-spacing:1px">Learning from missed bleeps</h3><ul>'+uniq.map(k=>"<li><b>"+k.t+"</b> — "+k.teach+" "+Shell.cite(k.s)+"</li>").join("")+"</ul>":"")+
-   Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Another night</button></div>'}
-go.onclick=begin;
+   Shell.shareButtons(text)+'<button type="button" class="btn alt" id="again">Another night</button><p class="muted" style="margin:12px 0 0">Mode for the next night:</p>'+Shell.modes("pace",MODES,"standard",m=>$("modeN").textContent=MNAME[m])+Shell.endExtras()+'</div>';
+  $("again").onclick=begin;Shell.say((reason?"Night over. "+reason:"Handover at 08:00.")+" Score "+N.score+".");Shell.focus(e.firstChild)}
+$("go").onclick=begin;
+$("pz").onclick=()=>{if(N&&N.on)N.paused?resume():pause()};
 Shell.init("night-float","Night Float");
+$("modes").innerHTML=Shell.modes("pace",MODES,"standard",m=>$("modeN").textContent=MNAME[m]);$("modeN").textContent=MNAME[Shell.mode("pace","standard")]||"Standard";
+Shell.pauseOnHide(pause);
 Shell.sources(["BOAST4","BAE","BOAST11","KOCHER","MUBARAK","PECK"],"Priorities are simplified for play; follow local escalation and on-call policies.");
 </script></body></html>

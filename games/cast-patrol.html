@@ -56,6 +56,14 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .hearts{letter-spacing:3px}
 .fb{min-height:48px;font-size:14px}
 .fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.choices .btn small{display:block;font:normal 11px monospace;opacity:.85;margin-top:4px}
+.nextw .btn{margin:0 0 8px}
+#modebox .osg-modes button{min-height:44px}
+.keys{font-size:13px;color:var(--muted);margin:8px 0 0}
+.hud .pill{align-self:center;min-height:44px}
+ul.rev li{margin:8px 0;font-size:14px}
+@media(max-width:480px){.choices .btn{font-size:clamp(12px,3.4vw,14px);padding:10px 4px}}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
@@ -72,11 +80,12 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 </header>
 
 <main>
-<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Wave</b><span id="wave">1</span></div><div><b>Streak ×</b><span id="mult">1</span></div><div><b>Safety</b><span class="hearts" id="hearts">♥♥♥</span></div><div><b>Time</b><span id="time">90</span>s</div></div>
-<div class="belt" id="belt"></div>
-<div class="choices"><button class="btn b0" data-a="0">Elevate &amp; routine obs</button><button class="btn b1" data-a="1">Release cast to skin, elevate, re-check ≤30 min</button><button class="btn b2" data-a="2">Emergency decompression</button></div>
+<div class="panel" id="intro"><h2>Cast Patrol</h2><p class="muted">Plastered limbs roll down the belt. Route each child before the card leaves the belt. Send a brewing compartment syndrome home and the run ends at once. Over-calling costs time and a streak, and sending an established compartment syndrome back for another check costs a heart.</p><div id="modebox"></div><p class="muted" id="modeinfo"></p><button class="btn" id="go">Start shift</button><p class="keys">Keys: 1, 2 or 3 route the child, P or Esc pause, Enter next (practice).</p></div>
+<div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Wave</b><span id="wave">1</span></div><div><b>Streak ×</b><span id="mult">1</span></div><div id="heartbox"><b>Safety</b><span class="hearts" id="hearts" aria-label="3 of 3 hearts">♥♥♥</span></div><div id="timebox"><b>Time</b><span id="time">90</span>s</div><div id="progbox" hidden><b>Case</b><span id="prog">0/12</span></div><button type="button" class="pill" id="pauseb" hidden aria-keyshortcuts="P">Pause (P)</button></div>
+<div class="belt" id="belt" role="region" aria-label="Conveyor belt: current case" aria-live="polite"></div>
+<div class="choices"><button class="btn b0" data-a="0" aria-keyshortcuts="1">Elevate &amp; routine obs<small>key 1</small></button><button class="btn b1" data-a="1" aria-keyshortcuts="2">Release cast to skin, elevate, re-check ≤30 min<small>key 2</small></button><button class="btn b2" data-a="2" aria-keyshortcuts="3">Emergency decompression<small>key 3</small></button></div>
 <p class="fb" id="fb"></p>
-<div class="panel" id="intro"><h2>Cast Patrol</h2><p class="muted">Plastered limbs roll down the belt. Route each child before the card leaves the belt. Send a brewing compartment syndrome home and the run ends at once. Over-calling costs time and a streak, and sending an established compartment syndrome back for another check costs a heart.</p><button class="btn" id="go">Start shift</button></div>
+<div class="nextw" id="nextw" hidden><button class="btn" id="nextb">Next case (Enter)</button></div>
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
@@ -229,39 +238,83 @@ function show(c){
   const el=document.createElement("div");el.className="case";
   el.innerHTML='<span class="tag">'+c.age+'-year-old · bed '+(1+Math.floor(Math.random()*24))+'</span><h3>'+c.l.d+'</h3><ul>'+pick(c.cues,c.cues.length).map(x=>"<li>"+x+"</li>").join("")+"</ul>";
   belt.appendChild(el);c.el=el;c.t0=performance.now()}
-function hud(){score.textContent=state.score;wave.textContent=state.wave;mult.textContent=state.mult;hearts.textContent="♥".repeat(state.hearts)+"♡".repeat(3-state.hearts);time.textContent=Math.max(0,Math.ceil(state.left))}
+const MODES=[{id:"practice",label:"Practice"},{id:"std",label:"Standard"},{id:"hard",label:"Hard"}],
+  MODE_INFO={practice:"Practice: twelve cases, no belt and no clock. Every call is explained and waits for Next; an unsafe call is flagged but does not end the run. No best recorded.",std:"Standard: the ninety-second shift. Your personal best is recorded.",hard:"Hard: the belt runs faster. No best recorded."},
+  NCASE=12;
+function pr(){return state&&state.mode==="practice"}
+function hud(){score.textContent=state.score;wave.textContent=state.wave;mult.textContent=state.mult;hearts.textContent="♥".repeat(state.hearts)+"♡".repeat(3-state.hearts);hearts.setAttribute("aria-label",state.hearts+" of 3 hearts");time.textContent=Math.max(0,Math.ceil(state.left));
+  prog.textContent=Math.min(state.log.length+(state.cur&&!state.wait?1:0),state.total)+"/"+state.total}
+function showCase(c){show(c);belt.style.height=Math.max(260,c.el.offsetHeight+28)+"px"}
+function snap(c){return{t:c.t,l:c.l,age:c.age,cues:c.cues.slice(),dur:c.dur}}
+function choicesOn(on){document.querySelectorAll(".choices .btn").forEach(b=>b.disabled=!on)}
 function decide(a){
-  if(!state||!state.on||!state.cur||state.pause)return;const c=state.cur,fb=document.getElementById("fb");
-  let res;
-  if(a===c.t){state.score+=10*state.mult;state.mult=Math.min(5,state.mult+1);state.correct++;res="✅";fb.className="fb good";fb.textContent="Correct — "+WHY[c.t];Shell.beep("good")}
-  else if(a<c.t&&a===0){res="💀";state.log.push(res);return over("Missed compartment syndrome. "+WHY[c.t])}
-  else if(c.t===2&&a===1){state.hearts--;state.mult=1;res="⚠️";fb.className="fb bad";fb.textContent="Delay: "+WHY[2];Shell.beep("bad");if(state.hearts<=0){state.log.push(res);return over("Repeated delays to decompression. "+WHY[2])}}
-  else{state.mult=1;res="🟡";fb.className="fb bad";fb.textContent="Over-called ("+LABEL[a]+"). "+WHY[c.t];Shell.beep("bad")}
+  if(!state||!state.on||!state.cur||state.hold>0||state.paused||state.wait)return;const c=state.cur,fb=document.getElementById("fb");
+  let res,msg;
+  if(a===c.t){state.score+=10*state.mult;state.mult=Math.min(5,state.mult+1);state.correct++;res="✅";fb.className="fb good";msg="✓ Correct — "+WHY[c.t];Shell.beep("good")}
+  else if(a<c.t&&a===0){res="💀";state.miss.push({c:snap(c),a});
+    if(!pr()){state.log.push(res);return over("Missed compartment syndrome. "+WHY[c.t])}
+    state.mult=1;fb.className="fb bad";msg="✗ Unsafe: missed compartment syndrome. "+WHY[c.t];Shell.beep("bad")}
+  else if(c.t===2&&a===1){state.miss.push({c:snap(c),a});state.mult=1;res="⚠️";fb.className="fb bad";msg="✗ Delay: "+WHY[2];Shell.beep("bad");
+    if(!pr()){state.hearts--;if(state.hearts<=0){state.log.push(res);return over("Repeated delays to decompression. "+WHY[2])}}}
+  else{state.miss.push({c:snap(c),a});state.mult=1;res="🟡";fb.className="fb bad";msg="✗ Over-called ("+LABEL[a]+"). "+WHY[c.t];Shell.beep("bad")}
+  fb.textContent=msg;Shell.say(msg.replace(/^[✓✗] /,""));
   state.log.push(res);state.done++;if(state.done%5===0)state.wave++;
-  state.cur=null;state.pause=true;setTimeout(()=>{state.pause=false},a===c.t?350:1600)}
+  if(pr()){state.wait=true;choicesOn(false);nextb.textContent=state.queue.length?"Next case (Enter)":"See results (Enter)";nextw.hidden=false;nextb.focus({preventScroll:true});hud()}
+  else{state.cur=null;state.hold=a===c.t?.35:1.6}}
+function nextCase(){if(!state||!state.on||!state.wait)return;state.wait=false;nextw.hidden=true;fb.textContent="";fb.className="fb";choicesOn(true);
+  if(!state.queue.length)return over(null);state.cur=state.queue.shift();showCase(state.cur);hud();
+  if(document.activeElement===nextb||document.activeElement===document.body)document.querySelector(".choices .btn").focus({preventScroll:true})}
 document.querySelectorAll(".choices .btn").forEach(b=>b.onclick=()=>decide(+b.dataset.a));
-document.addEventListener("keydown",e=>{if(["1","2","3"].includes(e.key))decide(+e.key-1)});
+nextb.onclick=nextCase;pauseb.onclick=()=>setPause(!(state&&state.paused));
+function setPause(on){if(!state||!state.on||pr()||state.paused===on)return;state.paused=on;let ov=document.getElementById("pz");
+  if(on){ov=document.createElement("div");ov.id="pz";ov.className="osg-paused";ov.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pzh"><h2 id="pzh">Paused</h2><p class="muted">The clock and the belt have stopped. Press Resume, P or Esc to carry on.</p><button class="btn" id="pzr">Resume</button></div>';
+    document.body.appendChild(ov);document.getElementById("pzr").onclick=()=>setPause(false);document.getElementById("pzr").focus();Shell.say("Paused")}
+  else{if(ov)ov.remove();state.last=0;pauseb.focus({preventScroll:true});Shell.say("Resumed")}
+  pauseb.textContent=on?"Resume (P)":"Pause (P)"}
+Shell.pauseOnHide(()=>setPause(true));
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||!state||!state.on)return;
+  if(e.key==="p"||e.key==="P"||e.key==="Escape"){if(!pr()){e.preventDefault();setPause(!state.paused)}return}
+  if(state.paused)return;
+  if(["1","2","3"].includes(e.key))decide(+e.key-1);
+  else if(e.key==="Enter"&&state.wait&&!(e.target.closest&&e.target.closest("button,a,summary"))){e.preventDefault();nextCase()}});
 function loop(now){
-  if(!state.on)return;const dt=(now-(state.last||now))/1000;state.last=now;
-  if(!state.pause){state.left-=dt;
+  if(!state.on)return;const dt=Math.min(.1,(now-(state.last||now))/1000);state.last=now;
+  if(!state.paused){
+    if(state.hold>0){state.hold-=dt}
+    else{state.left-=dt;
     if(state.left<=0){hud();return over(null)}
-    if(!state.cur){state.cur=newCase();show(state.cur)}
-    const c=state.cur,p=(now-c.t0)/1000/c.dur,beltW=belt.clientWidth,w=c.el.offsetWidth;
+    if(!state.cur){state.cur=newCase();if(state.mode==="hard")state.cur.dur*=.75;showCase(state.cur);state.cur.age_t=0}
+    const c=state.cur;c.age_t=(c.age_t||0)+dt;const p=c.age_t/c.dur,beltW=belt.clientWidth,w=c.el.offsetWidth;
     c.el.style.left=(beltW-w-10-(beltW-10)*Math.min(p,1))+"px";
-    if(p>=1){if(c.t>0){state.log.push("💀");return over("A child left the belt unassessed. "+WHY[c.t])}
-      state.log.push("⏱️");state.mult=1;state.cur=null;fb.className="fb";fb.textContent="Too slow — routine case missed its obs."}}
+    if(p>=1){state.miss.push({c:snap(c),a:null});if(c.t>0){state.log.push("💀");return over("A child left the belt unassessed. "+WHY[c.t])}
+      state.log.push("⏱️");state.mult=1;state.cur=null;fb.className="fb";fb.textContent="Too slow — routine case missed its obs.";Shell.say(fb.textContent)}}}
   hud();requestAnimationFrame(loop)}
-function begin(){intro.style.display="none";end.innerHTML="";fb.textContent="";
-  state={on:true,score:0,wave:1,mult:1,hearts:3,left:90,cur:null,log:[],done:0,correct:0,pause:false};hud();requestAnimationFrame(loop)}
+function begin(mode,replay){mode=mode||Shell.mode("level","std");const p=mode==="practice";intro.style.display="none";end.innerHTML="";fb.textContent="";fb.className="fb";nextw.hidden=true;choicesOn(true);
+  const old=document.getElementById("pz");if(old)old.remove();
+  state={on:true,mode,retry:!!replay,score:0,wave:1,mult:1,hearts:3,left:90,cur:null,log:[],done:0,correct:0,hold:0,paused:false,wait:false,miss:[],queue:[],total:0};
+  if(p){state.queue=replay?replay.map(snap):Array.from({length:NCASE},()=>snap(newCase()));state.total=state.queue.length;state.wait=true}
+  heartbox.hidden=timebox.hidden=pauseb.hidden=p;progbox.hidden=!p;pauseb.textContent="Pause (P)";hud();
+  Shell.say((p?"Practice":mode==="hard"?"Hard":"Standard")+" shift started.");
+  try{document.querySelector(".hud").scrollIntoView({behavior:Shell.reduced()?"auto":"smooth",block:"start"})}catch(e){}
+  if(p)nextCase();else requestAnimationFrame(loop);
+  const f=document.querySelector(".choices .btn");if(f)f.focus({preventScroll:true})}
 function over(reason){
-  state.on=false;const won=!reason;if(won)state.score+=state.hearts*15;hud();
-  Shell.beep(won?"win":"bad");const pb=Shell.record(state.score);
-  const text="Cast Patrol 🩹 "+state.score+" pts · wave "+state.wave+"\n"+state.log.slice(-20).join("");
-  end.innerHTML='<div class="panel"><h2>'+(won?"Shift survived":"Run over")+'</h2>'+(reason?'<p><b>'+reason+'</b></p>':'<p class="muted">Bonus for hearts kept.</p>')+
-   '<p class="muted">Score '+state.score+(pb?" · new personal best":"")+' · correct '+state.correct+'/'+state.log.length+'</p><p style="font-size:20px">'+state.log.join("")+'</p>'+
-   Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Play again</button></div>';
-  belt.innerHTML=""}
-go.onclick=begin;
+  if(!state.on)return;state.on=false;const p=pr(),won=!reason;if(won&&!p)state.score+=state.hearts*15;hud();nextw.hidden=true;pauseb.hidden=true;const pz=document.getElementById("pz");if(pz)pz.remove();
+  const ranked=state.mode==="std"&&!state.retry;Shell.beep(won?"win":"bad");const pb=ranked&&Shell.record(state.score);
+  const n=state.log.length,frac=n?state.correct/n*(p||won?1:Math.min(1,(90-state.left)/90)):0;
+  const text="Cast Patrol 🩹 "+(p?"practice · ":state.mode==="hard"?"hard · ":"")+state.score+" pts · wave "+state.wave+"\n"+state.log.slice(-20).join("");
+  const rev=state.miss.slice(-8).map(m=>'<li><b>'+m.c.age+'-year-old · '+m.c.l.d+'</b><br><span class="muted">'+m.c.cues.join("; ")+'</span><br>Your call: '+(m.a===null?"no decision in time":LABEL[m.a])+' · Correct: <b>'+LABEL[m.c.t]+'</b>. '+WHY[m.c.t]+'</li>').join("");
+  end.innerHTML='<div class="panel"><h2>'+(p?"Practice complete":won?"Shift survived":"Run over")+'</h2>'+Shell.rank(frac)+(reason?'<p><b>'+reason+'</b></p>':p?'':'<p class="muted">Bonus for hearts kept.</p>')+
+   '<p class="muted">Score '+state.score+(pb?" · new personal best":"")+' · correct '+state.correct+'/'+n+(ranked?"":" · "+(p?"practice":"hard mode")+", no best recorded")+'</p><p style="font-size:20px" aria-hidden="true">'+state.log.join("")+'</p>'+
+   (rev?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul class="rev">'+rev+'</ul>':'<p>No misses this shift.</p>')+
+   Shell.shareButtons(text)+'<button class="btn alt" id="again">Play again</button>'+(state.miss.length?'<button class="btn alt" id="redo">Practise your misses ('+state.miss.length+')</button>':'')+'<button class="btn alt" id="chg">Change mode</button>'+Shell.endExtras()+'</div>';
+  const miss=state.miss.map(m=>m.c);
+  document.getElementById("again").onclick=()=>begin(state.mode);const rd=document.getElementById("redo");if(rd)rd.onclick=()=>begin("practice",miss);
+  document.getElementById("chg").onclick=()=>{end.innerHTML="";intro.style.display="";Shell.focus(intro)};
+  belt.innerHTML="";belt.style.height="";Shell.say((p?"Practice complete. ":won?"Shift survived. ":"Run over. "+reason+" ")+"Score "+state.score+".");Shell.focus(end.firstChild)}
+function modeInfo(){modeinfo.textContent=MODE_INFO[Shell.mode("level","std")]}
+go.onclick=()=>begin();
 Shell.init("cast-patrol","Cast Patrol");
+modebox.innerHTML=Shell.modes("level",MODES,"std",modeInfo);modeInfo();
 Shell.sources(["BAE","HERMAN15","BOAST10","MUBARAK"],"Routing labels are simplified for play; local escalation pathways apply.");
 </script></body></html>

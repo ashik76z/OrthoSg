@@ -48,13 +48,19 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .views{display:grid;grid-template-columns:3fr 2fr;gap:10px}
 .views figure{margin:0;background:#0d1412;border-radius:12px;overflow:hidden;position:relative}
 .views canvas{width:100%;display:block}
-@media(max-width:600px){.views{grid-template-columns:1fr 1fr}.views figure:first-child{grid-column:1/-1}.views figcaption{font-size:9px;letter-spacing:.5px}}
+@media(max-width:600px){.views{gap:6px}.views figure{display:flex;flex-direction:column-reverse}.views figure figcaption{position:static;font-size:9px;letter-spacing:.3px;padding:5px 6px 0;line-height:1.25}.opts .btn{min-height:48px}}
 .views figcaption{position:absolute;left:10px;top:8px;font:bold 11px monospace;letter-spacing:1px;color:#9fb3ad;text-transform:uppercase}
 .timer{height:8px;background:#cfd8d3;border-radius:4px;overflow:hidden;margin:10px 0}.timer b{display:block;height:100%;background:var(--green)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .opts .btn{margin:0;min-height:52px;font-size:14px;line-height:1.2}
 .fb{min-height:56px;font-size:14px}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 .hint{font-size:14px;color:var(--muted);min-height:20px}
+.opts kbd{display:inline-block;min-width:18px;font:bold 11px monospace;border:1px solid #ffffff80;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
+.nextw .btn{margin:0 0 8px}
+#modebox .osg-modes button{min-height:44px}
+.keys{font-size:13px;color:var(--muted);margin:8px 0 0}
+.hud .pill{align-self:center;min-height:44px}
+#hintb{min-height:44px}
 </style><link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
@@ -71,14 +77,15 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 </header>
 
 <main>
-<div class="hud"><div><b>Walker</b><span id="rnd">1/8</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Streak</b><span id="streak">0</span></div></div>
-<div class="views"><figure><figcaption>Side view · right leg nearer</figcaption><canvas id="sag" width="480" height="300"></canvas></figure><figure><figcaption>Front view · walking towards you</figcaption><canvas id="fro" width="320" height="300"></canvas></figure></div>
-<div class="timer"><b id="bar" style="width:100%"></b></div>
-<p id="prompt"><b>Name the gait before the timer runs out.</b> <button class="pill" id="hintb">Describe it (−5)</button></p>
-<p class="hint" id="hint"></p>
+<div class="panel" id="intro"><h2>Gait Detective</h2><p class="muted">Eight walkers, each shown in a side view and a front view and driven by a simple joint-angle model. Name the gait while the clock runs, then pick the likely culprit for a bonus. The abnormal side is always the right leg, the one nearer you in the side view.</p><div id="modebox"></div><p class="muted" id="modeinfo"></p><button class="btn" id="go">Start clinic</button><p class="keys">Keys: 1–5 pick an answer, H describe it, P or Esc pause, Enter next (practice).</p></div>
+<div class="hud"><div><b>Walker</b><span id="rnd">1/8</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Streak</b><span id="streak">0</span></div><button type="button" class="pill" id="pauseb" hidden aria-keyshortcuts="P">Pause (P)</button></div>
+<div class="views"><figure><figcaption>Side view · right leg nearer</figcaption><canvas id="sag" width="480" height="300" role="img" aria-label="Animated walker, side view, right leg nearer. Use Describe it for a text description."></canvas></figure><figure><figcaption>Front view · walking towards you</figcaption><canvas id="fro" width="320" height="300" role="img" aria-label="Animated walker, front view. Use Describe it for a text description."></canvas></figure></div>
+<div class="timer" id="timerbar"><b id="bar" style="width:100%"></b></div>
+<p id="prompt"><b>Name the gait before the timer runs out.</b> <button class="pill" id="hintb" aria-keyshortcuts="H">Describe it (−5)</button></p>
+<p class="hint" id="hint" aria-live="polite"></p>
 <div class="opts" id="opts"></div>
 <p class="fb" id="fb"></p>
-<div class="panel" id="intro"><h2>Gait Detective</h2><p class="muted">Eight walkers, each shown in a side view and a front view and driven by a simple joint-angle model. Name the gait while the clock runs, then pick the likely culprit for a bonus. The abnormal side is always the right leg, the one nearer you in the side view.</p><button class="btn" id="go">Start clinic</button></div>
+<div class="nextw" id="nextw" hidden><button class="btn" id="nextb">Next walker (Enter)</button></div>
 <div id="end"></div>
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
@@ -259,36 +266,68 @@ function draw(){
   c.strokeStyle="#6f7f7a";c.beginPath();c.moveTo(hl.x,hl.y);c.lineTo(footL.x,footL.y);c.lineTo(footL.x+12,footL.y);c.stroke();
   c.fillStyle="#9fb3ad";c.font="11px monospace";c.fillText("R",hr.x-24,hr.y+4);c.fillText("pelvis",hl.x+14,hl.y+4)}
 let S;const ROUND_T=10;
+const MODES=[{id:"practice",label:"Practice"},{id:"std",label:"Standard"},{id:"hard",label:"Hard"}],
+  MODE_INFO={practice:"Practice: no timer and Describe it is free. The explanation stays up until you press Next. No best recorded.",std:"Standard: ten seconds per walker. Your personal best is recorded.",hard:"Hard: six seconds per walker. No best recorded."},
+  RT={std:ROUND_T,hard:6};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function setOpts(list,fn){opts.innerHTML="";list.forEach(([label,val])=>{const b=document.createElement("button");b.className="btn";b.textContent=label;b.onclick=()=>fn(val);opts.appendChild(b)})}
-function newRound(){S.stage="gait";S.left=ROUND_T;S.hinted=false;hint.textContent="";fb.textContent="";G.type=S.order[S.i];G.p=Math.random();
-  document.getElementById("prompt").firstChild.textContent="Name the gait before the timer runs out. ";hintb.style.display="";
+function setOpts(list,fn){opts.innerHTML="";list.forEach(([label,val],i)=>{const b=document.createElement("button");b.className="btn";b.innerHTML='<kbd>'+(i+1)+'</kbd> ';b.appendChild(document.createTextNode(label));b.setAttribute("aria-keyshortcuts",String(i+1));b.onclick=()=>fn(val);opts.appendChild(b)})}
+function pr(){return S&&S.mode==="practice"}
+function newRound(){S.stage="gait";S.left=S.rt;S.hinted=false;S.wait=0;hint.textContent="";fb.textContent="";fb.className="fb";nextw.hidden=true;G.type=S.order[S.i];G.p=Math.random();
+  document.getElementById("prompt").firstChild.textContent=pr()?"Name the gait. ":"Name the gait before the timer runs out. ";hintb.style.display="";hintb.textContent=pr()?"Describe it (H)":"Describe it (−5)";
   setOpts(KEYS.map(k=>[GAITS[k].n,k]),pickGait);hud()}
-function hud(){rnd.textContent=Math.min(S.i+1,8)+"/8";score.textContent=S.score;streak.textContent=S.streak}
-function pickGait(k){if(S.stage!=="gait")return;const t=G.type,gt=GAITS[t];
-  if(k===t){const pts=10+Math.ceil(S.left)*2-(S.hinted?5:0);S.score+=pts;S.streak++;S.log.push("🟩");fb.className="fb good";fb.textContent="✓ "+gt.n+" (+"+pts+"). Bonus: what is the likely culprit?";Shell.beep("good");
-    S.stage="cause";hintb.style.display="none";const cs=shuffle([t].concat(shuffle(KEYS.filter(x=>x!==t)).slice(0,3)));setOpts(cs.map(x=>[GAITS[x].c,x]),pickCause)}
-  else{S.streak=0;S.log.push("🟥");S.miss.push(t);fb.className="fb bad";fb.innerHTML="✗ That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");S.stage="wait";opts.innerHTML="";setTimeout(adv,2600)}
+function hud(){const n=S.order.length;rnd.textContent=Math.min(S.i+1,n)+"/"+n;score.textContent=S.score;streak.textContent=S.streak}
+function settle(secs){S.stage="wait";opts.innerHTML="";
+  if(pr()){nextb.textContent=S.i+1>=S.order.length?"See results (Enter)":"Next walker (Enter)";nextw.hidden=false;nextb.focus({preventScroll:true})}else S.wait=secs}
+function pickGait(k){if(!S||S.stage!=="gait"||S.paused)return;const t=G.type,gt=GAITS[t];
+  if(k===t){const pts=pr()?10:10+Math.ceil(S.left)*2-(S.hinted?5:0);S.score+=pts;S.streak++;S.gOk++;S.log.push("🟩");fb.className="fb good";fb.textContent="✓ "+gt.n+" (+"+pts+"). Bonus: what is the likely culprit?";Shell.beep("good");Shell.say("Correct: "+gt.n+". Bonus: what is the likely culprit?");
+    S.stage="cause";hintb.style.display="none";const cs=shuffle([t].concat(shuffle(KEYS.filter(x=>x!==t)).slice(0,3)));setOpts(cs.map(x=>[GAITS[x].c,x]),pickCause);const f=opts.querySelector("button");if(f&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#opts,#nextw"))f.focus({preventScroll:true})}
+  else{S.streak=0;S.log.push("🟥");S.miss.push(t);fb.className="fb bad";fb.innerHTML="✗ That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. That was "+gt.n+". "+gt.x);settle(2.6)}
   hud()}
-function pickCause(k){if(S.stage!=="cause")return;const t=G.type,gt=GAITS[t];
-  if(k===t){S.score+=15;fb.className="fb good";fb.innerHTML="✓ Culprit correct (+15). "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("good")}
-  else{fb.className="fb bad";fb.innerHTML="✗ Culprit: "+gt.c+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad")}
-  S.stage="wait";opts.innerHTML="";hud();setTimeout(adv,2200)}
-function adv(){S.i++;if(S.i>=8)return over();newRound()}
-hintb.onclick=()=>{if(!S||S.stage!=="gait"||S.hinted)return;S.hinted=true;hint.textContent=GAITS[G.type].d};
-let last=0;function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;step(dt);draw();
-  if(S&&S.on&&S.stage==="gait"){S.left-=dt;bar.style.width=Math.max(0,S.left/ROUND_T*100)+"%";
-    if(S.left<=0){S.streak=0;S.log.push("⏱️");S.miss.push(G.type);const gt=GAITS[G.type];fb.className="fb bad";fb.innerHTML="Time. That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");S.stage="wait";opts.innerHTML="";Shell.beep("bad");setTimeout(adv,2600)}}
+function pickCause(k){if(!S||S.stage!=="cause"||S.paused)return;const t=G.type,gt=GAITS[t];
+  if(k===t){S.score+=15;S.cOk++;fb.className="fb good";fb.innerHTML="✓ Culprit correct (+15). "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("good");Shell.say("Correct culprit. "+gt.x)}
+  else{S.miss.push(t);fb.className="fb bad";fb.innerHTML="✗ Culprit: "+gt.c+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. Culprit: "+gt.c+". "+gt.x)}
+  hud();settle(2.2)}
+function adv(){if(!S||!S.on||S.stage!=="wait")return;S.i++;if(S.i>=S.order.length)return over();newRound();
+  if(document.activeElement===nextb||document.activeElement===document.body){const f=opts.querySelector("button");if(f)f.focus({preventScroll:true})}}
+hintb.onclick=()=>{if(!S||S.stage!=="gait"||S.hinted||S.paused)return;S.hinted=true;hint.textContent=GAITS[G.type].d};
+nextb.onclick=adv;pauseb.onclick=()=>setPause(!(S&&S.paused));
+function setPause(on){if(!S||!S.on||pr()||S.paused===on)return;S.paused=on;let ov=document.getElementById("pz");
+  if(on){ov=document.createElement("div");ov.id="pz";ov.className="osg-paused";ov.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pzh"><h2 id="pzh">Paused</h2><p class="muted">The clock and the walker have stopped. Press Resume, P or Esc to carry on.</p><button class="btn" id="pzr">Resume</button></div>';
+    document.body.appendChild(ov);document.getElementById("pzr").onclick=()=>setPause(false);document.getElementById("pzr").focus();Shell.say("Paused")}
+  else{if(ov)ov.remove();last=0;pauseb.focus({preventScroll:true});Shell.say("Resumed")}
+  pauseb.textContent=on?"Resume (P)":"Pause (P)"}
+Shell.pauseOnHide(()=>setPause(true));
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||!S||!S.on)return;
+  if(e.key==="p"||e.key==="P"||e.key==="Escape"){if(!pr()){e.preventDefault();setPause(!S.paused)}return}
+  if(S.paused)return;
+  if(/^[1-5]$/.test(e.key)){const b=opts.querySelectorAll("button")[+e.key-1];if(b){e.preventDefault();b.click()}}
+  else if(e.key==="h"||e.key==="H")hintb.click();
+  else if(e.key==="Enter"&&S.stage==="wait"&&pr()&&!(e.target.closest&&e.target.closest("button,a,summary"))){e.preventDefault();adv()}});
+let last=0;function loop(now){let dt=Math.min(.05,(now-(last||now))/1000);last=now;if(S&&S.paused)dt=0;step(dt);draw();
+  if(S&&S.on&&S.stage==="wait"&&S.wait>0){S.wait-=dt;if(S.wait<=0){S.wait=0;adv()}}
+  if(S&&S.on&&S.stage==="gait"&&!pr()){S.left-=dt;bar.style.width=Math.max(0,S.left/S.rt*100)+"%";
+    if(S.left<=0){S.streak=0;S.log.push("⏱️");S.miss.push(G.type);const gt=GAITS[G.type];fb.className="fb bad";fb.innerHTML="Time. That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Time. That was "+gt.n+". "+gt.x);hud();settle(2.6)}}
   requestAnimationFrame(loop)}
-function begin(){intro.style.display="none";end.innerHTML="";const order=shuffle(KEYS.concat(shuffle(KEYS.slice()).slice(0,3)));
-  S={on:true,i:0,order,score:0,streak:0,log:[],miss:[]};newRound()}
-function over(){S.on=false;S.stage="done";opts.innerHTML="";const pb=Shell.record(S.score);Shell.beep("win");
-  const uniq=[...new Set(S.miss)];const text="Gait Detective 🚶 "+S.score+" pts\n"+S.log.join("");
-  end.innerHTML='<div class="panel"><h2>Clinic closed</h2><p class="muted">Score '+S.score+(pb?" · new personal best":"")+'</p><p style="font-size:20px">'+S.log.join("")+'</p>'+
-  (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Gaits to rewatch</h3><ul>'+uniq.map(k=>"<li><b>"+GAITS[k].n+"</b> — "+GAITS[k].d+"</li>").join("")+"</ul>":"")+
-  Shell.shareButtons(text)+'<button class="btn alt" onclick="begin()">Next clinic</button></div>'}
-go.onclick=begin;
+function begin(mode,only){mode=mode||Shell.mode("level","std");intro.style.display="none";end.innerHTML="";const old=document.getElementById("pz");if(old)old.remove();
+  const order=only?shuffle(only.slice()):shuffle(KEYS.concat(shuffle(KEYS.slice()).slice(0,3)));
+  S={on:true,mode,retry:!!only,rt:RT[mode]||ROUND_T,i:0,order,score:0,streak:0,log:[],miss:[],gOk:0,cOk:0,paused:false,wait:0};
+  timerbar.hidden=pauseb.hidden=mode==="practice";pauseb.textContent="Pause (P)";bar.style.width="100%";newRound();
+  Shell.say((mode==="practice"?"Practice":mode==="hard"?"Hard":"Standard")+" clinic started. Walker 1 of "+order.length+".");
+  try{document.querySelector(".hud").scrollIntoView({behavior:Shell.reduced()?"auto":"smooth",block:"start"})}catch(e){}
+  const f=opts.querySelector("button");if(f)f.focus({preventScroll:true})}
+function over(){S.on=false;S.stage="done";opts.innerHTML="";nextw.hidden=true;pauseb.hidden=true;const pz=document.getElementById("pz");if(pz)pz.remove();
+  const ranked=S.mode==="std"&&!S.retry,pb=ranked&&Shell.record(S.score);Shell.beep("win");const n=S.order.length,p=S.mode==="practice";
+  const uniq=[...new Set(S.miss)];const text="Gait Detective 🚶 "+(p?"practice · ":S.mode==="hard"?"hard · ":"")+S.score+" pts\n"+S.log.join("");
+  end.innerHTML='<div class="panel"><h2>Clinic closed</h2>'+Shell.rank((S.gOk+S.cOk)/(2*n))+'<p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · gaits named '+S.gOk+'/'+n+' · culprits '+S.cOk+'/'+n+(ranked?"":" · "+(p?"practice":"hard mode")+", no best recorded")+'</p><p style="font-size:20px" aria-hidden="true">'+S.log.join("")+'</p>'+
+  (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul>'+uniq.map(k=>"<li><b>"+GAITS[k].n+"</b> — "+GAITS[k].d+"<br><span class=\"muted\">Culprit: "+GAITS[k].c+". "+GAITS[k].x+" "+GAITS[k].s.map(Shell.cite).join(" ")+"</span></li>").join("")+"</ul>":"<p>No misses this clinic.</p>")+
+  Shell.shareButtons(text)+'<button class="btn alt" id="again">Next clinic</button>'+(uniq.length?'<button class="btn alt" id="redo">Practise your misses ('+uniq.length+')</button>':'')+'<button class="btn alt" id="chg">Change mode</button>'+Shell.endExtras()+'</div>';
+  document.getElementById("again").onclick=()=>begin(S.mode==="practice"&&S.retry?"practice":S.mode);const rd=document.getElementById("redo");if(rd)rd.onclick=()=>begin("practice",uniq);
+  document.getElementById("chg").onclick=()=>{end.innerHTML="";intro.style.display="";Shell.focus(intro)};
+  Shell.say("Clinic closed. Score "+S.score+". Gaits named "+S.gOk+" of "+n+".");Shell.focus(end.firstChild)}
+function modeInfo(){modeinfo.textContent=MODE_INFO[Shell.mode("level","std")]}
+go.onclick=()=>begin();
 Shell.init("gait-detective","Gait Detective");
+modebox.innerHTML=Shell.modes("level",MODES,"std",modeInfo);modeInfo();
 Shell.sources(["GAITDIST","HERMAN15","TRENDEL","KRAUT","STEWART","RUZ"],"Walkers are simplified joint-angle models for pattern recognition, not gait-laboratory data.");
 requestAnimationFrame(loop);
 </script></body></html>
