@@ -19,6 +19,8 @@ jobs:
         run: node tools/site/build.mjs --check
       - name: Literature blocks still match their data
         run: node tools/literature/build.mjs --check
+      - name: Atlas page furniture (breadcrumb, review line, contents, previous and next) behaves
+        run: node --test tools/site/atlas-pages.test.mjs
       - name: "Offline copy: only live pages cached, drafts and fellowship never, sw.js current"
         run: node --test tools/pwa/pwa.test.mjs
       - name: Weekly viva cards are valid, private, approval-gated and unlisted
@@ -44,4 +46,4 @@ jobs:
       - name: Finals domain tests
         run: node --test tools/finals/finals.test.mjs
       - name: Scripts parse
-        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/scfe-pinning/pinning.js lab/scfe-pinning/ui.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js finals/domains.js; do node --check "$f"; done
+        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/scfe-pinning/pinning.js lab/scfe-pinning/ui.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js finals/domains.js atlas/atlas-index.js atlas/atlas-page.js; do node --check "$f"; done
