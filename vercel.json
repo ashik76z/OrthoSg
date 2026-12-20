@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/tools", "destination": "/calc/index.html" },
+    { "source": "/tools/", "destination": "/calc/index.html" }
+  ]
+}

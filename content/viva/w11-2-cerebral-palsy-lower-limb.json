@@ -1,0 +1,111 @@
+{
+  "week": 11,
+  "order": 2,
+  "slug": "cerebral-palsy-lower-limb",
+  "title": "Cerebral palsy: lower limb management",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:c12e0636bdaf124634bc586c57dc3801cc9eb411546bdb682c2b9ad01d23e0c1"
+  },
+  "exam_angle": "Sagittal gait patterns in spastic diplegia, avoiding crouch gait from isolated tendo Achillis lengthening, lever-arm dysfunction, instrumented gait analysis and single-event multilevel surgery.",
+  "stem": "An 8-year-old boy with spastic diplegic cerebral palsy (GMFCS level II) has worsening toe-walking and fatigue over 12 months. He has had no surgery and wears hinged ankle-foot orthoses inconsistently. He walks on his toes with flexed knees and mild internal rotation of both legs.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Before considering any lengthening for his toe-walking, what safety checks must you make and which pitfall must you avoid?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you classify sagittal gait patterns in spastic diplegia, and which examination tests and measurements guide your assessment?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "The Silfverskiold test is negative, the popliteal angle is 65 degrees and the Duncan-Ely test is positive. What is your immediate non-operative and diagnostic plan?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "Gait analysis shows apparent equinus with hamstring tightness, rectus femoris co-contraction in swing, 45 degrees of femoral anteversion and flexible planovalgus feet. Outline your surgical plan and its key complications."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the plantarflexion-knee extension couple, lever-arm dysfunction, and the changes in spastic muscle that limit conservative treatment."
+    }
+  ],
+  "distinction": "A 13-year-old (GMFCS level III) has painful crouch gait with a 35-degree fixed knee flexion contracture and patella alta after bilateral tendo Achillis lengthening in childhood. How does skeletal maturity shape your surgical options?",
+  "safety_trap": "Recommending bilateral tendo Achillis lengthening on visual toe-walking alone, without proving true ankle equinus.",
+  "references": [
+    {
+      "label": "Rodda JM, Graham HK, Carson L, Galea MP, Wolfe R. Sagittal gait patterns in spastic diplegia. J Bone Joint Surg Br 2004;86(2):251-8",
+      "doi": "10.1302/0301-620x.86b2.13878",
+      "pmid": "15046442",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15046442/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "strength": "strong"
+    },
+    {
+      "label": "Pandey RA, Johari AN, Shetty T. Crouch gait in cerebral palsy: current concepts review. Indian J Orthop 2023;57(12):1913-26",
+      "doi": "10.1007/s43465-023-01002-5",
+      "pmid": "38009172",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38009172/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "review"
+    },
+    {
+      "label": "Ma N, Gould D, Camathias C, Graham K, Rutz E. Single-event multi-level surgery in cerebral palsy: a bibliometric analysis. Medicina (Kaunas) 2023;59(11):1922",
+      "doi": "10.3390/medicina59111922",
+      "pmid": "38003972",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38003972/",
+      "for": [
+        "q4"
+      ],
+      "kind": "review",
+      "strength": "partial"
+    },
+    {
+      "label": "Orthobullets: cerebral palsy gait disorders",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/pediatrics/4128/cerebral-palsy--gait-disorders",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page",
+      "strength": "partial"
+    },
+    {
+      "label": "Dreher T, Buccoliero T, Wolf SI, Heitzmann D, Gantz S, et al. Long-term results after gastrocnemius-soleus intramuscular aponeurotic recession as a part of multilevel surgery in spastic diplegic cerebral palsy. J Bone Joint Surg Am 2012;94(7):627-37",
+      "doi": "10.2106/JBJS.K.00096",
+      "pmid": "22488619",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22488619/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "Nine-year gait-lab follow-up of calf recession within multilevel surgery in diplegia: equinus recurred in 24% and calcaneal gait, sometimes with crouch, appeared in some legs; the authors advise intramuscular recession over Achilles lengthening to avoid overlengthening.",
+      "strength": "partial"
+    },
+    {
+      "label": "Gage JR. Gait analysis. An essential tool in the treatment of cerebral palsy. Clin Orthop Relat Res 1993;(288):126-34",
+      "doi": null,
+      "pmid": "8458125",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8458125/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review of lessons from gait analysis in CP, stressing that bones act as lever arms through which muscles create joint moments, the role of two-joint muscles, and separating primary deviations from coping responses.",
+      "strength": "partial"
+    }
+  ]
+}

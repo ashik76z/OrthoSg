@@ -1,0 +1,105 @@
+{
+  "week": 11,
+  "order": 3,
+  "slug": "brachial-plexus-birth-palsy",
+  "title": "Brachial plexus birth palsy",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:69a624605f32d17405ffd5b87bd52290a30b7263e2b856d597ab911b720dcd5f"
+  },
+  "exam_angle": "Pre-ganglionic avulsion against post-ganglionic rupture, Horner syndrome and phrenic palsy, the Narakas classification and the three-month biceps milestone, nerve grafting against nerve transfer, and early posterior glenohumeral dysplasia.",
+  "stem": "A 4.2 kg infant was born by difficult vacuum-assisted delivery complicated by shoulder dystocia. On day 2 the Moro reflex is asymmetrical and the left arm lies adducted, internally rotated and pronated.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What immediate checks do you make to exclude associated life-threatening or skeletal injury, and how do you handle the limb in the first weeks?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Outline the Narakas classification, and explain how you distinguish a pre-ganglionic avulsion from a post-ganglionic rupture clinically and radiologically."
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Describe your rehabilitation plan from three weeks of age, and explain the significance of the three-month milestone."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "At five months an infant with a C5-C6 palsy still has no active elbow flexion or shoulder external rotation. Outline your reconstruction plan, comparing nerve grafting with nerve transfer."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the Seddon and Sunderland classifications, Wallerian degeneration, and why reconstruction delayed beyond 12 to 18 months fails to restore motor function."
+    }
+  ],
+  "distinction": "A 9-month-old with a persistent C5-C6 palsy has an external rotation contracture and posterior shoulder fullness, and ultrasound shows posterior humeral head subluxation with glenoid retroversion. Set out your combined neurological and musculoskeletal plan.",
+  "safety_trap": "Waiting past 12 months in an infant with no active elbow flexion, so that motor endplates are lost and the shoulder dislocates posteriorly.",
+  "references": [
+    {
+      "label": "Waters PM. Comparison of the natural history, the outcome of microsurgical repair, and the outcome of operative reconstruction in brachial plexus birth palsy. J Bone Joint Surg Am 1999;81(5):649-59",
+      "doi": "10.2106/00004623-199905000-00006",
+      "pmid": "10360693",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10360693/",
+      "for": [
+        "q3",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Biceps recovery within three months predicted normal function, later recovery gave worse Mallet scores (confirming Gilbert and Tassin); microsurgical repair helped infants with no biceps recovery by six months.",
+      "strength": "strong"
+    },
+    {
+      "label": "Waters PM, Smith GR, Jaramillo D. Glenohumeral deformity secondary to brachial plexus birth palsy. J Bone Joint Surg Am 1998;80(5):668-77",
+      "doi": "10.2106/00004623-199805000-00007",
+      "pmid": "9611027",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9611027/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Prospective CT/MRI study: persistent palsy causes progressive glenoid retroversion and posterior humeral head subluxation with age from muscle imbalance; joint status must guide choice between tendon transfer and derotation osteotomy.",
+      "strength": "strong"
+    },
+    {
+      "label": "Waters PM, Bae DS. Effect of tendon transfers and extra-articular soft-tissue balancing on glenohumeral development in brachial plexus birth palsy. J Bone Joint Surg Am 2005;87(2):320-5",
+      "doi": "10.2106/JBJS.C.01614",
+      "pmid": "15687154",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15687154/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Latissimus dorsi/teres major transfer with releases improved Mallet scores and halted, but only modestly reversed, glenoid retroversion and posterior subluxation.",
+      "strength": "strong"
+    },
+    {
+      "label": "Miller SF, Glasier CM, Griebel ML, Boop FA. Brachial plexopathy in infants after traumatic delivery: evaluation with MR imaging. Radiology 1993;189(2):481-4",
+      "doi": "10.1148/radiology.189.2.8210376",
+      "pmid": "8210376",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8210376/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Small infant series in which cervical MRI showed pseudomeningoceles, a marker of root avulsion, in the four babies with persistent major deficits, while the one with a normal scan recovered almost completely.",
+      "strength": "partial"
+    },
+    {
+      "label": "Bjorklund KA, West JM, Nopkhun W, Moore AM. Surgical Innovations to Restore Function in Pediatric Peripheral Nerve Conditions. Pediatrics 2021;148(6)",
+      "doi": "10.1542/peds.2021-052556",
+      "pmid": "34851416",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34851416/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review explaining that because denervated muscle stays viable only for a limited time and nerves regenerate slowly, nerve injuries including birth plexus palsy need early recognition and timely repair or nerve transfer to restore function.",
+      "strength": "partial"
+    }
+  ]
+}
