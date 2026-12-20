@@ -1,0 +1,43 @@
+{
+  "week": 10,
+  "order": 1,
+  "slug": "lower-limb-malalignment-principles",
+  "title": "Principles of lower limb malalignment",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Standing long-leg film quality, separating bony deformity from ligamentous laxity, reference angles and mechanical axis deviation, the centre of rotation of angulation and the osteotomy rules, and the basic science of joint contact stress, guided growth and distraction osteogenesis.",
+  "stem": "You are planning correction of severe knee varus in a 14-year-old and are reviewing a full-length standing lower limb radiograph.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Which positioning criteria must the film meet before you use it for planning, and how do you tell true bony deformity from ligamentous laxity or joint line obliquity?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Give the normal values and landmarks for the mechanical axis, mechanical axis deviation, mLDFA and MPTA. How do you locate the centre of rotation of angulation, and what are the three osteotomy rules?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain knee contact stresses in normal gait and how chronic mechanical axis deviation drives unicompartmental osteoarthritis."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Explain the Hueter-Volkmann law in progressive paediatric deformity, and how tension-band guided growth modulates the physis."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "What are the biological and mechanical principles of distraction osteogenesis, and what are the four phases of regenerate formation?"
+    }
+  ],
+  "distinction": "An 11-year-old with achondroplasia has severe bilateral genu varum with femoral and tibial deformity and 6 cm of shortening. Characterise the deformity and contrast staged guided growth with simultaneous bifocal correction and lengthening in circular frames.",
+  "safety_trap": "Performing a tibial osteotomy for a deformity that arises in the distal femur, creating joint line obliquity.",
+  "references": []
+}

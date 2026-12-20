@@ -1,0 +1,34 @@
+/* OrthoSG weekly viva card. Builds on /finals/finals.css (variables, .wrap, .intro, .lede, .limits, footer). */
+.v-kicker{margin:0 0 8px;font:700 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
+.v-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 32px;margin-top:28px;margin-bottom:28px;max-width:52em}
+.v-card h2{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:6px 0 14px}
+.v-status{display:inline-block;margin:0;padding:4px 12px;border-radius:999px;font:700 13px/1.5 var(--sans)}
+.v-status.draft{background:#fbeedb;color:#7a4a05;border:1px solid #e3b96a}
+.v-status.ok{background:var(--teal-soft);color:var(--teal-ink);border:1px solid #9fcfc8}
+.v-label{display:block;font:700 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:4px}
+.v-angle .v-label{display:inline;margin-right:6px}
+.v-angle{color:var(--muted);font-size:16px}
+.v-stem{margin:20px 0;padding:18px 20px;border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:0 12px 12px 0}
+.v-stem p,.v-dist p{margin:0;font:400 19px/1.6 var(--serif)}
+.v-qs{margin:0 0 20px;padding-left:1.4em}
+.v-qs li{margin:0 0 14px;padding-left:4px}
+.v-qs .v-type{display:block;font:700 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.v-dist{padding:16px 20px;border:1px dashed var(--amber);border-radius:12px}
+.v-tools{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin:24px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.v-timer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.v-clock{font:700 28px/1 var(--sans);font-variant-numeric:tabular-nums;min-width:3.2em}
+.v-clock.end{color:#b3261e}
+.v-btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--teal);color:#fff;font:700 15px var(--sans);cursor:pointer}
+.v-btn:hover{background:var(--teal-ink)}
+.v-btn.alt{background:transparent;color:var(--teal-ink);border:1px solid #9fb3b0}
+.v-mode{font-size:15px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.v-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.v-drawer{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.v-drawer summary,.v-all summary{cursor:pointer;font:700 14px/1.4 var(--sans);color:var(--teal-ink);min-height:44px;display:flex;align-items:center}
+.v-drawer ul{padding-left:1.2em}.v-drawer li{margin:6px 0}
+.v-drawer a,.v-all a{color:var(--teal-ink)}
+.v-all{margin-bottom:48px}
+.v-all li{margin:4px 0}
+.v-all .v-tag{font-size:13px;color:var(--muted);margin-left:6px}
+@media(max-width:700px){.v-card{padding:20px 18px;border-radius:14px}}
+@media print{.osg-shell .osg-bar,.v-tools,.v-all,.foot nav{display:none}.v-drawer{display:block}}

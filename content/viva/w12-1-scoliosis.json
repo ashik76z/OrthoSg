@@ -1,0 +1,50 @@
+{
+  "week": 12,
+  "order": 1,
+  "slug": "scoliosis",
+  "title": "Scoliosis: idiopathic and neuromuscular",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Screening and red flags, progression risk and maturity staging, bracing evidence, Lenke classification and fusion levels, and the contrast between adolescent idiopathic and neuromuscular scoliosis in cerebral palsy.",
+  "stem": "A 13-year-old girl is referred after school screening with an asymmetric rib hump. The angle of trunk rotation is 8 degrees on the forward bend test.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Which neurological checks and red flags must you assess before accepting a diagnosis of adolescent idiopathic scoliosis, and when would you request MRI?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you measure the Cobb angle, and what are the curve types and modifiers of the Lenke classification?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "A pre-menarchal 12-year-old has a 32-degree right thoracic curve, Risser 0 and open triradiate cartilage. What do you recommend, and what evidence supports it?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "Compare the indications, fusion levels and perioperative risks of surgery for adolescent idiopathic scoliosis and for neuromuscular scoliosis in a non-ambulant child with cerebral palsy."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the Hueter-Volkmann law and the vicious cycle of curve progression, and why thoracic curves over 50 degrees progress after skeletal maturity."
+    }
+  ],
+  "distinction": "A 14-year-old has a Lenke 1A right thoracic curve of 52 degrees planned for posterior fusion. How do you choose the upper and lowest instrumented vertebrae, and how do you prevent shoulder imbalance and distal adding-on?",
+  "safety_trap": "Bracing a 58-degree curve at Risser 4 and delaying surgical referral.",
+  "references": [
+    {
+      "label": "Weinstein SL, Dolan LA, Wright JG, Dobbs MB. Effects of bracing in adolescents with idiopathic scoliosis. N Engl J Med 2013;369(16):1512-21",
+      "doi": "10.1056/NEJMoa1307337",
+      "pmid": "24047455",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24047455/"
+    }
+  ]
+}
