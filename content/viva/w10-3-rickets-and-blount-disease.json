@@ -39,5 +39,56 @@
   ],
   "distinction": "An 8-year-old with neglected Langenskiöld stage V disease has a 45% posteromedial physeal bar, varus, procurvatum, internal torsion and 3.5 cm of shortening. Plan the reconstruction, weighing bar resection against gradual correction and lengthening in a hexapod frame.",
   "safety_trap": "An acute proximal tibial osteotomy without fibular release or anterior compartment fasciotomy.",
-  "references": []
+  "references": [
+    {
+      "label": "Levine AM, Drennan JC. Physiological bowing and tibia vara. The metaphyseal-diaphyseal angle in the measurement of bowleg deformities. J Bone Joint Surg Am 1982;64(8):1158-63",
+      "doi": null,
+      "pmid": "7130229",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7130229/",
+      "for": [
+        "q1",
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Defines the metaphyseal-diaphyseal angle; limbs above 11 degrees nearly all went on to radiographic tibia vara, while those at or below 11 degrees rarely did, separating Blount's disease from physiological bowing early.",
+      "strength": "strong"
+    },
+    {
+      "label": "Munns CF, Shaw N, Kiely M, Specker BL, Thacher TD, et al. Global consensus recommendations on prevention and management of nutritional rickets. J Clin Endocrinol Metab 2016;101(2):394-415",
+      "doi": "10.1210/jc.2015-2175",
+      "pmid": "26745253",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26745253/",
+      "for": [
+        "q1"
+      ],
+      "kind": "guideline",
+      "support": "GRADE-based global consensus from 11 societies defining nutritional rickets, its diagnostic criteria and clinical management, relevant to the metabolic work-up before any surgery.",
+      "strength": "partial"
+    },
+    {
+      "label": "Johnston CE. Infantile tibia vara. Clin Orthop Relat Res 1990;(255):13-23",
+      "doi": null,
+      "pmid": "2347147",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2347147/",
+      "for": [
+        "q2",
+        "distinction"
+      ],
+      "kind": "review",
+      "support": "Bracing up to age three, valgus proximal tibial osteotomy by age four for predictable resolution; Langenskiöld grade IV or worse behaves as established medial arrest and needs osteotomy combined with a physeal procedure.",
+      "strength": "strong"
+    },
+    {
+      "label": "Loder RT, Johnston CE. Infantile tibia vara. J Pediatr Orthop 1987;7(6):639-46",
+      "doi": null,
+      "pmid": "3429646",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3429646/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Applies the Langenskiöld classification: poor results rose with stage at presentation, bracing was only 50% effective, single osteotomy before age four gave 85% good results and recurrence after osteotomy was common.",
+      "strength": "strong"
+    }
+  ]
 }

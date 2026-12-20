@@ -39,5 +39,56 @@
   ],
   "distinction": "A 9-year-old in late fragmentation with lateral pillar C disease shows hinge abduction on arthrography. Why is a varus osteotomy contraindicated, and how would a valgus extension osteotomy with a shelf or Chiari procedure help?",
   "safety_trap": "Performing a varus osteotomy on a hip with hinge abduction.",
-  "references": []
+  "references": [
+    {
+      "label": "Herring JA, Kim HT, Browne R. Legg-Calve-Perthes disease. Part II: Prospective multicenter study of the effect of treatment on outcome. J Bone Joint Surg Am 2004;86(10):2121-34",
+      "doi": null,
+      "pmid": "15466720",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15466720/",
+      "for": [
+        "q2",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Prospective multicentre study (451 hips): surgery beat non-operative care only for lateral pillar B and B/C hips with onset after age 8; group C hips did poorly whatever the treatment; pillar group and age were the main prognostic factors.",
+      "strength": "strong"
+    },
+    {
+      "label": "Herring JA, Kim HT, Browne R. Legg-Calve-Perthes disease. Part I: Classification of radiographs with use of the modified lateral pillar and Stulberg classifications. J Bone Joint Surg Am 2004;86(10):2103-20",
+      "doi": null,
+      "pmid": "15466719",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15466719/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Defines the modified lateral pillar classification (A, B, B/C border, C) and the redefined Stulberg outcome classes, with good inter- and intraobserver reliability.",
+      "strength": "strong"
+    },
+    {
+      "label": "Wiig O, Terjesen T, Svenningsen S. Prognostic factors and outcome of treatment in Perthes' disease: a prospective study of 368 patients with five-year follow-up. J Bone Joint Surg Br 2008;90(10):1364-71",
+      "doi": "10.1302/0301-620X.90B10.20649",
+      "pmid": "18827249",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18827249/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Norwegian nationwide prospective study: in children over six with more than 50% head necrosis, proximal femoral varus osteotomy outperformed physiotherapy or abduction orthosis; no treatment effect under six.",
+      "strength": "strong"
+    },
+    {
+      "label": "Quain S, Catterall A. Hinge abduction of the hip. Diagnosis and treatment. J Bone Joint Surg Br 1986;68(1):61-4",
+      "doi": "10.1302/0301-620X.68B1.3941142",
+      "pmid": "3941142",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3941142/",
+      "for": [
+        "q5",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Defines hinge abduction (deformed head failing to slide in the acetabulum), confirmed by arthrography, and reports satisfactory results from femoral abduction-extension (valgus-extension) osteotomy in 26 hips.",
+      "strength": "strong"
+    }
+  ]
 }

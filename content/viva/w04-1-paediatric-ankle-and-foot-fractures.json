@@ -39,5 +39,57 @@
   ],
   "distinction": "A 10-year-old has progressive ankle varus nine months after a Salter-Harris IV medial malleolar fracture, with a 35% physeal bar and about 3.5 years of growth left. Plan the reconstruction, weighing bar resection against completion epiphysiodesis and supramalleolar osteotomy.",
   "safety_trap": "Accepting a 3.5 mm step-off on plain films without a CT, or putting a compression screw across a wide-open distal tibial physis.",
-  "references": []
+  "references": [
+    {
+      "label": "Barmada A, Gaynor T, Mubarak SJ. Premature physeal closure following distal tibia physeal fractures: a new radiographic predictor. J Pediatr Orthop 2003;23(6):733-9",
+      "doi": "10.1097/00004694-200311000-00010",
+      "pmid": "14581776",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14581776/",
+      "for": [
+        "q3",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Premature physeal closure followed 27% of distal tibial physeal fractures (38% of medial malleolar SH III/IV); a residual physeal gap over 3 mm signalled entrapped periosteum and higher arrest risk, and anatomic reduction lowered it.",
+      "strength": "strong"
+    },
+    {
+      "label": "Lurie B, Van Rysselberghe N, Pennock AT, Upasani VV. Functional outcomes of Tillaux and triplane fractures with 2 to 5 millimeters of intra-articular gap. J Bone Joint Surg Am 2020;102(8):679-86",
+      "doi": "10.2106/JBJS.19.01170",
+      "pmid": "32079882",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32079882/",
+      "for": [
+        "q3",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Using post-reduction CT, a larger residual articular gap and non-operative care predicted worse function in transitional fractures; benefit from surgery was clearest above about 2.5 mm.",
+      "strength": "strong"
+    },
+    {
+      "label": "Kärrholm J, Hansson LI, Laurin S. Computed tomography of intraarticular supination-eversion fractures of the ankle in adolescents. J Pediatr Orthop 1981;1(2):181-7",
+      "doi": "10.1097/01241398-198110000-00008",
+      "pmid": "6801086",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6801086/",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Early CT study showing plain films cannot separate two- from three-fragment triplane fractures, whereas CT defines fragment configuration and true displacement of Tillaux and triplane injuries.",
+      "strength": "partial"
+    },
+    {
+      "label": "Hasler CC, Foster BK. Secondary tethers after physeal bar resection: a common source of failure? Clin Orthop Relat Res 2002;(405):242-9",
+      "doi": "10.1097/00003086-200212000-00031",
+      "pmid": "12461380",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12461380/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Bar resection is reserved for bars under 50% with over two years of growth; fair or poor results were common from recurrence or poor residual physis, supporting a low threshold for completion epiphysiodesis plus osteotomy.",
+      "strength": "partial"
+    }
+  ]
 }

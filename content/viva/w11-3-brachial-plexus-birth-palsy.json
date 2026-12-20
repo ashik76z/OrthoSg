@@ -39,5 +39,43 @@
   ],
   "distinction": "A 9-month-old with a persistent C5-C6 palsy has an external rotation contracture and posterior shoulder fullness, and ultrasound shows posterior humeral head subluxation with glenoid retroversion. Set out your combined neurological and musculoskeletal plan.",
   "safety_trap": "Waiting past 12 months in an infant with no active elbow flexion, so that motor endplates are lost and the shoulder dislocates posteriorly.",
-  "references": []
+  "references": [
+    {
+      "label": "Waters PM. Comparison of the natural history, the outcome of microsurgical repair, and the outcome of operative reconstruction in brachial plexus birth palsy. J Bone Joint Surg Am 1999;81(5):649-59",
+      "doi": "10.2106/00004623-199905000-00006",
+      "pmid": "10360693",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10360693/",
+      "for": [
+        "q3",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Biceps recovery within three months predicted normal function, later recovery gave worse Mallet scores (confirming Gilbert and Tassin); microsurgical repair helped infants with no biceps recovery by six months.",
+      "strength": "strong"
+    },
+    {
+      "label": "Waters PM, Smith GR, Jaramillo D. Glenohumeral deformity secondary to brachial plexus birth palsy. J Bone Joint Surg Am 1998;80(5):668-77",
+      "doi": "10.2106/00004623-199805000-00007",
+      "pmid": "9611027",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9611027/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Prospective CT/MRI study: persistent palsy causes progressive glenoid retroversion and posterior humeral head subluxation with age from muscle imbalance; joint status must guide choice between tendon transfer and derotation osteotomy.",
+      "strength": "strong"
+    },
+    {
+      "label": "Waters PM, Bae DS. Effect of tendon transfers and extra-articular soft-tissue balancing on glenohumeral development in brachial plexus birth palsy. J Bone Joint Surg Am 2005;87(2):320-5",
+      "doi": "10.2106/JBJS.C.01614",
+      "pmid": "15687154",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15687154/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Latissimus dorsi/teres major transfer with releases improved Mallet scores and halted, but only modestly reversed, glenoid retroversion and posterior subluxation.",
+      "strength": "strong"
+    }
+  ]
 }

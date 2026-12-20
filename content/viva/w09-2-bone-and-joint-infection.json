@@ -44,25 +44,43 @@
       "label": "Orthobullets: Hip septic arthritis (paediatric)",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/pediatrics/4032/hip-septic-arthritis--pediatric"
+      "url": "https://www.orthobullets.com/pediatrics/4032/hip-septic-arthritis--pediatric",
+      "for": [
+        "q1",
+        "q3"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Orthobullets: Transient synovitis of the hip",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/pediatrics/4030/transient-synovitis-of-hip"
+      "url": "https://www.orthobullets.com/pediatrics/4030/transient-synovitis-of-hip",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Qi B, Lu Q, Wang X, et al. The sequelae of septic hip arthritis in children: a revised classification and case review. Ann Med 2025;57(1):2553878",
       "doi": "10.1080/07853890.2025.2553878",
       "pmid": "40908846",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40908846/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40908846/",
+      "for": [
+        "q2",
+        "q4"
+      ],
+      "strength": "partial"
     },
     {
       "label": "Debarge R, Chotel F, Gazarian A, Viola J, Berard J. Failed vascularized proximal fibular epiphyseal transfer for hip reconstruction following infection in children. J Child Orthop 2009;3(4):325-30",
       "doi": "10.1007/s11832-009-0181-x",
       "pmid": "19468775",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/19468775/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19468775/",
+      "for": [
+        "q4"
+      ],
+      "strength": "partial"
     }
   ]
 }

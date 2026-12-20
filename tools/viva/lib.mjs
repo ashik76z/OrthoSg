@@ -9,6 +9,9 @@ export const APPROVER = "A/Prof Mohd Ashik";
 const MON = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec";
 export const STATEMENT_RE = new RegExp(`^Approved for publication by A/Prof Mohd Ashik, ([1-9]|[12]\\d|3[01]) (${MON}) 20\\d\\d$`);
 const FILE_RE = /^w(\d\d)-(\d)-([a-z0-9-]+)\.json$/;
+const TARGETS = ["q1", "q2", "q3", "q4", "q5", "distinction"];
+export const KINDS = ["landmark", "systematic_review", "guideline", "review", "topic_page"];
+const REF_KEYS = ["label", "doi", "pmid", "url", "for", "kind", "support", "strength"];
 const KEYS = ["week", "order", "slug", "title", "approval", "exam_angle", "stem", "questions", "distinction", "safety_trap", "references"];
 
 // Words and patterns that must never reach a public card: institutions, teaching logistics, rooms, people, dates and times.
@@ -72,6 +75,14 @@ export function validate(card, file = "") {
     need(r?.doi === null || /^10\.\d{4,}\/\S+$/.test(r?.doi ?? ""), `reference ${i + 1}: doi must be null or a DOI`);
     need(r?.pmid === null || /^\d{1,9}$/.test(r?.pmid ?? ""), `reference ${i + 1}: pmid must be null or digits`);
     need(/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(r?.url ?? "") && !/google\.com\/url/.test(r?.url ?? ""), `reference ${i + 1}: url must be a direct https link`);
+    if (r?.pmid) need(r.url === `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/` || !/pubmed/.test(r.url), `reference ${i + 1}: PubMed url must match the pmid`);
+    // optional evidence mapping: which prompts it supports, what kind of source, what it shows, how directly
+    if (r?.for !== undefined) need(Array.isArray(r.for) && r.for.length && r.for.every((t) => TARGETS.includes(t)) && new Set(r.for).size === r.for.length, `reference ${i + 1}: for must list q1 to q5 or distinction`);
+    if (r?.kind !== undefined) need(KINDS.includes(r.kind), `reference ${i + 1}: kind must be one of ${KINDS.join(", ")}`);
+    if (r?.support !== undefined) need(typeof r.support === "string" && r.support.trim().length >= 20 && r.support.length <= 400, `reference ${i + 1}: support must be one sentence of 20 to 400 characters`);
+    if (r?.strength !== undefined) need(["strong", "partial"].includes(r.strength), `reference ${i + 1}: strength must be strong or partial`);
+    const extra = Object.keys(r ?? {}).filter((k) => !REF_KEYS.includes(k));
+    need(!extra.length, `reference ${i + 1}: unknown field ${extra.join(", ")}`);
   });
   const a = card.approval ?? {};
   need(["draft", "approved"].includes(a.status), "approval.status must be draft or approved");
@@ -117,4 +128,9 @@ export function pick(cardsByWeek, w) {
   const list = cardsByWeek[slot + 1] ?? [];
   return { week: slot + 1, round, card: list.length ? list[((round % list.length) + list.length) % list.length] : null };
 }
+// ---- self-marking, identical to the browser code in viva/viva.js ----
+// The closed 4 to 8 viva scale; the lowest mark on a card sets when to see it again.
+export const REVIEW_DAYS = {4:2,5:4,6:7,7:14,8:28};
+export const reviewDays = (marks) => { const m = marks.filter((x) => Number.isInteger(x) && x >= 4 && x <= 8); return m.length ? REVIEW_DAYS[Math.min(...m)] : null; };
+
 export const byWeek = (cards) => cards.reduce((o, c) => ((o[c.week] ??= []).push(c), o), {});

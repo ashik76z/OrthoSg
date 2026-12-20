@@ -39,5 +39,32 @@
   ],
   "distinction": "A 15-year-old runner with closed physes has anterior knee pain, recurrent patellar subluxation, 42 degrees of femoral anteversion and 40 degrees of external tibial torsion. Why would an isolated soft-tissue or tubercle procedure fail, and how would you plan a two-level derotation?",
   "safety_trap": "Prescribing shoe wedges, bars or twister cables for an asymptomatic child with persistent femoral anteversion.",
-  "references": []
+  "references": [
+    {
+      "label": "Staheli LT, Corbett M, Wyss C, King H. Lower-extremity rotational problems in children. Normal values to guide management. J Bone Joint Surg Am 1985;67(1):39-47",
+      "doi": null,
+      "pmid": "3968103",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3968103/",
+      "for": [
+        "q1",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Normal rotational profile values from 1,000 limbs; intrauterine moulding rotates the femur laterally and tibia medially, resolving in infancy, so most in-toeing variants are within normal range and need no treatment.",
+      "strength": "strong"
+    },
+    {
+      "label": "Delgado ED, Schoenecker PL, Rich MM, Capelli AM. Treatment of severe torsional malalignment syndrome. J Pediatr Orthop 1996;16(4):484-8",
+      "doi": "10.1097/00004694-199607000-00012",
+      "pmid": "8784702",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8784702/",
+      "for": [
+        "q3",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Excess femoral anteversion with external tibial torsion caused patellofemoral pain that failed conservative care; femoral and/or tibial derotation osteotomies near the knee, without soft-tissue realignment, improved gait and pain.",
+      "strength": "strong"
+    }
+  ]
 }

@@ -39,5 +39,45 @@
   ],
   "distinction": "A 3-year-old has an untreated high-riding complete dislocation with an acetabular index of 45 degrees. Plan a single-stage open reconstruction, justifying femoral shortening, your choice of pelvic osteotomy and the order of soft-tissue releases.",
   "safety_trap": "Holding a dislocated infant hip in extreme abduction beyond 70 degrees in a harness or spica.",
-  "references": []
+  "references": [
+    {
+      "label": "Mulpuri K, Song KM, Goldberg MJ, Sevarino K. Detection and nonoperative management of pediatric developmental dysplasia of the hip in infants up to six months of age. J Am Acad Orthop Surg 2015;23(3):202-5",
+      "doi": "10.5435/JAAOS-D-15-00006",
+      "pmid": "25656273",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25656273/",
+      "for": [
+        "q1",
+        "q2"
+      ],
+      "kind": "guideline",
+      "support": "AAOS evidence-based clinical practice guideline (endorsed by AAP and POSNA) with nine recommendations on detection, imaging and non-operative treatment of DDH up to six months.",
+      "strength": "partial"
+    },
+    {
+      "label": "Ramsey PL, Lasser S, MacEwen GD. Congenital dislocation of the hip. Use of the Pavlik harness in the child during the first six months of life. J Bone Joint Surg Am 1976;58(7):1000-4",
+      "doi": null,
+      "pmid": "977608",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/977608/",
+      "for": [
+        "q1",
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Pavlik harness reduced 24 of 27 dislocated hips under six months without avascular necrosis, by reduction in flexion while avoiding forced abduction (the safe-zone principle).",
+      "strength": "strong"
+    },
+    {
+      "label": "Galpin RD, Roach JW, Wenger DR, Herring JA, Birch JG. One-stage treatment of congenital dislocation of the hip in older children, including femoral shortening. J Bone Joint Surg Am 1989;71(5):734-41",
+      "doi": null,
+      "pmid": "2732262",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2732262/",
+      "for": [
+        "distinction",
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "In untreated dislocations aged two or older, single-stage open reduction with femoral shortening (and often pelvic osteotomy) without preliminary traction gave mostly good Severin results with low avascular necrosis.",
+      "strength": "strong"
+    }
+  ]
 }

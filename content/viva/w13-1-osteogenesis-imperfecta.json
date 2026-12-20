@@ -44,19 +44,43 @@
       "label": "Orthobullets: Osteogenesis imperfecta",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/pediatrics/4102/osteogenesis-imperfecta"
+      "url": "https://www.orthobullets.com/pediatrics/4102/osteogenesis-imperfecta",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Goiano EO, Akkari M, Costa PH, Makishi MR, Santili C. Treatment of osteogenesis imperfecta using the Fassier-Duval telescopic rod. Acta Ortop Bras 2023;31(spe3):e266775",
       "doi": "10.1590/1413-785220233103e266775",
       "pmid": "37720808",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/37720808/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37720808/",
+      "for": [
+        "distinction"
+      ]
     },
     {
       "label": "Aviyani A, Mahmudah R. Basilar invagination in osteogenesis imperfecta: case report. Radiol Case Rep 2025;20(10):4913-6",
       "doi": "10.1016/j.radcr.2025.06.048",
       "pmid": "40843303",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40843303/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40843303/",
+      "for": [
+        "q1"
+      ],
+      "strength": "partial"
+    },
+    {
+      "label": "Munns CF, Rauch F, Zeitlin L, Fassier F, Glorieux FH. Delayed osteotomy but not fracture healing in pediatric osteogenesis imperfecta patients receiving pamidronate. J Bone Miner Res 2004;19(11):1779-86",
+      "doi": "10.1359/JBMR.040814",
+      "pmid": "15476577",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15476577/",
+      "for": [
+        "distinction",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "In 200 rodding osteotomies, starting pamidronate before surgery increased delayed osteotomy healing (OR about 7), whereas fracture healing was not clearly affected; tibial osteotomy and older age also predicted delay.",
+      "strength": "strong"
     }
   ]
 }

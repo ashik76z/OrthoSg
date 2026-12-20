@@ -44,31 +44,54 @@
       "label": "Orthobullets: Pelvis fractures (paediatric)",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/pediatrics/3000/pelvis-fractures--pediatric"
+      "url": "https://www.orthobullets.com/pediatrics/3000/pelvis-fractures--pediatric",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "RCH Clinical Practice Guidelines: Trauma, pelvic injury",
       "doi": null,
       "pmid": null,
-      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Trauma_-_Pelvic_injury/"
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Trauma_-_Pelvic_injury/",
+      "for": [
+        "q3"
+      ],
+      "kind": "guideline",
+      "strength": "partial"
     },
     {
       "label": "Orthobullets: Paediatric cervical trauma overview",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/spine/2047/pediatric-cervical-trauma-overview"
+      "url": "https://www.orthobullets.com/spine/2047/pediatric-cervical-trauma-overview",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Orthobullets: Paediatric spinal cord injury",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/spine/2068/pediatric-spinal-cord-injury"
+      "url": "https://www.orthobullets.com/spine/2068/pediatric-spinal-cord-injury",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Orthobullets: Evaluation, resuscitation and damage control orthopaedics",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/trauma/1005/evaluation-resuscitation-and-dco"
+      "url": "https://www.orthobullets.com/trauma/1005/evaluation-resuscitation-and-dco",
+      "for": [
+        "q4"
+      ],
+      "kind": "topic_page"
     }
   ]
 }

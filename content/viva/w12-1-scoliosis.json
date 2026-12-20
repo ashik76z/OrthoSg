@@ -44,7 +44,25 @@
       "label": "Weinstein SL, Dolan LA, Wright JG, Dobbs MB. Effects of bracing in adolescents with idiopathic scoliosis. N Engl J Med 2013;369(16):1512-21",
       "doi": "10.1056/NEJMoa1307337",
       "pmid": "24047455",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/24047455/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24047455/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "strength": "strong"
+    },
+    {
+      "label": "Lenke LG, Betz RR, Harms J, Bridwell KH, Clements DH, et al. Adolescent idiopathic scoliosis: a new classification to determine extent of spinal arthrodesis. J Bone Joint Surg Am 2001;83(8):1169-81",
+      "doi": null,
+      "pmid": "11507125",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11507125/",
+      "for": [
+        "q2",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Defines Lenke curve types 1-6 with lumbar (A-C) and sagittal thoracic modifiers to identify structural curves for fusion; reliability better than King; level selection itself left for further study.",
+      "strength": "partial"
     }
   ]
 }

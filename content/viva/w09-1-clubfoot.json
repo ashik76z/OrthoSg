@@ -39,5 +39,55 @@
   ],
   "distinction": "A 4-year-old whose bracing stopped at 18 months has a rigid recurrence with fixed equinus and hindfoot varus. Contrast a Ponseti-based relapse pathway with posteromedial release, using long-term outcome evidence.",
   "safety_trap": "Correcting equinus before adductus and varus, or pronating the foot, producing a rocker-bottom foot.",
-  "references": []
+  "references": [
+    {
+      "label": "Morcuende JA, Dolan LA, Dietz FR, Ponseti IV. Radical reduction in the rate of extensive corrective surgery for clubfoot using the Ponseti method. Pediatrics 2004;113(2):376-80",
+      "doi": "10.1542/peds.113.2.376",
+      "pmid": "14754952",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14754952/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "In 256 clubfeet, Ponseti casting corrected 98% (most in five casts or fewer); only 2.5% needed extensive surgery, and relapses were linked to brace non-compliance.",
+      "strength": "strong"
+    },
+    {
+      "label": "Dobbs MB, Rudzki JR, Purcell DB, Walton T, Porter KR, et al. Factors predictive of outcome after use of the Ponseti method for the treatment of idiopathic clubfeet. J Bone Joint Surg Am 2004;86(1):22-7",
+      "doi": "10.2106/00004623-200401000-00005",
+      "pmid": "14711941",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14711941/",
+      "for": [
+        "q2",
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Brace non-compliance was by far the strongest predictor of recurrence after Ponseti correction (odds ratio 183), with lower parental education also a risk factor.",
+      "strength": "strong"
+    },
+    {
+      "label": "Dobbs MB, Nunley R, Schoenecker PL. Long-term follow-up of patients with clubfeet treated with extensive soft-tissue release. J Bone Joint Surg Am 2006;88(5):986-96",
+      "doi": "10.2106/JBJS.E.00114",
+      "pmid": "16651573",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16651573/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "At a mean of 30 years after posterior or posteromedial-lateral release, most patients had limited foot function; impairment rose with the extent and number of releases, producing stiff, painful, arthritic feet.",
+      "strength": "strong"
+    },
+    {
+      "label": "Cooper DM, Dietz FR. Treatment of idiopathic clubfoot. A thirty-year follow-up note. J Bone Joint Surg Am 1995;77(10):1477-89",
+      "doi": "10.2106/00004623-199510000-00002",
+      "pmid": "7593056",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7593056/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "About 30 years after Ponseti-type manipulation and casting, 78% had excellent or good results against 85% of normal controls; warns against over-lengthening the triceps surae.",
+      "strength": "strong"
+    }
+  ]
 }

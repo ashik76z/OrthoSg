@@ -44,25 +44,45 @@
       "label": "Orthobullets: Osgood-Schlatter disease",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/knee-and-sports/3029/osgood-schlatters-disease-tibial-tubercle-apophysitis"
+      "url": "https://www.orthobullets.com/knee-and-sports/3029/osgood-schlatters-disease-tibial-tubercle-apophysitis",
+      "for": [
+        "q1",
+        "q3"
+      ],
+      "kind": "topic_page",
+      "strength": "partial"
     },
     {
       "label": "Orthobullets: Sinding-Larsen-Johansson syndrome",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/knee-and-sports/3030/sinding-larsen-johansson-syndrome"
+      "url": "https://www.orthobullets.com/knee-and-sports/3030/sinding-larsen-johansson-syndrome",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Orthobullets: Freiberg disease",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/foot-and-ankle/7018/freibergs-disease"
+      "url": "https://www.orthobullets.com/foot-and-ankle/7018/freibergs-disease",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Yoshimura I, Takao M, Wagner E, et al. Evidence-based treatment algorithm for Freiberg disease. Cartilage 2024;15(1):58-64",
       "doi": "10.1177/19476035231205676",
       "pmid": "37815268",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/37815268/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37815268/",
+      "for": [
+        "q4",
+        "distinction"
+      ],
+      "kind": "review"
     }
   ]
 }

@@ -39,5 +39,44 @@
   ],
   "distinction": "A 62 kg 12-year-old with open physes has a comminuted, length-unstable midshaft femoral fracture. Compare elastic nailing, submuscular bridge plating and a lateral trochanteric entry locked nail.",
   "safety_trap": "Using a piriformis entry rigid nail with open physes, or a tight 90-90 spica applied with traction.",
-  "references": []
+  "references": [
+    {
+      "label": "Kocher MS, Sink EL, Blasier RD, Luhmann SJ, Mehlman CT, et al. Treatment of pediatric diaphyseal femur fractures. J Am Acad Orthop Surg 2009;17(11):718-25",
+      "doi": "10.5435/00124635-200911000-00006",
+      "pmid": "19880682",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19880682/",
+      "for": [
+        "q2",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "AAOS clinical practice guideline summary: treatment chosen by age and fracture pattern, covering Pavlik harness, spica, flexible nailing, trochanteric-entry rigid nailing and submuscular plating, while noting the evidence is limited.",
+      "strength": "strong"
+    },
+    {
+      "label": "Flynn JM, Hresko T, Reynolds RA, Blasier RD, Davidson R, et al. Titanium elastic nails for pediatric femur fractures: a multicenter study of early results with analysis of complications. J Pediatr Orthop 2001;21(1):4-8",
+      "doi": "10.1097/00004694-200101000-00003",
+      "pmid": "11176345",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11176345/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Multicentre early series of titanium elastic nailing (57 of 58 excellent or satisfactory) from which the Flynn outcome grading is drawn; nail-tip irritation at the knee was the main complication.",
+      "strength": "strong"
+    },
+    {
+      "label": "Moroz LA, Launay F, Kocher MS, Newton PO, Frick SL, et al. Titanium elastic nailing of fractures of the femur in children. Predictors of complications and poor outcome. J Bone Joint Surg Br 2006;88(10):1361-6",
+      "doi": "10.1302/0301-620X.88B10.17517",
+      "pmid": "17012428",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17012428/",
+      "for": [
+        "q3",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "In 234 elastic-nailed femoral fractures, age 11 or over and weight above 49 kg predicted poor outcome (mainly malangulation), which is the argument against elastic nails in the 62 kg 12-year-old.",
+      "strength": "strong"
+    }
+  ]
 }

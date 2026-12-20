@@ -39,5 +39,57 @@
   ],
   "distinction": "A 9-year-old has four months of fixed torticollis after a neglected neck injury, with an irreducible Fielding-Hawkins type II subluxation on CT. Outline your work-up, traction protocol and operative plan if closed reduction fails.",
   "safety_trap": "Forceful manipulation under anaesthesia of a chronic rotatory subluxation, risking cord or brainstem injury.",
-  "references": []
+  "references": [
+    {
+      "label": "Fielding JW, Hawkins RJ. Atlanto-axial rotatory fixation. (Fixed rotatory subluxation of the atlanto-axial joint). J Bone Joint Surg Am 1977;59(1):37-44",
+      "doi": null,
+      "pmid": "833172",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/833172/",
+      "for": [
+        "q2",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Original series of 17 irreducible atlantoaxial rotatory fixations: delayed diagnosis, persistent deformity, skull traction then atlantoaxial arthrodesis (good results in most); one death from cord injury in traction.",
+      "strength": "strong"
+    },
+    {
+      "label": "Phillips WA, Hensinger RN. The management of rotatory atlanto-axial subluxation in children. J Bone Joint Surg Am 1989;71(5):664-8",
+      "doi": null,
+      "pmid": "2732254",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2732254/",
+      "for": [
+        "q4",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Success of closed reduction depended on symptom duration: under one month most reduced easily, while over one month several needed posterior atlantoaxial fusion; dynamic CT documented the subluxation.",
+      "strength": "strong"
+    },
+    {
+      "label": "Pang D, Li V. Atlantoaxial rotatory fixation: part 2--new diagnostic paradigm and a new classification based on motion analysis using computed tomographic imaging. Neurosurgery 2005;57(5):941-53",
+      "doi": "10.1227/01.neu.0000181309.13211.3a",
+      "pmid": "16284564",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16284564/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Three-position dynamic CT with a C1-C2 motion curve against a normal template separates true rotatory fixation (types I-III) from normal motion and a grey zone, distinguishing it from physiological rotation.",
+      "strength": "strong"
+    },
+    {
+      "label": "Cheng JC, Wong MW, Tang SP, Chen TM, Shum SL, et al. Clinical determinants of the outcome of manual stretching in the treatment of congenital muscular torticollis in infants. A prospective study of eight hundred and twenty-one cases. J Bone Joint Surg Am 2001;83(5):679-87",
+      "doi": "10.2106/00004623-200105000-00006",
+      "pmid": "11379737",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11379737/",
+      "for": [
+        "q3",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Prospective 821-infant series: controlled stretching before age one is safe and effective; surgery reserved for residual tilt and rotation or lateral bending deficit over 15 degrees after at least six months of stretching.",
+      "strength": "strong"
+    }
+  ]
 }

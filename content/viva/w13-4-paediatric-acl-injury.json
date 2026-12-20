@@ -39,5 +39,45 @@
   ],
   "distinction": "A 13-year-old footballer with wide-open physes has a complete ACL tear and a repairable bucket-handle medial meniscal tear. His parents ask whether they can wait until he is 16. How do you weigh the risks and counsel them?",
   "safety_trap": "Bracing until skeletal maturity in a child with a locked bucket-handle tear and ACL rupture.",
-  "references": []
+  "references": [
+    {
+      "label": "Ardern CL, Ekås GR, Grindem H, Moksnes H, Anderson AF, et al. 2018 International Olympic Committee consensus statement on prevention, diagnosis and management of paediatric anterior cruciate ligament (ACL) injuries. Br J Sports Med 2018;52(7):422-38",
+      "doi": "10.1136/bjsports-2018-099060",
+      "pmid": "29478021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29478021/",
+      "for": [
+        "q1",
+        "q4",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "Multisociety IOC consensus covering six core questions on paediatric ACL prevention, diagnosis and management, emphasising shared decision-making with children and parents.",
+      "strength": "partial"
+    },
+    {
+      "label": "Lawrence JT, Argawal N, Ganley TJ. Degeneration of the knee joint in skeletally immature patients with a diagnosis of an anterior cruciate ligament tear: is there harm in delay of treatment? Am J Sports Med 2011;39(12):2582-7",
+      "doi": "10.1177/0363546511420818",
+      "pmid": "21917611",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21917611/",
+      "for": [
+        "distinction",
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "In children 14 or under, reconstruction more than 12 weeks after injury was independently linked to more irreparable medial meniscal tears and chondral damage, especially with instability symptoms.",
+      "strength": "strong"
+    },
+    {
+      "label": "Kocher MS, Garg S, Micheli LJ. Physeal sparing reconstruction of the anterior cruciate ligament in skeletally immature prepubescent children and adolescents. J Bone Joint Surg Am 2005;87(11):2371-9",
+      "doi": "10.2106/JBJS.D.02802",
+      "pmid": "16264110",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16264110/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Physeal-sparing combined intra- and extra-articular iliotibial band reconstruction in 44 Tanner 1-2 children gave excellent function, low revision and no growth disturbance at mean 5.3 years.",
+      "strength": "strong"
+    }
+  ]
 }

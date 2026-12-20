@@ -44,25 +44,44 @@
       "label": "Rodda JM, Graham HK, Carson L, Galea MP, Wolfe R. Sagittal gait patterns in spastic diplegia. J Bone Joint Surg Br 2004;86(2):251-8",
       "doi": "10.1302/0301-620x.86b2.13878",
       "pmid": "15046442",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/15046442/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15046442/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "strength": "strong"
     },
     {
       "label": "Pandey RA, Johari AN, Shetty T. Crouch gait in cerebral palsy: current concepts review. Indian J Orthop 2023;57(12):1913-26",
       "doi": "10.1007/s43465-023-01002-5",
       "pmid": "38009172",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38009172/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38009172/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "review"
     },
     {
       "label": "Ma N, Gould D, Camathias C, Graham K, Rutz E. Single-event multi-level surgery in cerebral palsy: a bibliometric analysis. Medicina (Kaunas) 2023;59(11):1922",
       "doi": "10.3390/medicina59111922",
       "pmid": "38003972",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38003972/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38003972/",
+      "for": [
+        "q4"
+      ],
+      "kind": "review",
+      "strength": "partial"
     },
     {
       "label": "Orthobullets: cerebral palsy gait disorders",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/pediatrics/4128/cerebral-palsy--gait-disorders"
+      "url": "https://www.orthobullets.com/pediatrics/4128/cerebral-palsy--gait-disorders",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page",
+      "strength": "partial"
     }
   ]
 }

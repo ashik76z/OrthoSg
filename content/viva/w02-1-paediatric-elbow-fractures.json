@@ -39,5 +39,56 @@
   ],
   "distinction": "A 4-year-old presents eight weeks after a cast-treated lateral condyle fracture with a 4 mm displaced, rotated and ununited fragment. Weigh late open reduction against in-situ management with later reconstructive osteotomy.",
   "safety_trap": "Hyperflexing a badly swollen elbow beyond 90 degrees to hold an unstable reduction.",
-  "references": []
+  "references": [
+    {
+      "label": "Kocher MS, Kasser JR, Waters PM, Bae D, Snyder BD, et al. Lateral entry compared with medial and lateral entry pin fixation for completely displaced supracondylar humeral fractures in children. A randomized clinical trial. J Bone Joint Surg Am 2007;89(4):706-12",
+      "doi": "10.2106/JBJS.F.00379",
+      "pmid": "17403790",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17403790/",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Level I RCT in Gartland type III fractures: lateral-only and crossed pinning gave equivalent stability and outcomes with no iatrogenic ulnar nerve injury in either arm.",
+      "strength": "strong"
+    },
+    {
+      "label": "Skaggs DL, Cluck MW, Mostofi A, Flynn JM, Kay RM. Lateral-entry pin fixation in the management of supracondylar fractures in children. J Bone Joint Surg Am 2004;86(4):702-7",
+      "doi": "10.2106/00004623-200404000-00006",
+      "pmid": "15069133",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15069133/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "124 consecutive lateral-pin fixations with no loss of reduction or ulnar nerve injury; sets out the technical rules (maximal pin spread at the fracture, engage both columns, low threshold for a third pin).",
+      "strength": "strong"
+    },
+    {
+      "label": "Song KS, Kang CH, Min BW, Bae KC, Cho CH, et al. Closed reduction and internal fixation of displaced unstable lateral condylar fractures of the humerus in children. J Bone Joint Surg Am 2008;90(12):2673-81",
+      "doi": "10.2106/JBJS.G.01227",
+      "pmid": "19047713",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19047713/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Introduces the five-stage Song classification of lateral condyle fractures with a treatment algorithm; open reduction advised if more than 2 mm displacement remains after closed reduction.",
+      "strength": "strong"
+    },
+    {
+      "label": "British Orthopaedic Association. BOAST: Supracondylar fractures of the humerus in children. BOA Standards for Trauma, updated October 2020",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.boa.ac.uk/resource/boast-11-pdf.html",
+      "for": [
+        "q1",
+        "q3"
+      ],
+      "kind": "guideline",
+      "support": "UK standard: document neurovascular status (radial, median including AIN, ulnar) before and after surgery; urgent surgery for a pulseless or poorly perfused hand; explore the brachial artery only if ischaemia persists after reduction; at least two cortex-engaging wires, divergent lateral wires lowering ulnar nerve risk.",
+      "strength": "strong"
+    }
+  ]
 }

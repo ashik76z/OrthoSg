@@ -44,7 +44,25 @@
       "label": "Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40",
       "doi": "10.2106/00004623-199308000-00002",
       "pmid": "8354671",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/8354671/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8354671/",
+      "for": [
+        "q1",
+        "q2"
+      ],
+      "kind": "landmark",
+      "strength": "strong"
+    },
+    {
+      "label": "Sankar WN, Vanderhave KL, Matheney T, Herrera-Soto JA, Karlen JW. The modified Dunn procedure for unstable slipped capital femoral epiphysis: a multicenter perspective. J Bone Joint Surg Am 2013;95(7):585-91",
+      "doi": "10.2106/JBJS.L.00203",
+      "pmid": "23553292",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23553292/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Multicentre series of 27 unstable slips treated by trained surgeons: anatomy restored (mean slip angle 6 degrees) but 26% osteonecrosis and 15% implant failure, with poor function in hips that developed osteonecrosis.",
+      "strength": "strong"
     }
   ]
 }

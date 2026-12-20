@@ -39,5 +39,56 @@
   ],
   "distinction": "A 5-year-old with GMFCS level II spastic diplegia has marked dynamic gastrocnemius spasticity and mild hamstring spasticity. Weigh botulinum toxin with serial casting against selective dorsal rhizotomy and early surgical lengthening, considering gait maturation, weakness and predictors of walking.",
   "safety_trap": "Waiting for hip pain before taking a pelvic radiograph in a non-ambulant child, so that silent subluxation progresses to dislocation.",
-  "references": []
+  "references": [
+    {
+      "label": "Palisano R, Rosenbaum P, Walter S, Russell D, Wood E, et al. Development and reliability of a system to classify gross motor function in children with cerebral palsy. Dev Med Child Neurol 1997;39(4):214-23",
+      "doi": "10.1111/j.1469-8749.1997.tb07414.x",
+      "pmid": "9183258",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9183258/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Original development and reliability testing of the five-level Gross Motor Function Classification System.",
+      "strength": "strong"
+    },
+    {
+      "label": "Soo B, Howard JJ, Boyd RN, Reid SM, Lanigan A, et al. Hip displacement in cerebral palsy. J Bone Joint Surg Am 2006;88(1):121-9",
+      "doi": "10.2106/JBJS.E.00071",
+      "pmid": "16391257",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16391257/",
+      "for": [
+        "q1",
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Population cohort: hip displacement (migration percentage over 30%) occurred in 35% overall, rising linearly from 0% at GMFCS I to 90% at GMFCS V.",
+      "strength": "strong"
+    },
+    {
+      "label": "Hägglund G, Alriksson-Schmidt A, Lauge-Pedersen H, Rodby-Bousquet E, Wagner P, et al. Prevention of dislocation of the hip in children with cerebral palsy: 20-year results of a population-based prevention programme. Bone Joint J 2014;96-B(11):1546-52",
+      "doi": "10.1302/0301-620X.96B11.34385",
+      "pmid": "25371472",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25371472/",
+      "for": [
+        "q1",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Swedish CPUP surveillance with timely preventive surgery cut hip dislocation from 8% in historical controls to near zero; dislocated hips were consistently painful.",
+      "strength": "strong"
+    },
+    {
+      "label": "McLaughlin J, Bjornson K, Temkin N, Steinbok P, Wright V, et al. Selective dorsal rhizotomy: meta-analysis of three randomized controlled trials. Dev Med Child Neurol 2002;44(1):17-25",
+      "doi": "10.1017/s0012162201001608",
+      "pmid": "11811645",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11811645/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "systematic_review",
+      "support": "Pooled data from three RCTs in spastic diplegia (mostly GMFCS II-III, under 8): SDR plus physiotherapy reduced spasticity and gave a small additional gain in gross motor function over physiotherapy alone.",
+      "strength": "strong"
+    }
+  ]
 }

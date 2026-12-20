@@ -39,5 +39,45 @@
   ],
   "distinction": "A 14-year-old gymnast with generalised laxity and closed physes has had eight dislocations, with type D trochlear dysplasia, patella alta and a TT-TG distance of 23 mm. Plan a reconstruction, choosing between trochleoplasty, tibial tubercle osteotomy and MPFL reconstruction, with sequencing and complications.",
   "safety_trap": "Tibial tubercle osteotomy in a child with open proximal tibial physes, risking recurvatum.",
-  "references": []
+  "references": [
+    {
+      "label": "Dejour H, Walch G, Nove-Josserand L, Guier C. Factors of patellar instability: an anatomic radiographic study. Knee Surg Sports Traumatol Arthrosc 1994;2(1):19-26",
+      "doi": "10.1007/BF01552649",
+      "pmid": "7584171",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7584171/",
+      "for": [
+        "q2",
+        "q3",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Defines the four principal instability factors (trochlear dysplasia with crossing sign and bump, quadriceps dysplasia/tilt, patella alta with Caton-Deschamps 1.2 or more, TT-TG 20 mm or more) and argues for a plan correcting each factor present.",
+      "strength": "strong"
+    },
+    {
+      "label": "Palmu S, Kallio PE, Donell ST, Helenius I, Nietosvaara Y. Acute patellar dislocation in children and adolescents: a randomized clinical trial. J Bone Joint Surg Am 2008;90(3):463-70",
+      "doi": "10.2106/JBJS.G.00072",
+      "pmid": "18310694",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18310694/",
+      "for": [
+        "q1",
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "RCT of first-time dislocation under 16 (large fragments over 15 mm excluded): early medial repair gave no better long-term result than non-operative care; redislocation about 70% in both arms; family history predicted recurrence.",
+      "strength": "strong"
+    },
+    {
+      "label": "Sochacki KR, Shea KG, Varshneya K, Safran MR, Abrams GD, et al. Relationship of the medial patellofemoral ligament origin on the distal femur to the distal femoral physis: a systematic review. Am J Sports Med 2021;49(1):261-6",
+      "doi": "10.1177/0363546520904685",
+      "pmid": "32109145",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32109145/",
+      "for": [
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Across 298 immature femurs the MPFL femoral origin lay distal to the medial distal femoral physis in about 93%, mean about 7 mm, but with variation by age and sex, so tunnels must be placed with fluoroscopic care.",
+      "strength": "strong"
+    }
+  ]
 }
