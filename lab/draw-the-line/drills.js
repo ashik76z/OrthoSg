@@ -376,7 +376,7 @@
   }
   // Orientation labels and the side marker. On an AP displayed in the usual way (patient facing the viewer), a limb whose
   // medial side is on the viewer's left is the patient's LEFT limb, so the unmirrored AP figures are labelled left (marker L).
-  // The lateral elbow and the PA spine keep R: their side cannot be read from the layout. FOR CLINICIAN REVIEW.
+  // The lateral elbow and the PA spine keep R: their side cannot be read from the layout. Left-side labelling approved by the site owner on 20 Dec 2026.
   // A mirrored figure swaps right and left and reverses the direction label.
   const FIGURE_LABELS = {
     klein: { view: (w) => `AP, ${w} hip`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
