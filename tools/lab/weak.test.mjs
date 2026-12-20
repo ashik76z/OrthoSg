@@ -71,6 +71,7 @@ test('due lists weakest first: lowest recall, then new flags', () => {
     { kind: 'tool', id: 'pirani', s: 5, d: 5, last: D, due: '2026-12-24', reps: 1, lapses: 0 }];
   assert.deepEqual(W.due(l, D).map((e) => e.id), ['scoliosis', 'mess', 'cobb']);
   assert.deepEqual(W.focus(l, D, 2).map((e) => e.id), ['scoliosis', 'mess']);
+  assert.ok(!W.focus(l, D).some((e) => e.id === 'pirani'), 'a topic reviewed today is not a focus area');
   const f = W.forecast(l, D, 14); assert.equal(f[0].n, 3); assert.equal(f[5].n, 1); assert.equal(f.length, 14);
   const s = W.summary(l, D); assert.deepEqual(s.by, { new: 1, learning: 2, steady: 1, secure: 0 }); assert.equal(s.due, 3); assert.ok(s.recall > 0 && s.recall < 1);
 });
@@ -187,4 +188,5 @@ test('page: banner, noindex, opt-in wording, no network, no innerHTML, no instit
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|innerHTML|document\.cookie|indexedDB/.test(js));
   assert.ok(!/KKH|SingHealth|Duke-NUS|\bNUS\b|NTU|Panopto|Elentra/i.test(html + js));
   assert.ok(!readFileSync('sitemap.xml', 'utf8').includes('/lab/'));
+  assert.match(readFileSync('lab/weak-spots/weak.css', 'utf8'), /\.ws \[hidden\]\{display:none!important\}/, 'hidden panels stay hidden whatever their class says');
 });

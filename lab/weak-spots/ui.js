@@ -172,7 +172,8 @@
     const on = st.optedIn();
     $('ws-off').hidden = on; $('ws-on').hidden = !on;
     const shared = W.fromParam(new URLSearchParams(location.search).get('w') || '');
-    $('ws-shared').hidden = shared.length === 0;
+    // once every shared topic is already in the list, the shared-link card has nothing left to offer
+    $('ws-shared').hidden = shared.length === 0 || (st.optedIn() && shared.every((r) => state.items.some((e) => e.kind === r.kind && e.id === r.id)));
     if (shared.length) { $('ws-shared-n').textContent = String(shared.length); $('ws-shared-list').replaceChildren(...shared.map((r) => row(r, []))); }
     if (!on) return;
     const d = day();
