@@ -81,6 +81,19 @@
       "kind": "landmark",
       "support": "In 200 rodding osteotomies, starting pamidronate before surgery increased delayed osteotomy healing (OR about 7), whereas fracture healing was not clearly affected; tibial osteotomy and older age also predicted delay.",
       "strength": "strong"
+    },
+    {
+      "label": "Rauch F, Glorieux FH. Osteogenesis imperfecta. Lancet 2004;363(9418):1377-85",
+      "doi": "10.1016/S0140-6736(04)16051-0",
+      "pmid": "15110498",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15110498/",
+      "for": [
+        "q3",
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review stating that most OI is caused by mutations in the two type I collagen genes and that bisphosphonates are the main medical advance for moderate to severe disease, used as an adjunct to orthopaedic care and rehabilitation rather than a cure.",
+      "strength": "partial"
     }
   ]
 }

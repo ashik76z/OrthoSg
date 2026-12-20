@@ -88,6 +88,42 @@
       "kind": "guideline",
       "support": "AAP Committee on Child Abuse and Neglect clinical report setting out the clinician's role in recognising suspicious injuries, evaluating them, reporting to child protection services and coordinating care.",
       "strength": "partial"
+    },
+    {
+      "label": "Prosser I, Maguire S, Harrison SK, Mann M, Sibert JR, et al. How old is this fracture? Radiologic dating of fractures in children: a systematic review. AJR Am J Roentgenol 2005;184(4):1282-6",
+      "doi": "10.2214/ajr.184.4.01841282",
+      "pmid": "15788611",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15788611/",
+      "for": [
+        "q5"
+      ],
+      "kind": "systematic_review",
+      "support": "Systematic review concluding that radiological fracture dating in young children rests mainly on personal experience with little validated evidence, so any dating offered in child protection work must be cautious and given as a range.",
+      "strength": "partial"
+    },
+    {
+      "label": "Kleinman PK, Marks SC, Nimkin K, Rayder SM, Kessler SC. Rib fractures in 31 abused infants: postmortem radiologic-histopathologic study. Radiology 1996;200(3):807-10",
+      "doi": "10.1148/radiology.200.3.8756936",
+      "pmid": "8756936",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8756936/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Post-mortem study of 31 abused infants: ribs held half of all fractures, only about a third were seen on skeletal survey, and lateral and anterior arc fractures were impacted along the inner cortex, pointing to a compressive mechanism.",
+      "strength": "partial"
+    },
+    {
+      "label": "Worn MJ, Jones MD. Rib fractures in infancy: establishing the mechanisms of cause from the injuries--a literature review. Med Sci Law 2007;47(3):200-12",
+      "doi": "10.1258/rsmmsl.47.3.200",
+      "pmid": "17725233",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17725233/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Biomechanical review of infant rib fracture mechanisms, linking the gripping and squeezing of the thorax seen in inflicted injury to fracture, and judging standard two-finger CPR forces to lie below the fracture threshold.",
+      "strength": "partial"
     }
   ]
 }

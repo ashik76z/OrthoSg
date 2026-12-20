@@ -55,6 +55,7 @@
 .v-kind.partial{background:#fbeedb;color:#7a4a05}
 .v-shows{margin:4px 0 0;font-size:15px}.v-for{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .v-check p{color:var(--ink,inherit)}
+.v-guide{margin:8px 0;padding:10px 14px;border-left:3px solid var(--amber);background:#fff8ec;border-radius:0 10px 10px 0}.v-guide p{margin:4px 0}
 .v-due{font-weight:700;color:var(--teal-ink)}
 .v-all .v-tag.due{color:#7a4a05;font-weight:700}
 @media(max-width:700px){.v-card{padding:20px 18px;border-radius:14px}}

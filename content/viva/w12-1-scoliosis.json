@@ -63,6 +63,54 @@
       "kind": "landmark",
       "support": "Defines Lenke curve types 1-6 with lumbar (A-C) and sagittal thoracic modifiers to identify structural curves for fusion; reliability better than King; level selection itself left for further study.",
       "strength": "partial"
+    },
+    {
+      "label": "Nakahara D, Yonezawa I, Kobanawa K, Sakoda J, Nojiri H, et al. Magnetic resonance imaging evaluation of patients with idiopathic scoliosis: a prospective study of four hundred seventy-two outpatients. Spine (Phila Pa 1976) 2011;36(7):E482-5",
+      "doi": "10.1097/BRS.0b013e3181e029ed",
+      "pmid": "20479697",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20479697/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "Prospective MRI of 472 presumed idiopathic scoliosis patients found neural axis anomalies (mostly Chiari I with or without syrinx) in 3.8%, predicted by male sex, age under 11 and abnormal superficial abdominal reflexes.",
+      "strength": "strong"
+    },
+    {
+      "label": "Elmeshneb MA, Hassanin MA, Elnady B, Sleem A, Le GT, et al. Surgical complications in neuromuscular scoliosis surgery: systematic review and meta-analysis of the last ten years. Eur Spine J 2024;33(7):2666-2676",
+      "doi": "10.1007/s00586-024-08338-y",
+      "pmid": "38869648",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38869648/",
+      "for": [
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Pooled 22 studies (2155 patients, 43% CP) of neuromuscular scoliosis surgery: wound problems in about 13%, respiratory complications in about 12%, implant failure 7% and revision about 10%, quantifying the higher perioperative risk than in idiopathic surgery.",
+      "strength": "partial"
+    },
+    {
+      "label": "Weinstein SL, Ponseti IV. Curve progression in idiopathic scoliosis. J Bone Joint Surg Am 1983;65(4):447-55",
+      "doi": null,
+      "pmid": "6833318",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6833318/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Forty-year follow-up of 133 untreated curves: 68% progressed after skeletal maturity, curves under 30 degrees rarely did, and thoracic curves of 50 to 75 degrees at maturity progressed the most.",
+      "strength": "strong"
+    },
+    {
+      "label": "Stokes IA, Spence H, Aronsson DD, Kilmer N. Mechanical modulation of vertebral body growth. Implications for scoliosis progression. Spine (Phila Pa 1976) 1996;21(10):1162-7",
+      "doi": "10.1097/00007632-199605150-00007",
+      "pmid": "8727190",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8727190/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Rat-tail model confirming the Hueter-Volkmann principle: compressed vertebrae grew at about 68% and distracted vertebrae at about 114% of control rate, supporting the vicious cycle of asymmetric loading and wedging.",
+      "strength": "strong"
     }
   ]
 }

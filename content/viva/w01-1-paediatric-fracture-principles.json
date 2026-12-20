@@ -75,6 +75,30 @@
       "kind": "landmark",
       "support": "Restates the selection rule for bar resection (bar under 50% of the physis, more than two years of growth left) and shows that failures come from poor residual physeal function, incomplete resection or bar recurrence, with MRI/CT mapping key.",
       "strength": "strong"
+    },
+    {
+      "label": "Currey JD, Butler G. The mechanical properties of bone tissue in children. J Bone Joint Surg Am 1975;57(6):810-4",
+      "doi": null,
+      "pmid": "1158919",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1158919/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Bending tests of femoral cortex from ages 2 to 48 showed children's bone has lower stiffness, strength and mineral content but deflects further and absorbs more energy before and after cracking, producing greenstick-type failure.",
+      "strength": "strong"
+    },
+    {
+      "label": "Podeszwa DA, Mubarak SJ. Physeal fractures of the distal tibia and fibula (Salter-Harris Type I, II, III, and IV fractures). J Pediatr Orthop 2012;32 Suppl 1:S62-8",
+      "doi": "10.1097/BPO.0b013e318254c7e5",
+      "pmid": "22588106",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22588106/",
+      "for": [
+        "q2"
+      ],
+      "kind": "review",
+      "support": "Review advising gentle reduction without repeated attempts, suspicion of entrapped periosteum with physeal gapping over 3 mm, and open reduction of displaced Salter-Harris III and IV fractures to restore joint congruity and reduce physeal arrest.",
+      "strength": "partial"
     }
   ]
 }

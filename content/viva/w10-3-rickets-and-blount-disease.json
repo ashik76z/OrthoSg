@@ -89,6 +89,30 @@
       "kind": "landmark",
       "support": "Applies the Langenskiöld classification: poor results rose with stage at presentation, bracing was only 50% effective, single osteotomy before age four gave 85% good results and recurrence after osteotomy was common.",
       "strength": "strong"
+    },
+    {
+      "label": "Stokes IA, Spence H, Aronsson DD, Kilmer N. Mechanical modulation of vertebral body growth. Implications for scoliosis progression. Spine (Phila Pa 1976) 1996;21(10):1162-7",
+      "doi": "10.1097/00007632-199605150-00007",
+      "pmid": "8727190",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8727190/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Animal study showing sustained compression slows and distraction speeds growth-plate growth (Hueter-Volkmann), the principle by which medial overload in a varus knee can perpetuate posteromedial physeal suppression.",
+      "strength": "partial"
+    },
+    {
+      "label": "Gottliebsen M, Shiguetomi-Medina JM, Rahbek O, Møller-Madsen B. Guided growth: mechanism and reversibility of modulation. J Child Orthop 2016;10(6):471-477",
+      "doi": "10.1007/s11832-016-0778-9",
+      "pmid": "27826908",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27826908/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review of growth modulation contrasting destructive, permanent epiphysiodesis with reversible stapling and tension-band plating, and discussing how the plates act and their complication risks.",
+      "strength": "strong"
     }
   ]
 }

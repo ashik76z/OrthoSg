@@ -89,6 +89,18 @@
       "kind": "systematic_review",
       "support": "Pooled data from three RCTs in spastic diplegia (mostly GMFCS II-III, under 8): SDR plus physiotherapy reduced spasticity and gave a small additional gain in gross motor function over physiotherapy alone.",
       "strength": "strong"
+    },
+    {
+      "label": "Handsfield GG, Williams S, Khuu S, Lichtwark G, Stott NS. Muscle architecture, growth, and biological Remodelling in cerebral palsy: a narrative review. BMC Musculoskelet Disord 2022;23(1):233",
+      "doi": "10.1186/s12891-022-05110-5",
+      "pmid": "35272643",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35272643/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review describing CP muscle as smaller with fewer, overstretched sarcomeres in series, satellite cells reduced by 40 to 70% with poor regenerative capacity, and an expanded extracellular matrix, giving stiff, short and weak muscle.",
+      "strength": "strong"
     }
   ]
 }

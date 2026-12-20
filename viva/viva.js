@@ -110,6 +110,15 @@
     if (!list.length) d.append(el("p", "No checked source covers this prompt yet. Mark yourself against the answer framework and the scale."));
     list.forEach((r) => { if (r.support) { const p = el("p"); p.append(el("strong", `[${num.get(r)}] `), document.createTextNode(r.support + (r.strength === "partial" ? " (partial support)" : ""))); d.append(p); } else d.append(el("p", `[${num.get(r)}] ${r.label}: no summary yet; open the source.`)); });
     if (list.length) d.append(el("p", "A 7 or 8 answer uses points like these to justify its choices; a 6 is safe without them.", "v-src"));
+    const g = card.guide && card.guide.prompts[t];
+    if (g) {
+      const box = el("div", null, "v-guide");
+      box.append(el("p", card.guide.approved ? "Marking guide" : "Marking guide (pilot, draft for clinical review)", "v-label"));
+      const cite = " " + g.pmids.map((id) => `[${num.get(card.references.find((r) => r.pmid === id))}]`).join(" ");
+      box.append(el("p", `A 6 covers: ${g.pass}${cite}`), el("p", `A 7 or 8 adds: ${g.higher}${cite}`));
+      if (g.unsourced) box.append(el("p", g.unsourced, "v-src"));
+      d.append(box);
+    }
     return d;
   };
   const frame = (type) => { const d = el("details", null, "v-frame"); d.append(el("summary", "Answer framework"), el("p", FRAME[type])); return d; };

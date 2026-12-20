@@ -76,6 +76,30 @@
       "kind": "landmark",
       "support": "Latissimus dorsi/teres major transfer with releases improved Mallet scores and halted, but only modestly reversed, glenoid retroversion and posterior subluxation.",
       "strength": "strong"
+    },
+    {
+      "label": "Miller SF, Glasier CM, Griebel ML, Boop FA. Brachial plexopathy in infants after traumatic delivery: evaluation with MR imaging. Radiology 1993;189(2):481-4",
+      "doi": "10.1148/radiology.189.2.8210376",
+      "pmid": "8210376",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8210376/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Small infant series in which cervical MRI showed pseudomeningoceles, a marker of root avulsion, in the four babies with persistent major deficits, while the one with a normal scan recovered almost completely.",
+      "strength": "partial"
+    },
+    {
+      "label": "Bjorklund KA, West JM, Nopkhun W, Moore AM. Surgical Innovations to Restore Function in Pediatric Peripheral Nerve Conditions. Pediatrics 2021;148(6)",
+      "doi": "10.1542/peds.2021-052556",
+      "pmid": "34851416",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34851416/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review explaining that because denervated muscle stays viable only for a limited time and nerves regenerate slowly, nerve injuries including birth plexus palsy need early recognition and timely repair or nerve transfer to restore function.",
+      "strength": "partial"
     }
   ]
 }

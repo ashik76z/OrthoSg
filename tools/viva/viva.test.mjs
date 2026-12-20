@@ -114,3 +114,15 @@ test("the weakest mark sets the review interval, and the page uses the same rule
   assert.ok(js.includes(`const REVIEW_DAYS = ${JSON.stringify(REVIEW_DAYS).replace(/"/g, "")};`), "viva.js REVIEW_DAYS must match lib.mjs");
   assert.match(js, /localStorage/); assert.match(js, /keep\.checked/, "marks are kept only after opting in");
 });
+
+test("a marking guide cites only the card's references and holds approval back until it is approved too", async () => {
+  const { loadGuides, validateGuide } = await import("./lib.mjs");
+  const { guides, problems: gp } = loadGuides(ROOT, cards);
+  assert.deepEqual(gp, []);
+  const g = guides["perthes-disease"]; const card = cards.find((c) => c.slug === "perthes-disease");
+  assert.ok(g && Object.keys(g.prompts).length >= 2);
+  const bad = clone(g); bad.prompts.q2.pmids = ["99999999"];
+  assert.ok(validateGuide(bad, card).some((m) => /must be a reference on the card/.test(m)));
+  const data = rd("viva/cards.js");
+  assert.match(data, /"slug":"perthes-disease"[^]*?"guide":\{"approved":false/);
+});

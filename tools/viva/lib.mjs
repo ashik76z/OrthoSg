@@ -96,6 +96,43 @@ export function validate(card, file = "") {
   return p;
 }
 
+// Optional per-card marking guides (pilot): content/viva/guides/<card file>.json.
+// Each prompt: pass (what a 6 covers), higher (what lifts it to 7 or 8), optional unsourced, and pmids that must be on the card.
+// A guide has its own approval block and hash; a card with a guide counts as approved only when both are approved.
+export function validateGuide(g, card) {
+  const p = [], need = (ok, m) => { if (!ok) p.push(m); };
+  need(JSON.stringify(Object.keys(g ?? {})) === JSON.stringify(["slug", "approval", "prompts"]), "guide keys must be exactly slug, approval, prompts");
+  need(card && g?.slug === card.slug, "guide slug must match its card");
+  const pm = new Set((card?.references ?? []).map((r) => r.pmid).filter(Boolean));
+  for (const [t, x] of Object.entries(g?.prompts ?? {})) {
+    need(TARGETS.includes(t), `guide prompt ${t} is not q1 to q5 or distinction`);
+    for (const k of ["pass", "higher"]) need(typeof x?.[k] === "string" && x[k].trim().length >= 20, `guide ${t}.${k} is missing or too short`);
+    need(Array.isArray(x?.pmids) && x.pmids.length > 0 && x.pmids.every((id) => pm.has(id)), `guide ${t}: every pmid must be a reference on the card`);
+    const extra = Object.keys(x ?? {}).filter((k) => !["pass", "higher", "unsourced", "pmids"].includes(k));
+    need(!extra.length, `guide ${t}: unknown field ${extra.join(", ")}`);
+  }
+  const a = g?.approval ?? {};
+  need(["draft", "approved"].includes(a.status), "guide approval.status must be draft or approved");
+  if (a.status === "draft") need(a.statement === null, "a draft guide has no approval statement");
+  if (a.status === "approved") need(isApproved(g), "guide approval statement or hash does not match");
+  for (const s of strings(g.prompts)) for (const why of leaks(s)) p.push(`${why} found in guide "${s.slice(0, 60)}"`);
+  return p;
+}
+
+export function loadGuides(root, cards) {
+  const dir = join(root, "content/viva/guides"), guides = {}, problems = [];
+  let files = [];
+  try { files = readdirSync(dir).filter((f) => f.endsWith(".json")); } catch { return { guides, problems }; }
+  for (const f of files) {
+    let g; try { g = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch (e) { problems.push(`guides/${f}: not valid JSON`); continue; }
+    const card = cards.find((c) => `w${String(c.week).padStart(2, "0")}-${c.order}-${c.slug}.json` === f);
+    if (!card) { problems.push(`guides/${f}: no card with that file name`); continue; }
+    for (const m of validateGuide(g, card)) problems.push(`guides/${f}: ${m}`);
+    guides[card.slug] = g;
+  }
+  return { guides, problems };
+}
+
 export function loadCards(root) {
   const dir = join(root, "content/viva");
   const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();

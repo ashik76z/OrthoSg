@@ -81,6 +81,30 @@
         "q4"
       ],
       "strength": "partial"
+    },
+    {
+      "label": "Forlin E, Milani C. Sequelae of septic arthritis of the hip in children: a new classification and a review of 41 hips. J Pediatr Orthop 2008;28(5):524-8",
+      "doi": "10.1097/BPO.0b013e31817bb079",
+      "pmid": "18580366",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18580366/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Review of 41 inadequately treated septic hips, most infected in the neonatal period, found neonatal onset produced the most severe sequelae, including loss of the femoral head and dislocation.",
+      "strength": "partial"
+    },
+    {
+      "label": "Mahran MA, Elgebeily MA, Ghaly NA, Thakeb MF, Hefny HM. Pelvic support osteotomy by Ilizarov's concept: Is it a valuable option in managing neglected hip problems in adolescents and young adults? Strategies Trauma Limb Reconstr 2011;6(1):13-20",
+      "doi": "10.1007/s11751-011-0104-5",
+      "pmid": "21589677",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21589677/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "In 20 adolescents and young adults, nine with post-septic hip sequelae, Ilizarov pelvic support osteotomy with distal lengthening restored length and axis in all, with mostly excellent to fair results, supporting it as a salvage before arthroplasty.",
+      "strength": "partial"
     }
   ]
 }

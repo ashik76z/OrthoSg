@@ -82,6 +82,30 @@
       ],
       "kind": "topic_page",
       "strength": "partial"
+    },
+    {
+      "label": "Dreher T, Buccoliero T, Wolf SI, Heitzmann D, Gantz S, et al. Long-term results after gastrocnemius-soleus intramuscular aponeurotic recession as a part of multilevel surgery in spastic diplegic cerebral palsy. J Bone Joint Surg Am 2012;94(7):627-37",
+      "doi": "10.2106/JBJS.K.00096",
+      "pmid": "22488619",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22488619/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "Nine-year gait-lab follow-up of calf recession within multilevel surgery in diplegia: equinus recurred in 24% and calcaneal gait, sometimes with crouch, appeared in some legs; the authors advise intramuscular recession over Achilles lengthening to avoid overlengthening.",
+      "strength": "partial"
+    },
+    {
+      "label": "Gage JR. Gait analysis. An essential tool in the treatment of cerebral palsy. Clin Orthop Relat Res 1993;(288):126-34",
+      "doi": null,
+      "pmid": "8458125",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8458125/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review of lessons from gait analysis in CP, stressing that bones act as lever arms through which muscles create joint moments, the role of two-joint muscles, and separating primary deviations from coping responses.",
+      "strength": "partial"
     }
   ]
 }

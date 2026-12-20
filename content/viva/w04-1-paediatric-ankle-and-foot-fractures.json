@@ -90,6 +90,30 @@
       "kind": "landmark",
       "support": "Bar resection is reserved for bars under 50% with over two years of growth; fair or poor results were common from recurrence or poor residual physis, supporting a low threshold for completion epiphysiodesis plus osteotomy.",
       "strength": "partial"
+    },
+    {
+      "label": "Dias LS, Giegerich CR. Fractures of the distal tibial epiphysis in adolescence. J Bone Joint Surg Am 1983;65(4):438-44",
+      "doi": null,
+      "pmid": "6833316",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6833316/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Series of juvenile Tillaux and triplane fractures showing that external rotation drives both and that the adolescent pattern of distal tibial physeal closure determines which fracture pattern occurs.",
+      "strength": "partial"
+    },
+    {
+      "label": "Smith JW, Arnoczky SP, Hersh A. The intraosseous blood supply of the fifth metatarsal: implications for proximal fracture healing. Foot Ankle 1992;13(3):143-52",
+      "doi": "10.1177/107110079201300306",
+      "pmid": "1601342",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1601342/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Injection study showing the tuberosity is fed by metaphyseal vessels and the proximal diaphysis by the nutrient artery, meeting just distal to the tuberosity, a watershed matching the zone of poor fracture healing.",
+      "strength": "partial"
     }
   ]
 }

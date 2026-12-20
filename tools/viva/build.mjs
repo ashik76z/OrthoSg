@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadCards, contentHash, isApproved, leaks, STATEMENT_RE, CYCLE } from "./lib.mjs";
+import { loadCards, loadGuides, contentHash, isApproved, leaks, STATEMENT_RE, CYCLE } from "./lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const argv = process.argv.slice(2);
@@ -24,17 +24,20 @@ if (argv[0] === "--hash") {
 }
 const CHECK = argv.includes("--check");
 
-const { cards, problems } = loadCards(ROOT);
+const { cards, problems: p1 } = loadCards(ROOT);
+const { guides, problems: p2 } = loadGuides(ROOT, cards);
+const problems = [...p1, ...p2];
 if (problems.length) fail(`${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
 
 const data = {
   cycle: CYCLE,
   cards: cards.map((c) => ({
     week: c.week, order: c.order, slug: c.slug, title: c.title,
-    approved: isApproved(c),
-    approved_on: isApproved(c) ? STATEMENT_RE.exec(c.approval.statement)[0].replace(/^.*, /, "") : null,
+    approved: isApproved(c) && (!guides[c.slug] || isApproved(guides[c.slug])),
+    approved_on: isApproved(c) && (!guides[c.slug] || isApproved(guides[c.slug])) ? STATEMENT_RE.exec(c.approval.statement)[0].replace(/^.*, /, "") : null,
     exam_angle: c.exam_angle, stem: c.stem, questions: c.questions.map(({ type, prompt }) => ({ type, prompt })),
     distinction: c.distinction, safety_trap: c.safety_trap,
+    guide: guides[c.slug] ? { approved: isApproved(guides[c.slug]), prompts: guides[c.slug].prompts } : null,
     references: c.references.map(({ label, doi, pmid, url, for: supports = [], kind = null, support = null, strength = null }) => ({ label, doi, pmid, url, for: supports, kind, support, strength })),
   })),
 };

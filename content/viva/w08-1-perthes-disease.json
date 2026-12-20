@@ -89,6 +89,30 @@
       "kind": "landmark",
       "support": "Defines hinge abduction (deformed head failing to slide in the acetabulum), confirmed by arthrography, and reports satisfactory results from femoral abduction-extension (valgus-extension) osteotomy in 26 hips.",
       "strength": "strong"
+    },
+    {
+      "label": "Kim HK. Pathophysiology and new strategies for the treatment of Legg-Calvé-Perthes disease. J Bone Joint Surg Am 2012;94(7):659-69",
+      "doi": "10.2106/JBJS.J.01834",
+      "pmid": "22488623",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22488623/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Review explaining that the necrotic immature femoral head is mechanically weakened and that ongoing joint loading during resorption and slow new bone formation drives deformity, the rationale for unloading and containing the head.",
+      "strength": "partial"
+    },
+    {
+      "label": "Chung SM. The arterial supply of the developing proximal end of the human femur. J Bone Joint Surg Am 1976;58(7):961-70",
+      "doi": null,
+      "pmid": "977628",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/977628/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Perfusion study of 150 fetal and child femora showing extracapsular and intra-articular arterial rings, the physis acting as a barrier between epiphyseal and metaphyseal circulations, and fewer ascending cervical arteries at ages 3 to 10, which may bear on Perthes.",
+      "strength": "strong"
     }
   ]
 }

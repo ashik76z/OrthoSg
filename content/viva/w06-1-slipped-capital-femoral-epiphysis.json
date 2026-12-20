@@ -63,6 +63,54 @@
       "kind": "landmark",
       "support": "Multicentre series of 27 unstable slips treated by trained surgeons: anatomy restored (mean slip angle 6 degrees) but 26% osteonecrosis and 15% implant failure, with poor function in hips that developed osteonecrosis.",
       "strength": "strong"
+    },
+    {
+      "label": "Gautier E, Ganz K, Krügel N, Gill T, Ganz R. Anatomy of the medial femoral circumflex artery and its surgical implications. J Bone Joint Surg Br 2000;82(5):679-83",
+      "doi": "10.1302/0301-620x.82b5.10426",
+      "pmid": "10963165",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10963165/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Cadaver injection study showing the deep branch of the medial femoral circumflex artery is the main supply to the femoral head, entering the capsule posteriorly and running as retinacular vessels on the posterosuperior neck, which explains its vulnerability.",
+      "strength": "partial"
+    },
+    {
+      "label": "Rab GT. The geometry of slipped capital femoral epiphysis: implications for movement, impingement, and corrective osteotomy. J Pediatr Orthop 1999;19(4):419-24",
+      "doi": "10.1097/00004694-199907000-00001",
+      "pmid": "10412987",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10412987/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Three-dimensional model showing that posterior epiphyseal slip produces anterior metaphyseal impingement that worsens with slip angle and sitting, and that remodelled metaphysis brought into the joint may damage acetabular cartilage.",
+      "strength": "partial"
+    },
+    {
+      "label": "Mathew SE, Larson AN. Natural History of Slipped Capital Femoral Epiphysis. J Pediatr Orthop 2019;39(Issue 6, Supplement 1 Suppl 1):S23-S27",
+      "doi": "10.1097/BPO.0000000000001369",
+      "pmid": "31169643",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31169643/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review of long-term SCFE outcomes noting that better fluoroscopy and avoiding pin penetration have cut chondrolysis, while avascular necrosis after unstable slips is the leading route to arthroplasty and arthritis follows the residual deformity.",
+      "strength": "partial"
+    },
+    {
+      "label": "Pritchett JW, Perdue KD. Mechanical factors in slipped capital femoral epiphysis. J Pediatr Orthop 1988;8(4):385-8",
+      "doi": "10.1097/01241398-198807000-00001",
+      "pmid": "3392189",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3392189/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Three-dimensional force analysis of 50 SCFE and 50 normal hips: higher body weight, a lower neck-shaft to physis angle and relative retroversion raise shear stress at the proximal femoral physis enough to explain shear failure in obese adolescents.",
+      "strength": "strong"
     }
   ]
 }

@@ -88,6 +88,54 @@
       "kind": "landmark",
       "support": "About 30 years after Ponseti-type manipulation and casting, 78% had excellent or good results against 85% of normal controls; warns against over-lengthening the triceps surae.",
       "strength": "strong"
+    },
+    {
+      "label": "Bettuzzi C, Abati CN, Salvatori G, Zanardi A, Lampasi M. Interobserver reliability of Diméglio and Pirani score and their subcomponents in the evaluation of idiopathic clubfoot in a clinical setting: a need for improved scoring systems. J Child Orthop 2019;13(5):478-485",
+      "doi": "10.1302/1863-2548.13.190010",
+      "pmid": "31695815",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31695815/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "Two trained surgeons scoring 56 clubfeet during Ponseti casting showed high total-score correlation but poor kappa for most Pirani items, with only equinus and lateral border curvature reliable, so scores need consistent technique.",
+      "strength": "partial"
+    },
+    {
+      "label": "Khan AM, Ryan MG, Gruber MM, Haralabatos SP, Badalamente MA. Connective tissue structures in clubfoot: a morphologic study. J Pediatr Orthop 2001;21(6):708-12",
+      "doi": null,
+      "pmid": "11675541",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11675541/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Light and electron microscopy of capsule, fascia, ligament and tendon-sheath specimens from nine idiopathic clubfeet found fibroblasts and mast cells but no true myofibroblasts, arguing against retracting fibrosis as the cause of contracture.",
+      "strength": "partial"
+    },
+    {
+      "label": "Zimny ML, Willig SJ, Roberts JM, D'Ambrosia RD. An electron microscopic study of the fascia from the medial and lateral sides of clubfoot. J Pediatr Orthop 1985;5(5):577-81",
+      "doi": "10.1097/01241398-198509000-00014",
+      "pmid": "4044817",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4044817/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Electron microscopy found myofibroblast-like cells and mast cells in medial clubfoot fascia but not lateral, suggesting an active cellular contracture on the medial side; this conflicts with later work that found no myofibroblasts.",
+      "strength": "partial"
+    },
+    {
+      "label": "Cahuzac JP, Navascues J, Baunin C, Salles De Gauzy J, Estivalezes E, et al. Assessment of the position of the navicular by three-dimensional magnetic resonance imaging in infant foot deformities. J Pediatr Orthop B 2002;11(2):134-8",
+      "doi": "10.1097/00009957-200204000-00009",
+      "pmid": "11943987",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11943987/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Three-dimensional MRI of unossified infant feet showed that in clubfoot the navicular and cuboid are displaced far medially on the talus with slight pronation, whereas in normal feet the navicular sits laterally.",
+      "strength": "partial"
     }
   ]
 }

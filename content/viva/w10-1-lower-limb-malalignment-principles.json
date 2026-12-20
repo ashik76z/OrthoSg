@@ -76,6 +76,18 @@
       "kind": "landmark",
       "support": "Canine experiments showing regenerate formation is enhanced by stable fixation and preservation of periosteum, marrow and medullary blood supply, and that new bone forms along the tension vector.",
       "strength": "strong"
+    },
+    {
+      "label": "Sharma L, Song J, Felson DT, Cahue S, Shamiyeh E, et al. The role of knee alignment in disease progression and functional decline in knee osteoarthritis. JAMA 2001;286(2):188-95",
+      "doi": "10.1001/jama.286.2.188",
+      "pmid": "11448282",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11448282/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Prospective adult cohort: varus alignment raised the odds of medial knee OA progression about four-fold and valgus raised lateral progression about five-fold over 18 months, with joint space loss scaling with the degree of malalignment.",
+      "strength": "partial"
     }
   ]
 }

@@ -92,6 +92,42 @@
         "q4"
       ],
       "kind": "topic_page"
+    },
+    {
+      "label": "Lahoti O, Arya A. Management of Orthopaedic Injuries in Multiply Injured Child. Indian J Orthop 2018;52(5):454-461",
+      "doi": "10.4103/ortho.IJOrtho_359_17",
+      "pmid": "30237602",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30237602/",
+      "for": [
+        "q1"
+      ],
+      "kind": "review",
+      "support": "Review stating that initial care of the multiply injured child follows paediatric advanced life support and ATLS, life before limb, with gross contamination, compartment syndrome and vascular injury flagged as needing urgent attention.",
+      "strength": "partial"
+    },
+    {
+      "label": "Flynn JM, Schwend RM. Management of pediatric femoral shaft fractures. J Am Acad Orthop Surg 2004;12(5):347-59",
+      "doi": "10.5435/00124635-200409000-00009",
+      "pmid": "15469229",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15469229/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "review",
+      "support": "Review showing that femoral fixation choice is driven by age, associated injuries and multiple trauma: school-age children and high-energy cases usually need surgery, while skeletally mature teenagers get rigid intramedullary nails, with osteonecrosis a risk of rigid antegrade nailing.",
+      "strength": "partial"
+    },
+    {
+      "label": "Nguyen ATM, Drynan DP, Holland AJA. Paediatric pelvic fractures - an updated literature review. ANZ J Surg 2022;92(12):3182-3194",
+      "doi": "10.1111/ans.17890",
+      "pmid": "35781759",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35781759/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review of 143 studies noting that the paediatric pelvis responds to force differently from the adult pelvis, that pelvic fracture in a child signals high energy with frequent associated injury, and that significant pelvic deformity does not remodel.",
+      "strength": "partial"
     }
   ]
 }

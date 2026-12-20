@@ -77,6 +77,30 @@
       "kind": "review",
       "support": "Stable anatomic reduction of the ulna reduces the radial head; unstable complete ulnar fractures need fixation; late reconstruction of chronic Monteggia lesions in children is complex and unpredictable, so early recognition is key.",
       "strength": "strong"
+    },
+    {
+      "label": "Currey JD, Butler G. The mechanical properties of bone tissue in children. J Bone Joint Surg Am 1975;57(6):810-4",
+      "doi": null,
+      "pmid": "1158919",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1158919/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Children's cortical bone is less stiff and less mineralised but absorbs much more energy and deflects further before failure, with a rough greenstick fracture surface, the material basis of incomplete and plastic forearm fractures.",
+      "strength": "partial"
+    },
+    {
+      "label": "Lynch KA, Wesolowski M, Cappello T. Coronal Remodeling Potential of Pediatric Distal Radius Fractures. J Pediatr Orthop 2020;40(10):556-561",
+      "doi": "10.1097/BPO.0000000000001580",
+      "pmid": "32427798",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32427798/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "In 36 children aged 4 to 12, coronal angulation of distal radius fractures remodelled at about 2 degrees per month, so angulation under about 24 degrees did not need remanipulation near the active distal physis.",
+      "strength": "partial"
     }
   ]
 }

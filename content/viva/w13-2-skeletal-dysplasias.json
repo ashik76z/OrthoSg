@@ -91,6 +91,18 @@
       "kind": "systematic_review",
       "support": "Pooled 287 children: symptomatic cervicomedullary compression presented early (apnoea, cord signal change, myelopathy, motor delay) and was treated by foramen magnum decompression with high symptom resolution but notable complication and reoperation rates; stenosis surgery in teenagers mostly needed instrumented fusion.",
       "strength": "strong"
+    },
+    {
+      "label": "Andersen PE, Schantz K, Bollerslev J, Justesen P. Bilateral femoral head dysplasia and osteochondritis. Multiple epiphyseal dysplasia tarda, spondylo-epiphyseal dysplasia tarda, and bilateral Legg-Perthes disease. Acta Radiol 1988;29(6):705-9",
+      "doi": null,
+      "pmid": "3190947",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3190947/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Population study setting out radiological features that separate bilateral Perthes (asymmetric heads, patchy density, metaphyseal cysts, normal spine and acetabula) from MED and SED tarda (symmetric flattened heads, with platyspondyly in SED).",
+      "strength": "strong"
     }
   ]
 }

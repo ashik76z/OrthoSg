@@ -78,6 +78,54 @@
       "kind": "landmark",
       "support": "In untreated dislocations aged two or older, single-stage open reduction with femoral shortening (and often pelvic osteotomy) without preliminary traction gave mostly good Severin results with low avascular necrosis.",
       "strength": "strong"
+    },
+    {
+      "label": "Novais EN, Hill MK, Carry PM, Heyn PC. Is Age or Surgical Approach Associated With Osteonecrosis in Patients With Developmental Dysplasia of the Hip? A Meta-analysis. Clin Orthop Relat Res 2016;474(5):1166-77",
+      "doi": "10.1007/s11999-015-4590-5",
+      "pmid": "26472583",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26472583/",
+      "for": [
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Meta-analysis finding osteonecrosis in about 8% after closed and about 18 to 20% after open reduction, unrelated to age at reduction before or after 12 months or to medial versus anterior approach, so delaying reduction to protect the head was not supported.",
+      "strength": "partial"
+    },
+    {
+      "label": "Roposch A, Stöhr KK, Dobson M. The effect of the femoral head ossific nucleus in the treatment of developmental dysplasia of the hip. A meta-analysis. J Bone Joint Surg Am 2009;91(4):911-8",
+      "doi": "10.2106/JBJS.H.00096",
+      "pmid": "19339576",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19339576/",
+      "for": [
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Meta-analysis of six observational studies: the ossific nucleus did not change overall osteonecrosis rates after reduction, but seemed to protect against grade II or worse necrosis after closed reduction; evidence quality was moderate.",
+      "strength": "partial"
+    },
+    {
+      "label": "Chung SM. The arterial supply of the developing proximal end of the human femur. J Bone Joint Surg Am 1976;58(7):961-70",
+      "doi": null,
+      "pmid": "977628",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/977628/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Perfusion study of fetal and childhood femora describing the circumflex-derived extracapsular ring and the intra-articular ring at the head-neck junction that feed the capital epiphysis, with the physis separating epiphyseal from metaphyseal flow.",
+      "strength": "partial"
+    },
+    {
+      "label": "Harris NH. Acetabular growth potential in congenital dislocation of the hip and some factors upon which it may depend. Clin Orthop Relat Res 1976;(119):99-106",
+      "doi": null,
+      "pmid": "954330",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/954330/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Prospective study of 74 reduced hips: concentric congruity achieved before about four years allowed acetabular growth to continue to age 8 or later, whereas later congruity more than doubled the risk of a dysplastic acetabulum.",
+      "strength": "partial"
     }
   ]
 }

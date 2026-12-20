@@ -65,6 +65,18 @@
       "kind": "landmark",
       "support": "Excess femoral anteversion with external tibial torsion caused patellofemoral pain that failed conservative care; femoral and/or tibial derotation osteotomies near the knee, without soft-tissue realignment, improved gait and pain.",
       "strength": "strong"
+    },
+    {
+      "label": "Davids JR. Rotational deformity and remodeling after fracture of the femur in children. Clin Orthop Relat Res 1994;(302):27-35",
+      "doi": null,
+      "pmid": "8168313",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8168313/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "CT follow-up of seven children with post-fracture femoral torsional malunion of 13 to 38 degrees showed no significant correction at one year, in contrast to the well-known remodelling of coronal and sagittal angulation.",
+      "strength": "partial"
     }
   ]
 }

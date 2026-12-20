@@ -77,6 +77,42 @@
       "kind": "landmark",
       "support": "In 234 elastic-nailed femoral fractures, age 11 or over and weight above 49 kg predicted poor outcome (mainly malangulation), which is the argument against elastic nails in the 62 kg 12-year-old.",
       "strength": "strong"
+    },
+    {
+      "label": "Thompson JD, Buehler KC, Sponseller PD, Gray DW, Black BE, et al. Shortening in femoral shaft fractures in children treated with spica cast. Clin Orthop Relat Res 1997;(338):74-8",
+      "doi": "10.1097/00003086-199705000-00010",
+      "pmid": "9170364",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9170364/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "In 100 children aged 2 to 10 in early spica casts, a positive telescope test (axial-load shortening) strongly predicted unacceptable overlap beyond 25 mm, supporting a length-stability test before choosing casting.",
+      "strength": "partial"
+    },
+    {
+      "label": "MacNeil JA, Francis A, El-Hawary R. A systematic review of rigid, locked, intramedullary nail insertion sites and avascular necrosis of the femoral head in the skeletally immature. J Pediatr Orthop 2011;31(4):377-80",
+      "doi": "10.1097/BPO.0b013e3182172613",
+      "pmid": "21572274",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21572274/",
+      "for": [
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Pooled 19 studies of rigid nailing in skeletally immature patients: femoral head avascular necrosis occurred in about 2% with piriformis fossa entry, 1.4% at the trochanteric tip and none with lateral trochanteric entry.",
+      "strength": "partial"
+    },
+    {
+      "label": "Shapiro F. Fractures of the femoral shaft in children. The overgrowth phenomenon. Acta Orthop Scand 1981;52(6):649-55",
+      "doi": "10.3109/17453678108992162",
+      "pmid": "7331804",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7331804/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Orthoradiograph follow-up of 74 children under 13 showed femoral overgrowth after every shaft fracture, averaging about 0.9 cm, mostly within 18 months and independent of age, level or healing position.",
+      "strength": "partial"
     }
   ]
 }

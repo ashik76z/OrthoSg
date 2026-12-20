@@ -90,6 +90,19 @@
       "kind": "landmark",
       "support": "Prospective 821-infant series: controlled stretching before age one is safe and effective; surgery reserved for residual tilt and rotation or lateral bending deficit over 15 degrees after at least six months of stretching.",
       "strength": "strong"
+    },
+    {
+      "label": "Iaccarino C, Francesca O, Piero S, Monica R, Armando R, et al. Grisel's Syndrome: Non-traumatic Atlantoaxial Rotatory Subluxation-Report of Five Cases and Review of the Literature. Acta Neurochir Suppl 2019;125:279-288",
+      "doi": "10.1007/978-3-319-62515-7_40",
+      "pmid": "30610334",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30610334/",
+      "for": [
+        "q1",
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Case series and review: painful torticollis after ENT surgery or nasopharyngeal inflammation should raise Grisel syndrome, a non-traumatic atlantoaxial rotatory subluxation; delayed diagnosis was linked to higher-grade instability.",
+      "strength": "partial"
     }
   ]
 }

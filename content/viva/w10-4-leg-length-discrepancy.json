@@ -88,6 +88,18 @@
       "kind": "landmark",
       "support": "Matched series of 50 children aged 11-17: magnetic nails reached target length more accurately with a better healing index, fewer complications and shorter stay than external fixators, with similar length gain.",
       "strength": "partial"
+    },
+    {
+      "label": "Khoshhal KI, Kiefer GN. Physeal bridge resection. J Am Acad Orthop Surg 2005;13(1):47-58",
+      "doi": "10.5435/00124635-200501000-00007",
+      "pmid": "15712982",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15712982/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Review explaining that a physeal bridge produces angular or length disturbance in proportion to the growth left, and that bridge resection is generally reserved for children with at least two years or 2 cm of growth remaining.",
+      "strength": "partial"
     }
   ]
 }
