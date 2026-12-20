@@ -1,0 +1,43 @@
+{
+  "week": 3,
+  "order": 2,
+  "slug": "paediatric-femoral-shaft-fractures",
+  "title": "Paediatric femoral shaft fractures",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Safeguarding in non-ambulant infants, occult femoral neck fractures, spica cast safety, the age and weight treatment algorithm, elastic nailing technique and Flynn criteria, proximal femoral blood supply, and post-traumatic overgrowth.",
+  "stem": "A 4-year-old sustains a closed, displaced midshaft right femoral fracture after falling from a playground climbing frame.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your immediate trauma and orthopaedic safety checks, how do you assess length stability before casting, and which cast complications must you prevent?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Outline the age and weight treatment algorithm for paediatric femoral shaft fractures, and describe the technique of elastic nailing and the Flynn outcome criteria."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the deforming muscle forces at proximal, midshaft and distal femoral fractures, and the biomechanics that govern elastic nail stability and failure."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the blood supply of the adolescent proximal femur, and explain why piriformis fossa entry nailing is avoided in skeletally immature patients."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "What malalignment is acceptable at different ages, and what are the mechanism and clinical implications of post-traumatic femoral overgrowth?"
+    }
+  ],
+  "distinction": "A 62 kg 12-year-old with open physes has a comminuted, length-unstable midshaft femoral fracture. Compare elastic nailing, submuscular bridge plating and a lateral trochanteric entry locked nail.",
+  "safety_trap": "Using a piriformis entry rigid nail with open physes, or a tight 90-90 spica applied with traction.",
+  "references": []
+}

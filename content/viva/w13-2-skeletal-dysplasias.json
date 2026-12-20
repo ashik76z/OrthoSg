@@ -1,0 +1,43 @@
+{
+  "week": 13,
+  "order": 2,
+  "slug": "skeletal-dysplasias",
+  "title": "Skeletal dysplasias",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Cervicomedullary compression in achondroplasia, telling epiphyseal dysplasias from bilateral Perthes disease, malignant change in multiple osteochondromas, fibrous dysplasia and the shepherd's crook deformity, and the molecular basis of FGFR3 and GNAS disorders.",
+  "stem": "A 6-month-old infant with achondroplasia has episodes of breath-holding and snoring during sleep, and head control remains poor.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What urgent problem must you exclude, which examination findings and investigations do you need, and when is decompression indicated?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "An 8-year-old has bilateral hip pain, a waddling gait and mild short stature. How do you distinguish multiple epiphyseal dysplasia, spondyloepiphyseal dysplasia and bilateral Perthes disease?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "A 12-year-old with polyostotic fibrous dysplasia has an undisplaced pathological fracture through a shepherd's crook proximal femur. Outline your acute management and the principles of stabilisation."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "In multiple osteochondromas, what suggests malignant transformation, and when is surgery indicated for spinal stenosis in an adult with achondroplasia?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain how the FGFR3 mutation in achondroplasia and the GNAS mutation in fibrous dysplasia each disrupt normal bone biology."
+    }
+  ],
+  "distinction": "A 2-year-old with achondroplasia has a fixed 45-degree thoracolumbar kyphosis in sitting that does not correct prone. Explain the natural history, the apical vertebral changes and your plan to prevent neurological deficit.",
+  "safety_trap": "Unsupported sitting or soft carriers in an infant with achondroplasia, which accelerates fixed thoracolumbar kyphosis.",
+  "references": []
+}
