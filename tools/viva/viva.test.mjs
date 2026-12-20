@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadCards, validate, contentHash, isApproved, leaks, sgtWeek, mondayOf, pick, byWeek, CYCLE } from "./lib.mjs";
+import { loadCards, validate, contentHash, isApproved, leaks, sgtWeek, mondayOf, pick, byWeek, CYCLE, REVIEW_DAYS, reviewDays } from "./lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const rd = (p) => readFileSync(join(ROOT, p), "utf8");
@@ -51,6 +51,7 @@ test("the content hash ignores key order and the approval block, and changes wit
 
 test("approval gate: exact statement and a matching hash, nothing less", () => {
   const c = clone(cards[0]);
+  c.approval = { status: "draft", statement: null, content_hash: null };
   assert.equal(isApproved(c), false);
   c.approval = { status: "approved", statement: "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027", content_hash: contentHash(c) };
   assert.equal(isApproved(c), true);
@@ -60,7 +61,7 @@ test("approval gate: exact statement and a matching hash, nothing less", () => {
   assert.ok(validate(changed).some((m) => /content_hash does not match/.test(m)));
   const badWords = clone(c); badWords.approval.statement = "Approved by A/Prof Mohd Ashik, 4 Jan 2027";
   assert.equal(isApproved(badWords), false);
-  const draftWithStatement = clone(cards[0]); draftWithStatement.approval.statement = "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027";
+  const draftWithStatement = clone(cards[0]); draftWithStatement.approval.status = "draft"; draftWithStatement.approval.statement = "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027";
   assert.ok(validate(draftWithStatement).length > 0);
 });
 
@@ -83,4 +84,48 @@ test("the page is unlisted and uses the same rotation as the Arcade", () => {
   const arcade = rd("games/index.html").match(/function sgtWeek\(\)\{[^}]+\}/)[0];
   assert.ok(rd("viva/viva.js").includes(arcade), "viva.js sgtWeek must match the Arcade's");
   assert.equal(rd("viva/cards.js").includes("approval"), false, "the approval block is not published");
+});
+
+test("references map to real prompts, and PubMed links match their PMIDs", () => {
+  const c = clone(cards.find((x) => x.references.some((r) => r.for)));
+  assert.deepEqual(validate(c), []);
+  const bad = clone(c); bad.references[bad.references.findIndex((r) => r.for)].for = ["q6"];
+  assert.ok(validate(bad).some((m) => /for must list/.test(m)));
+  const wrongUrl = clone(c); const r = wrongUrl.references.find((x) => x.pmid); r.url = "https://pubmed.ncbi.nlm.nih.gov/1/";
+  assert.ok(validate(wrongUrl).some((m) => /must match the pmid/.test(m)));
+  const extra = clone(c); extra.references[0].note = "x";
+  assert.ok(validate(extra).some((m) => /unknown field/.test(m)));
+  const kind = clone(c); kind.references[0].kind = "blog";
+  assert.ok(validate(kind).some((m) => /kind must be/.test(m)));
+});
+
+test("every card now carries at least two checked references, and each supports a named prompt", () => {
+  for (const c of cards) {
+    assert.ok(c.references.length >= 2, c.slug);
+    assert.ok(c.references.some((r) => (r.for ?? []).length), `${c.slug}: no reference tied to a prompt`);
+  }
+});
+
+test("the weakest mark sets the review interval, and the page uses the same rule", () => {
+  assert.equal(reviewDays([8, 8, 7, 6, 8]), 7);
+  assert.equal(reviewDays([4, 8]), 2);
+  assert.equal(reviewDays([null, 7]), 14);
+  assert.equal(reviewDays([]), null);
+  const js = rd("viva/viva.js");
+  assert.ok(js.includes(`const REVIEW_DAYS = ${JSON.stringify(REVIEW_DAYS).replace(/"/g, "")};`), "viva.js REVIEW_DAYS must match lib.mjs");
+  assert.match(js, /localStorage/); assert.match(js, /keep\.checked/, "marks are kept only after opting in");
+});
+
+test("a marking guide cites only the card's references and holds approval back until it is approved too", async () => {
+  const { loadGuides, validateGuide } = await import("./lib.mjs");
+  const { guides, problems: gp } = loadGuides(ROOT, cards);
+  assert.deepEqual(gp, []);
+  const g = guides["perthes-disease"]; const card = cards.find((c) => c.slug === "perthes-disease");
+  assert.ok(g && Object.keys(g.prompts).length >= 2);
+  const bad = clone(g); bad.prompts.q2.pmids = ["99999999"];
+  assert.ok(validateGuide(bad, card).some((m) => /must be a reference on the card/.test(m)));
+  const data = rd("viva/cards.js");
+  assert.match(data, new RegExp(`"slug":"perthes-disease"[^]*?"guide":\\{"approved":${isApproved(g)}`));
+  const unapproved = clone(g); unapproved.prompts.q2.pass += " Edited.";
+  assert.equal(isApproved(unapproved), false, "editing an approved guide breaks its approval");
 });

@@ -4,9 +4,9 @@
   "slug": "perthes-disease",
   "title": "Perthes disease",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:976ccd5e7ede488442abf840189b34751e5d4eb20234cb7b15e38fc913c68b04"
   },
   "exam_angle": "Referred knee pain and the irritable hip, the differential from sepsis, transient synovitis and epiphyseal dysplasia, Waldenström stages, the lateral pillar classification and age-based indications for containment, and the basic science of containment, epiphyseal blood supply, creeping substitution and hinge abduction.",
   "stem": "A 6-year-old boy has a painless limp for three months, now with mild medial knee and thigh pain. He has an antalgic gait with restricted internal rotation and abduction in flexion.",
@@ -39,5 +39,80 @@
   ],
   "distinction": "A 9-year-old in late fragmentation with lateral pillar C disease shows hinge abduction on arthrography. Why is a varus osteotomy contraindicated, and how would a valgus extension osteotomy with a shelf or Chiari procedure help?",
   "safety_trap": "Performing a varus osteotomy on a hip with hinge abduction.",
-  "references": []
+  "references": [
+    {
+      "label": "Herring JA, Kim HT, Browne R. Legg-Calve-Perthes disease. Part II: Prospective multicenter study of the effect of treatment on outcome. J Bone Joint Surg Am 2004;86(10):2121-34",
+      "doi": null,
+      "pmid": "15466720",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15466720/",
+      "for": [
+        "q2",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Prospective multicentre study (451 hips): surgery beat non-operative care only for lateral pillar B and B/C hips with onset after age 8; group C hips did poorly whatever the treatment; pillar group and age were the main prognostic factors. Treatment was assigned by each surgeon’s usual practice, not randomised.",
+      "strength": "strong"
+    },
+    {
+      "label": "Herring JA, Kim HT, Browne R. Legg-Calve-Perthes disease. Part I: Classification of radiographs with use of the modified lateral pillar and Stulberg classifications. J Bone Joint Surg Am 2004;86(10):2103-20",
+      "doi": null,
+      "pmid": "15466719",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15466719/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Defines the modified lateral pillar classification (A, B, B/C border, C) and the redefined Stulberg outcome classes, with good inter- and intraobserver reliability.",
+      "strength": "strong"
+    },
+    {
+      "label": "Wiig O, Terjesen T, Svenningsen S. Prognostic factors and outcome of treatment in Perthes' disease: a prospective study of 368 patients with five-year follow-up. J Bone Joint Surg Br 2008;90(10):1364-71",
+      "doi": "10.1302/0301-620X.90B10.20649",
+      "pmid": "18827249",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18827249/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Norwegian nationwide prospective study: in children over six with more than 50% head necrosis, proximal femoral varus osteotomy outperformed physiotherapy or abduction orthosis; no treatment effect under six.",
+      "strength": "strong"
+    },
+    {
+      "label": "Quain S, Catterall A. Hinge abduction of the hip. Diagnosis and treatment. J Bone Joint Surg Br 1986;68(1):61-4",
+      "doi": "10.1302/0301-620X.68B1.3941142",
+      "pmid": "3941142",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3941142/",
+      "for": [
+        "q5",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Defines hinge abduction (deformed head failing to slide in the acetabulum), confirmed by arthrography, and reports satisfactory results from femoral abduction-extension (valgus-extension) osteotomy in 26 hips.",
+      "strength": "strong"
+    },
+    {
+      "label": "Kim HK. Pathophysiology and new strategies for the treatment of Legg-Calvé-Perthes disease. J Bone Joint Surg Am 2012;94(7):659-69",
+      "doi": "10.2106/JBJS.J.01834",
+      "pmid": "22488623",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22488623/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Review explaining that the necrotic immature femoral head is mechanically weakened and that ongoing joint loading during resorption and slow new bone formation drives deformity, the rationale for unloading and containing the head.",
+      "strength": "partial"
+    },
+    {
+      "label": "Chung SM. The arterial supply of the developing proximal end of the human femur. J Bone Joint Surg Am 1976;58(7):961-70",
+      "doi": null,
+      "pmid": "977628",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/977628/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Perfusion study of 150 fetal and child femora showing extracapsular and intra-articular arterial rings, the physis acting as a barrier between epiphyseal and metaphyseal circulations, and fewer ascending cervical arteries at ages 3 to 10, which may bear on Perthes.",
+      "strength": "strong"
+    }
+  ]
 }

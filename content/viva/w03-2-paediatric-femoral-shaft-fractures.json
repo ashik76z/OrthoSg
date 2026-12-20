@@ -4,9 +4,9 @@
   "slug": "paediatric-femoral-shaft-fractures",
   "title": "Paediatric femoral shaft fractures",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:1579d1f653fffcc116c39c99064decc36d0d938806c88ba453e2c239c7562078"
   },
   "exam_angle": "Safeguarding in non-ambulant infants, occult femoral neck fractures, spica cast safety, the age and weight treatment algorithm, elastic nailing technique and Flynn criteria, proximal femoral blood supply, and post-traumatic overgrowth.",
   "stem": "A 4-year-old sustains a closed, displaced midshaft right femoral fracture after falling from a playground climbing frame.",
@@ -39,5 +39,80 @@
   ],
   "distinction": "A 62 kg 12-year-old with open physes has a comminuted, length-unstable midshaft femoral fracture. Compare elastic nailing, submuscular bridge plating and a lateral trochanteric entry locked nail.",
   "safety_trap": "Using a piriformis entry rigid nail with open physes, or a tight 90-90 spica applied with traction.",
-  "references": []
+  "references": [
+    {
+      "label": "Kocher MS, Sink EL, Blasier RD, Luhmann SJ, Mehlman CT, et al. Treatment of pediatric diaphyseal femur fractures. J Am Acad Orthop Surg 2009;17(11):718-25",
+      "doi": "10.5435/00124635-200911000-00006",
+      "pmid": "19880682",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19880682/",
+      "for": [
+        "q2",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "AAOS clinical practice guideline summary: treatment chosen by age and fracture pattern, covering Pavlik harness, spica, flexible nailing, trochanteric-entry rigid nailing and submuscular plating, while noting the evidence is limited.",
+      "strength": "strong"
+    },
+    {
+      "label": "Flynn JM, Hresko T, Reynolds RA, Blasier RD, Davidson R, et al. Titanium elastic nails for pediatric femur fractures: a multicenter study of early results with analysis of complications. J Pediatr Orthop 2001;21(1):4-8",
+      "doi": "10.1097/00004694-200101000-00003",
+      "pmid": "11176345",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11176345/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Multicentre early series of titanium elastic nailing (57 of 58 excellent or satisfactory) from which the Flynn outcome grading is drawn; nail-tip irritation at the knee was the main complication.",
+      "strength": "strong"
+    },
+    {
+      "label": "Moroz LA, Launay F, Kocher MS, Newton PO, Frick SL, et al. Titanium elastic nailing of fractures of the femur in children. Predictors of complications and poor outcome. J Bone Joint Surg Br 2006;88(10):1361-6",
+      "doi": "10.1302/0301-620X.88B10.17517",
+      "pmid": "17012428",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17012428/",
+      "for": [
+        "q3",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "In 234 elastic-nailed femoral fractures, age 11 or over and weight above 49 kg predicted poor outcome (mainly malangulation), which is the argument against elastic nails in the 62 kg 12-year-old.",
+      "strength": "strong"
+    },
+    {
+      "label": "Thompson JD, Buehler KC, Sponseller PD, Gray DW, Black BE, et al. Shortening in femoral shaft fractures in children treated with spica cast. Clin Orthop Relat Res 1997;(338):74-8",
+      "doi": "10.1097/00003086-199705000-00010",
+      "pmid": "9170364",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9170364/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "In 100 children aged 2 to 10 in early spica casts, a positive telescope test (axial-load shortening) strongly predicted unacceptable overlap beyond 25 mm, supporting a length-stability test before choosing casting.",
+      "strength": "partial"
+    },
+    {
+      "label": "MacNeil JA, Francis A, El-Hawary R. A systematic review of rigid, locked, intramedullary nail insertion sites and avascular necrosis of the femoral head in the skeletally immature. J Pediatr Orthop 2011;31(4):377-80",
+      "doi": "10.1097/BPO.0b013e3182172613",
+      "pmid": "21572274",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21572274/",
+      "for": [
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Pooled 19 studies of rigid nailing in skeletally immature patients: femoral head avascular necrosis occurred in about 2% with piriformis fossa entry, 1.4% at the trochanteric tip and none with lateral trochanteric entry.",
+      "strength": "partial"
+    },
+    {
+      "label": "Shapiro F. Fractures of the femoral shaft in children. The overgrowth phenomenon. Acta Orthop Scand 1981;52(6):649-55",
+      "doi": "10.3109/17453678108992162",
+      "pmid": "7331804",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7331804/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Orthoradiograph follow-up of 74 children under 13 showed femoral overgrowth after every shaft fracture, averaging about 0.9 cm, mostly within 18 months and independent of age, level or healing position.",
+      "strength": "partial"
+    }
+  ]
 }
