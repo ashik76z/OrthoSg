@@ -91,3 +91,29 @@
 
 @media (max-width:420px){.c-calc{padding:20px 14px}.c-tools .c-btn{flex:1 1 auto}.c-form fieldset{padding:10px 10px 12px}}
 @media (prefers-reduced-motion:no-preference){.c-opt,.c-btn{transition:border-color .12s,background-color .12s}}
+
+/* why each practice option is right or wrong */
+.c-explain{list-style:none;margin:4px 0 10px;padding:0;display:grid;gap:6px}
+.c-explain li{padding:6px 12px;border-left:4px solid var(--line);border-radius:0 8px 8px 0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.c-explain li.is-answer{border-left-color:var(--teal-ink);background:var(--teal-soft)}
+.c-explain li.is-wrong{border-left-color:var(--amber);background:#fdf6ea}
+
+/* edge-case label on a practice case */
+.c-edge{font-size:15px;margin:6px 0 4px;color:var(--ink)}
+.c-edge-tag{display:inline-block;margin-right:6px;padding:0 10px;border:1px solid var(--amber);border-radius:999px;background:#fdf6ea;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a4d0c}
+
+/* second part of the Paley section: epiphysiodesis timing */
+.c-part{margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--osg-h,64px) + 16px)}
+.c-h3{font-size:clamp(21px,2vw,26px);line-height:1.2;margin:0 0 12px}
+.c-xform{display:grid;gap:14px}
+.c-xform fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0}
+.c-xform legend{font-weight:600;padding:0 6px}
+.c-xform label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:44px;cursor:pointer}
+.c-xform input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
+.c-xform .c-range input[type=range]{flex:1 1 100%;width:100%;height:28px;margin:4px 0 0}
+.c-xform input:disabled{cursor:not-allowed}
+.c-xform label:has(input:disabled){opacity:.55;cursor:not-allowed}
+.c-steps{margin:6px 0;padding-left:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.c-steps li{margin:3px 0}
+.c-practising .c-xform{opacity:.45}
+@media (max-width:420px){.c-xform fieldset{padding:10px 10px 12px}}

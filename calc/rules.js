@@ -124,7 +124,7 @@
   // Monthly multipliers copied verbatim from Mills and Nelson 2016, Table 1 ("from the Multiplier app"), PMC4940249,
   // opened 20 Dec 2026. Index = age in whole months: boys 0 to 204 (17 y 0 m), girls 0 to 168 (14 y 0 m).
   // null: the 12 y 9 m row is absent from the source table for both sexes.
-  // UNVERIFIED against Paley 2000's own table, which could not be opened.
+  // Not checked against Paley 2000's own table, which could not be opened. Values approved by the site owner on 20 Dec 2026.
   const PALEY_MONTHS = {
     boys: [
       5.08, 4.93, 4.77, 4.62, 4.47, 4.31, 4.16, 4.01, 3.85, 3.7, 3.55, 3.39, // 0 y
@@ -232,47 +232,75 @@
   const ANKLE_OPTIONS = ['Neither series', 'Ankle series only', 'Foot series only', 'Ankle and foot series'];
   const KNEE_OPTIONS = ['Yes: the rule is positive', 'No: the rule is negative'];
   const GRADES = ['mild', 'moderate', 'severe'];
+  // Paley practice distractors: the same discrepancy times a neighbouring month's multiplier (a year either side first)
+  const PALEY_OFFSETS = [-12, 12, -6, 6, -24, 24, -3, 3, -18, 18, -36, 36, -1, 1];
   const scfeLabel = (g, s) => `${g[0].toUpperCase()}${g.slice(1)}, ${s}`;
 
+  // About one case in four is an edge case ("trap"): it sits on a boundary of the rule's own logic,
+  // and is still answered by the rule itself.
+  const TRAP_RATE = 0.25;
   const CASES = {
     kocher(r) {
+      // edge: only C-reactive protein, which is Caird's fifth factor and not one of Kocher's four
+      const trap = coin(r, TRAP_RATE);
       const inputs = {};
-      for (const k of [...KOCHER_KEYS, 'crp20']) inputs[k] = coin(r, 0.5);
+      for (const k of [...KOCHER_KEYS, 'crp20']) inputs[k] = trap ? k === 'crp20' : coin(r, 0.5);
       const res = kocher(inputs);
       const variant = pick(r, ['count', 'probability', 'caird']);
       if (variant === 'probability') {
-        return { inputs, variant, question: 'What predicted probability of septic arthritis did Kocher\u2019s 1999 cohort give for this child?', ...nearest(r, KOCHER_PROB, res.probability, 4), drivers: KOCHER_KEYS.filter((k) => inputs[k]) };
+        return { inputs, variant, trap, question: 'What predicted probability of septic arthritis did Kocher\u2019s 1999 cohort give for this child?', ...nearest(r, KOCHER_PROB, res.probability, 4), drivers: KOCHER_KEYS.filter((k) => inputs[k]) };
       }
       if (variant === 'caird') {
         const o = nearest(r, range(0, 5), res.cairdCount, 4);
-        return { inputs, variant, question: 'With C-reactive protein counted, how many of Caird\u2019s five factors are present?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: [...KOCHER_KEYS, 'crp20'].filter((k) => inputs[k]) };
+        return { inputs, variant, trap, question: 'With C-reactive protein counted, how many of Caird\u2019s five factors are present?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: [...KOCHER_KEYS, 'crp20'].filter((k) => inputs[k]) };
       }
       const o = nearest(r, range(0, 4), res.count, 4);
-      return { inputs, variant, question: 'How many of Kocher\u2019s four predictors are present?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: KOCHER_KEYS.filter((k) => inputs[k]) };
+      return { inputs, variant, trap, question: 'How many of Kocher\u2019s four predictors are present?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: KOCHER_KEYS.filter((k) => inputs[k]) };
     },
     ottawaAnkle(r) {
+      const trap = coin(r, TRAP_RATE);
       const inputs = {};
       for (const k of ANKLE_KEYS) inputs[k] = coin(r, k.endsWith('Pain') ? 0.55 : 0.3);
+      if (trap) {
+        // edges: tenderness without the zone's pain, or zone pain with only the other zone's tenderness
+        const kind = pick(r, ['ankle', 'foot', 'cross']);
+        if (kind === 'ankle') { inputs.malleolarPain = false; inputs[pick(r, ['lateralMalleolus', 'medialMalleolus'])] = true; }
+        else if (kind === 'foot') { inputs.midfootPain = false; inputs[pick(r, ['fifthMetatarsalBase', 'navicular'])] = true; }
+        else {
+          inputs.malleolarPain = true;
+          inputs.lateralMalleolus = false; inputs.medialMalleolus = false; inputs.unableToBearWeight = false;
+          inputs[pick(r, ['fifthMetatarsalBase', 'navicular'])] = true;
+        }
+      }
       const res = ottawaAnkle(inputs), why = ottawaAnkleReasons(inputs);
       const answerIndex = (res.ankleSeries ? 1 : 0) + (res.footSeries ? 2 : 0);
-      return { inputs, question: 'Which series does the rule call for?', options: ANKLE_OPTIONS.slice(), answerIndex, drivers: uniq([...why.ankle, ...why.foot]) };
+      return { inputs, trap, question: 'Which series does the rule call for?', options: ANKLE_OPTIONS.slice(), answerIndex, drivers: uniq([...why.ankle, ...why.foot]) };
     },
     ottawaKnee(r) {
+      // edge: exactly one finding, which is enough on its own
+      const trap = coin(r, TRAP_RATE);
       const inputs = {};
-      for (const k of KNEE_KEYS) inputs[k] = coin(r, 0.2);
+      for (const k of KNEE_KEYS) inputs[k] = trap ? false : coin(r, 0.2);
+      if (trap) inputs[pick(r, KNEE_KEYS)] = true;
       const drivers = KNEE_KEYS.filter((k) => inputs[k]);
-      return { inputs, question: 'Does the rule call for radiography?', options: KNEE_OPTIONS.slice(), answerIndex: ottawaKnee(inputs).radiography ? 0 : 1, drivers };
+      return { inputs, trap, question: 'Does the rule call for radiography?', options: KNEE_OPTIONS.slice(), answerIndex: ottawaKnee(inputs).radiography ? 0 : 1, drivers };
     },
     mess(r) {
+      // edge: a score of 6 or 7, either side of the threshold of 7 used in Johansen's series
+      const trap = coin(r, TRAP_RATE);
       const inputs = {};
-      for (const k of Object.keys(MESS)) inputs[k] = pick(r, Object.keys(MESS[k]));
+      do {
+        for (const k of Object.keys(MESS)) inputs[k] = pick(r, Object.keys(MESS[k]));
+      } while (trap && ![6, 7].includes(mess(inputs).score));
       const o = nearest(r, range(2, 11), mess(inputs).score, 4);
-      return { inputs, question: 'What is the MESS?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: Object.keys(MESS) };
+      return { inputs, trap, question: 'What is the MESS?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: Object.keys(MESS) };
     },
     scfe(r) {
+      // edge: a slip angle of exactly 30 or exactly 50 degrees, the edges of the moderate band
+      const trap = coin(r, TRAP_RATE);
       const bilateral = coin(r, 0.25);
       const reference = bilateral ? SOUTHWICK_CONTROL : intIn(r, 0, 20);
-      const affected = Math.min(90, reference + intIn(r, 0, 70));
+      const affected = Math.min(90, reference + (trap ? pick(r, [30, 50]) : intIn(r, 0, 70)));
       const canBearWeight = pick(r, ['yes', 'no']);
       const inputs = bilateral ? { affected, bilateral, canBearWeight } : { affected, reference, bilateral, canBearWeight };
       const grade = southwick({ affected, reference, bilateral }).grade;
@@ -285,25 +313,32 @@
       const order = (a) => GRADES.indexOf(a[0]) * 2 + (a[1] === 'stable' ? 0 : 1);
       const pairs = [[grade, stab], ...pool].sort((a, b) => order(a) - order(b));
       const options = pairs.map(([a, b]) => scfeLabel(a, b));
-      return { inputs, question: 'What are the Southwick grade and the Loder stability?', options, answerIndex: options.indexOf(scfeLabel(grade, stab)), drivers: bilateral ? ['affected', 'bilateral', 'canBearWeight'] : ['affected', 'reference', 'canBearWeight'] };
+      return { inputs, trap, question: 'What are the Southwick grade and the Loder stability?', options, answerIndex: options.indexOf(scfeLabel(grade, stab)), drivers: bilateral ? ['affected', 'bilateral', 'canBearWeight'] : ['affected', 'reference', 'canBearWeight'] };
     },
     pirani(r) {
+      // edge: a total of 0.5 or 5.5, one half-point from either end of the scale
+      const trap = coin(r, TRAP_RATE);
+      const signs = [...PIRANI_HINDFOOT, ...PIRANI_MIDFOOT];
       const inputs = {};
-      for (const k of [...PIRANI_HINDFOOT, ...PIRANI_MIDFOOT]) inputs[k] = pick(r, ['0', '0.5', '1']);
+      if (trap) {
+        const base = pick(r, ['0', '1']);
+        for (const k of signs) inputs[k] = base;
+        inputs[pick(r, signs)] = '0.5';
+      } else for (const k of signs) inputs[k] = pick(r, ['0', '0.5', '1']);
       const o = nearest(r, halves(0, 6), pirani(inputs).total, 4);
-      return { inputs, question: 'What is the Pirani total?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: [...PIRANI_HINDFOOT, ...PIRANI_MIDFOOT] };
+      return { inputs, trap, question: 'What is the Pirani total?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: [...PIRANI_HINDFOOT, ...PIRANI_MIDFOOT] };
     },
     paley(r) {
-      // three distractors: the same discrepancy times a neighbouring month's multiplier (a year either side first)
-      const OFFSETS = [-12, 12, -6, 6, -24, 24, -3, 3, -18, 18, -36, 36, -1, 1];
+      // edge: the last month in the table, where the multiplier is 1.0
+      const trap = coin(r, TRAP_RATE);
       for (;;) {
         const sex = pick(r, ['boys', 'girls']);
         const usable = PALEY_MONTHS[sex].map((_, k) => k).filter((k) => paleyAt(sex, k) !== null);
-        const idx = pick(r, usable);
-        const inputs = { sex, ageYears: Math.floor(idx / 12), ageMonths: idx % 12, lldMm: intIn(r, 10, 60) };
+        const idx = trap ? PALEY_MONTHS[sex].length - 1 : pick(r, usable);
+        const inputs = { sex, ageYears: Math.floor(idx / 12), ageMonths: idx % 12, lldMm: trap ? intIn(r, 30, 60) : intIn(r, 10, 60) };
         const answer = paleyCongenital(inputs).predictedMm;
         const wrong = [];
-        for (const d of OFFSETS) {
+        for (const d of PALEY_OFFSETS) {
           const m = paleyAt(sex, idx + d);
           if (m === null) continue;
           const mm = paleyMm(inputs.lldMm, m);
@@ -312,7 +347,7 @@
         }
         if (wrong.length < 3) continue;
         const nums = [answer, ...wrong].sort((a, b) => a - b);
-        return { inputs, question: 'What is the predicted discrepancy at maturity, to the nearest millimetre?', options: nums.map((n) => `${n} mm`), answerIndex: nums.indexOf(answer), drivers: ['sex', 'ageYears', 'ageMonths', 'lldMm'] };
+        return { inputs, trap, question: 'What is the predicted discrepancy at maturity, to the nearest millimetre?', options: nums.map((n) => `${n} mm`), answerIndex: nums.indexOf(answer), drivers: ['sex', 'ageYears', 'ageMonths', 'lldMm'] };
       }
     },
   };
@@ -321,6 +356,185 @@
     const make = CASES[calcId];
     if (!make) return null;
     return { calc: calcId, seed: seed >>> 0, ...make(rng(seed)) };
+  }
+
+  // ---- Why each practice option is right or wrong, built only from the rule's own logic and the page's labels ----
+  const KOCHER_LABEL = { fever: 'history of fever', nonWeightBearing: 'non-weight-bearing', esr40: 'ESR at least 40 mm/h', wbc12: 'white cell count above 12.0 \u00d7 10\u2079/L' };
+  const ANKLE_LABEL = { malleolarPain: 'malleolar zone pain', midfootPain: 'midfoot zone pain', lateralMalleolus: 'lateral malleolus tenderness', medialMalleolus: 'medial malleolus tenderness', fifthMetatarsalBase: 'fifth metatarsal base tenderness', navicular: 'navicular tenderness', unableToBearWeight: 'inability to bear weight' };
+  const ANKLE_PARTS = {
+    ankle: { name: 'ankle series', zone: 'malleolarPain', finds: ['lateralMalleolus', 'medialMalleolus', 'unableToBearWeight'], needs: 'malleolar zone pain plus lateral or medial malleolus tenderness, or inability to bear weight' },
+    foot: { name: 'foot series', zone: 'midfootPain', finds: ['fifthMetatarsalBase', 'navicular', 'unableToBearWeight'], needs: 'midfoot zone pain plus tenderness at the fifth metatarsal base or navicular, or inability to bear weight' },
+  };
+  const MESS_LABEL = {
+    energy: { low: 'low', medium: 'medium', high: 'high', veryHigh: 'very high' },
+    ischaemia: { perfused: 'perfused', pulseAbsent: 'pulse absent', coolParalysedInsensate: 'cool, paralysed, insensate' },
+    shock: { sbpAbove90: 'systolic above 90 mmHg', transient: 'transient hypotension', persistent: 'persistent hypotension' },
+    age: { under30: 'under 30', from30to50: '30 to 50', over50: 'over 50' },
+  };
+  const PIRANI_LABEL = { posteriorCrease: 'posterior crease', emptyHeel: 'empty heel', rigidEquinus: 'rigid equinus', lateralBorder: 'lateral border', medialCrease: 'medial crease', talarHead: 'talar head' };
+  const GRADE_BAND = { mild: 'under 30\u00b0', moderate: '30\u00b0 to 50\u00b0', severe: 'over 50\u00b0' };
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const ym = (idx) => `${Math.floor(idx / 12)} y ${idx % 12} m`;
+  const dec = (x, dp) => String(Number(x.toFixed(dp)));
+  // "<option>: correct. <why>" for the answer, "<option>: <why>" for every other option
+  const lines = (c, fn) => c.options.map((o, k) => (k === c.answerIndex ? `${o}: correct. ${fn(o, k, true)}` : `${o}: ${fn(o, k, false)}`));
+
+  // what this case has towards one Ottawa ankle series
+  function ankleHas(inputs, part) {
+    const zone = bool(inputs[part.zone]);
+    const f = part.finds.filter((k) => bool(inputs[k])).map((k) => ANKLE_LABEL[k]);
+    if (zone && f.length) return `${ANKLE_LABEL[part.zone]} with ${f.join(' and ')}`;
+    if (zone) return `${ANKLE_LABEL[part.zone]} but none of the findings that go with it`;
+    if (f.length) return `${f.join(' and ')} but no ${ANKLE_LABEL[part.zone]}`;
+    return `no ${ANKLE_LABEL[part.zone]} and none of its findings`;
+  }
+
+  const EXPLAIN = {
+    kocher(c) {
+      const r = kocher(c.inputs);
+      const present = KOCHER_KEYS.filter((k) => bool(c.inputs[k])).map((k) => KOCHER_LABEL[k]);
+      const have = present.length ? `Present: ${present.join('; ')}.` : 'None of the four is present.';
+      const crp = bool(c.inputs.crp20);
+      if (c.variant === 'probability') {
+        return lines(c, (o, k, right) => {
+          const n = KOCHER_PROB.indexOf(o);
+          return right ? `The band for ${plural(n, 'predictor', 'predictors')}. ${have}` : `the band for ${plural(n, 'predictor', 'predictors')}; this case has ${r.count}.`;
+        });
+      }
+      if (c.variant === 'caird') {
+        const made = `${plural(r.count, 'Kocher predictor', 'Kocher predictors')} ${crp ? 'plus C-reactive protein above 20 mg/L' : 'and no C-reactive protein above 20 mg/L'}`;
+        return lines(c, (o, k, right) => (right ? `${made[0].toUpperCase()}${made.slice(1)}. ${have}` : `this case has ${r.cairdCount}: ${made}.`));
+      }
+      return lines(c, (o, k, right) => {
+        if (right) return `${have}${crp ? ' C-reactive protein is Caird\u2019s fifth factor, not one of Kocher\u2019s four.' : ''}`;
+        const extra = crp && Number(o) === r.count + 1 ? ' C-reactive protein is Caird\u2019s fifth factor, not one of Kocher\u2019s four.' : '';
+        return `this case has ${r.count} of Kocher\u2019s four predictors.${extra}`;
+      });
+    },
+    ottawaAnkle(c) {
+      const res = ottawaAnkle(c.inputs);
+      const on = { ankle: res.ankleSeries, foot: res.footSeries };
+      return lines(c, (o, k, right) => {
+        if (right) {
+          return ['ankle', 'foot'].map((p) => `${p === 'ankle' ? 'Ankle' : 'Foot'} series ${on[p] ? 'called for' : 'not called for'}: ${ankleHas(c.inputs, ANKLE_PARTS[p])}.`).join(' ');
+        }
+        const claims = { ankle: (k & 1) === 1, foot: (k & 2) === 2 };
+        const why = [];
+        for (const p of ['ankle', 'foot']) {
+          const part = ANKLE_PARTS[p];
+          if (claims[p] && !on[p]) why.push(`the ${part.name} needs ${part.needs}; this case has ${ankleHas(c.inputs, part)}`);
+          if (!claims[p] && on[p]) why.push(`the ${part.name} is called for: ${ankleHas(c.inputs, part)}`);
+        }
+        return `${why.join('; ')}.`;
+      });
+    },
+    ottawaKnee(c) {
+      const found = ottawaKnee(c.inputs).found;
+      return lines(c, (o, k, right) => {
+        const yes = k === 0;
+        if (yes) return right ? `Any one finding is enough. Present: ${found.join('; ')}.` : 'the rule needs at least one of the five findings; this case has none.';
+        return right ? 'None of the five findings is present.' : `any one finding makes the rule positive. Present: ${found.join('; ')}.`;
+      });
+    },
+    mess(c) {
+      const r = mess(c.inputs);
+      const keys = Object.keys(MESS);
+      const full = keys.map((k) => `${k} ${r.parts[k]} (${MESS_LABEL[k][c.inputs[k]]})`).join(' + ');
+      const short = keys.map((k) => `${k} ${r.parts[k]}`).join(' + ');
+      const side = (n) => (n >= 7 ? 'at or above' : 'below');
+      return lines(c, (o, k, right) => {
+        if (right) return `${full[0].toUpperCase()}${full.slice(1)} = ${r.score}, ${side(r.score)} the threshold of 7 used in Johansen\u2019s series.`;
+        const n = Number(o);
+        const crosses = side(n) !== side(r.score) ? `; ${o} would be ${side(n)} the threshold of 7, and this case is ${side(r.score)} it` : '';
+        return `${short} = ${r.score}, not ${o}${crosses}.`;
+      });
+    },
+    scfe(c) {
+      const i = c.inputs;
+      const s = southwick({ affected: i.affected, reference: i.reference, bilateral: i.bilateral });
+      const can = i.canBearWeight === 'yes';
+      const angle = `${i.affected}\u00b0 \u2212 ${s.reference}\u00b0${i.bilateral ? ' (the 12\u00b0 control angle, as both hips have slipped)' : ''} = ${s.difference}\u00b0`;
+      return lines(c, (o, k, right) => {
+        if (right) return `Slip angle ${angle}, in the ${GRADE_BAND[s.grade]} band (${s.grade}); the child ${can ? 'can bear weight, so stable' : 'cannot bear weight even with crutches, so unstable'}.`;
+        const [g, stab] = o.split(', ');
+        const grade = g.toLowerCase();
+        const why = [];
+        if (grade !== s.grade) why.push(`${grade} is ${GRADE_BAND[grade]}; this slip angle is ${angle}`);
+        if ((stab === 'stable') !== can) why.push(stab === 'stable' ? 'stable means the child can bear weight; this child cannot, even with crutches' : 'unstable means the child cannot bear weight even with crutches; this child can');
+        return `${why.join('; ')}.`;
+      });
+    },
+    pirani(c) {
+      const r = pirani(c.inputs);
+      const each = (keys) => keys.map((k) => `${PIRANI_LABEL[k]} ${c.inputs[k]}`).join(', ');
+      return lines(c, (o, k, right) => {
+        if (right) return `Hindfoot ${r.hindfoot} (${each(PIRANI_HINDFOOT)}) + midfoot ${r.midfoot} (${each(PIRANI_MIDFOOT)}) = ${r.total}.`;
+        const n = Number(o);
+        const alone = n === r.hindfoot ? ' That is the hindfoot score alone.' : n === r.midfoot ? ' That is the midfoot score alone.' : '';
+        return `hindfoot ${r.hindfoot} + midfoot ${r.midfoot} = ${r.total}, not ${o}.${alone}`;
+      });
+    },
+    paley(c) {
+      const { sex, ageYears, ageMonths, lldMm } = c.inputs;
+      const idx = ageYears * 12 + ageMonths;
+      const m = paleyAt(sex, idx), mm = paleyMm(lldMm, m);
+      const child = sex === 'girls' ? 'girl' : 'boy';
+      return lines(c, (o, k, right) => {
+        if (right) return `${lldMm} mm \u00d7 ${m.toFixed(2)}, the multiplier for a ${child} of ${ym(idx)}, is ${dec((lldMm * Math.round(m * 100)) / 100, 2)} mm, so ${mm} mm to the nearest millimetre.`;
+        const n = parseInt(o, 10);
+        for (const d of PALEY_OFFSETS) {
+          const j = idx + d, mj = paleyAt(sex, j);
+          if (mj !== null && paleyMm(lldMm, mj) === n) return `${lldMm} mm \u00d7 ${mj.toFixed(2)} uses the multiplier for ${ym(j)}; this ${child} is ${ym(idx)}.`;
+        }
+        return `this ${child}\u2019s multiplier is ${m.toFixed(2)}, which gives ${mm} mm.`;
+      });
+    },
+  };
+  // one short line per option of a practice case; the line for the marked answer says "correct"
+  function explainOptions(c) {
+    const fn = c && EXPLAIN[c.calc];
+    return fn ? fn(c) : [];
+  }
+
+  // ---- Epiphysiodesis timing (Mills and Nelson 2016, appendix), congenital discrepancy only. Teaching draft. ----
+  // Delta_m = Delta x M; M_eps = (L x M) / (L x M - Delta_m / kappa); kappa as Mills and Nelson give it for the
+  // Multiplier and Paley Growth apps. The timing is the first month in the same sex's table whose multiplier is
+  // M_eps or less. Uses the same monthly multipliers.
+  const EPI_KAPPA = { femur: 0.71, tibia: 0.57, both: 0.67 };
+  const EPI_RANGE = { femurMm: [150, 500], tibiaMm: [120, 420] };
+  const TINY = 1e-9;
+  function epiphysiodesisTiming(i) {
+    const base = paleyCongenital(i);
+    const physis = i.physis;
+    if (!base.valid || !(physis in EPI_KAPPA)) return { valid: false };
+    const useF = physis !== 'tibia', useT = physis !== 'femur';
+    const inRange = (v, [lo, hi]) => v !== null && v >= lo && v <= hi;
+    const femur = int(i.femurMm), tibia = int(i.tibiaMm);
+    if ((useF && !inRange(femur, EPI_RANGE.femurMm)) || (useT && !inRange(tibia, EPI_RANGE.tibiaMm))) return { valid: false };
+    if (base.multiplier === null) return { valid: true, status: 'noMultiplier', reason: base.reason };
+    const M = base.multiplier, hundredths = Math.round(M * 100);
+    const lld = i.lldMm, kappa = EPI_KAPPA[physis];
+    const lengthMm = (useF ? femur : 0) + (useT ? tibia : 0);
+    const out = { valid: true, physis, kappa, multiplier: M, femurMm: useF ? femur : null, tibiaMm: useT ? tibia : null, lengthMm };
+    if (lld === 0) return { ...out, status: 'noDiscrepancy' };
+    const deltaM = (lld * hundredths) / 100;
+    const lm = (lengthMm * hundredths) / 100;
+    const share = deltaM / kappa;
+    const denominator = lm - share;
+    Object.assign(out, { deltaM, lm, share, denominator });
+    if (denominator <= 0) return { ...out, status: 'noSolution', mEps: null };
+    const mEps = lm / denominator;
+    out.mEps = mEps;
+    if (mEps > M + TINY) return { ...out, status: 'passed' };
+    // usable multipliers never rise with age, so the first match at or after today is the first in the table
+    const now = i.ageYears * 12 + i.ageMonths, table = PALEY_MONTHS[i.sex];
+    for (let j = now; j < table.length; j++) {
+      const m = paleyAt(i.sex, j); // null for a month with no usable value: skipped
+      if (m !== null && m <= mEps + TINY) {
+        return { ...out, status: 'found', atMonth: j, atYears: Math.floor(j / 12), atMonths: j % 12, atMultiplier: m, monthsFromNow: j - now };
+      }
+    }
+    return { ...out, status: 'notInTable' };
   }
 
   // ---- Shareable set-up in the URL hash: #kocher?fever=1&esr40=1 (nothing is stored) ----
@@ -334,7 +548,7 @@
     return { id: m[1], params: [...new URLSearchParams(m[2] || '')] };
   }
 
-  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, MESS, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, mess, southwick, loder, pirani, PALEY_MONTHS, PALEY_UNUSABLE, paleyCongenital, ottawaAnkleReasons, PRACTICE_IDS, practiceCase, encodeHash, parseHash };
+  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, MESS, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, mess, southwick, loder, pirani, PALEY_MONTHS, PALEY_UNUSABLE, paleyCongenital, ottawaAnkleReasons, PRACTICE_IDS, practiceCase, explainOptions, EPI_KAPPA, EPI_RANGE, epiphysiodesisTiming, encodeHash, parseHash };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_CALC = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

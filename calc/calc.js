@@ -23,7 +23,8 @@
     });
   });
 
-  const inputsOf = (form) => [...form.querySelectorAll('input')];
+  // the form's own inputs plus any placed elsewhere with form="..." (the epiphysiodesis part of the Paley section)
+  const inputsOf = (form) => [...form.elements].filter((e) => e.tagName === 'INPUT');
   const read = (form) => {
     const v = {};
     inputsOf(form).forEach((i) => {
@@ -106,22 +107,8 @@
       put(out, ...lines);
     },
     paley(v, out) {
-      document.getElementById('v-age').textContent = v.ageYears;
-      document.getElementById('v-months').textContent = v.ageMonths;
-      document.getElementById('v-lld').textContent = v.lldMm;
-      if (!v.sex) { put(out, el('p', 'Choose boy or girl to see the multiplier.')); return; }
-      const r = C.paleyCongenital({ sex: v.sex, ageYears: v.ageYears, ageMonths: v.ageMonths, lldMm: v.lldMm });
-      if (!r.valid) { put(out, el('p', 'Set the age and discrepancy to see the prediction.')); return; }
-      const age = `${v.ageYears} years ${v.ageMonths} months`;
-      if (r.multiplier === null) {
-        put(out, el('p', r.reason === 'beyond table'
-          ? `The table used here ends at ${v.sex === 'girls' ? '14' : '17'} years 0 months for ${v.sex}, so it gives no multiplier at ${age}.`
-          : `The source table gives no usable value at ${age}. Try a neighbouring month.`, 'c-big'));
-        return;
-      }
-      put(out,
-        el('p', `Predicted discrepancy at maturity: ${r.predictedMm} mm (${v.lldMm} mm \u00d7 ${r.multiplier.toFixed(2)}, the multiplier at ${age}).`, 'c-big'),
-        el('p', 'Multiplier not yet checked against Paley\u2019s 2000 table.'));
+      showPaley(v, out);
+      showEpi(v, document.getElementById('out-epi'));
     },
     pirani(v, out) {
       const r = C.pirani(v);
@@ -129,6 +116,77 @@
       put(out, el('p', `Pirani total ${r.total} of 6 (hindfoot ${r.hindfoot} of 3, midfoot ${r.midfoot} of 3).`, 'c-big'));
     },
   };
+
+  const SEX = { boys: 'boy', girls: 'girl' };
+  const yearsMonths = (y, m) => `${y} years ${m} months`;
+  const num = (x, dp) => String(Number(x.toFixed(dp)));
+  const noMultiplierText = (v, reason) => (reason === 'beyond table'
+    ? `The table used here ends at ${v.sex === 'girls' ? '14' : '17'} years 0 months for ${v.sex}, so it gives no multiplier at ${yearsMonths(v.ageYears, v.ageMonths)}.`
+    : `The source table gives no usable value at ${yearsMonths(v.ageYears, v.ageMonths)}. Try a neighbouring month.`);
+
+  function showPaley(v, out) {
+    document.getElementById('v-age').textContent = v.ageYears;
+    document.getElementById('v-months').textContent = v.ageMonths;
+    document.getElementById('v-lld').textContent = v.lldMm;
+    if (!v.sex) { put(out, el('p', 'Choose boy or girl to see the multiplier.')); return; }
+    const r = C.paleyCongenital({ sex: v.sex, ageYears: v.ageYears, ageMonths: v.ageMonths, lldMm: v.lldMm });
+    if (!r.valid) { put(out, el('p', 'Set the age and discrepancy to see the prediction.')); return; }
+    const age = `${v.ageYears} years ${v.ageMonths} months`;
+    if (r.multiplier === null) { put(out, el('p', noMultiplierText(v, r.reason), 'c-big')); return; }
+    put(out,
+      el('p', `Predicted discrepancy at maturity: ${r.predictedMm} mm (${v.lldMm} mm \u00d7 ${r.multiplier.toFixed(2)}, the multiplier at ${age}).`, 'c-big'),
+      el('p', 'Multiplier not yet checked against Paley\u2019s 2000 table.'));
+  }
+
+  // second part of the Paley section: Mills and Nelson's timing arithmetic, shown step by step
+  function showEpi(v, out) {
+    if (!out) return;
+    const f = document.getElementById('v-femur'), t = document.getElementById('v-tibia');
+    if (f) f.textContent = v.femurMm;
+    if (t) t.textContent = v.tibiaMm;
+    const fIn = document.querySelector('input[name="femurMm"]'), tIn = document.querySelector('input[name="tibiaMm"]');
+    if (fIn) fIn.disabled = v.physis === 'tibia';
+    if (tIn) tIn.disabled = v.physis === 'femur';
+    if (!v.sex) { put(out, el('p', 'Choose boy or girl above to see the timing.')); return; }
+    if (!v.physis) { put(out, el('p', 'Choose the physis to be arrested to see the timing.')); return; }
+    const r = C.epiphysiodesisTiming(v);
+    if (!r.valid) { put(out, el('p', 'Set the age, discrepancy and lengths to see the timing.')); return; }
+    if (r.status === 'noMultiplier') { put(out, el('p', noMultiplierText(v, r.reason), 'c-big')); return; }
+    if (r.status === 'noDiscrepancy') { put(out, el('p', 'With no current discrepancy there is nothing to time.', 'c-big')); return; }
+    const M = r.multiplier.toFixed(2), k = r.kappa.toFixed(2);
+    const bone = { femur: 'distal femur', tibia: 'proximal tibia', both: 'distal femur and proximal tibia' }[r.physis];
+    const steps = [
+      `Multiplier now (${SEX[v.sex]}, ${yearsMonths(v.ageYears, v.ageMonths)}): M = ${M}.`,
+      `Discrepancy at maturity: \u0394m = \u0394 \u00d7 M = ${v.lldMm} mm \u00d7 ${M} = ${num(r.deltaM, 2)} mm.`,
+      r.physis === 'both'
+        ? `Length to be arrested: L = ${r.femurMm} mm femur + ${r.tibiaMm} mm tibia = ${r.lengthMm} mm; \u03ba = ${k} (${bone}).`
+        : `Length to be arrested: L = ${r.lengthMm} mm ${r.physis}; \u03ba = ${k} (${bone}).`,
+      `L \u00d7 M = ${r.lengthMm} \u00d7 ${M} = ${num(r.lm, 2)}.`,
+      `\u0394m / \u03ba = ${num(r.deltaM, 2)} / ${k} = ${r.share.toFixed(2)}.`,
+    ];
+    let head;
+    if (r.status === 'noSolution') {
+      steps.push(`L \u00d7 M \u2212 \u0394m / \u03ba = ${num(r.lm, 2)} \u2212 ${r.share.toFixed(2)} = ${r.denominator.toFixed(2)}, which is zero or less, so the formula gives no usable M\u03b5.`);
+      head = 'The formula gives no timing for these values.';
+    } else {
+      const me = r.mEps.toFixed(4);
+      steps.push(`M\u03b5 = (L \u00d7 M) / (L \u00d7 M \u2212 \u0394m / \u03ba) = ${num(r.lm, 2)} / (${num(r.lm, 2)} \u2212 ${r.share.toFixed(2)}) = ${num(r.lm, 2)} / ${r.denominator.toFixed(2)} = ${me}.`);
+      if (r.status === 'found') {
+        const when = r.monthsFromNow === 0 ? 'this month' : `${yearsMonths(Math.floor(r.monthsFromNow / 12), r.monthsFromNow % 12)} from now`;
+        steps.push(`First month in the ${v.sex}\u2019 table with a multiplier of ${me} or less: ${yearsMonths(r.atYears, r.atMonths)} (multiplier ${r.atMultiplier.toFixed(2)}), ${when}.`);
+        head = `Timing by this formula: ${yearsMonths(r.atYears, r.atMonths)}.`;
+      } else if (r.status === 'passed') {
+        steps.push(`M\u03b5 (${me}) is above the current multiplier (${M}).`);
+        head = 'By this formula the time for this epiphysiodesis has already passed.';
+      } else {
+        steps.push(`No month in the ${v.sex}\u2019 table has a multiplier of ${me} or less.`);
+        head = 'No age in the table reaches M\u03b5.';
+      }
+    }
+    const list = el('ol', '', 'c-steps');
+    steps.forEach((s) => list.append(el('li', s)));
+    put(out, el('p', head, 'c-big'), list, el('p', 'Multiplier not yet checked against Paley\u2019s 2000 table. Teaching arithmetic only.'));
+  }
 
   // ---- set-up in the URL hash: only names and values of the page's own controls are read back ----
   const pairsOf = (form) => inputsOf(form).flatMap((i) => {
@@ -233,18 +291,27 @@
     // practice panel: the case, the question and its options, feedback, next
     const panel = el('div', '', 'c-practice'); panel.hidden = true;
     const head = el('h3', 'Practice case', 'c-ph'); head.tabIndex = -1;
+    const edge = el('p', '', 'c-edge');
+    edge.append(el('span', 'Edge case', 'c-edge-tag'), ' This one sits on a boundary of the rule. Read each finding carefully.');
     const tally = el('p', '', 'c-tally');
     const vig = el('div');
     const qid = `q-${id}`;
     const q = el('p', '', 'c-question'); q.id = qid;
     const hint = el('p', 'Pick an answer. The form below fills in with this case once you have answered.', 'c-note');
     const opts = el('div', '', 'c-options'); opts.setAttribute('role', 'group'); opts.setAttribute('aria-labelledby', qid);
+    const explain = el('ul', '', 'c-explain'); explain.setAttribute('aria-label', 'Why each option is right or wrong');
     const fb = el('p', '', 'c-feedback'); fb.setAttribute('aria-live', 'polite');
     const acts = el('div', '', 'c-tools');
     const bNext = btn('Next case', 'c-btn c-btn-main');
     const bEnd = btn('End practice', 'c-btn');
     acts.append(bNext, bEnd);
-    panel.append(head, tally, vig, q, hint, opts, fb, acts);
+    panel.append(head, edge, tally, vig, q, hint, opts, explain, fb, acts);
+    const part = section.querySelector('.c-part'); // the Paley section's second part shares the form's controls
+    const partOut = part && part.querySelector('.c-out');
+    const setPractising = (on) => {
+      form.inert = on; section.classList.toggle('c-practising', on);
+      if (part) part.inert = on;
+    };
     (form.closest('.c-split') || form).before(tools, panel);
 
     const say = (text) => { status.textContent = ''; setTimeout(() => { status.textContent = text; }, 50); };
@@ -256,7 +323,10 @@
       clearMarks(section);
       form.reset(); run();
       out.hidden = true;
-      form.inert = true; section.classList.add('c-practising');
+      setPractising(true);
+      if (partOut) partOut.hidden = true;
+      edge.hidden = !c.trap;
+      explain.replaceChildren(); explain.hidden = true;
       panel.hidden = false; bCopy.disabled = true; bNext.hidden = true; hint.hidden = false;
       fb.textContent = '';
       vig.replaceChildren(vignette(form, c.inputs));
@@ -282,20 +352,27 @@
         if (n === c.answerIndex) { b.classList.add('is-answer'); b.append(el('span', 'correct answer', 'c-tag')); }
         if (n === k && !right) { b.classList.add('is-wrong'); b.append(el('span', 'your answer', 'c-tag')); }
       });
+      explain.replaceChildren(...C.explainOptions(c).map((line, n) => {
+        const li = el('li', line);
+        if (n === c.answerIndex) li.classList.add('is-answer');
+        if (n === k && !right) li.classList.add('is-wrong');
+        return li;
+      }));
+      explain.hidden = false;
       applyPairs(form, caseToPairs(c.inputs));
-      form.inert = false; section.classList.remove('c-practising');
-      out.hidden = false; run();
+      setPractising(false);
+      out.hidden = false; if (partOut) partOut.hidden = false; run();
       markDrivers(form, c.drivers);
       hint.hidden = true;
-      fb.textContent = `${right ? 'Correct.' : 'Not this time.'} The rule gives: ${c.options[c.answerIndex]}. The case is now filled in below${c.drivers.length ? ', with the findings that decided it marked' : ''}.`;
+      fb.textContent = `${right ? 'Correct.' : 'Not this time.'} The rule gives: ${c.options[c.answerIndex]}. Why each option is right or wrong is listed under the options. The case is now filled in below${c.drivers.length ? ', with the findings that decided it marked' : ''}.`;
       showTally();
       bCopy.disabled = false; bNext.hidden = false;
       bNext.focus();
     }
     function endPractice(focusBack) {
       ctx.current = null; ctx.answered = false;
-      panel.hidden = true; form.inert = false; section.classList.remove('c-practising');
-      out.hidden = false; bCopy.disabled = false;
+      panel.hidden = true; setPractising(false);
+      out.hidden = false; if (partOut) partOut.hidden = false; bCopy.disabled = false;
       clearMarks(section); run();
       if (focusBack) bPractise.focus();
     }
@@ -310,19 +387,25 @@
       say('Reset');
     });
     bCopy.addEventListener('click', async () => {
-      const lines = [title, ...[...out.querySelectorAll('p')].map((p) => tidy(p.textContent)), 'Teaching use only'];
+      const text = (box) => [...box.querySelectorAll('p, li')].map((p) => tidy(p.textContent));
+      const lines = [title, ...text(out)];
+      if (partOut && !partOut.hidden) lines.push(tidy(part.querySelector('h3').textContent), ...text(partOut));
+      lines.push('Teaching use only');
       if (await copyText(lines.join('\n'))) { say('Copied'); return; }
       const sel = window.getSelection(), range = document.createRange();
       range.selectNodeContents(out); sel.removeAllRanges(); sel.addRange(range);
       say('Could not copy automatically. The result is selected: copy it with your keyboard.');
     });
 
-    form.addEventListener('input', run);
-    form.addEventListener('change', () => {
-      run();
-      if (ctx.current && ctx.answered) clearMarks(section);
-      if (!ctx.current) setHash(C.encodeHash(id, pairsOf(form)));
-    });
+    // controls placed outside the form with form="..." do not bubble to it, so the second part listens too
+    for (const box of [form, part].filter(Boolean)) {
+      box.addEventListener('input', run);
+      box.addEventListener('change', () => {
+        run();
+        if (ctx.current && ctx.answered) clearMarks(section);
+        if (!ctx.current) setHash(C.encodeHash(id, pairsOf(form)));
+      });
+    }
     form.addEventListener('submit', (e) => e.preventDefault());
     showTally();
     run();
