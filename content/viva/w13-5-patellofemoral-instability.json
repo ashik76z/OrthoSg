@@ -1,0 +1,43 @@
+{
+  "week": 13,
+  "order": 5,
+  "slug": "patellofemoral-instability",
+  "title": "Patellofemoral instability",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Acute lateral patellar dislocation and osteochondral fracture, Dejour trochlear dysplasia, patellar height and TT-TG distance, physeal-sparing MPFL reconstruction, and the basic science of patellar restraints and the distal femoral physis.",
+  "stem": "A 15-year-old netball player twists her right knee, feels it pop out and back in, and the knee swells within an hour.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your immediate safety checks, and which acute pathology must you actively exclude?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the Dejour classification of trochlear dysplasia, and your surgical approach to recurrent dislocation in a 12-year-old with open physes."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain how static and dynamic patellofemoral restraints contribute across the flexion arc, and the mechanical effect of an increased TT-TG distance."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the relationship of the femoral MPFL insertion to the distal femoral physis in children, and the growth consequences of a tunnel across it."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain how osteochondral fractures occur during dislocation and relocation, and contrast the healing potential of a chondral defect with an osteochondral fragment."
+    }
+  ],
+  "distinction": "A 14-year-old gymnast with generalised laxity and closed physes has had eight dislocations, with type D trochlear dysplasia, patella alta and a TT-TG distance of 23 mm. Plan a reconstruction, choosing between trochleoplasty, tibial tubercle osteotomy and MPFL reconstruction, with sequencing and complications.",
+  "safety_trap": "Tibial tubercle osteotomy in a child with open proximal tibial physes, risking recurvatum.",
+  "references": []
+}

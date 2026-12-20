@@ -1,0 +1,50 @@
+{
+  "week": 6,
+  "order": 1,
+  "slug": "slipped-capital-femoral-epiphysis",
+  "title": "Slipped capital femoral epiphysis",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Stable and unstable slips, referred knee pain and Drehmann's sign, in-situ single screw fixation without forceful reduction, prophylactic contralateral fixation, and the basic science of physeal shear, the retinacular blood supply, chondrolysis and cam impingement.",
+  "stem": "A 13-year-old boy with obesity has six weeks of vague right knee pain and an antalgic, externally rotated gait. After a trip yesterday he cannot bear weight on the right leg, even with crutches.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What is your immediate clinical and radiographic assessment, and which diagnostic mistake must you avoid?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you grade slip severity, how do you perform percutaneous in-situ single screw fixation, and when do you fix the other hip prophylactically?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the forces across the proximal femoral physis during the adolescent growth spurt, and how obesity and femoral neck geometry lead to physeal failure."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "In which physeal zone does the slip occur, and what is the blood supply of the femoral head that makes treatment so vulnerable to avascular necrosis?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the pathophysiology and consequences of chondrolysis and cam-type femoroacetabular impingement after a slip."
+    }
+  ],
+  "distinction": "A 13-year-old has an acute-on-chronic severe unstable slip with a 65-degree slip angle. Weigh in-situ fixation against a modified Dunn procedure, considering avascular necrosis rates, the learning curve and restoration of anatomy.",
+  "safety_trap": "Forceful closed reduction or internal rotation on a traction table for an acute slip.",
+  "references": [
+    {
+      "label": "Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40",
+      "doi": "10.2106/00004623-199308000-00002",
+      "pmid": "8354671",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8354671/"
+    }
+  ]
+}
