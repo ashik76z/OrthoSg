@@ -67,7 +67,7 @@ function buildDigest(values, now, opts) {
     if (age === 1) { prevParts[part] = (prevParts[part] || 0) + 1; if (isSafety(r)) prevSafety++; }
     if (age >= 1 && age < 4 && isSafety(r) && raw(r, 'where')) earlier[placeKey(r)] = (earlier[placeKey(r)] || 0) + 1;
     if (t.getTime() < since) {
-      if (isSafety(r) && statusIdx >= 0 && !isClosed(r) && t0 - t.getTime() < 90 * DAY_MS) older.push({ when: t.toISOString().slice(0, 10), part: part, sev: raw(r, 'severity') || 'severity not given', row: rowNo, link: link(rowNo) });
+      if (isSafety(r) && statusIdx >= 0 && !isClosed(r) && t0 - t.getTime() < 90 * DAY_MS) older.push({ age: Math.floor((t0 - t.getTime()) / DAY_MS), when: t.toISOString().slice(0, 10), part: part, sev: raw(r, 'severity') || 'severity not given', row: rowNo, link: link(rowNo) });
       continue;
     }
     total++;
@@ -85,8 +85,9 @@ function buildDigest(values, now, opts) {
         : yes(raw(r, 'isError')) ? 'check the page against a source you trust, then fix it or record why not'
         : 'run the same prompt again; if the fault repeats, tighten the prompt or add a warning to it';
       var w = raw(r, 'where'), pm = w.match(/(?:https?:\/\/(?:www\.)?orthosg\.org)?(\/[a-z0-9][a-z0-9\/._#-]*)/i);
-      safety.push({ key: placeKey(r), page: pm && !/\s/.test(pm[1]) ? 'https://www.orthosg.org' + pm[1] : '', next: next, rank: rank(sev), t: t.getTime(), sev: sev, when: when, part: part, what: what.join('; '), where: clip(get(r, 'where', rowNo)),
-        shouldSay: clip(get(r, 'shouldSay', rowNo)), source: clip(get(r, 'source', rowNo)), row: rowNo, link: link(rowNo) });
+      var whereTxt = clip(get(r, 'where', rowNo)), sayTxt = clip(get(r, 'shouldSay', rowNo)), srcTxt = clip(get(r, 'source', rowNo));
+      safety.push({ redacted: !!cleaned[rowNo], key: placeKey(r), page: pm && !/\s/.test(pm[1]) ? 'https://www.orthosg.org' + pm[1] : '', next: next, rank: rank(sev), t: t.getTime(), sev: sev, when: when, part: part, what: what.join('; '), where: whereTxt,
+        shouldSay: sayTxt, source: srcTxt, row: rowNo, link: link(rowNo) });
     }
     var m = clip(get(r, 'missing', rowNo));
     if (m) {
@@ -106,37 +107,41 @@ function buildDigest(values, now, opts) {
     return { name: name, n: q.n, prev: prevParts[name] || 0, useful: q.useful.length >= 3 ? avg(q.useful) : null, nu: q.useful.length, ease: q.ease.length >= 3 ? avg(q.ease) : null, ne: q.ease.length };
   });
   var cleanRows = Object.keys(cleaned).map(Number).sort(function (a, b) { return a - b; });
+  var otherClean = cleanRows.filter(function (n) { return !safety.some(function (s) { return s.row === n; }); });
+  var changedParts = partList.filter(function (q) { return q.n !== q.prev || q.useful != null || q.ease != null; });
+  var sameParts = partList.filter(function (q) { return changedParts.indexOf(q) < 0; }).map(function (q) { return q.name; });
   var high = safety.filter(function (s) { return s.rank <= 1; }).length;
   var delta = function (a, b) { var d = a - b; return d === 0 ? 'same as last week' : (d > 0 ? '+' : '') + d + ' on last week'; };
 
   // ---- plain text ----
   var L = ['OrthoSG feedback, week to ' + new Date(t0).toISOString().slice(0, 10), ''];
   L.push('NEEDS ACTION: ' + (safety.length ? safety.length + ' error or safety report' + (safety.length === 1 ? '' : 's') + (high ? ' (' + high + ' high or critical)' : '') : 'nothing new'));
-  if (cleanRows.length) L.push('Possible patient or personal identifiers were removed from this email. Clear them from the sheet: row ' + cleanRows.join(', '));
+  if (otherClean.length) L.push('Possible identifiers were removed from other answers too. Clear them from the sheet: row ' + otherClean.join(', '));
   if (opts.held) L.push(opts.held + ' urgent alert' + (opts.held === 1 ? ' was' : 's were') + ' held back this week by the limit of ' + ALERTS_PER_DAY + ' a day; those reports are listed below.');
   L.push('');
   safety.forEach(function (s, j) {
     L.push((j + 1) + '. [' + s.sev + '] ' + s.part + (s.where ? ' · ' + s.where : '') + ' (' + s.when + ', row ' + s.row + ')');
     L.push('   Reported: ' + s.what);
     if (s.recurring) L.push('   Recurring: the same place was reported ' + s.recurring + ' more time' + (s.recurring === 1 ? '' : 's') + ' in the 3 weeks before.');
-    if (s.shouldSay) L.push('   Suggested wording: ' + s.shouldSay);
+    if (s.redacted) L.push('   Possible identifiers removed here. Clear them from row ' + s.row + ' of the sheet.');
+    if (s.shouldSay) L.push('   Reporter wrote: ' + s.shouldSay);
     if (s.source) L.push('   Source given (unverified): ' + s.source);
     if (s.page) L.push('   Page: ' + s.page);
     L.push('   Next: ' + s.next + (statusIdx >= 0 ? ', then mark the row in "' + STATUS_COLUMN + '"' : '') + '.');
-    if (s.link) L.push('   ' + s.link);
   });
   if (older.length) {
     L.push('', 'STILL OPEN FROM EARLIER WEEKS');
-    older.forEach(function (s) { L.push('- [' + s.sev + '] ' + s.part + ' (' + s.when + ', row ' + s.row + ')' + (s.link ? ' ' + s.link : '')); });
+    older.forEach(function (s) { L.push('- [' + s.sev + '] ' + s.part + ', open ' + s.age + ' days (row ' + s.row + ')'); });
     if (olderMore) L.push('- and ' + olderMore + ' more: filter the sheet for rows with no "' + STATUS_COLUMN + '"');
   }
   L.push('', 'THIS WEEK IN NUMBERS',
     '- Responses: ' + total + ' (' + delta(total, weeks[1]) + ')',
     '- Error and safety reports: ' + safety.length + ' (' + delta(safety.length, prevSafety) + ')',
     '- Last 4 weeks, oldest first: ' + weeks.slice().reverse().join(' · '));
-  partList.forEach(function (q) {
+  changedParts.forEach(function (q) {
     L.push('- ' + q.name + ': ' + q.n + ' (' + delta(q.n, q.prev) + ')' + (q.useful != null ? ', useful ' + q.useful + '/5 (' + q.nu + ' ratings)' : '') + (q.ease != null ? ', easy to use ' + q.ease + '/5 (' + q.ne + ' ratings)' : ''));
   });
+  if (sameParts.length) L.push('- Same as last week: ' + sameParts.join(', '));
   L.push('', 'TOPIC REQUESTS' + (reqList.length ? ', most asked first' : ''));
   if (!reqList.length) L.push('- none');
   reqList.forEach(function (q) { L.push('- ' + (q.n > 1 ? q.n + ' × ' : '') + q.part + ': ' + q.text + ' (row ' + q.rows.join(', ') + ')'); });
@@ -144,7 +149,7 @@ function buildDigest(values, now, opts) {
   L.push('', 'SUGGESTED CHANGES');
   if (!changes.length) L.push('- none');
   changes.forEach(function (c) { L.push('- ' + c.part + ': ' + c.text + ' (row ' + c.row + ')'); });
-  L.push('', 'Averages appear once a part has 3 or more ratings. Responses are as submitted and unverified. Identifier-like text is removed before sending; the sheet itself is unchanged.');
+  L.push('', 'As submitted and unverified. Identifier-like text removed; the sheet is unchanged.');
 
   // ---- HTML (same content, for phones and screen readers) ----
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
@@ -153,55 +158,59 @@ function buildDigest(values, now, opts) {
     '<h1 style="font-size:20px;margin:0 0 8px">OrthoSG feedback, week to ' + esc(new Date(t0).toISOString().slice(0, 10)) + '</h1>',
     '<h2 style="font-size:17px;margin:16px 0 6px;color:' + (safety.length ? '#9b2c1c' : '#06615c') + '">Needs action: ' + esc(safety.length ? safety.length + ' error or safety report' + (safety.length === 1 ? '' : 's') + (high ? ' (' + high + ' high or critical)' : '') : 'nothing new') + '</h2>'];
   if (opts.held) H.push('<p>' + opts.held + ' urgent alert' + (opts.held === 1 ? ' was' : 's were') + ' held back this week by the daily limit; those reports are listed below.</p>');
-  if (cleanRows.length) H.push('<p style="background:#fbeede;padding:8px;border-radius:6px">Possible patient or personal identifiers were removed from this email. Clear them from the sheet: row ' + esc(cleanRows.join(', ')) + '.</p>');
+  if (otherClean.length) H.push('<p style="background:#fbeede;padding:8px;border-radius:6px">Possible identifiers were removed from other answers too. Clear them from the sheet: row ' + esc(otherClean.join(', ')) + '.</p>');
   if (safety.length) {
     H.push('<ol style="padding-left:20px">');
     safety.forEach(function (s) {
-      H.push('<li style="margin-bottom:10px"><strong>[' + esc(s.sev) + '] ' + esc(s.part) + (s.where ? ' · ' + esc(s.where) : '') + '</strong> (' + esc(s.when) + ', ' + a(s.link, 'row ' + s.row) + ')<br>Reported: ' + esc(s.what) +
+      H.push('<li style="margin-bottom:10px"><strong>[' + esc(s.sev) + '] ' + esc(s.part) + (s.where ? ' · ' + esc(s.where) : '') + '</strong> (' + esc(s.when) + ', ' + a(s.link, 'open row ' + s.row) + ')<br>Reported: ' + esc(s.what) +
+        (s.redacted ? '<br><span style="background:#fbeede">Possible identifiers removed here. Clear them from row ' + s.row + ' of the sheet.</span>' : '') +
         (s.recurring ? '<br><strong>Recurring:</strong> the same place was reported ' + s.recurring + ' more time' + (s.recurring === 1 ? '' : 's') + ' in the 3 weeks before.' : '') +
-        (s.shouldSay ? '<br>Suggested wording: ' + esc(s.shouldSay) : '') + (s.source ? '<br>Source given (unverified): ' + esc(s.source) : '') + (s.page ? '<br>' + a(s.page, 'Open the page') : '') + '<br><em>Next: ' + esc(s.next) + '.</em></li>');
+        (s.shouldSay ? '<br>Reporter wrote: ' + esc(s.shouldSay) : '') + (s.source ? '<br>Source given (unverified): ' + esc(s.source) : '') + (s.page ? '<br>' + a(s.page, 'Open the page') : '') + '<br><em>Next: ' + esc(s.next) + '.</em></li>');
     });
     H.push('</ol>');
   }
   if (older.length) {
     H.push('<h2 style="font-size:17px;margin:16px 0 6px">Still open from earlier weeks</h2><ul>');
-    older.forEach(function (s) { H.push('<li>[' + esc(s.sev) + '] ' + esc(s.part) + ' (' + esc(s.when) + ', ' + a(s.link, 'row ' + s.row) + ')</li>'); });
+    older.forEach(function (s) { H.push('<li>[' + esc(s.sev) + '] ' + esc(s.part) + ', open ' + s.age + ' days (' + a(s.link, 'open row ' + s.row) + ')</li>'); });
     if (olderMore) H.push('<li>and ' + olderMore + ' more</li>');
     H.push('</ul>');
   }
   H.push('<h2 style="font-size:17px;margin:16px 0 6px">This week in numbers</h2>',
     '<p>' + total + ' responses (' + esc(delta(total, weeks[1])) + '), ' + safety.length + ' error or safety reports (' + esc(delta(safety.length, prevSafety)) + '). Last 4 weeks, oldest first: ' + esc(weeks.slice().reverse().join(' · ')) + '.</p>');
-  if (partList.length) {
+  if (changedParts.length) {
     H.push('<table style="border-collapse:collapse;width:100%;font-size:15px"><caption style="text-align:left;color:#4c5966">Responses and average ratings by part of the site</caption><thead><tr>' +
       ['Part', 'This week', 'Change', 'Useful', 'Easy'].map(function (x) { return '<th scope="col" style="text-align:left;border-bottom:1px solid #d9dfe0;padding:4px">' + x + '</th>'; }).join('') + '</tr></thead><tbody>');
-    partList.forEach(function (q) {
+    changedParts.forEach(function (q) {
       H.push('<tr><th scope="row" style="text-align:left;padding:4px;font-weight:400">' + esc(q.name) + '</th><td style="padding:4px">' + q.n + '</td><td style="padding:4px">' + esc(delta(q.n, q.prev).replace(' on last week', '')) +
         '</td><td style="padding:4px">' + (q.useful != null ? q.useful + '/5 (' + q.nu + ')' : '–') + '</td><td style="padding:4px">' + (q.ease != null ? q.ease + '/5 (' + q.ne + ')' : '–') + '</td></tr>');
     });
     H.push('</tbody></table>');
   }
+  if (sameParts.length) H.push('<p>Same as last week: ' + esc(sameParts.join(', ')) + '.</p>');
   H.push('<h2 style="font-size:17px;margin:16px 0 6px">Topic requests' + (reqList.length ? ', most asked first' : '') + '</h2><ul>' + (reqList.length ? reqList.map(function (q) {
     return '<li>' + (q.n > 1 ? '<strong>' + q.n + ' ×</strong> ' : '') + esc(q.part) + ': ' + esc(q.text) + ' (' + q.rows.map(function (n) { return a(link(n), 'row ' + n); }).join(', ') + ')</li>';
   }).join('') : '<li>none</li>') + '</ul>');
   H.push('<h2 style="font-size:17px;margin:16px 0 6px">Suggested changes</h2><ul>' + (changes.length ? changes.map(function (c) { return '<li>' + esc(c.part) + ': ' + esc(c.text) + ' (' + a(link(c.row), 'row ' + c.row) + ')</li>'; }).join('') : '<li>none</li>') + '</ul>');
-  H.push('<p style="color:#4c5966;font-size:14px">Averages appear once a part has 3 or more ratings (count in brackets). Responses are as submitted and unverified. Identifier-like text is removed before sending; the sheet itself is unchanged.</p></div>');
+  H.push('<p style="color:#4c5966;font-size:14px">As submitted and unverified. Identifier-like text removed; the sheet is unchanged. Averages need 3 ratings (count in brackets).</p></div>');
 
   var subject = 'OrthoSG: ' + (safety.length ? safety.length + ' to triage' + (high ? ' (' + high + ' high)' : '') : 'none to triage') + ' · ' + total + ' responses' + (older.length + olderMore ? ' · ' + (older.length + olderMore) + ' open' : '');
   return { total: total, safety: safety.length, high: high, open: older.length + olderMore, redactedRows: cleanRows, requests: reqList.length, subject: subject, body: L.join('\n'), html: H.join('') };
 }
 
-/** Pure: should this one response raise an immediate alert? Returns the alert or null. */
+/** Pure: should this one response raise an immediate alert? Returns the alert or null. The alert carries only the
+ *  severity, what kind of report it is, where it is and a link to the row; the reporter's own text stays in the sheet. */
 function buildAlert(head, row, rowNo, opts) {
   opts = opts || {};
-  var d = buildDigest([head, row], new Date(new Date(row[head.indexOf(COL.time)]).getTime() + 1000), { url: opts.url, gid: opts.gid, firstRow: rowNo });
-  if (!d.safety) return null;
-  var sev = String(row[head.indexOf(COL.severity)] || '');
-  var urgent = /critical|high|unsafe/i.test(sev) || /^yes\b/i.test(String(row[head.indexOf(COL.aiWrong)] || '')) || /^no\b/i.test(String(row[head.indexOf(COL.piiCheck)] || ''));
-  if (!urgent) return null;
-  var lines = d.body.split('\n'), start = lines.findIndex(function (l) { return /^1\. /.test(l); });
-  var item = lines.slice(start, lines.indexOf('', start)).join('\n');
-  return { subject: 'OrthoSG urgent feedback: ' + (sev || 'safety report'), body: 'A new response needs action before the weekly digest.\n\n' + item +
-    (d.redactedRows.length ? '\n\nPossible identifiers were removed from this email. Clear them from the sheet: row ' + rowNo : '') + '\n\nAs submitted and unverified.' };
+  var col = function (k) { var i = head.indexOf(COL[k]); return i < 0 ? '' : String(row[i] == null ? '' : row[i]).trim(); };
+  var sev = col('severity'), ai = /^yes\b/i.test(col('aiWrong')), pii = /^no\b/i.test(col('piiCheck')), err = /^yes\b/i.test(col('isError'));
+  if (!(err || ai || pii)) return null;
+  if (!(/critical|high|unsafe/i.test(sev) || ai || pii)) return null;
+  var what = [err ? 'error or unsafe content' : '', ai ? 'wrong or unsafe AI answer' : '', pii ? 'patient-identifier paste check did not work' : ''].filter(String).join('; ');
+  var where = redact(col('where')).text.replace(/\s+/g, ' ').slice(0, 80);
+  var href = opts.url ? opts.url + '#gid=' + (opts.gid || 0) + '&range=A' + rowNo : '';
+  return { subject: 'OrthoSG urgent: ' + (sev || 'safety report') + ' · ' + (col('part') || 'part not given'),
+    body: 'A new response needs action before the weekly digest.\n\nSeverity: ' + (sev || 'not given') + '\nReported: ' + what + '\nPart: ' + (col('part') || 'not given') +
+      (where ? '\nWhere: ' + where : '') + '\nRow ' + rowNo + (href ? ': ' + href : '') + '\n\nThe reporter\'s own words are in the sheet, not in this email. As submitted and unverified.' };
 }
 
 /** Run weekly by the trigger. Sends nothing when there were no responses and nothing is still open. */
@@ -237,13 +246,22 @@ function alertOnSubmit(e) {
   MailApp.sendEmail(Session.getEffectiveUser().getEmail(), alert.subject, alert.body);
 }
 
-/** Run once by hand: creates the Monday 08:00 digest (script time zone) and the alert on new responses. */
+/** Pure: which of the columns the digest reads are missing from the header row. */
+function missingColumns(head) { var out = []; for (var k in COL) if ((head || []).indexOf(COL[k]) < 0) out.push(COL[k]); return out; }
+
+/** Run once by hand: checks the sheet, creates the Monday 08:00 digest (script time zone) and the alert on new
+ *  responses, then sends a TEST digest so you can see it works. */
 function installTriggers() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  if (!sh) throw new Error('No sheet named "' + SHEET_NAME + '". Rename the responses tab or change SHEET_NAME at the top of the script.');
+  var missing = missingColumns(sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0]);
+  if (missing.length) throw new Error('These form questions are missing or renamed: ' + missing.join(' | '));
   ScriptApp.getProjectTriggers().forEach(function (t) { if (['sendWeeklyDigest', 'alertOnSubmit'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('sendWeeklyDigest').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).create();
   ScriptApp.newTrigger('alertOnSubmit').forSpreadsheet(SpreadsheetApp.getActiveSpreadsheet()).onFormSubmit().create();
+  sendTestDigest();
 }
 /** Kept for anyone following the first draft's instructions. */
 function installWeeklyTrigger() { installTriggers(); }
 
-if (typeof module === 'object' && module.exports) module.exports = { buildDigest: buildDigest, buildAlert: buildAlert, redact: redact, COL: COL, STATUS_COLUMN: STATUS_COLUMN };
+if (typeof module === 'object' && module.exports) module.exports = { buildDigest: buildDigest, buildAlert: buildAlert, redact: redact, missingColumns: missingColumns, COL: COL, STATUS_COLUMN: STATUS_COLUMN };
