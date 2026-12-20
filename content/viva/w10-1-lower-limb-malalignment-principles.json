@@ -4,9 +4,9 @@
   "slug": "lower-limb-malalignment-principles",
   "title": "Principles of lower limb malalignment",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:2e4f997bd7caa50c1d9086c2fa1a5a15245e9c08de4c0f9631107e9746762c06"
   },
   "exam_angle": "Standing long-leg film quality, separating bony deformity from ligamentous laxity, reference angles and mechanical axis deviation, the centre of rotation of angulation and the osteotomy rules, and the basic science of joint contact stress, guided growth and distraction osteogenesis.",
   "stem": "You are planning correction of severe knee varus in a 14-year-old and are reviewing a full-length standing lower limb radiograph.",
@@ -39,5 +39,55 @@
   ],
   "distinction": "An 11-year-old with achondroplasia has severe bilateral genu varum with femoral and tibial deformity and 6 cm of shortening. Characterise the deformity and contrast staged guided growth with simultaneous bifocal correction and lengthening in circular frames.",
   "safety_trap": "Performing a tibial osteotomy for a deformity that arises in the distal femur, creating joint line obliquity.",
-  "references": []
+  "references": [
+    {
+      "label": "Paley D, Herzenberg JE, Tetsworth K, McKie J, Bhave A. Deformity planning for frontal and sagittal plane corrective osteotomies. Orthop Clin North Am 1994;25(3):425-65",
+      "doi": null,
+      "pmid": "8028886",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8028886/",
+      "for": [
+        "q2"
+      ],
+      "kind": "review",
+      "support": "Sets out the mechanical and anatomical axis planning system, defines the CORA at the intersection of the axes, and explains that osteotomy level relative to the CORA determines whether a secondary translational deformity is created.",
+      "strength": "strong"
+    },
+    {
+      "label": "Stevens PM. Guided growth for angular correction: a preliminary series using a tension band plate. J Pediatr Orthop 2007;27(3):253-9",
+      "doi": "10.1097/BPO.0b013e31803433a1",
+      "pmid": "17414005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17414005/",
+      "for": [
+        "q4",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Prospective series of 65 deformities corrected with an extraperiosteal two-hole tension-band plate; 63 corrected without osteotomy, faster than stapling and with no permanent arrest, though rebound occurred.",
+      "strength": "strong"
+    },
+    {
+      "label": "Ilizarov GA. The tension-stress effect on the genesis and growth of tissues. Part I. The influence of stability of fixation and soft-tissue preservation. Clin Orthop Relat Res 1989;(238):249-81",
+      "doi": null,
+      "pmid": "2910611",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2910611/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Canine experiments showing regenerate formation is enhanced by stable fixation and preservation of periosteum, marrow and medullary blood supply, and that new bone forms along the tension vector.",
+      "strength": "strong"
+    },
+    {
+      "label": "Sharma L, Song J, Felson DT, Cahue S, Shamiyeh E, et al. The role of knee alignment in disease progression and functional decline in knee osteoarthritis. JAMA 2001;286(2):188-95",
+      "doi": "10.1001/jama.286.2.188",
+      "pmid": "11448282",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11448282/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Prospective adult cohort: varus alignment raised the odds of medial knee OA progression about four-fold and valgus raised lateral progression about five-fold over 18 months, with joint space loss scaling with the degree of malalignment.",
+      "strength": "partial"
+    }
+  ]
 }
