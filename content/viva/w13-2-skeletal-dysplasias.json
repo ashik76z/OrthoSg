@@ -4,9 +4,9 @@
   "slug": "skeletal-dysplasias",
   "title": "Skeletal dysplasias",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:978d2747e89a9ee63707a3d21c937245d6285a5a58067f635e8f61d7bbc619d2"
   },
   "exam_angle": "Cervicomedullary compression in achondroplasia, telling epiphyseal dysplasias from bilateral Perthes disease, malignant change in multiple osteochondromas, fibrous dysplasia and the shepherd's crook deformity, and the molecular basis of FGFR3 and GNAS disorders.",
   "stem": "A 6-month-old infant with achondroplasia has episodes of breath-holding and snoring during sleep, and head control remains poor.",
@@ -39,5 +39,70 @@
   ],
   "distinction": "A 2-year-old with achondroplasia has a fixed 45-degree thoracolumbar kyphosis in sitting that does not correct prone. Explain the natural history, the apical vertebral changes and your plan to prevent neurological deficit.",
   "safety_trap": "Unsupported sitting or soft carriers in an infant with achondroplasia, which accelerates fixed thoracolumbar kyphosis.",
-  "references": []
+  "references": [
+    {
+      "label": "Savarirayan R, Ireland P, Irving M, Thompson D, Alves I, et al. International Consensus Statement on the diagnosis, multidisciplinary management and lifelong care of individuals with achondroplasia. Nat Rev Endocrinol 2022;18(3):173-89",
+      "doi": "10.1038/s41574-021-00595-x",
+      "pmid": "34837063",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34837063/",
+      "for": [
+        "q1",
+        "q4",
+        "q5"
+      ],
+      "kind": "guideline",
+      "support": "Delphi consensus of 55 experts on lifelong achondroplasia care across life stages and specialties; notes the gain-of-function FGFR3 mutation impairs endochondral ossification.",
+      "strength": "partial"
+    },
+    {
+      "label": "Pauli RM, Breed A, Horton VK, Glinski LP, Reiser CA. Prevention of fixed, angular kyphosis in achondroplasia. J Pediatr Orthop 1997;17(6):726-33",
+      "doi": null,
+      "pmid": "9591973",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9591973/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Transient infant kyphosis is common; in 66 consecutive infants, banning unsupported sitting plus bracing where needed prevented any progressive fixed angular kyphosis (previous risk estimated at 10-15%).",
+      "strength": "strong"
+    },
+    {
+      "label": "Javaid MK, Boyce A, Appelman-Dijkstra N, Ong J, Defabianis P, et al. Best practice management guidelines for fibrous dysplasia/McCune-Albright syndrome: a consensus statement from the FD/MAS international consortium. Orphanet J Rare Dis 2019;14(1):139",
+      "doi": "10.1186/s13023-019-1102-9",
+      "pmid": "31196103",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31196103/",
+      "for": [
+        "q3",
+        "q5"
+      ],
+      "kind": "guideline",
+      "support": "International consensus on diagnosis, staging, treatment and monitoring of FD/MAS, caused by somatic gain-of-function GNAS mutations.",
+      "strength": "partial"
+    },
+    {
+      "label": "Akinnusotu O, Isaacs AM, Stone M, Bonfield CM. Neurosurgical management of cervicomedullary compression, spinal stenosis, and hydrocephalus in pediatric achondroplasia: a systematic review. J Neurosurg Pediatr 2023;32(5):597-606",
+      "doi": "10.3171/2023.6.PEDS23162",
+      "pmid": "37728398",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37728398/",
+      "for": [
+        "q1",
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Pooled 287 children: symptomatic cervicomedullary compression presented early (apnoea, cord signal change, myelopathy, motor delay) and was treated by foramen magnum decompression with high symptom resolution but notable complication and reoperation rates; stenosis surgery in teenagers mostly needed instrumented fusion.",
+      "strength": "strong"
+    },
+    {
+      "label": "Andersen PE, Schantz K, Bollerslev J, Justesen P. Bilateral femoral head dysplasia and osteochondritis. Multiple epiphyseal dysplasia tarda, spondylo-epiphyseal dysplasia tarda, and bilateral Legg-Perthes disease. Acta Radiol 1988;29(6):705-9",
+      "doi": null,
+      "pmid": "3190947",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3190947/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Population study setting out radiological features that separate bilateral Perthes (asymmetric heads, patchy density, metaphyseal cysts, normal spine and acetabula) from MED and SED tarda (symmetric flattened heads, with platyspondyly in SED).",
+      "strength": "strong"
+    }
+  ]
 }

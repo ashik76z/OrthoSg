@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCFE pinning in situ · OrthoSG</title>
+<meta name="description" content="Place a guidewire for in situ fixation of a slipped capital femoral epiphysis on two schematic fluoroscopy views, then screen the hip through an arc.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0e14">
+<link rel="canonical" href="https://www.orthosg.org/lab/scfe-pinning/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<script type="importmap">{"imports":{"three":"/games/assets/vendor/three.module.min.js"}}</script>
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/search.css">
+<link rel="stylesheet" href="/finals/finals.css">
+<link rel="stylesheet" href="/lab/scfe-pinning/pinning.css">
+<script src="/shell.js" defer></script>
+<script src="/search.js" defer></script>
+<script src="/lab/scfe-pinning/pinning.js" defer></script>
+<script src="/lab/scfe-pinning/ui.js" defer></script>
+</head>
+<body>
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/atlas">Atlas</a><a href="/finals">Finals</a><a href="/literature">Literature</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav>
+    <button type="button" class="find osg-find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap intro" aria-labelledby="title">
+  <h1 id="title">SCFE pinning in situ</h1>
+  <p class="lede">Aim a guidewire at the centre of the epiphysis on the AP and frog-lateral views, advance it to at least 5 mm short of the joint, then screen the hip through an arc to check you have not gone through.</p>
+</section>
+<section class="wrap limits" aria-label="Limits">
+  <p><strong>Draft for clinician review.</strong> The femur is a schematic: a sphere for the epiphysis, a flat physis and a straight neck, with the slip modelled as the neck swinging forward on the head. It is not an anatomical model, not a radiograph and not a patient image. The wire settings are read where the wire crosses the base of the neck. Nothing you set is stored or sent.</p>
+</section>
+<noscript><p class="wrap">This simulator needs JavaScript.</p></noscript>
+
+<section class="wrap pn" aria-label="Simulator">
+  <div class="pn-bar"><p id="pn-case" class="pn-case"></p><button type="button" class="dl-btn alt" id="pn-new">New case</button></div>
+  <div class="pn-views">
+    <figure><svg id="pn-ap" viewBox="-48 -56 116 112" role="img" aria-label="AP view of the schematic hip with the guidewire"></svg></figure>
+    <figure><svg id="pn-lat" viewBox="-48 -56 116 112" role="img" aria-label="Frog-lateral view of the schematic hip with the guidewire"></svg></figure>
+  </div>
+  <div class="pn-controls">
+    <fieldset><legend>AP view</legend>
+    <label class="pn-sl"><span>Height at the neck base <output id="pn-apY-v"></output> mm</span><input type="range" id="pn-apY" min="-60" max="20" step="1" value="-15"></label>
+    <label class="pn-sl"><span>Tilt <output id="pn-apDeg-v"></output>°</span><input type="range" id="pn-apDeg" min="-10" max="60" step="1" value="0"></label>
+    </fieldset>
+    <fieldset><legend>Frog-lateral view</legend>
+    <label class="pn-sl"><span>Anterior offset at the neck base <output id="pn-latZ-v"></output> mm</span><input type="range" id="pn-latZ" min="-20" max="60" step="1" value="20"></label>
+    <label class="pn-sl"><span>Tilt <output id="pn-latDeg-v"></output>°</span><input type="range" id="pn-latDeg" min="-60" max="20" step="1" value="0"></label>
+    </fieldset>
+    <fieldset><legend>Advance</legend>
+    <label class="pn-sl"><span>Depth past the neck base <output id="pn-depth-v"></output> mm</span><input type="range" id="pn-depth" min="20" max="110" step="1" value="40"></label>
+    </fieldset>
+  </div>
+  <div class="pn-bar">
+    <button type="button" class="dl-btn" id="pn-check">Check placement</button>
+    <button type="button" class="dl-btn alt" id="pn-ideal" aria-pressed="false">Show centre-centre wire</button>
+  </div>
+  <div class="pn-out" id="pn-out" aria-live="polite"></div>
+
+  <h2 class="pn-h">Screen through the arc</h2>
+  <p class="pn-note">A tip just through the joint can look inside the head on both standard views. Turn the beam from AP (0°) towards lateral (90°) and beyond, as you would rotate the hip under the image intensifier.</p>
+  <div class="pn-arc">
+    <figure><svg id="pn-arc" viewBox="-48 -56 116 112" role="img" aria-label="Screening view at the chosen beam angle"></svg></figure>
+    <div>
+    <label class="pn-sl"><span>Beam angle <output id="pn-rot-v"></output>°</span><input type="range" id="pn-rot" min="0" max="175" step="5" value="0"></label>
+      <p id="pn-arc-read" class="pn-read" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h2 class="pn-h">3D view</h2>
+  <button type="button" class="dl-btn alt" id="pn-3d">Load the 3D view</button>
+  <div id="pn-3d-host" class="pn-3d" hidden></div>
+  <p class="pn-note">Tolerances are drafts for review: the centre zone is the central third of the head in each view, and the tip must stop at least 5 mm (up to 8 mm) short of the articular surface. That margin is stricter than the about 3 mm in the technique paper below.</p>
+</section>
+
+<section class="wrap dl-refs" aria-labelledby="h-src">
+  <h2 id="h-src">Sources</h2>
+  <ol class="dl-src" id="pn-src"></ol>
+</section>
+</main>
+</body>
+</html>

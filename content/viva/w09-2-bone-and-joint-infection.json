@@ -4,9 +4,9 @@
   "slug": "bone-and-joint-infection",
   "title": "Bone and joint infection and septic hip sequelae",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:0054ae1de860539d284c169f56f649f30130e1fdc838d42c2f82c8d2a5a382e2"
   },
   "exam_angle": "Septic arthritis versus transient synovitis, the neonatal hip's vascular anatomy, emergency washout to prevent chondrolysis and avascular necrosis, and the classification and reconstruction of septic hip sequelae.",
   "stem": "A 5-year-old boy has a painless Trendelenburg limp and 2.5 cm of true left leg shortening. He was treated overseas for neonatal sepsis at 2 weeks of age and has had no orthopaedic follow-up. The left hip has full flexion but limited abduction.",
@@ -44,25 +44,67 @@
       "label": "Orthobullets: Hip septic arthritis (paediatric)",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/pediatrics/4032/hip-septic-arthritis--pediatric"
+      "url": "https://www.orthobullets.com/pediatrics/4032/hip-septic-arthritis--pediatric",
+      "for": [
+        "q1",
+        "q3"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Orthobullets: Transient synovitis of the hip",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/pediatrics/4030/transient-synovitis-of-hip"
+      "url": "https://www.orthobullets.com/pediatrics/4030/transient-synovitis-of-hip",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Qi B, Lu Q, Wang X, et al. The sequelae of septic hip arthritis in children: a revised classification and case review. Ann Med 2025;57(1):2553878",
       "doi": "10.1080/07853890.2025.2553878",
       "pmid": "40908846",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40908846/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40908846/",
+      "for": [
+        "q2",
+        "q4"
+      ],
+      "strength": "partial"
     },
     {
       "label": "Debarge R, Chotel F, Gazarian A, Viola J, Berard J. Failed vascularized proximal fibular epiphyseal transfer for hip reconstruction following infection in children. J Child Orthop 2009;3(4):325-30",
       "doi": "10.1007/s11832-009-0181-x",
       "pmid": "19468775",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/19468775/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19468775/",
+      "for": [
+        "q4"
+      ],
+      "strength": "partial"
+    },
+    {
+      "label": "Forlin E, Milani C. Sequelae of septic arthritis of the hip in children: a new classification and a review of 41 hips. J Pediatr Orthop 2008;28(5):524-8",
+      "doi": "10.1097/BPO.0b013e31817bb079",
+      "pmid": "18580366",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18580366/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Review of 41 inadequately treated septic hips, most infected in the neonatal period, found neonatal onset produced the most severe sequelae, including loss of the femoral head and dislocation.",
+      "strength": "partial"
+    },
+    {
+      "label": "Mahran MA, Elgebeily MA, Ghaly NA, Thakeb MF, Hefny HM. Pelvic support osteotomy by Ilizarov's concept: Is it a valuable option in managing neglected hip problems in adolescents and young adults? Strategies Trauma Limb Reconstr 2011;6(1):13-20",
+      "doi": "10.1007/s11751-011-0104-5",
+      "pmid": "21589677",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21589677/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "In 20 adolescents and young adults, nine with post-septic hip sequelae, Ilizarov pelvic support osteotomy with distal lengthening restored length and axis in all, with mostly excellent to fair results, supporting it as a salvage before arthroplasty.",
+      "strength": "partial"
     }
   ]
 }

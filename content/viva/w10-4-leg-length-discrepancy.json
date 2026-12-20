@@ -4,9 +4,9 @@
   "slug": "leg-length-discrepancy",
   "title": "Leg length discrepancy",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:0b86a9f1e5ce579b3c5762c5b7703627ff682d39e3b02d9fd8ca4358fc251c4a"
   },
   "exam_angle": "True versus functional discrepancy and the block test, excluding active pathology, bone age and growth prediction methods, timing of epiphysiodesis, treatment by predicted discrepancy, and the basic science of distraction osteogenesis and growth around the knee.",
   "stem": "An 11-year-old boy has a limp and a right-sided pelvic tilt three years after a Salter-Harris Type IV distal femoral fracture. The right leg looks short, and his right shoe wears out faster at the toe.",
@@ -39,5 +39,67 @@
   ],
   "distinction": "A 13.5-year-old with a narrow femoral canal, an open distal femoral physis and mild acetabular dysplasia has a predicted 6.5 cm femoral discrepancy. Compare lengthening over a nail, a magnetic lengthening nail and an external fixator.",
   "safety_trap": "Lengthening the femur without first securing a dysplastic hip, risking subluxation during distraction.",
-  "references": []
+  "references": [
+    {
+      "label": "Paley D, Bhave A, Herzenberg JE, Bowen JR. Multiplier method for predicting limb-length discrepancy. J Bone Joint Surg Am 2000;82(10):1432-46",
+      "doi": "10.2106/00004623-200010000-00010",
+      "pmid": "11057472",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11057472/",
+      "for": [
+        "q2",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Derives the multiplier: congenital discrepancy at maturity equals current discrepancy times an age- and sex-specific multiplier; developmental discrepancies add inhibition times growth remaining; also times epiphysiodesis.",
+      "strength": "strong"
+    },
+    {
+      "label": "Shapiro F. Developmental patterns in lower-extremity length discrepancies. J Bone Joint Surg Am 1982;64(5):639-51",
+      "doi": null,
+      "pmid": "7085690",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7085690/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "From 803 patients, classifies five developmental patterns of discrepancy (types I to V), showing that not all discrepancies increase at a constant rate.",
+      "strength": "strong"
+    },
+    {
+      "label": "Ilizarov GA. The tension-stress effect on the genesis and growth of tissues. Part I. The influence of stability of fixation and soft-tissue preservation. Clin Orthop Relat Res 1989;(238):249-81",
+      "doi": null,
+      "pmid": "2910611",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2910611/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Experimental basis of distraction osteogenesis: stable fixation and preservation of periosteum and marrow enhance regenerate during lengthening.",
+      "strength": "partial"
+    },
+    {
+      "label": "Hafez M, Nicolaou N, Offiah A, Giles SN, Madan SS, et al. Femoral lengthening in children: a comparison between magnetic intramedullary lengthening nails and external fixators. J Pediatr Orthop 2022;42(3):e290-4",
+      "doi": "10.1097/BPO.0000000000002039",
+      "pmid": "34967804",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34967804/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Matched series of 50 children aged 11-17: magnetic nails reached target length more accurately with a better healing index, fewer complications and shorter stay than external fixators, with similar length gain.",
+      "strength": "partial"
+    },
+    {
+      "label": "Khoshhal KI, Kiefer GN. Physeal bridge resection. J Am Acad Orthop Surg 2005;13(1):47-58",
+      "doi": "10.5435/00124635-200501000-00007",
+      "pmid": "15712982",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15712982/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Review explaining that a physeal bridge produces angular or length disturbance in proportion to the growth left, and that bridge resection is generally reserved for children with at least two years or 2 cm of growth remaining.",
+      "strength": "partial"
+    }
+  ]
 }

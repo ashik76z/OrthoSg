@@ -4,9 +4,9 @@
   "slug": "osteochondroses-and-apophysitis",
   "title": "Osteochondroses and traction apophysitis",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:87e0efcc45be67aa89545e4c1ba296352d3be7863f2bc928ecc029d9b7b222e3"
   },
   "exam_angle": "Traction apophysitis (Osgood-Schlatter, Sinding-Larsen-Johansson, Sever) against compressive osteochondrosis (Kohler, Freiberg), red flags in a limping child, avoiding surgery on open physes, and joint-preserving osteotomy in Freiberg disease.",
   "stem": "A 12-year-old boy who plays competitive football has four months of right anterior knee pain, worse with sprinting, jumping and kneeling. There is no trauma, fever or night pain. The tibial tuberosity is prominent and tender, resisted knee extension is painful, and the hip examination is normal.",
@@ -44,25 +44,45 @@
       "label": "Orthobullets: Osgood-Schlatter disease",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/knee-and-sports/3029/osgood-schlatters-disease-tibial-tubercle-apophysitis"
+      "url": "https://www.orthobullets.com/knee-and-sports/3029/osgood-schlatters-disease-tibial-tubercle-apophysitis",
+      "for": [
+        "q1",
+        "q3"
+      ],
+      "kind": "topic_page",
+      "strength": "partial"
     },
     {
       "label": "Orthobullets: Sinding-Larsen-Johansson syndrome",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/knee-and-sports/3030/sinding-larsen-johansson-syndrome"
+      "url": "https://www.orthobullets.com/knee-and-sports/3030/sinding-larsen-johansson-syndrome",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Orthobullets: Freiberg disease",
       "doi": null,
       "pmid": null,
-      "url": "https://www.orthobullets.com/foot-and-ankle/7018/freibergs-disease"
+      "url": "https://www.orthobullets.com/foot-and-ankle/7018/freibergs-disease",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "topic_page"
     },
     {
       "label": "Yoshimura I, Takao M, Wagner E, et al. Evidence-based treatment algorithm for Freiberg disease. Cartilage 2024;15(1):58-64",
       "doi": "10.1177/19476035231205676",
       "pmid": "37815268",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/37815268/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37815268/",
+      "for": [
+        "q4",
+        "distinction"
+      ],
+      "kind": "review"
     }
   ]
 }
