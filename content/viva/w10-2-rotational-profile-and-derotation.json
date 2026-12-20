@@ -1,0 +1,82 @@
+{
+  "week": 10,
+  "order": 2,
+  "slug": "rotational-profile-and-derotation",
+  "title": "Lower limb rotation and derotation osteotomy",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:e86ecaf77f1b2f92044607bf5691176f6cceebe6c912c3c93a4544ccc1dd805d"
+  },
+  "exam_angle": "The rotational profile examination, physiological in-toeing and its timeline, neurological red flags, indications and levels for femoral and tibial derotation osteotomy, and the basic science of miserable malalignment, embryological limb rotation and why rotation does not remodel.",
+  "stem": "A 4-year-old is brought by the parents because of frequent tripping and in-toeing.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Describe your rotational profile examination, how you tell physiological in-toeing from neurological pathology, and which red flags need urgent neurological investigation."
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "What are the indications for femoral and tibial derotation osteotomy in older children, and how do the different osteotomy levels compare?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain miserable malalignment, and how excessive femoral anteversion with external tibial torsion changes patellofemoral contact forces."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the embryological rotation of the lower limb, and the mechanism of spontaneous postnatal detorsion."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Contrast the capacity of paediatric bone to remodel angular and rotational deformity, and explain why rotation does not remodel."
+    }
+  ],
+  "distinction": "A 15-year-old runner with closed physes has anterior knee pain, recurrent patellar subluxation, 42 degrees of femoral anteversion and 40 degrees of external tibial torsion. Why would an isolated soft-tissue or tubercle procedure fail, and how would you plan a two-level derotation?",
+  "safety_trap": "Prescribing shoe wedges, bars or twister cables for an asymptomatic child with persistent femoral anteversion.",
+  "references": [
+    {
+      "label": "Staheli LT, Corbett M, Wyss C, King H. Lower-extremity rotational problems in children. Normal values to guide management. J Bone Joint Surg Am 1985;67(1):39-47",
+      "doi": null,
+      "pmid": "3968103",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3968103/",
+      "for": [
+        "q1",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Normal rotational profile values from 1,000 limbs; intrauterine moulding rotates the femur laterally and tibia medially, resolving in infancy, so most in-toeing variants are within normal range and need no treatment.",
+      "strength": "strong"
+    },
+    {
+      "label": "Delgado ED, Schoenecker PL, Rich MM, Capelli AM. Treatment of severe torsional malalignment syndrome. J Pediatr Orthop 1996;16(4):484-8",
+      "doi": "10.1097/00004694-199607000-00012",
+      "pmid": "8784702",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8784702/",
+      "for": [
+        "q3",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Excess femoral anteversion with external tibial torsion caused patellofemoral pain that failed conservative care; femoral and/or tibial derotation osteotomies near the knee, without soft-tissue realignment, improved gait and pain.",
+      "strength": "strong"
+    },
+    {
+      "label": "Davids JR. Rotational deformity and remodeling after fracture of the femur in children. Clin Orthop Relat Res 1994;(302):27-35",
+      "doi": null,
+      "pmid": "8168313",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8168313/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "CT follow-up of seven children with post-fracture femoral torsional malunion of 13 to 38 degrees showed no significant correction at one year, in contrast to the well-known remodelling of coronal and sagittal angulation.",
+      "strength": "partial"
+    }
+  ]
+}

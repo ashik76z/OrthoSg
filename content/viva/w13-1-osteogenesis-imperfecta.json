@@ -1,0 +1,99 @@
+{
+  "week": 13,
+  "order": 1,
+  "slug": "osteogenesis-imperfecta",
+  "title": "Osteogenesis imperfecta",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:322f1c32a443811ef24de245dbbe01c2290822dbad0119f476274accebffd2fd"
+  },
+  "exam_angle": "Collagen type I pathophysiology, Sillence classification including type V, telling OI from non-accidental injury, anaesthetic and basilar invagination screening, bisphosphonates, and realignment osteotomies with telescoping rods.",
+  "stem": "A 6-year-old girl with five low-energy long-bone fractures since infancy trips on a flat floor and sustains a transverse right femoral shaft fracture. She has short stature, blue-grey sclerae, opalescent teeth and anterolateral bowing of both femora. Radiographs show generalised osteopenia and thin cortices.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What diagnostic, anaesthetic and handling safety pitfalls must you address in a child with suspected or confirmed osteogenesis imperfecta?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you classify osteogenesis imperfecta, and which radiographic features do you look for on a skeletal survey?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Outline your immediate fracture management for this child and the role of medical therapy in her ongoing care."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "How do you definitively manage the femoral fracture and the bilateral femoral bowing, and which surgical and systemic complications do you discuss with the family?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the molecular defect in osteogenesis imperfecta, why fractures heal at a normal rate yet bow, and how bisphosphonates act at the cellular level."
+    }
+  ],
+  "distinction": "Contrast intramedullary device choice in a growing 6-year-old and a 15-year-old with osteogenesis imperfecta, and discuss the debate about bisphosphonate timing around osteotomy.",
+  "safety_trap": "Fixing bowed femora with rigid plates alone, which creates stress risers and peri-implant fractures.",
+  "references": [
+    {
+      "label": "Orthobullets: Osteogenesis imperfecta",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/pediatrics/4102/osteogenesis-imperfecta",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page"
+    },
+    {
+      "label": "Goiano EO, Akkari M, Costa PH, Makishi MR, Santili C. Treatment of osteogenesis imperfecta using the Fassier-Duval telescopic rod. Acta Ortop Bras 2023;31(spe3):e266775",
+      "doi": "10.1590/1413-785220233103e266775",
+      "pmid": "37720808",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37720808/",
+      "for": [
+        "distinction"
+      ]
+    },
+    {
+      "label": "Aviyani A, Mahmudah R. Basilar invagination in osteogenesis imperfecta: case report. Radiol Case Rep 2025;20(10):4913-6",
+      "doi": "10.1016/j.radcr.2025.06.048",
+      "pmid": "40843303",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40843303/",
+      "for": [
+        "q1"
+      ],
+      "strength": "partial"
+    },
+    {
+      "label": "Munns CF, Rauch F, Zeitlin L, Fassier F, Glorieux FH. Delayed osteotomy but not fracture healing in pediatric osteogenesis imperfecta patients receiving pamidronate. J Bone Miner Res 2004;19(11):1779-86",
+      "doi": "10.1359/JBMR.040814",
+      "pmid": "15476577",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15476577/",
+      "for": [
+        "distinction",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "In 200 rodding osteotomies, starting pamidronate before surgery increased delayed osteotomy healing (OR about 7), whereas fracture healing was not clearly affected; tibial osteotomy and older age also predicted delay.",
+      "strength": "strong"
+    },
+    {
+      "label": "Rauch F, Glorieux FH. Osteogenesis imperfecta. Lancet 2004;363(9418):1377-85",
+      "doi": "10.1016/S0140-6736(04)16051-0",
+      "pmid": "15110498",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15110498/",
+      "for": [
+        "q3",
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review stating that most OI is caused by mutations in the two type I collagen genes and that bisphosphonates are the main medical advance for moderate to severe disease, used as an adjunct to orthopaedic care and rehabilitation rather than a cure.",
+      "strength": "partial"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Weekly viva cards
+
+One JSON file per card, named `wNN-O-slug.json` (week 1 to 13, order within the week). `/viva` shows one card a week, changing at Monday 00:00 Singapore time; when a week has several cards, they take turns in later 13-week rounds. The page is unlisted: noindex, and not in the navigation, sitemap or search.
+
+Every card stays marked "Draft, awaiting clinical review" until it is approved. To approve a card, after reading its exact wording:
+
+1. Run `node tools/viva/build.mjs --hash content/viva/<file>.json` and copy the hash it prints.
+2. In the card, set `approval` to `{"status": "approved", "statement": "Approved for publication by A/Prof Mohd Ashik, D Mmm YYYY", "content_hash": "<hash>"}`.
+3. Run `node tools/viva/build.mjs` and commit both files.
+
+Any later change to the wording breaks the hash, and the check fails until the card is approved again or set back to `"draft"` with a null statement and hash.
+
+Cards hold no answers, names, institutions, rooms, dates or session times; the build rejects names, institutions, rooms, dates and times. Cases are fictional.
+
+## References
+
+Every reference was opened and checked against the prompt it supports. Optional fields per reference:
+
+- `for`: the prompts it supports (`q1` to `q5`, `distinction`). The page shows "Evidence: [n]" under each prompt.
+- `kind`: `landmark`, `systematic_review`, `guideline`, `review` or `topic_page`.
+- `support`: one sentence, in our words, on what the source shows. Shown in the references drawer.
+- `strength`: `strong`, or `partial` when the source supports only part of the prompt.
+
+A PubMed URL must match its PMID. Never add a DOI or PMID from memory.
+
+## Self-marking
+
+Learners mark each answer on the closed 4 to 8 viva scale. The lowest mark sets when to try the card again (4: 2 days, 5: 4, 6: 7, 7: 14, 8: 28). Marks stay in memory unless the learner ticks "Keep my marks on this device"; then only card slug, date, marks and due date are kept in localStorage. Nothing leaves the browser.
+
+## Marking guides (pilot)
+
+`content/viva/guides/<card file>.json` can hold, per prompt, what a 6 covers (`pass`), what lifts it to a 7 or 8 (`higher`), what is not yet sourced (`unsourced`), and the PMIDs it rests on, which must be references on the card. Only Perthes disease has one so far, written only from the abstracts of its cited sources. A guide has its own `approval` block and hash (`node tools/viva/build.mjs --hash content/viva/guides/<file>.json`); a card with a guide shows as approved only when both are approved.

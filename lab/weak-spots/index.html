@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My weak spots · OrthoSG</title>
+<meta name="description" content="Flag the viva cards, calculators and drills you find hardest, review them on a simple schedule, and export a revision list. Kept in your browser only.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.orthosg.org/lab/weak-spots/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/search.css">
+<link rel="stylesheet" href="/finals/finals.css">
+<link rel="stylesheet" href="/lab/weak-spots/weak.css">
+<script src="/shell.js" defer></script>
+<script src="/search.js" defer></script>
+<script src="/lab/weak-spots/weak.js" defer></script>
+<script src="/lab/weak-spots/catalogue.js" defer></script>
+<script src="/lab/weak-spots/ui.js" defer></script>
+</head>
+<body>
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/atlas">Atlas</a><a href="/finals">Finals</a><a href="/literature">Literature</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav>
+    <button type="button" class="find osg-find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap intro" aria-labelledby="title">
+  <h1 id="title">My weak spots</h1>
+  <p class="lede">Flag the viva cards, calculators and drills you find hardest. Once flagged it is due today. Each time you get it right it comes back after 2, 4, 8 and then 16 days, and when you don&rsquo;t it comes back tomorrow.</p>
+</section>
+<section class="wrap limits" aria-label="Privacy">
+  <p><strong>Draft for review.</strong> Off until you turn it on. It keeps only which activities you flagged and when each is next due, in this browser. No answers, no notes and no patient details are kept, and nothing is sent anywhere. Most linked pages are still drafts.</p>
+</section>
+<noscript><p class="wrap">This page needs JavaScript.</p></noscript>
+
+<section class="wrap ws" aria-label="Weak spots">
+  <p class="ws-msg" id="ws-msg" role="status" aria-live="polite"></p>
+
+  <div id="ws-shared" class="ws-card" hidden>
+    <h2>A study partner shared <span id="ws-shared-n"></span> topics</h2>
+    <ul class="ws-list" id="ws-shared-list"></ul>
+    <button type="button" class="ws-btn" id="ws-add-shared">Turn on and add these</button>
+  </div>
+
+  <div id="ws-off">
+    <button type="button" class="ws-btn" id="ws-optin">Turn on weak spots in this browser</button>
+  </div>
+
+  <div id="ws-on" hidden>
+    <p id="ws-count" class="ws-count"></p>
+    <h2>Due today</h2>
+    <ul class="ws-list" id="ws-due"></ul>
+    <h2>Coming up</h2>
+    <ul class="ws-list" id="ws-later"></ul>
+    <h2>Flag something</h2>
+    <div id="ws-cat"></div>
+    <h2>Take it with you</h2>
+    <div class="ws-bar">
+      <button type="button" class="ws-btn alt" id="ws-copy-md">Copy study plan</button>
+      <button type="button" class="ws-btn alt" id="ws-copy-link">Copy share link</button>
+      <button type="button" class="ws-btn alt" id="ws-forget">Forget everything</button>
+    </div>
+    <pre id="ws-export" class="ws-export" hidden></pre>
+  </div>
+</section>
+</main>
+</body>
+</html>
