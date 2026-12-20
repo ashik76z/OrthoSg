@@ -13,7 +13,7 @@
 //   node tools/site/build.mjs --check   fail if anything committed differs from the data, or a link points nowhere (CI)
 // Zero dependencies (Node 20+). Fails closed.
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
-import { atlasPage, regionsFromIndex, articleIds } from "./atlas-pages.mjs";
+import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BANNER, NAV, sectionOf, shellHeader, homeNavLinks, SHELL_ASSETS } from "./shell.mjs";
@@ -370,6 +370,10 @@ for (const a of atlas) {
 {
   const f = "atlas/index.html", h = rd(f);
   seoPage(f, h, card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/), desc: metaOf(h, /<meta name="description" content="([^"]+)"/), url: `${SITE}/atlas` }));
+}
+{ // the Atlas cards' facts line, after the index's own search metadata
+  const pages = Object.fromEntries(atlas.map((a) => [a.slug, { html: out.get(`atlas/${a.slug}/index.html`), approved: a.approved }]));
+  out.set("atlas/index.html", atlasCards(out.get("atlas/index.html") ?? rd("atlas/index.html"), pages, fail));
 }
 {
   const f = "games/index.html", h = rd(f);

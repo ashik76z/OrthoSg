@@ -1,7 +1,7 @@
 /* OrthoSG search dialog, shared by Home, About and every section page (search.js).
    Colours read the page's own tokens where it has them (home.css) and fall back to the same values elsewhere. */
 .srch,.srch *{box-sizing:border-box}
-.srch{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 48px);margin:8vh auto 0;padding:0;border:0;border-radius:6px;background:var(--paper,#ffffff);color:var(--ink,#111c25);box-shadow:0 40px 100px -30px #081625cc;overflow:hidden}
+.srch{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 8vh - 24px);margin:8vh auto 0;padding:0;border:0;border-radius:6px;background:var(--paper,#ffffff);color:var(--ink,#111c25);box-shadow:0 40px 100px -30px #081625cc;overflow:hidden}
 .srch[open]{display:flex;flex-direction:column}
 .srch::backdrop{background:#081625b3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .srch-bar{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 18px;border-bottom:1px solid var(--line,#d9dedc)}
@@ -29,3 +29,8 @@
 .srch-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){.srch{margin-top:12px;max-height:calc(100dvh - 24px)}.srch-banner{font-size:12px;padding:6px 14px}}
 @media print{.srch{display:none}}
+
+.srch-out a.srch-kid{padding:6px 18px 6px 38px;min-height:40px}
+.srch-out a.srch-kid .srch-t{font-size:15px;font-weight:500}
+.srch-out a.srch-kid .srch-t::before{content:"↳ ";color:var(--muted,#4c5966)}
+.srch-also{margin:10px 18px 0;font-size:13px;color:var(--muted,#4c5966)}

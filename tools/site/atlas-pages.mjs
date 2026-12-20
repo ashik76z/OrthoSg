@@ -49,7 +49,12 @@ export const atlasPage = ({ html, file, slug, title, approved, prev, next, regio
   const nrefs = ((a.match(/<ol class="refs">([\s\S]*?)<\/ol>/) ?? [])[1] ?? "").split("<li").length - 1;
   if (!nrefs || !heads.some((x) => x.id === "refs")) fail(`${file}: needs a References heading and an <ol class="refs"> list`);
 
-  const crumbs = `      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/atlas">Atlas</a></li><li><a href="/atlas#${region}">${esc(REGIONS[region])}</a></li><li><span aria-current="page">${esc(dec(title))}</span></li></ol></nav>`;
+  const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Atlas", item: "https://www.orthosg.org/atlas" },
+    { "@type": "ListItem", position: 2, name: REGIONS[region], item: `https://www.orthosg.org/atlas#${region}` },
+    { "@type": "ListItem", position: 3, name: dec(title), item: `https://www.orthosg.org/atlas/${slug}` }] };
+  const crumbs = `      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/atlas">Atlas</a></li><li><a href="/atlas#${region}">${esc(REGIONS[region])}</a></li><li><span aria-current="page">${esc(dec(title))}</span></li></ol></nav>
+      <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
   const trust = `      <dt>Review</dt><dd>Approved by A/Prof Mohd Ashik on ${esc(approved)} · <a href="/about.html#ch6">how pages are checked</a></dd>
       <dt>References</dt><dd><a href="#refs">${nrefs} ${nrefs === 1 ? "source" : "sources"}, listed below</a></dd>`;
   const toc = `    <nav class="toc" aria-label="On this page"><h3>On this page</h3><ol>${heads.map((x) => `<li><a href="#${x.id}">${x.t}</a></li>`).join("")}</ol></nav>`;
@@ -60,3 +65,12 @@ export const atlasPage = ({ html, file, slug, title, approved, prev, next, regio
   h = splice(h, "pn", pn, file);
   return h;
 };
+
+// the facts line on each /atlas card, from the page itself: reading time, interactive, self-test, approval date
+export const atlasCards = (indexHtml, pages, fail) => indexHtml.replace(/(<li data-region="[a-z-]+"><a href="\/atlas\/([a-z0-9-]+)">[\s\S]*?)<span class="card-m">[\s\S]*?<\/span><\/span><\/div><\/a><\/li>/g, (_, head, slug) => {
+  const p = pages[slug] ?? fail(`atlas/index.html: card for ${slug} has no page`);
+  const mins = (p.html.match(/<dt>Reading time<\/dt><dd>(\d+) minutes?<\/dd>/) ?? fail(`atlas/${slug}: no "Reading time" fact`))[1];
+  const check = /<h2 id="check">/.test(p.html);
+  const bits = [`<span>${mins} min</span>`, "<span>Interactive</span>", check ? '<span class="chk">Check yourself</span>' : "", `<span>Approved ${esc(p.approved)}</span>`, '<span class="seen" hidden>Opened</span>'].filter(Boolean);
+  return `${head}<span class="card-m">${bits.join("")}</span></div></a></li>`;
+});

@@ -180,3 +180,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
   .head .meta dd:not(:last-of-type)::after{content:"·";margin:0 8px;color:#7d8a95}
   .stage{margin-top:18px}
 }
+
+/* round 2: bring the interactive into the first screen on topic pages */
+@media (min-width:901px){
+  .head:not(.head-sm){padding:28px 0 22px;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:18px 48px;align-items:start}
+  .head:not(.head-sm) .dek{max-width:60ch;font-size:19px;line-height:1.5;margin-top:12px}
+  .head:not(.head-sm) h1{margin-top:10px}
+  .head:not(.head-sm) h1 .h1-t{font-size:clamp(34px,3.8vw,48px)}
+  .head:not(.head-sm) .meta dd{margin-bottom:6px}
+  .stage{margin-top:22px}
+}
+/* sliders: larger thumb and a clear focus ring on the dark stage */
+.stage input[type=range]{accent-color:var(--amber)}
+.stage input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
+.stage input[type=range]::-moz-range-thumb{width:26px;height:26px}
+.stage input[type=range]:focus-visible{outline:3px solid #8fb4ff;outline-offset:4px;border-radius:8px}
+.ticks{color:#9aabbd}
+.card-m .chk{color:var(--teal-ink)}

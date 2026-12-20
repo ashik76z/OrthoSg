@@ -35,7 +35,7 @@
     OSG.resources.forEach((r) => add('Resources', r.title, r.href, r.summary, OSG.labels[r.review], `${r.intent} ${r.audience}`));
     OSG.atlas.forEach((a) => {
       add('Atlas', a.title, a.href, a.desc, 'Atlas', 'radiograph film x-ray');
-      (a.sections || []).forEach((x) => add('In Atlas pages', x.t, `${a.href}#${x.id}`, a.title, 'Section', a.title));
+      (a.sections || []).forEach((x) => { add('In Atlas pages', x.t, `${a.href}#${x.id}`, a.title, 'Section'); items[items.length - 1].parent = a.href; });
     });
     OSG.formats.forEach((f) => add('Finals practice', f.name, f.href, f.for, 'Finals', 'prompt practice exam'));
     OSG.viva.forEach((v) => add('Finals practice', `Spoken viva: ${v.topic}`, v.href, 'A five-minute viva prompt on this topic', 'Finals', 'viva oral'));
@@ -127,9 +127,15 @@
         }
         if (x.group === 'In Atlas pages') s -= 1;   // a whole page before one of its sections
         return { ...x, s2: s };
-      }).filter(Boolean).sort((a, b) => b.s2 - a.s2).slice(0, 40);
+      }).filter(Boolean).filter((x) => x.group !== 'In Atlas pages' || terms.some((t) => alts(t).some((a) => x.tk.includes(a))))
+        .sort((a, b) => b.s2 - a.s2).slice(0, 40);
+      // a section whose page is also a result is shown under that page, not on its own
+      const pageHits = new Map(hits.filter((x) => x.group === 'Atlas').map((x) => [x.h, x]));
+      hits = hits.filter((x) => { const p = x.parent && pageHits.get(x.parent); if (!p) return true; (p.kids = p.kids || []).push(x); return false; });
     }
     if (!hits.length) { out.append(el('p', { class: 'srch-none', text: 'Nothing matches yet. Try a region (elbow, hip), a condition (DDH, Perthes) or a format (viva, SBA).' })); live.textContent = 'No results'; setActive(-1); return; }
+    const extra = terms.flatMap((t) => alts(t).filter((a) => a !== t));
+    if (extra.length && hits.some((h) => !terms.every((t) => h.key.includes(t)))) out.append(el('p', { class: 'srch-also', text: `Also matching other names: ${[...new Set(extra)].slice(0, 4).join(', ')}` }));
     const byG = ORDER.map((g) => [g, hits.filter((h) => h.group === g)]).filter(([, v]) => v.length);
     if (terms.length) byG.sort((a, b) => b[1][0].s2 - a[1][0].s2);   // the group holding the best match comes first
     let n = 0;
@@ -142,6 +148,11 @@
         if (/^https?:/.test(h.h)) a.rel = 'noopener noreferrer';
         a.addEventListener('mousemove', (e) => { const k = `${e.clientX},${e.clientY}`; if (k === lastXY) return; lastXY = k; setActive(links.indexOf(a)); });
         ul.append(el('li', { role: 'presentation' }, a)); links.push(a);
+        for (const k of h.kids || []) {
+          const ka = el('a', { href: k.h, role: 'option', id: `srch-o-${n++}`, tabindex: '-1', class: 'srch-kid' }, [el('span', { class: 'srch-t' }, hl(k.t, marks)), el('span', { class: 'srch-m', text: 'Section' })]);
+          ka.addEventListener('mousemove', (e) => { const kk = `${e.clientX},${e.clientY}`; if (kk === lastXY) return; lastXY = kk; setActive(links.indexOf(ka)); });
+          ul.append(el('li', { role: 'presentation' }, ka)); links.push(ka);
+        }
       }
       out.append(ul);
     }
