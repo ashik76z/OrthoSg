@@ -82,3 +82,6 @@ html:not(.js) .actions{display:none}
   .foot-grid{grid-template-columns:1fr}
 }
 @media print{.formats,.actions,.where,.controls{display:none}.builder{background:#fff;color:#000;border:0}.prompt{color:#000;background:#fff}[data-hide]{display:block!important}}
+
+.domain-links{margin:.5rem 0 0;font-size:.9rem;line-height:1.5;color:var(--muted,inherit)}
+.domain-links[hidden]{display:none}
