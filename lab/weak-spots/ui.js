@@ -1,73 +1,193 @@
 'use strict';
-// OrthoSG "My weak spots" page. Opt-in; ids and dates only; nothing leaves the browser unless the learner copies it.
+// OrthoSG "My weak spots" page. Opt-in; ids, memory estimates and dates only; nothing leaves the browser unless the
+// learner copies it or downloads a backup file.
 (function () {
   const W = window.OSG_WEAK, C = window.OSG_WEAK_CAT; if (!W || !C) return;
   const $ = (id) => document.getElementById(id);
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   let ls = null; try { ls = window.localStorage; } catch (e) { ls = null; }
   const st = W.store(ls || { getItem: () => null, setItem() { throw new Error('off'); }, removeItem() {} });
-  let list = st.load();
+  let state = st.load(), showAll = false, query = '';
   const day = () => W.today();
   const label = (r) => (C.get(r) || {}).label || r.id;
   const KIND = { viva: 'Viva card', tool: 'Calculator', drill: 'Line drill', sim: 'Simulator', finals: 'Finals topic' };
-  const commit = () => { st.save(list); render(); };
+  const STATE = { new: 'New', learning: 'Learning', steady: 'Steady', secure: 'Secure' };
+  const commit = () => { st.save(state); render(); };
   const say = (t) => { $('ws-msg').textContent = t; };
+  const pct = (x) => Math.round(x * 100) + '%';
+  const span = (n) => (n < 14 ? n + (n === 1 ? ' day' : ' days') : n < 60 ? Math.round(n / 7) + ' wk' : n < 365 ? Math.round(n / 30) + ' mo' : Math.round(n / 365) + ' yr');
+  const nice = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const btn = (text, fn, cls = 'ws-btn alt', aria) => { const b = mk('button', cls, text); b.type = 'button'; if (aria) b.setAttribute('aria-label', aria); b.addEventListener('click', fn); return b; };
 
-  function row(r, actions) {
+  function name(r) {
+    const c = C.get(r);
+    const n = c ? mk('a', 'ws-name', c.label) : mk('span', 'ws-name', r.id);
+    if (c) n.href = c.href;
+    return n;
+  }
+  function row(r, actions, extra) {
     const li = mk('li', 'ws-row'), c = C.get(r);
-    const name = c ? mk('a', 'ws-name', c.label) : mk('span', 'ws-name', r.id);
-    if (c) name.href = c.href;
-    li.append(mk('span', 'ws-kind', KIND[r.kind] || r.kind), name);
-    if (c && c.draft) li.append(mk('span', 'ws-draft', 'draft page'));
-    const box = mk('span', 'ws-acts'); actions.forEach((a) => box.append(a)); li.append(box);
+    const head = mk('div', 'ws-head');
+    head.append(mk('span', 'ws-kind', KIND[r.kind] || r.kind), name(r));
+    if (c && c.draft) head.append(mk('span', 'ws-draft', 'draft page'));
+    if (extra) head.append(extra);
+    li.append(head);
+    if (actions.length) { const box = mk('div', 'ws-acts'); actions.forEach((a) => box.append(a)); li.append(box); }
     return li;
   }
-  const btn = (text, fn, cls = 'ws-btn alt') => { const b = mk('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; };
+  function chip(e, d) {
+    const s = W.strength(e), r = W.recall(e, d);
+    const c = mk('span', 'ws-chip ws-' + s, STATE[s] + (r != null ? ' · ' + pct(r) + ' recall' : ''));
+    c.title = r != null ? 'Estimated chance you can do this from memory today' : 'Not reviewed yet';
+    return c;
+  }
+
+  function grade(r, g) {
+    const d = day(), before = W.due(state.items, d).findIndex((e) => e.kind === r.kind && e.id === r.id);
+    state.items = W.review(state.items, r, g, d, state.settings);
+    state.days = W.logDay(state.days, d);
+    const e = state.items.find((x) => x.kind === r.kind && x.id === r.id);
+    commit();
+    say(`${label(r)}: ${W.GRADES[g].toLowerCase()}. Next review ${nice(e.due)}.`);
+    const rows = $('ws-due').querySelectorAll('.ws-grade');
+    const next = rows[Math.min(Math.max(before, 0), rows.length - 1)];
+    (next || $('ws-due-h')).focus();
+  }
+
+  function renderSummary(d) {
+    const s = W.summary(state.items, d), k = W.streak(state.days, d), cap = state.settings.daily;
+    $('ws-stat-due').textContent = String(Math.min(s.due, cap)) + (s.due > cap ? ` of ${s.due}` : '');
+    $('ws-stat-recall').textContent = s.recall == null ? '–' : pct(s.recall);
+    $('ws-stat-streak').textContent = String(k.days);
+    $('ws-stat-streak-note').textContent = k.days === 0 ? 'review one topic to start' : k.today ? (k.rest ? 'done today · rest day used' : 'done today') : 'review today to keep it';
+    $('ws-stat-secure').textContent = `${s.by.secure} of ${s.total}`;
+    const bar = $('ws-mix'); bar.replaceChildren();
+    for (const key of ['secure', 'steady', 'learning', 'new']) {
+      if (!s.by[key]) continue;
+      const seg = mk('span', 'ws-seg ws-' + key); seg.style.flexGrow = String(s.by[key]); bar.append(seg);
+    }
+    $('ws-mix-key').textContent = ['secure', 'steady', 'learning', 'new'].map((x) => `${STATE[x]} ${s.by[x]}`).join(' · ');
+    const ex = state.settings.exam;
+    if (ex && ex >= d) {
+      const left = W.daysBetween(d, ex), risk = W.examRisk(state.items, state.settings);
+      $('ws-exam-line').textContent = `${left === 0 ? 'Exam today' : left + (left === 1 ? ' day' : ' days') + ' to your exam'}. ${risk ? risk + (risk === 1 ? ' topic still needs' : ' topics still need') + ' reviews to hold until then; the schedule fits them in before the date.' : 'Every flagged topic should hold until then.'}`;
+    } else $('ws-exam-line').textContent = ex ? 'Your exam date has passed. Change it in Settings.' : 'Add an exam date in Settings and every review is fitted in before it.';
+  }
+
+  function renderFocus(d) {
+    const f = W.focus(state.items, d);
+    $('ws-focus-wrap').hidden = f.length === 0;
+    $('ws-focus').replaceChildren(...f.map((e) => { const c = C.get(e); const a = mk('a', 'ws-btn', 'Start'); a.href = c ? c.href : '#'; a.setAttribute('aria-label', 'Start ' + label(e)); return row(e, [a], chip(e, d)); }));
+  }
+
+  function renderDue(d) {
+    const all = W.due(state.items, d), cap = state.settings.daily, list = showAll ? all : all.slice(0, cap);
+    $('ws-due-empty').hidden = all.length > 0;
+    $('ws-due-empty').textContent = state.items.length ? 'Nothing due. Your next reviews are under Coming up.' : 'Nothing flagged yet. Pick a few topics under Flag topics.';
+    $('ws-due').replaceChildren(...list.map((e) => {
+      const p = W.preview(e, d, state.settings);
+      const acts = [1, 2, 3, 4].map((g) => {
+        const b = btn(`${W.GRADES[g]} · ${span(p[g])}`, () => grade(e, g), 'ws-btn alt ws-g' + g, `${W.GRADES[g]}: ${label(e)}, next review in ${span(p[g])}`);
+        if (g === 1) b.classList.add('ws-grade');
+        b.dataset.g = String(g);
+        return b;
+      });
+      const li = row(e, acts, chip(e, d));
+      li.addEventListener('keydown', (ev) => { if (/^[1-4]$/.test(ev.key) && !ev.altKey && !ev.ctrlKey && !ev.metaKey) { ev.preventDefault(); grade(e, +ev.key); } });
+      return li;
+    }));
+    const more = all.length - list.length;
+    $('ws-more').hidden = more <= 0 && !showAll;
+    $('ws-more').textContent = showAll ? 'Show today’s limit only' : `Show ${more} more due today`;
+  }
+
+  function renderForecast(d) {
+    const f = W.forecast(state.items, d), max = Math.max(1, ...f.map((x) => x.n));
+    const chart = $('ws-chart'); chart.replaceChildren();
+    const tb = $('ws-chart-table'); tb.replaceChildren();
+    f.forEach((x, i) => {
+      const col = mk('div', 'ws-col'); const b = mk('span', 'ws-colbar'); b.style.height = (x.n / max) * 100 + '%';
+      col.append(mk('span', 'ws-coln', x.n ? String(x.n) : ''), b, mk('span', 'ws-cold', i === 0 ? 'Today' : nice(x.day).split(' ')[0].slice(0, 2)));
+      chart.append(col);
+      const tr = mk('tr'); tr.append(mk('th', null, i === 0 ? 'Today' : nice(x.day)), mk('td', null, String(x.n))); tb.append(tr);
+    });
+    const later = state.items.filter((e) => e.due > d).sort((a, b) => (a.due < b.due ? -1 : 1));
+    $('ws-later-n').textContent = String(later.length);
+    $('ws-later').replaceChildren(...later.map((e) => row(e, [mk('span', 'ws-when', nice(e.due)), btn('Remove', () => { state.items = W.remove(state.items, e); commit(); say(label(e) + ' removed.'); }, 'ws-btn alt', 'Remove ' + label(e))], chip(e, d))));
+  }
+
+  function renderCatalogue() {
+    const flagged = new Set(state.items.map((e) => e.kind + ':' + e.id)), q = query.trim().toLowerCase();
+    let shown = 0;
+    const groups = ['viva', 'tool', 'drill', 'sim'].map((k) => {
+      const items = C.items.filter((i) => i.kind === k && (!q || i.label.toLowerCase().includes(q)));
+      shown += items.length;
+      const sec = mk('details', 'ws-group'); if (q) sec.open = true;
+      sec.append(mk('summary', null, `${KIND[k]}s (${items.length})`));
+      const ul = mk('ul', 'ws-list');
+      items.forEach((i) => ul.append(row(i, [flagged.has(k + ':' + i.id) ? mk('span', 'ws-when', 'Flagged') : btn('Flag', () => { state.items = W.flag(state.items, i, day()); commit(); say(`${i.label} flagged and due today.`); }, 'ws-btn alt', 'Flag ' + i.label)])));
+      sec.append(ul); sec.hidden = items.length === 0; return sec;
+    });
+    $('ws-cat').replaceChildren(...groups);
+    $('ws-cat-none').hidden = shown > 0;
+  }
 
   function render() {
     const on = st.optedIn();
     $('ws-off').hidden = on; $('ws-on').hidden = !on;
     const shared = W.fromParam(new URLSearchParams(location.search).get('w') || '');
     $('ws-shared').hidden = shared.length === 0;
-    if (shared.length) {
-      $('ws-shared-n').textContent = String(shared.length);
-      const ul = $('ws-shared-list'); ul.replaceChildren(...shared.map((r) => row(r, [])));
-    }
+    if (shared.length) { $('ws-shared-n').textContent = String(shared.length); $('ws-shared-list').replaceChildren(...shared.map((r) => row(r, []))); }
     if (!on) return;
-    const d = day(), dueList = W.due(list, d);
-    $('ws-count').textContent = list.length ? `${list.length} flagged, ${dueList.length} due today.` : 'Nothing flagged yet.';
-    $('ws-due').replaceChildren(...dueList.map((r) => row(r, [
-      btn('Got it', () => { list = W.review(list, r, true, d); commit(); say(`${label(r)}: next review in a few days.`); }),
-      btn('Still weak', () => { list = W.review(list, r, false, d); commit(); say(`${label(r)}: back to tomorrow.`); }),
-    ])));
-    const later = list.filter((e) => e.due > d);
-    $('ws-later').replaceChildren(...later.map((r) => row(r, [mk('span', 'ws-when', 'next ' + r.due), btn('Remove', () => { list = W.remove(list, r); commit(); })])));
-    const flagged = new Set(list.map((e) => e.kind + ':' + e.id));
-    const groups = ['viva', 'tool', 'drill', 'sim'].map((k) => {
-      const sec = mk('details', 'ws-group'); sec.append(mk('summary', null, KIND[k] + 's'));
-      const ul = mk('ul', 'ws-list');
-      C.items.filter((i) => i.kind === k).forEach((i) => ul.append(row(i, [flagged.has(k + ':' + i.id) ? mk('span', 'ws-when', 'flagged') : btn('Flag', () => { list = W.flag(list, i, day()); commit(); say(`${i.label} flagged.`); })])));
-      sec.append(ul); return sec;
-    });
-    $('ws-cat').replaceChildren(...groups);
+    const d = day();
+    renderSummary(d); renderFocus(d); renderDue(d); renderForecast(d); renderCatalogue();
+    $('ws-exam').value = state.settings.exam; $('ws-ret').value = String(state.settings.retention); $('ws-daily').value = String(state.settings.daily);
   }
 
   async function copy(text, done) {
     try { await navigator.clipboard.writeText(text); say(done); }
     catch (e) { const pre = $('ws-export'); pre.hidden = false; pre.textContent = text; say('Copying is blocked here, so the text is shown below to select and copy.'); }
   }
+  function download() {
+    const blob = new Blob([W.toBackup(state, day())], { type: 'application/json' }), a = mk('a');
+    a.href = URL.createObjectURL(blob); a.download = 'orthosg-weak-spots-' + day() + '.json';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    say('Backup saved as a file. Open this page in another browser and choose Restore to carry on there.');
+  }
+  function restore(file) {
+    if (!file) return;
+    if (file.size > 200000) { say('That file is too large to be a weak spots backup.'); return; }
+    file.text().then((t) => {
+      const b = W.fromBackup(t);
+      if (!b) { say('That file is not a weak spots backup, so nothing changed.'); return; }
+      const before = state.items.length; state = W.merge(state, b); commit();
+      say(`Backup restored: ${state.items.length - before} new topics, ${b.items.length} in the file. Where a topic was in both, the more recent review was kept.`);
+    }, () => say('That file could not be read.'));
+  }
 
   function init() {
-    $('ws-optin').addEventListener('click', () => { st.optIn(); if (!st.optedIn()) { say('This browser is blocking storage, so weak spots cannot be kept here.'); return; } list = st.load(); render(); say('Weak spots are on for this browser only.'); });
+    $('ws-optin').addEventListener('click', () => { st.optIn(); if (!st.optedIn()) { say('This browser is blocking storage, so weak spots cannot be kept here.'); return; } state = st.load(); render(); say('Weak spots are on for this browser only.'); });
     $('ws-add-shared').addEventListener('click', () => {
       if (!st.optedIn()) st.optIn();
       if (!st.optedIn()) { say('This browser is blocking storage, so the shared topics cannot be kept.'); return; }
-      const d = day(); W.fromParam(new URLSearchParams(location.search).get('w') || '').forEach((r) => { if (!list.some((e) => e.kind === r.kind && e.id === r.id)) list = W.flag(list, r, d); });
-      commit(); say('Shared topics added.');
+      state = st.load();
+      const d = day(); let n = 0;
+      W.fromParam(new URLSearchParams(location.search).get('w') || '').forEach((r) => { if (!state.items.some((e) => e.kind === r.kind && e.id === r.id)) { state.items = W.flag(state.items, r, d); n++; } });
+      commit(); say(`${n} shared ${n === 1 ? 'topic' : 'topics'} added. Topics you already had kept their progress.`);
     });
-    $('ws-copy-md').addEventListener('click', () => copy(W.toMarkdown(list, label, day()), 'Study plan copied.'));
-    $('ws-copy-link').addEventListener('click', () => copy(location.origin + location.pathname + '?w=' + encodeURIComponent(W.toParam(list)), 'Share link copied. It lists topics only.'));
-    $('ws-forget').addEventListener('click', () => { st.forget(); list = []; render(); say('Everything on this page is cleared from this browser.'); });
+    $('ws-more').addEventListener('click', () => { showAll = !showAll; render(); });
+    $('ws-q').addEventListener('input', (e) => { query = e.target.value; renderCatalogue(); });
+    $('ws-exam').addEventListener('change', (e) => { state.settings = W.cleanSettings({ ...state.settings, exam: e.target.value || '' }); commit(); say(state.settings.exam ? 'Exam date set. New reviews are fitted in before it.' : 'Exam date cleared.'); });
+    $('ws-ret').addEventListener('change', (e) => { state.settings = W.cleanSettings({ ...state.settings, retention: +e.target.value }); commit(); say('Target saved. It applies from your next review of each topic.'); });
+    $('ws-daily').addEventListener('change', (e) => { state.settings = W.cleanSettings({ ...state.settings, daily: +e.target.value }); commit(); say('Daily limit saved.'); });
+    $('ws-copy-md').addEventListener('click', () => copy(W.toMarkdown(state.items, label, day(), state.settings), 'Study plan copied.'));
+    $('ws-copy-link').addEventListener('click', () => copy(location.origin + location.pathname + '?w=' + encodeURIComponent(W.toParam(state.items)), 'Share link copied. It lists topics only, not your progress.'));
+    $('ws-backup').addEventListener('click', download);
+    $('ws-restore').addEventListener('change', (e) => { restore(e.target.files && e.target.files[0]); e.target.value = ''; });
+    $('ws-forget').addEventListener('click', () => {
+      if (!window.confirm('Clear every flagged topic, your schedule and your streak from this browser? A backup file is the only way to get them back.')) return;
+      st.forget(); state = W.cleanState(null); render(); say('Everything on this page is cleared from this browser.');
+    });
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
