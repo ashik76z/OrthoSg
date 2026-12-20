@@ -4,9 +4,9 @@
   "slug": "scoliosis",
   "title": "Scoliosis: idiopathic and neuromuscular",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:301d8276fe3ac1868a42301ee6ba09b1f7ca94a6224a8789f72b5ecd926962bf"
   },
   "exam_angle": "Screening and red flags, progression risk and maturity staging, bracing evidence, Lenke classification and fusion levels, and the contrast between adolescent idiopathic and neuromuscular scoliosis in cerebral palsy.",
   "stem": "A 13-year-old girl is referred after school screening with an asymmetric rib hump. The angle of trunk rotation is 8 degrees on the forward bend test.",

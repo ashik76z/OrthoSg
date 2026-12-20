@@ -4,9 +4,9 @@
   "slug": "torticollis",
   "title": "Torticollis and atlantoaxial rotatory subluxation",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:dad8621363a9b7ae9a9e8b14f0c8e1b710c0c518cd9c339ae785b8d11e820317"
   },
   "exam_angle": "Separating congenital muscular torticollis from red-flag secondary causes, Fielding-Hawkins classification and dynamic CT for atlantoaxial rotatory subluxation, physiological pseudosubluxation, and treatment timed to duration.",
   "stem": "A 6-year-old developed an acute painful neck tilt five days after a throat infection. The head is tilted to the right and rotated to the left.",

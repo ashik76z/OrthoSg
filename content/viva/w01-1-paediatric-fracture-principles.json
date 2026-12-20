@@ -4,9 +4,9 @@
   "slug": "paediatric-fracture-principles",
   "title": "General principles of paediatric fractures",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:401cf381d18cfeb2e5309c23bccc4c128bba5bb039501d9aee8470f366f6b3cd"
   },
   "exam_angle": "Compartment syndrome in young children, cast safety, the Salter-Harris classification with operative thresholds for intra-articular physeal injuries, and the basic science of immature bone, the physis and remodelling.",
   "stem": "A 5-year-old child had closed reduction and a long-arm cast for a displaced distal third forearm fracture. Four hours later the child is crying inconsolably and needing more analgesia than expected.",

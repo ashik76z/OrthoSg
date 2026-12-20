@@ -4,9 +4,9 @@
   "slug": "paediatric-ankle-and-foot-fractures",
   "title": "Paediatric ankle and foot fractures",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:c07b2ac8eadecb30105d4ff4a391e48cbc216940f9ace0bde69710c444993268"
   },
   "exam_angle": "Skin tenting, occult paediatric Lisfranc injuries and foot compartment syndrome, the Dias-Tachdjian classification, Tillaux and triplane fractures with CT and a 2 mm reduction threshold, fifth metatarsal base zones, and the physeal closure sequence that shapes transitional fractures.",
   "stem": "A 13-year-old twists his right ankle in external rotation playing basketball. He cannot bear weight and has anterolateral swelling with skin tenting over the anteromedial distal tibia. Both foot pulses are present.",

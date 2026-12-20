@@ -4,9 +4,9 @@
   "slug": "perthes-disease",
   "title": "Perthes disease",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:976ccd5e7ede488442abf840189b34751e5d4eb20234cb7b15e38fc913c68b04"
   },
   "exam_angle": "Referred knee pain and the irritable hip, the differential from sepsis, transient synovitis and epiphyseal dysplasia, Waldenström stages, the lateral pillar classification and age-based indications for containment, and the basic science of containment, epiphyseal blood supply, creeping substitution and hinge abduction.",
   "stem": "A 6-year-old boy has a painless limp for three months, now with mild medial knee and thigh pain. He has an antalgic gait with restricted internal rotation and abduction in flexion.",

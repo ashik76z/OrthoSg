@@ -4,9 +4,9 @@
   "slug": "paediatric-forearm-fractures",
   "title": "Paediatric forearm fractures",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:02268e188d9462cfc6e484dbb8272b60e62ed4dc993f5e66a666bea7d8537899"
   },
   "exam_angle": "Never missing a Monteggia lesion, posterior interosseous nerve palsy, the Bado and Judet classifications, elastic nailing and intramedullary radial neck reduction, and the biomechanics, blood supply and remodelling limits of the paediatric forearm.",
   "stem": "A 7-year-old falls onto an outstretched hand with pain and deformity of the right forearm. Forearm radiographs show a slightly angulated midshaft ulnar fracture with an apparently intact radius.",

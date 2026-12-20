@@ -4,9 +4,9 @@
   "slug": "clubfoot",
   "title": "Clubfoot (congenital talipes equinovarus)",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:6ea4942a26cd8eb7e0626f44b56d4d6816d4b654196fb9e863ca5168aca64328"
   },
   "exam_angle": "Screening for syndromic and neurogenic causes, Pirani scoring, the Ponseti sequence, Achilles tenotomy and bracing, and the basic science of tarsal pathoanatomy, subtalar coupling, collagen remodelling and tibialis anterior transfer.",
   "stem": "A 3-day-old newborn is referred with bilateral severe, rigid clubfeet.",

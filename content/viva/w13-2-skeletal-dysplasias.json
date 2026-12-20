@@ -4,9 +4,9 @@
   "slug": "skeletal-dysplasias",
   "title": "Skeletal dysplasias",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:978d2747e89a9ee63707a3d21c937245d6285a5a58067f635e8f61d7bbc619d2"
   },
   "exam_angle": "Cervicomedullary compression in achondroplasia, telling epiphyseal dysplasias from bilateral Perthes disease, malignant change in multiple osteochondromas, fibrous dysplasia and the shepherd's crook deformity, and the molecular basis of FGFR3 and GNAS disorders.",
   "stem": "A 6-month-old infant with achondroplasia has episodes of breath-holding and snoring during sleep, and head control remains poor.",

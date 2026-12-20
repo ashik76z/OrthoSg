@@ -51,6 +51,7 @@ test("the content hash ignores key order and the approval block, and changes wit
 
 test("approval gate: exact statement and a matching hash, nothing less", () => {
   const c = clone(cards[0]);
+  c.approval = { status: "draft", statement: null, content_hash: null };
   assert.equal(isApproved(c), false);
   c.approval = { status: "approved", statement: "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027", content_hash: contentHash(c) };
   assert.equal(isApproved(c), true);
@@ -60,7 +61,7 @@ test("approval gate: exact statement and a matching hash, nothing less", () => {
   assert.ok(validate(changed).some((m) => /content_hash does not match/.test(m)));
   const badWords = clone(c); badWords.approval.statement = "Approved by A/Prof Mohd Ashik, 4 Jan 2027";
   assert.equal(isApproved(badWords), false);
-  const draftWithStatement = clone(cards[0]); draftWithStatement.approval.statement = "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027";
+  const draftWithStatement = clone(cards[0]); draftWithStatement.approval.status = "draft"; draftWithStatement.approval.statement = "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027";
   assert.ok(validate(draftWithStatement).length > 0);
 });
 
@@ -124,5 +125,7 @@ test("a marking guide cites only the card's references and holds approval back u
   const bad = clone(g); bad.prompts.q2.pmids = ["99999999"];
   assert.ok(validateGuide(bad, card).some((m) => /must be a reference on the card/.test(m)));
   const data = rd("viva/cards.js");
-  assert.match(data, /"slug":"perthes-disease"[^]*?"guide":\{"approved":false/);
+  assert.match(data, new RegExp(`"slug":"perthes-disease"[^]*?"guide":\\{"approved":${isApproved(g)}`));
+  const unapproved = clone(g); unapproved.prompts.q2.pass += " Edited.";
+  assert.equal(isApproved(unapproved), false, "editing an approved guide breaks its approval");
 });

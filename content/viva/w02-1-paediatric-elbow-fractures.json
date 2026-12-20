@@ -4,9 +4,9 @@
   "slug": "paediatric-elbow-fractures",
   "title": "Paediatric elbow fractures",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:089ae9ea228257f5248128ba9be1de0cc56f6e1d1a83acf28e51d716f116027a"
   },
   "exam_angle": "Neurovascular assessment in supracondylar fractures, the pink pulseless and pale pulseless hand, lateral pin configuration, lateral condyle reduction thresholds with preservation of the posterior blood supply, and the pathomechanics of cubitus varus.",
   "stem": "A 6-year-old falls from climbing bars and presents with a grossly deformed elbow, marked antecubital swelling and anterior skin puckering. The radial pulse is absent, but the hand is warm and pink with a capillary refill of 1.5 seconds.",
