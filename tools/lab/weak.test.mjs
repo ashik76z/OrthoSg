@@ -175,11 +175,11 @@ test('catalogue: 26 viva cards, 7 calculators, 6 drills, 1 simulator, all valid 
   assert.equal(new Set(C.items.map((i) => i.kind + ':' + i.id)).size, C.items.length);
 });
 
-test('page: banner, noindex, opt-in wording, no network, no innerHTML, no institution names, not in sitemap', () => {
+test('page: banner, indexable, opt-in wording, no network, no innerHTML, no institution names, in the sitemap', () => {
   const html = readFileSync('lab/weak-spots/index.html', 'utf8');
   const js = ['weak.js', 'catalogue.js', 'ui.js'].map((f) => readFileSync('lab/weak-spots/' + f, 'utf8')).join('\n');
   assert.ok(html.includes('Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.'));
-  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /<meta name="robots" content="noindex">/);
   assert.match(html, /Off until you turn it on/);
   assert.ok(!/<textarea|<form/i.test(html));
   const inputs = html.match(/<input[^>]*>/g) || [];
@@ -187,6 +187,6 @@ test('page: banner, noindex, opt-in wording, no network, no innerHTML, no instit
   assert.ok(!/ws-q'\)\.value[^;]*save|query[^;]*setItem/.test(js), 'the search text is never stored');
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|innerHTML|document\.cookie|indexedDB/.test(js));
   assert.ok(!/KKH|SingHealth|Duke-NUS|\bNUS\b|NTU|Panopto|Elentra/i.test(html + js));
-  assert.ok(!readFileSync('sitemap.xml', 'utf8').includes('/lab/'));
+  assert.ok(readFileSync('sitemap.xml', 'utf8').includes('https://www.orthosg.org/lab/weak-spots/'));
   assert.match(readFileSync('lab/weak-spots/weak.css', 'utf8'), /\.ws \[hidden\]\{display:none!important\}/, 'hidden panels stay hidden whatever their class says');
 });

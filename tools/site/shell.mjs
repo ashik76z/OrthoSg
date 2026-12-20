@@ -14,14 +14,15 @@ export const NAV = (() => {
   if (!Array.isArray(nav) || nav.length < 2) throw new Error("registry.json: nav must list the main sections");
   for (const n of nav) {
     if (!n.label || !/^\/[a-z0-9./-]*$/.test(n.href ?? "")) throw new Error(`registry.json nav: bad entry ${JSON.stringify(n)}`);
-    if (/fellowship/i.test(n.href + n.label)) throw new Error("registry.json nav must not link the unlisted fellowship page");
   }
   return nav;
 })();
 
 // the nav section a page belongs to: "/atlas/scfe/index.html" -> "/atlas", "games/x.html" -> "/games"
+// pages served under another path by a vercel.json rewrite count under that path: "calc/index.html" -> "/tools"
+const SERVED_AS = Object.fromEntries((JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8")).rewrites ?? []).map((r) => [r.destination.replace(/^\/+/, ""), r.source.replace(/\/$/, "")]));
 export const sectionOf = (file) => {
-  const p = "/" + file.replace(/^\/+/, "").replace(/(^|\/)index\.html$/, "").replace(/\/$/, "");
+  const p = SERVED_AS[file.replace(/^\/+/, "")] ?? "/" + file.replace(/^\/+/, "").replace(/(^|\/)index\.html$/, "").replace(/\/$/, "");
   return NAV.find((n) => p === n.href || p.startsWith(n.href.replace(/\.html$/, "") + "/"))?.href ?? null;
 };
 

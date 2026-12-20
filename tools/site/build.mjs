@@ -34,7 +34,6 @@ const human = (d) => { const [y, m, day] = d.split("-").map(Number); return `${d
 
 const reg = JSON.parse(rd("content/site/registry.json"));
 const FORM = reg.feedback.form;
-const forbidden = (s) => /fellowship/i.test(String(s));
 
 // ---------- read the owning files ----------
 // Atlas: order from the Atlas index, details from each page
@@ -90,7 +89,6 @@ for (const e of log) {
   if (e.date > prev) fail(`changelog: newest first (${e.date} after ${prev})`);
   if (!TYPES[e.type]) fail(`changelog ${e.date}: type must be one of ${Object.keys(TYPES).join(", ")}`);
   if (!e.title || !e.body) fail(`changelog ${e.date}: title and body`);
-  if (forbidden(e.title + e.body)) fail(`changelog ${e.date} mentions the unlisted fellowship page`);
   prev = e.date;
 }
 
@@ -100,7 +98,6 @@ const labels = reg.review_labels;
 const resources = reg.resources.filter((r) => r.visible !== false).map((r) => {
   for (const k of ["id", "title", "href", "intent", "summary", "review", "audience", "time"]) if (!r[k]) fail(`resource ${r.id}: ${k} missing`);
   if (!labels[r.review]) fail(`resource ${r.id}: review "${r.review}" unknown`);
-  if (forbidden(JSON.stringify(r))) fail(`resource ${r.id} points at the unlisted fellowship page`);
   if (/\{count\}/.test(r.summary) && !COUNTS[r.count]) fail(`resource ${r.id}: summary needs a count source`);
   const summary = r.summary.replace("{count}", word(COUNTS[r.count] ?? 0));
   let links = r.links;
@@ -132,15 +129,17 @@ const topics = reg.topics.map((t) => {
 const heroTopic = topics.find((t) => t.id === reg.hero_topic) ?? fail("hero_topic not found");
 const film = atlas.filter((a) => !reg.daily.film_exclude.includes(a.slug));
 
-// every internal link must resolve to a file in this repository
+// every internal link must resolve to a file in this repository (or to the file a vercel.json rewrite serves)
+const REWRITES = Object.fromEntries((JSON.parse(rd("vercel.json")).rewrites ?? []).map((r) => [r.source.replace(/\/$/, "") || "/", r.destination]));
+const route = (href) => { const p = href.split(/[?#]/)[0]; return REWRITES[p.replace(/\/$/, "") || "/"] ?? p; };
 const exists = (href) => {
-  const p = href.split(/[?#]/)[0];
+  const p = route(href);
   if (!p.startsWith("/")) return true;
   const f = join(ROOT, p);
   return (existsSync(f) && statSync(f).isFile()) || existsSync(join(f, "index.html")) || existsSync(f + ".html");
 };
 const allLinks = [...resources.flatMap((r) => [r.href, r.preview, ...r.links.map((l) => l.href)]), ...topics.flatMap((t) => t.steps.map((s) => s.href)), ...formats.map((f) => f.href)];
-const fileOf = (href) => { const f = join(ROOT, href.split(/[?#]/)[0]); return existsSync(f) && statSync(f).isFile() ? f : existsSync(join(f, "index.html")) ? join(f, "index.html") : f + ".html"; };
+const fileOf = (href) => { const f = join(ROOT, route(href)); return existsSync(f) && statSync(f).isFile() ? f : existsSync(join(f, "index.html")) ? join(f, "index.html") : f + ".html"; };
 for (const h of allLinks) {
   if (!h) continue;
   if (!exists(h)) fail(`link points nowhere: ${h}`);
@@ -220,8 +219,7 @@ const pathsHtml = `    <ol class="paths" id="paths">
 ${resources.map((r, i) => `      <li class="path" id="path-${r.id}">
         <h3 class="path-h"><a class="path-row" href="${esc(r.href)}" data-panel="pd-${r.id}"><span class="path-n">${pad(i + 1)}</span><span class="path-i">${esc(r.intent)}</span><span class="path-r">${esc(r.title)}</span></a></h3>
         <div class="path-d" id="pd-${r.id}">
-          <figure class="path-fig"><img src="${esc(r.preview)}" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>
-          <div class="path-txt">
+${r.preview ? `          <figure class="path-fig"><img src="${esc(r.preview)}" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>\n` : ""}          <div class="path-txt">
             <p class="path-name">${esc(r.title)}</p>
             <p class="path-sum">${esc(r.summary)}</p>
             <dl class="path-meta">
@@ -229,10 +227,9 @@ ${resources.map((r, i) => `      <li class="path" id="path-${r.id}">
               <div><dt>Time</dt><dd>${esc(r.time)}</dd></div>
               <div><dt>Review</dt><dd><a href="/about.html#ch6">${mark(r.review)}${esc(reviewText(r))}</a></dd></div>
             </dl>
-            <ul class="path-links">
+${r.links.length ? `            <ul class="path-links">
 ${r.links.slice(0, 6).map((l) => `              <li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("\n")}
-            </ul>
-            <a class="btn" href="${esc(r.href)}">Open ${esc(r.title)} <span aria-hidden="true">→</span></a>
+            </ul>\n` : ""}            <a class="btn" href="${esc(r.href)}">Open ${esc(r.title)} <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </li>`).join("\n")}
@@ -249,7 +246,7 @@ ${log.slice(3).map((e) => `        ${logAboutItem(e)}`).join("\n")}
       </ol>
       </details>` : ""}`;
 
-const resAbout = resources.map((r, i) => `      <li><span class="ab-num">${pad(i + 1)}</span><h3><a href="${esc(r.href)}">${esc(r.title)}</a></h3><p>${esc(r.summary)}</p><p class="ab-state">${mark(r.review)}${esc(labels[r.review].label)}</p><figure class="ab-prev" aria-hidden="true"><img src="${esc(r.preview)}" alt="" width="640" height="400" loading="lazy" decoding="async"></figure><span class="ab-arrow" aria-hidden="true">→</span></li>`).join("\n");
+const resAbout = resources.map((r, i) => `      <li><span class="ab-num">${pad(i + 1)}</span><h3><a href="${esc(r.href)}">${esc(r.title)}</a></h3><p>${esc(r.summary)}</p><p class="ab-state">${mark(r.review)}${esc(labels[r.review].label)}</p>${r.preview ? `<figure class="ab-prev" aria-hidden="true"><img src="${esc(r.preview)}" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>` : ""}<span class="ab-arrow" aria-hidden="true">→</span></li>`).join("\n");
 
 const foot = `<footer class="foot" id="site-foot">
   <div class="wrap">
@@ -367,7 +364,7 @@ for (const a of atlas) {
     out.set(f, atlasPage({ html: out.get(f) ?? rd(f), file: f, slug: a.slug, title: a.title, approved: a.approved, prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
   });
 }
-// Section pages: a CollectionPage or LearningResource that lists only live, listed pages (never /fellowship or drafts).
+// Section pages: a CollectionPage or LearningResource that lists only live, listed pages.
 const ldTag = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const site = { "@type": "WebSite", name: "OrthoSG", url: `${SITE}/` };
 const learners = { "@type": "Audience", audienceType: "Medical students and orthopaedic trainees" };
@@ -400,7 +397,7 @@ for (const g of games) {
   seoPage(f, h, card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/) || `${g.name} · OrthoSG Arcade`, desc, url: `${SITE}/games/${g.slug}.html`, needDesc: !own }));
 }
 
-// sitemap: home, every visible resource, About, Atlas pages, games and published literature issues
+// sitemap: home, every visible resource (the fellowship, viva, tools and lab pages included), About, Atlas pages, games and published literature issues
 const smap = [["/", null], ...resources.map((r) => [r.href, null]), ["/about.html", null],
   ...atlas.map((a) => [a.href, iso(a.approved)]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
   ...issues.map((d) => [`/literature/${d.issue_month}`, (d.reviewed_at ?? d.generated_at ?? "").slice(0, 10) || null])];
@@ -409,7 +406,6 @@ const smapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/site/build.mjs. Do not edit by hand. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${smap.filter(([p]) => !seen.has(p) && seen.add(p)).map(([p, lm]) => {
-  if (forbidden(p)) fail(`sitemap would list ${p}`);
   if (!exists(p)) fail(`sitemap: ${p} has no page`);
   return `  <url><loc>${SITE}${p}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ""}</url>`;
 }).join("\n")}
@@ -442,7 +438,6 @@ for (const f of htmlFiles().sort()) {
 }
 for (const n of NAV) if (!exists(n.href)) fail(`nav points nowhere: ${n.href}`);
 
-for (const [f, s] of out) if (forbidden(s.replace(/fellowship\s+page/gi, ""))) { /* pages may say nothing about it */ if (/\/fellowship/.test(s)) fail(`${f} links the unlisted fellowship page`); }
 
 const drift = [];
 for (const [f, s] of out) {

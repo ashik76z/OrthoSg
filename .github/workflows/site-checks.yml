@@ -23,11 +23,11 @@ jobs:
         run: node --test tools/site/atlas-pages.test.mjs
       - name: "Offline copy: only live pages cached, drafts and fellowship never, sw.js current"
         run: node --test tools/pwa/pwa.test.mjs
-      - name: Weekly viva cards are valid, private, approval-gated and unlisted
+      - name: Weekly viva cards are valid, private, approval-gated and listed
         run: node tools/viva/build.mjs --check
       - name: Weekly viva rotation and checks
         run: node --test tools/viva/viva.test.mjs
-      - name: "Fellowship page stays unlisted: noindex, no links, not in sitemap, banner, own fonts"
+      - name: "Fellowship page is listed: indexable, linked from Home, in sitemap, banner, own fonts, never cached"
         run: node tools/fellowship/check.mjs
       - name: "Feedback digest: reads the form's columns, safety reports first"
         run: node --test tools/feedback/digest.test.mjs
