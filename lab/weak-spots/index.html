@@ -122,7 +122,7 @@
         <label class="ws-field" for="ws-ret">Target recall
           <select id="ws-ret"><option value="0.85">85%: fewer reviews</option><option value="0.9">90%: balanced (recommended)</option><option value="0.95">95%: more reviews</option></select></label>
       </details>
-      <p class="ws-note">The schedule uses the FSRS-4.5 memory model with its published default settings. With an exam date, no review is scheduled after it.</p>
+      <p class="ws-note">The schedule uses the FSRS-4.5 memory model with its published default settings. With an exam date, no review is scheduled after it, and in the final 14 days reviews come closer together.</p>
     </section>
 
     <section aria-labelledby="ws-take-h">
@@ -136,6 +136,10 @@
         <button type="button" class="ws-btn alt ws-danger" id="ws-forget">Forget everything</button>
       </div>
       <p class="ws-note">A backup file moves your whole schedule to another browser or phone, with no account. A share link lists topics only.</p>
+      <details class="ws-group"><summary>What this page keeps</summary>
+        <p class="ws-note">This is everything stored in this browser for this page, exactly as saved. Nothing else is kept and nothing is sent.</p>
+        <pre class="ws-export" id="ws-stored"></pre>
+      </details>
       <pre id="ws-export" class="ws-export" hidden></pre>
     </section>
   </div>

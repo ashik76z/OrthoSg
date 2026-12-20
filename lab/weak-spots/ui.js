@@ -38,7 +38,7 @@
   }
   function chip(e, d) {
     const s = W.strength(e), r = W.recall(e, d);
-    const c = mk('span', 'ws-chip ws-' + s, STATE[s] + (r != null ? ' · ' + pct(r) + ' recall' : ''));
+    const c = mk('span', 'ws-chip ws-' + s, STATE[s] + (r != null ? ' · ' + pct(r) + ' recall' : '') + (e.lapses ? ` · forgot ${e.lapses}×` : ''));
     c.title = r != null ? 'Estimated chance you can do this from memory today' : 'Not reviewed yet';
     return c;
   }
@@ -46,7 +46,9 @@
   function grade(r, g) {
     const d = day(), before = W.due(state.items, d).findIndex((e) => e.kind === r.kind && e.id === r.id);
     state.items = W.review(state.items, r, g, d, state.settings);
-    state.days = W.logDay(state.days, d);
+    // a day counts towards the streak once today's due reviews are cleared, or the daily limit is reached
+    const doneToday = state.items.filter((x) => x.last === d).length;
+    if (!W.due(state.items, d).length || doneToday >= state.settings.daily) state.days = W.logDay(state.days, d);
     state.hist = W.snapshot(state, d);
     const e = state.items.find((x) => x.kind === r.kind && x.id === r.id), was = W.strength(r);
     commit();
@@ -62,7 +64,7 @@
     $('ws-stat-due').textContent = String(Math.min(s.due, cap)) + (s.due > cap ? ` of ${s.due}` : '');
     $('ws-stat-recall').textContent = s.recall == null ? '–' : pct(s.recall);
     $('ws-stat-streak').textContent = String(k.days);
-    $('ws-stat-streak-note').textContent = k.days === 0 ? 'review one topic to start' : k.today ? (k.rest ? 'done today · rest day used' : 'done today') : 'review today to keep it';
+    $('ws-stat-streak-note').textContent = k.days === 0 ? 'clear a day’s reviews to start' : k.today ? (k.rest ? 'done today · rest day used' : 'done today') : 'clear today’s reviews to keep it';
     $('ws-stat-secure').textContent = `${s.by.secure} of ${s.total}`;
     const bar = $('ws-mix'); bar.replaceChildren();
     for (const key of ['secure', 'steady', 'learning', 'new']) {
@@ -77,7 +79,7 @@
     const ex = state.settings.exam;
     if (ex && ex >= d) {
       const left = W.daysBetween(d, ex), risk = W.examRisk(state.items, state.settings);
-      $('ws-exam-line').textContent = `${left === 0 ? 'Exam today' : left + (left === 1 ? ' day' : ' days') + ' to your exam'}. ${risk ? risk + (risk === 1 ? ' topic still needs' : ' topics still need') + ' reviews to hold until then; the schedule fits them in before the date.' : 'Every flagged topic should hold until then.'}`;
+      $('ws-exam-line').textContent = `${left === 0 ? 'Exam today' : left + (left === 1 ? ' day' : ' days') + ' to your exam'}${left <= 14 && left > 0 ? ' (final fortnight: reviews come closer together)' : ''}. ${risk ? risk + (risk === 1 ? ' topic still needs' : ' topics still need') + ' reviews to hold until then; the schedule fits them in before the date.' : 'Every flagged topic should hold until then.'}`;
     } else $('ws-exam-line').textContent = ex ? 'Your exam date has passed. Change it in Settings.' : 'Add an exam date in Settings and every review is fitted in before it.';
   }
 
@@ -174,7 +176,10 @@
     if (shared.length) { $('ws-shared-n').textContent = String(shared.length); $('ws-shared-list').replaceChildren(...shared.map((r) => row(r, []))); }
     if (!on) return;
     const d = day();
+    // a day with nothing due still counts once the learner has started reviewing
+    if (state.items.some((e) => e.reps) && !W.due(state.items, d).length && !state.days.includes(d)) { state.days = W.logDay(state.days, d); st.save(state); }
     renderSummary(d); renderFocus(d); renderDue(d); renderForecast(d); renderCatalogue();
+    $('ws-stored').textContent = JSON.stringify(W.cleanState(state), null, 1);
     $('ws-exam').value = state.settings.exam; $('ws-ret').value = String(state.settings.retention); $('ws-daily').value = String(state.settings.daily);
   }
 

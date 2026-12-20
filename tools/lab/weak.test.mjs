@@ -56,6 +56,14 @@ test('an exam date caps every interval so the next review lands before it', () =
   assert.equal(W.examRisk([], S()), null);
 });
 
+test('in the final 14 days before an exam reviews come closer together', () => {
+  let l = W.flag([], ref('viva', 'perthes-disease'), D);
+  l = W.review(l, l[0], 3, D, S()); const day = l[0].due;
+  const far = W.preview(l[0], day, S({ exam: '2027-06-01' }))[3], near = W.preview(l[0], day, S({ exam: W.addDays(day, 14) }))[3];
+  assert.ok(near < far, `near ${near} < far ${far}`);
+  assert.equal(W.preview(l[0], day, S({ exam: W.addDays(day, 14), retention: 0.95 }))[3], near, 'never below a 95% target');
+});
+
 test('due lists weakest first: lowest recall, then new flags', () => {
   const l = [{ kind: 'viva', id: 'scoliosis', s: 2, d: 5, last: '2026-12-10', due: '2026-12-12', reps: 1, lapses: 0 },
     { kind: 'drill', id: 'cobb', s: 0, d: 0, last: '', due: D, reps: 0, lapses: 0 },

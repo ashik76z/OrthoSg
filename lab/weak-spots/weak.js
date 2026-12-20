@@ -42,7 +42,10 @@
   /** days until the next review for a stability, capped so it lands before an exam date if one is set */
   function plan(S, g, day, settings) {
     const s = Object.assign({}, DEFAULTS, settings);
-    let n = g === 1 ? 1 : Math.round(intervalFor(S, s.retention));
+    // In the last 14 days before an exam the target rises to at least 95%, so reviews come closer together as the
+    // exam nears (optimal gaps shrink as the test gets closer: Cepeda et al. 2008, doi:10.1111/j.1467-9280.2008.02209.x).
+    const near = isDay(s.exam) && s.exam > day && daysBetween(day, s.exam) <= 14;
+    let n = g === 1 ? 1 : Math.round(intervalFor(S, near ? Math.max(s.retention, 0.95) : s.retention));
     n = clamp(n, 1, MAX_INTERVAL);
     if (isDay(s.exam) && s.exam > day) n = Math.min(n, Math.max(1, daysBetween(day, s.exam) - 1));
     return n;
