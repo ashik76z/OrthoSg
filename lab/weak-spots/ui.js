@@ -48,9 +48,10 @@
     state.items = W.review(state.items, r, g, d, state.settings);
     state.days = W.logDay(state.days, d);
     state.hist = W.snapshot(state, d);
-    const e = state.items.find((x) => x.kind === r.kind && x.id === r.id);
+    const e = state.items.find((x) => x.kind === r.kind && x.id === r.id), was = W.strength(r);
     commit();
-    say(`${label(r)}: ${W.GRADES[g].toLowerCase()}. Next review ${nice(e.due)}.`);
+    say(W.strength(e) === 'secure' && was !== 'secure' ? `${label(r)} is now secure: it should hold for 3 weeks or more. Next review ${nice(e.due)}.`
+      : `${label(r)}: ${W.GRADES[g].toLowerCase()}. Next review ${nice(e.due)}.`);
     const rows = $('ws-due').querySelectorAll('.ws-grade');
     const next = rows[Math.min(Math.max(before, 0), rows.length - 1)];
     (next || $('ws-due-h')).focus();
@@ -70,7 +71,7 @@
     }
     $('ws-mix-key').textContent = ['secure', 'steady', 'learning', 'new'].map((x) => `${STATE[x]} ${s.by[x]}`).join(' · ');
     const wk = W.week(state.days, d);
-    $('ws-week').textContent = `This week you reviewed on ${wk.n} of 7 days. Aim for ${wk.goal}.`;
+    $('ws-week').textContent = `${wk.n} of 7 days this week (aim ${wk.goal})`;
     renderKinds(d); renderTrend();
     $('ws-nudge').hidden = !W.backupDue(state, d);
     const ex = state.settings.exam;

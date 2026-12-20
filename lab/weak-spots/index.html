@@ -68,17 +68,18 @@
       <dl class="ws-tiles">
         <div class="ws-tile"><dt>Due today</dt><dd id="ws-stat-due">0</dd></div>
         <div class="ws-tile"><dt>Recall today</dt><dd id="ws-stat-recall">–</dd><dd class="ws-note">average estimate</dd></div>
-        <div class="ws-tile"><dt>Review streak</dt><dd id="ws-stat-streak">0</dd><dd class="ws-note" id="ws-stat-streak-note"></dd></div>
+        <div class="ws-tile"><dt>Review streak</dt><dd id="ws-stat-streak">0</dd><dd class="ws-note" id="ws-stat-streak-note"></dd><dd class="ws-note" id="ws-week"></dd></div>
         <div class="ws-tile"><dt>Secure</dt><dd id="ws-stat-secure">0</dd><dd class="ws-note">holding 3+ weeks</dd></div>
       </dl>
+      <p class="ws-exam-line" id="ws-exam-line"></p>
+      <p class="ws-nudge" id="ws-nudge" hidden>You have not saved a backup for a while. Browsers can clear saved data. <button type="button" class="ws-btn alt" id="ws-nudge-btn">Save backup file</button></p>
+      <details class="ws-group ws-more"><summary>More detail</summary>
       <div class="ws-mix" id="ws-mix" aria-hidden="true"></div>
       <p class="ws-note" id="ws-mix-key"></p>
-      <p class="ws-exam-line" id="ws-exam-line"></p>
-      <p class="ws-note" id="ws-week"></p>
-      <p class="ws-nudge" id="ws-nudge" hidden>You have not saved a backup for a while. Browsers can clear saved data. <button type="button" class="ws-btn alt" id="ws-nudge-btn">Save backup file</button></p>
       <table class="ws-kinds" id="ws-kinds" hidden><caption>By type of activity</caption>
         <thead><tr><th scope="col">Type</th><th scope="col">Flagged</th><th scope="col">Secure</th><th scope="col">Recall today</th></tr></thead><tbody id="ws-kinds-body"></tbody></table>
       <div id="ws-trend-wrap" hidden><h3 class="ws-h3">Week by week</h3><ul class="ws-trend" id="ws-trend"></ul></div>
+      </details>
     </section>
 
     <section id="ws-focus-wrap" aria-labelledby="ws-focus-h" hidden>
