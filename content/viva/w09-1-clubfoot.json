@@ -1,0 +1,43 @@
+{
+  "week": 9,
+  "order": 1,
+  "slug": "clubfoot",
+  "title": "Clubfoot (congenital talipes equinovarus)",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Screening for syndromic and neurogenic causes, Pirani scoring, the Ponseti sequence, Achilles tenotomy and bracing, and the basic science of tarsal pathoanatomy, subtalar coupling, collagen remodelling and tibialis anterior transfer.",
+  "stem": "A 3-day-old newborn is referred with bilateral severe, rigid clubfeet.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How do you examine the whole baby to exclude syndromic and neurogenic causes, how do you calculate the Pirani score, and which casting precautions prevent skin and bone complications?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Explain the Ponseti manipulation and casting sequence, the indications and technique for percutaneous Achilles tenotomy, and the bracing regimen afterwards."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Describe the three-dimensional pathoanatomy of the talus, navicular and calcaneus, and the subtalar coupling that allows the deformity to be corrected."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the histopathology of the contracted soft tissues, and the mechanobiology that lets infant collagen and cartilage remodel under serial casting."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain dynamic swing-phase supination in a relapsed clubfoot, and the principles and technique of tibialis anterior tendon transfer."
+    }
+  ],
+  "distinction": "A 4-year-old whose bracing stopped at 18 months has a rigid recurrence with fixed equinus and hindfoot varus. Contrast a Ponseti-based relapse pathway with posteromedial release, using long-term outcome evidence.",
+  "safety_trap": "Correcting equinus before adductus and varus, or pronating the foot, producing a rocker-bottom foot.",
+  "references": []
+}

@@ -1,0 +1,43 @@
+{
+  "week": 8,
+  "order": 1,
+  "slug": "perthes-disease",
+  "title": "Perthes disease",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Referred knee pain and the irritable hip, the differential from sepsis, transient synovitis and epiphyseal dysplasia, Waldenström stages, the lateral pillar classification and age-based indications for containment, and the basic science of containment, epiphyseal blood supply, creeping substitution and hinge abduction.",
+  "stem": "A 6-year-old boy has a painless limp for three months, now with mild medial knee and thigh pain. He has an antalgic gait with restricted internal rotation and abduction in flexion.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Which red flags must you rule out, and what is your initial management?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the Waldenström stages and the lateral pillar classification, and outline the evidence-based indications for containment surgery versus non-operative care."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the biomechanical rationale for containment and how it changes contact stresses across the fragmenting femoral head."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the blood supply of the capital femoral epiphysis between 4 and 8 years of age, and why it predisposes the hip to Perthes disease."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain creeping substitution, and the pathomechanics and consequences of hinge abduction."
+    }
+  ],
+  "distinction": "A 9-year-old in late fragmentation with lateral pillar C disease shows hinge abduction on arthrography. Why is a varus osteotomy contraindicated, and how would a valgus extension osteotomy with a shelf or Chiari procedure help?",
+  "safety_trap": "Performing a varus osteotomy on a hip with hinge abduction.",
+  "references": []
+}

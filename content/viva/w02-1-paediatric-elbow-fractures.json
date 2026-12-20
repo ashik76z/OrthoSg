@@ -1,0 +1,43 @@
+{
+  "week": 2,
+  "order": 1,
+  "slug": "paediatric-elbow-fractures",
+  "title": "Paediatric elbow fractures",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Neurovascular assessment in supracondylar fractures, the pink pulseless and pale pulseless hand, lateral pin configuration, lateral condyle reduction thresholds with preservation of the posterior blood supply, and the pathomechanics of cubitus varus.",
+  "stem": "A 6-year-old falls from climbing bars and presents with a grossly deformed elbow, marked antecubital swelling and anterior skin puckering. The radial pulse is absent, but the hand is warm and pink with a capillary refill of 1.5 seconds.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How do you assess the nerves and the circulation in this child, and what is your urgent management algorithm?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the Gartland classification of supracondylar fractures and the Jakob and Song classifications of lateral condyle fractures, with the surgical indications and approaches for each."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the structural geometry of the paediatric distal humerus, and compare the biomechanics of divergent lateral pins and crossed K-wires."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the blood supply of the lateral condyle and capitellum, and explain how poor surgical dissection leads to avascular necrosis, fishtail deformity and non-union."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Why do supracondylar fractures have little coronal remodelling potential, and what are the three-dimensional pathomechanics and long-term consequences of cubitus varus?"
+    }
+  ],
+  "distinction": "A 4-year-old presents eight weeks after a cast-treated lateral condyle fracture with a 4 mm displaced, rotated and ununited fragment. Weigh late open reduction against in-situ management with later reconstructive osteotomy.",
+  "safety_trap": "Hyperflexing a badly swollen elbow beyond 90 degrees to hold an unstable reduction.",
+  "references": []
+}
