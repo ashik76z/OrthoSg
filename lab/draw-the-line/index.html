@@ -36,7 +36,7 @@
 <main id="main">
 <section class="wrap intro" aria-labelledby="title">
   <h1 id="title">Draw the line</h1>
-  <p class="lede">Short drills on the lines and angles examiners ask you to draw. Drag the two ends of each line into place, check it against the reference, then read the film.</p>
+  <p class="lede">Short drills on the lines and angles examiners ask you to draw. Drag the handles of each line into place, check it against the reference, then read the film. Stuck? Ask for a hint or watch a worked demonstration.</p>
 </section>
 <section class="wrap limits" aria-label="Limits">
   <p><strong>Draft for clinician review.</strong> Every figure is an original schematic with exact geometry, not a radiograph and not a patient image. Nothing you draw is stored or sent.</p>
@@ -52,15 +52,34 @@
     <button type="button" class="dl-btn alt" data-drill="shenton" aria-pressed="false">Shenton&rsquo;s line</button>
     <button type="button" class="dl-btn alt" data-drill="critoe" aria-pressed="false">CRITOE order</button>
   </div>
+  <div class="dl-level" role="group" aria-label="Level">
+    <span class="dl-level-l" aria-hidden="true">Level</span>
+    <button type="button" class="dl-btn alt" data-level="standard" aria-pressed="true">Standard</button>
+    <button type="button" class="dl-btn alt" data-level="exam" aria-pressed="false">Exam</button>
+  </div>
   <p class="dl-prompt" id="dl-prompt"></p>
+  <p class="dl-score" id="dl-score"></p>
   <div class="dl-stage" id="dl-stage"><div class="dl-loupe" id="dl-loupe" hidden></div></div>
   <div class="dl-bar">
     <button type="button" class="dl-btn" id="dl-check">Check my lines</button>
+    <button type="button" class="dl-btn alt" id="dl-hint">Hint</button>
+    <button type="button" class="dl-btn alt" id="dl-show">Show me</button>
     <div class="dl-answers" id="dl-answers"></div>
     <button type="button" class="dl-btn" id="dl-next" hidden>Next figure</button>
   </div>
   <div class="dl-out" id="dl-out" aria-live="polite"></div>
-  <p class="dl-note">Tolerance: a line passes within 5&deg; of the reference direction and 10 units of its midpoint on a 400-unit figure. The Cobb angle passes within 5&deg;.</p>
+  <p class="dl-note" id="dl-note"></p>
+</section>
+
+<section class="wrap dl-tallys" aria-labelledby="h-tally">
+  <h2 id="h-tally">This session</h2>
+  <p class="dl-note">Kept in this tab only and cleared when you leave. Hinted figures count but do not build a streak; shown figures do not count.</p>
+  <div class="dl-tally-wrap">
+    <table class="dl-tally">
+      <thead><tr><th scope="col">Drill</th><th scope="col">Passed / tried</th><th scope="col">Streak (best)</th><th scope="col">Mean angle error</th><th scope="col">Hinted / shown</th></tr></thead>
+      <tbody id="dl-tally-body"></tbody>
+    </table>
+  </div>
 </section>
 
 <section class="wrap dl-refs" aria-labelledby="h-src">
