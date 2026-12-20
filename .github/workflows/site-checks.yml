@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "lab/**", "tools/lab/**", "viva/**", "tools/viva/**"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "lab/**", "tools/lab/**", "viva/**", "tools/viva/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**"]
 permissions:
   contents: read
 jobs:
@@ -27,5 +27,17 @@ jobs:
         run: node --test tools/viva/viva.test.mjs
       - name: "Fellowship page stays unlisted: noindex, no links, not in sitemap, banner, own fonts"
         run: node tools/fellowship/check.mjs
+      - name: "SCFE pinning simulator: geometry, scoring, sources and privacy"
+        run: node --test tools/lab/pinning.test.mjs
+      - name: "Draw-the-line drills: geometry, scoring, sources and privacy"
+        run: node --test tools/lab/drills.test.mjs
+      - name: "Open-licence film shortlist: licences, credits, nothing approved or shown yet"
+        run: node tools/lab/films.test.mjs
+      - name: "Teaching calculators: boundary tests, sources, banner and privacy"
+        run: node --test tools/calc/calc.test.mjs
+      - name: Finals topics sit in the 13 domains and the page matches content/finals/domains.json
+        run: node tools/finals/build.mjs --check
+      - name: Finals domain tests
+        run: node --test tools/finals/finals.test.mjs
       - name: Scripts parse
-        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js viva/viva.js viva/cards.js; do node --check "$f"; done
+        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js viva/viva.js viva/cards.js lab/scfe-pinning/pinning.js lab/scfe-pinning/ui.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js finals/domains.js; do node --check "$f"; done

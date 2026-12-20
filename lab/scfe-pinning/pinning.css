@@ -1,0 +1,31 @@
+/* OrthoSG SCFE pinning simulator: darkroom views on the shared page shell. */
+.pn{display:grid;gap:1rem}
+.pn-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.pn-case{margin:0;font-weight:600}
+.pn-views,.pn-arc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.pn figure{margin:0;background:#0b0e14;border-radius:12px;overflow:hidden}
+.pn svg{display:block;width:100%;height:auto}
+.pn-bone{fill:#2a2f38;stroke:#8b93a1;stroke-width:.6}
+.pn-head{fill:#3a414d;stroke:#d7dce4;stroke-width:.8}
+.pn-physis{fill:none;stroke:#6fb3a8;stroke-width:.8;stroke-dasharray:2 1.5}
+.pn-wire{stroke:#f2f4f7;stroke-width:1.2;stroke-linecap:round}
+.pn-ideal{stroke:#e8b04b;stroke-width:.9;stroke-dasharray:3 2}
+.pn-tip{fill:#7fd18b}.pn-tip.out{fill:#e5534b}
+.pn-label{fill:#c9ced6;font:600 5px var(--sans,system-ui,sans-serif)}
+.pn-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+.pn fieldset{border:1px solid var(--line,#d9d4c7);border-radius:10px;padding:.6rem .8rem;margin:0}
+.pn-sl{display:grid;gap:.25rem;margin:.4rem 0}
+.pn-sl input{width:100%;min-height:32px}
+.pn-out ul{list-style:none;padding:0;margin:0;display:grid;gap:.3rem}
+.pn-out li.ok{color:var(--ok,#1f7a45)}.pn-out li.no{color:var(--bad,#a33a2b)}
+.pn-angle,.pn-note,.pn-read{margin:.4rem 0;font-size:.95rem}
+.pn-h{margin:.8rem 0 0}
+.pn-3d{position:relative;height:min(55vh,440px);border-radius:12px;overflow:hidden;background:#101820}
+.pn-3d canvas{display:block}
+.pn .dl-btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+.pn .dl-btn.alt{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.pn .dl-btn.alt[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
+.pn .dl-btn:disabled{opacity:.55;cursor:default}
+.dl-refs h2{font-size:24px}
+.dl-src{font-size:14px;color:var(--muted);padding-left:20px}
+.dl-src a{color:var(--teal-ink)}

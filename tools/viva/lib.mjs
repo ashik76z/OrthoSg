@@ -9,6 +9,9 @@ export const APPROVER = "A/Prof Mohd Ashik";
 const MON = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec";
 export const STATEMENT_RE = new RegExp(`^Approved for publication by A/Prof Mohd Ashik, ([1-9]|[12]\\d|3[01]) (${MON}) 20\\d\\d$`);
 const FILE_RE = /^w(\d\d)-(\d)-([a-z0-9-]+)\.json$/;
+const TARGETS = ["q1", "q2", "q3", "q4", "q5", "distinction"];
+export const KINDS = ["landmark", "systematic_review", "guideline", "review", "topic_page"];
+const REF_KEYS = ["label", "doi", "pmid", "url", "for", "kind", "support", "strength"];
 const KEYS = ["week", "order", "slug", "title", "approval", "exam_angle", "stem", "questions", "distinction", "safety_trap", "references"];
 
 // Words and patterns that must never reach a public card: institutions, teaching logistics, rooms, people, dates and times.
@@ -72,6 +75,14 @@ export function validate(card, file = "") {
     need(r?.doi === null || /^10\.\d{4,}\/\S+$/.test(r?.doi ?? ""), `reference ${i + 1}: doi must be null or a DOI`);
     need(r?.pmid === null || /^\d{1,9}$/.test(r?.pmid ?? ""), `reference ${i + 1}: pmid must be null or digits`);
     need(/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(r?.url ?? "") && !/google\.com\/url/.test(r?.url ?? ""), `reference ${i + 1}: url must be a direct https link`);
+    if (r?.pmid) need(r.url === `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/` || !/pubmed/.test(r.url), `reference ${i + 1}: PubMed url must match the pmid`);
+    // optional evidence mapping: which prompts it supports, what kind of source, what it shows, how directly
+    if (r?.for !== undefined) need(Array.isArray(r.for) && r.for.length && r.for.every((t) => TARGETS.includes(t)) && new Set(r.for).size === r.for.length, `reference ${i + 1}: for must list q1 to q5 or distinction`);
+    if (r?.kind !== undefined) need(KINDS.includes(r.kind), `reference ${i + 1}: kind must be one of ${KINDS.join(", ")}`);
+    if (r?.support !== undefined) need(typeof r.support === "string" && r.support.trim().length >= 20 && r.support.length <= 400, `reference ${i + 1}: support must be one sentence of 20 to 400 characters`);
+    if (r?.strength !== undefined) need(["strong", "partial"].includes(r.strength), `reference ${i + 1}: strength must be strong or partial`);
+    const extra = Object.keys(r ?? {}).filter((k) => !REF_KEYS.includes(k));
+    need(!extra.length, `reference ${i + 1}: unknown field ${extra.join(", ")}`);
   });
   const a = card.approval ?? {};
   need(["draft", "approved"].includes(a.status), "approval.status must be draft or approved");
@@ -83,6 +94,43 @@ export function validate(card, file = "") {
   const { approval, ...pub } = card;
   for (const s of strings(pub)) for (const why of leaks(s)) p.push(`${why} found in "${s.slice(0, 60)}"`);
   return p;
+}
+
+// Optional per-card marking guides (pilot): content/viva/guides/<card file>.json.
+// Each prompt: pass (what a 6 covers), higher (what lifts it to 7 or 8), optional unsourced, and pmids that must be on the card.
+// A guide has its own approval block and hash; a card with a guide counts as approved only when both are approved.
+export function validateGuide(g, card) {
+  const p = [], need = (ok, m) => { if (!ok) p.push(m); };
+  need(JSON.stringify(Object.keys(g ?? {})) === JSON.stringify(["slug", "approval", "prompts"]), "guide keys must be exactly slug, approval, prompts");
+  need(card && g?.slug === card.slug, "guide slug must match its card");
+  const pm = new Set((card?.references ?? []).map((r) => r.pmid).filter(Boolean));
+  for (const [t, x] of Object.entries(g?.prompts ?? {})) {
+    need(TARGETS.includes(t), `guide prompt ${t} is not q1 to q5 or distinction`);
+    for (const k of ["pass", "higher"]) need(typeof x?.[k] === "string" && x[k].trim().length >= 20, `guide ${t}.${k} is missing or too short`);
+    need(Array.isArray(x?.pmids) && x.pmids.length > 0 && x.pmids.every((id) => pm.has(id)), `guide ${t}: every pmid must be a reference on the card`);
+    const extra = Object.keys(x ?? {}).filter((k) => !["pass", "higher", "unsourced", "pmids"].includes(k));
+    need(!extra.length, `guide ${t}: unknown field ${extra.join(", ")}`);
+  }
+  const a = g?.approval ?? {};
+  need(["draft", "approved"].includes(a.status), "guide approval.status must be draft or approved");
+  if (a.status === "draft") need(a.statement === null, "a draft guide has no approval statement");
+  if (a.status === "approved") need(isApproved(g), "guide approval statement or hash does not match");
+  for (const s of strings(g.prompts)) for (const why of leaks(s)) p.push(`${why} found in guide "${s.slice(0, 60)}"`);
+  return p;
+}
+
+export function loadGuides(root, cards) {
+  const dir = join(root, "content/viva/guides"), guides = {}, problems = [];
+  let files = [];
+  try { files = readdirSync(dir).filter((f) => f.endsWith(".json")); } catch { return { guides, problems }; }
+  for (const f of files) {
+    let g; try { g = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch (e) { problems.push(`guides/${f}: not valid JSON`); continue; }
+    const card = cards.find((c) => `w${String(c.week).padStart(2, "0")}-${c.order}-${c.slug}.json` === f);
+    if (!card) { problems.push(`guides/${f}: no card with that file name`); continue; }
+    for (const m of validateGuide(g, card)) problems.push(`guides/${f}: ${m}`);
+    guides[card.slug] = g;
+  }
+  return { guides, problems };
 }
 
 export function loadCards(root) {
@@ -117,4 +165,9 @@ export function pick(cardsByWeek, w) {
   const list = cardsByWeek[slot + 1] ?? [];
   return { week: slot + 1, round, card: list.length ? list[((round % list.length) + list.length) % list.length] : null };
 }
+// ---- self-marking, identical to the browser code in viva/viva.js ----
+// The closed 4 to 8 viva scale; the lowest mark on a card sets when to see it again.
+export const REVIEW_DAYS = {4:2,5:4,6:7,7:14,8:28};
+export const reviewDays = (marks) => { const m = marks.filter((x) => Number.isInteger(x) && x >= 4 && x <= 8); return m.length ? REVIEW_DAYS[Math.min(...m)] : null; };
+
 export const byWeek = (cards) => cards.reduce((o, c) => ((o[c.week] ??= []).push(c), o), {});

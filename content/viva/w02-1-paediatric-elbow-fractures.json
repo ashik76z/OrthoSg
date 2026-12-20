@@ -4,9 +4,9 @@
   "slug": "paediatric-elbow-fractures",
   "title": "Paediatric elbow fractures",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:089ae9ea228257f5248128ba9be1de0cc56f6e1d1a83acf28e51d716f116027a"
   },
   "exam_angle": "Neurovascular assessment in supracondylar fractures, the pink pulseless and pale pulseless hand, lateral pin configuration, lateral condyle reduction thresholds with preservation of the posterior blood supply, and the pathomechanics of cubitus varus.",
   "stem": "A 6-year-old falls from climbing bars and presents with a grossly deformed elbow, marked antecubital swelling and anterior skin puckering. The radial pulse is absent, but the hand is warm and pink with a capillary refill of 1.5 seconds.",
@@ -39,5 +39,93 @@
   ],
   "distinction": "A 4-year-old presents eight weeks after a cast-treated lateral condyle fracture with a 4 mm displaced, rotated and ununited fragment. Weigh late open reduction against in-situ management with later reconstructive osteotomy.",
   "safety_trap": "Hyperflexing a badly swollen elbow beyond 90 degrees to hold an unstable reduction.",
-  "references": []
+  "references": [
+    {
+      "label": "Kocher MS, Kasser JR, Waters PM, Bae D, Snyder BD, et al. Lateral entry compared with medial and lateral entry pin fixation for completely displaced supracondylar humeral fractures in children. A randomized clinical trial. J Bone Joint Surg Am 2007;89(4):706-12",
+      "doi": "10.2106/JBJS.F.00379",
+      "pmid": "17403790",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17403790/",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Level I RCT in Gartland type III fractures: lateral-only and crossed pinning gave equivalent stability and outcomes with no iatrogenic ulnar nerve injury in either arm.",
+      "strength": "strong"
+    },
+    {
+      "label": "Skaggs DL, Cluck MW, Mostofi A, Flynn JM, Kay RM. Lateral-entry pin fixation in the management of supracondylar fractures in children. J Bone Joint Surg Am 2004;86(4):702-7",
+      "doi": "10.2106/00004623-200404000-00006",
+      "pmid": "15069133",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15069133/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "124 consecutive lateral-pin fixations with no loss of reduction or ulnar nerve injury; sets out the technical rules (maximal pin spread at the fracture, engage both columns, low threshold for a third pin).",
+      "strength": "strong"
+    },
+    {
+      "label": "Song KS, Kang CH, Min BW, Bae KC, Cho CH, et al. Closed reduction and internal fixation of displaced unstable lateral condylar fractures of the humerus in children. J Bone Joint Surg Am 2008;90(12):2673-81",
+      "doi": "10.2106/JBJS.G.01227",
+      "pmid": "19047713",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19047713/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Introduces the five-stage Song classification of lateral condyle fractures with a treatment algorithm; open reduction advised if more than 2 mm displacement remains after closed reduction.",
+      "strength": "strong"
+    },
+    {
+      "label": "British Orthopaedic Association. BOAST: Supracondylar fractures of the humerus in children. BOA Standards for Trauma, updated October 2020",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.boa.ac.uk/resource/boast-11-pdf.html",
+      "for": [
+        "q1",
+        "q3"
+      ],
+      "kind": "guideline",
+      "support": "UK standard: document neurovascular status (radial, median including AIN, ulnar) before and after surgery; urgent surgery for a pulseless or poorly perfused hand; explore the brachial artery only if ischaemia persists after reduction; at least two cortex-engaging wires, divergent lateral wires lowering ulnar nerve risk.",
+      "strength": "strong"
+    },
+    {
+      "label": "Liu TJ, Wang EB, Dai Q, Zhang LJ, Li QW, et al. Open reduction and internal fixation for the treatment of fractures of the lateral humeral condyle with an early delayed presentation in children: a radiological and clinical prospective study. Bone Joint J 2016;98-B(2):244-8",
+      "doi": "10.1302/0301-620X.98B2.34429",
+      "pmid": "26850431",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26850431/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Prospective series of 16 children fixed a mean 7.4 weeks after a lateral condyle fracture: function improved and no avascular necrosis occurred, though fishtail deformity and partial lateral physeal closure were common, supporting late open fixation.",
+      "strength": "partial"
+    },
+    {
+      "label": "Saraf SK, Khare GN. Late presentation of fractures of the lateral condyle of the humerus in children. Indian J Orthop 2011;45(1):39-44",
+      "doi": "10.4103/0019-5413.67119",
+      "pmid": "21221222",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21221222/",
+      "for": [
+        "q4",
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "In 21 late-fixed lateral condyle fractures, results worsened as delay grew beyond 8 weeks, with avascular necrosis and premature fusion in the latest group; the authors stress gentle dissection of soft-tissue attachments to avoid these complications.",
+      "strength": "partial"
+    },
+    {
+      "label": "O'Driscoll SW, Spinner RJ, McKee MD, Kibler WB, Hastings H, et al. Tardy posterolateral rotatory instability of the elbow due to cubitus varus. J Bone Joint Surg Am 2001;83(9):1358-69",
+      "doi": "10.2106/00004623-200109000-00011",
+      "pmid": "11568199",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11568199/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "In 25 limbs, cubitus varus from childhood supracondylar malunion led two to three decades later to posterolateral rotatory instability, as the medially shifted axis, olecranon and triceps pull stretch the lateral ligament complex.",
+      "strength": "partial"
+    }
+  ]
 }
