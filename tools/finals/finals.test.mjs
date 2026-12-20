@@ -70,3 +70,12 @@ test("the dropdown keeps exact topic text as the value and shows the tier in the
   assert.match(js, /const DUE = \[1, 3, 10\]/);
   assert.match(js, /keepBox && keepBox\.checked/, "progress is stored only after opting in");
 });
+
+test("can't-miss topics are real topics, flagged in the dropdown and suggested first", () => {
+  const src = JSON.parse(rd("content/finals/domains.json"));
+  const all = new Set(ds.flatMap((d) => d.topics));
+  assert.ok(src.cant_miss.length >= 10);
+  for (const t of src.cant_miss) assert.ok(all.has(t), t);
+  assert.match(selectHtml(ds), /compartment syndrome · must see · can’t miss<\/option>/);
+  assert.match(rd("finals/finals.js"), /can’t-miss topic not yet practised/);
+});

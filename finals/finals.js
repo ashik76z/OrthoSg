@@ -38,6 +38,7 @@
   // and then only {topic: {on, conf, due}} in localStorage. Review spacing: not yet 1 day, shaky 3, secure 10.
   const D = window.FINALS_DOMAINS || [];
   const tierOf = (t) => { for (const d of D) if (d.tiers && d.tiers[t]) return d.tiers[t]; return null; };
+  const cantMiss = (t) => D.some((d) => (d.cant_miss || []).includes(t));
   const SHORT = { 'must know, must see': 'must see', 'must know, good to see': 'must know', 'good to know': 'good to know' };
   const DUE = [1, 3, 10], CONF = ['not yet', 'shaky', 'secure'];
   const day = (n = 0) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -58,7 +59,7 @@
     D.forEach((d) => {
       const g = document.createElement('optgroup'); g.label = d.title;
       d.topics.filter((t) => !mustOnly.checked || d.tiers[t] !== 'good to know').forEach((t) => {
-        const o = document.createElement('option'); o.value = t; o.dataset.tier = d.tiers[t]; o.textContent = `${t} · ${SHORT[d.tiers[t]]}`; g.append(o);
+        const o = document.createElement('option'); o.value = t; o.dataset.tier = d.tiers[t]; o.textContent = `${t} · ${SHORT[d.tiers[t]]}${cantMiss(t) ? ' · can’t miss' : ''}`; g.append(o);
       });
       if (g.children.length) topic.append(g);
     });
@@ -67,8 +68,9 @@
   const describe = () => {
     if (!info) return;
     const t = topic.value, tier = tierOf(t), p = prog[t];
+    showDue();
     if (!tier) { info.textContent = ''; if (dom) dom.textContent = ''; return; }
-    let line = `Priority: ${tier}.`;
+    let line = `Priority: ${tier}.${cantMiss(t) ? ' Time-critical: a can’t-miss topic for a safe junior.' : ''}`;
     if (p) line += ` Last practised ${nice(p.on)}, felt ${CONF[p.conf]}; ${p.due <= day() ? 'due again now' : `revisit on ${nice(p.due)}`}.`;
     info.textContent = line;
     document.querySelectorAll('input[name="conf"]').forEach((r) => { r.checked = !!p && +r.value === p.conf; });
@@ -79,6 +81,16 @@
       dom.textContent = `${d.title}: ${done.length} of ${d.topics.length} topics practised, ${done.filter((x) => prog[x].conf === 2).length} secure, ${due} due. Must-see topics not yet practised: ${left}.`;
     }
   };
+  // topics due today, each one tap away
+  const dueBox = document.getElementById('t-due');
+  function showDue() {
+    if (!dueBox) return;
+    const list = D.flatMap((d) => d.topics).filter((t) => prog[t] && prog[t].due <= day()).sort((a, b) => prog[a].due.localeCompare(prog[b].due));
+    dueBox.replaceChildren();
+    if (!list.length) return;
+    dueBox.append(`Due for review (${list.length}): `);
+    list.slice(0, 8).forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t; b.addEventListener('click', () => { topic.value = t; store('osg-finals-topic', t); fill(); describe(); }); dueBox.append(b, ' '); });
+  }
   document.querySelectorAll('input[name="conf"]').forEach((r) => r.addEventListener('change', () => {
     const t = topic.value; if (!tierOf(t)) return;
     prog[t] = { on: day(), conf: +r.value, due: day(DUE[+r.value]) };
@@ -91,6 +103,8 @@
     const today = day(), all = D.flatMap((d) => d.topics.map((t) => [t, d]));
     const due = all.filter(([t]) => prog[t] && prog[t].due <= today).sort((a, b) => prog[a[0]].due.localeCompare(prog[b[0]].due) || prog[a[0]].conf - prog[b[0]].conf);
     if (due.length) return [due[0][0], 'due for review'];
+    const cm = all.find(([t]) => cantMiss(t) && !prog[t]);
+    if (cm) return [cm[0], 'can’t-miss topic not yet practised'];
     const cur = D.find((d) => d.topics.includes(topic.value));
     const ordered = cur ? [...all.filter(([, d]) => d === cur), ...all.filter(([, d]) => d !== cur)] : all;
     for (const tier of ['must know, must see', 'must know, good to see', 'good to know']) {

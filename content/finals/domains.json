@@ -1,5 +1,5 @@
 {
-  "_note": "The 13 generic domains for /finals. Every topic on the page appears here exactly once; topic text must not change, because links elsewhere name topics by their exact text. Atlas and Arcade links must name pages that exist. tools/finals/build.mjs writes the topic list into finals/index.html and finals/domains.js. Each topic has a priority tier in \"tiers\", taken from the original /finals topic list: \"must know, must see\", \"must know, good to see\" or \"good to know\".",
+  "_note": "The 13 generic domains for /finals. Every topic on the page appears here exactly once; topic text must not change, because links elsewhere name topics by their exact text. Atlas and Arcade links must name pages that exist. tools/finals/build.mjs writes the topic list into finals/index.html and finals/domains.js. Each topic has a priority tier in \"tiers\", taken from the original /finals topic list: \"must know, must see\", \"must know, good to see\" or \"good to know\". \"cant_miss\" lists time-critical topics a safe junior must not miss (editorial, for clinical review); they are flagged and suggested first.",
   "domains": [
     {
       "id": "intro",
@@ -451,5 +451,26 @@
     "olecranon bursitis": "must know, good to see",
     "elbow dislocation": "must know, must see",
     "adult elbow fractures": "must know, good to see"
-  }
+  },
+  "cant_miss": [
+    "polytrauma and ATLS principles",
+    "open extremity injury",
+    "open fracture classification and management",
+    "compartment syndrome",
+    "the ischaemic limb: thrombosis and embolism",
+    "fat embolism",
+    "transient synovitis versus septic arthritis of the hip",
+    "supracondylar fractures of the humerus in children",
+    "slipped capital femoral epiphysis (SCFE)",
+    "septic arthritis",
+    "cellulitis versus necrotising fasciitis",
+    "flexor sheath tenosynovitis",
+    "cauda equina syndrome",
+    "pathological back pain and red flags",
+    "spinal epidural abscess",
+    "traumatic spinal cord injury",
+    "knee dislocation",
+    "hip dislocation",
+    "red flags in evaluating musculoskeletal tumours"
+  ]
 }

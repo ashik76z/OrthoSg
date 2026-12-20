@@ -97,3 +97,5 @@ html:not(.js) .actions{display:none}
 .t-conf legend{width:100%;margin-bottom:6px;font-size:.95rem}
 .t-conf label{display:flex;gap:6px;align-items:center;min-height:44px}
 .t-domain{margin:6px 0 0;font-size:.95rem}
+.t-due{margin:0;width:100%;font-size:.95rem}.t-due:empty{display:none}
+.t-due .chip{min-height:44px;margin:4px 6px 0 0;padding:0 14px;border-radius:999px;border:1px solid #2a3a55;background:#0f1d33;color:#fff;font-size:15px;cursor:pointer}
