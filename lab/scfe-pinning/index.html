@@ -44,11 +44,66 @@
 </section>
 <noscript><p class="wrap">This simulator needs JavaScript.</p></noscript>
 
-<section class="wrap pn" aria-label="Simulator">
-  <div class="pn-bar"><p id="pn-case" class="pn-case"></p><button type="button" class="dl-btn alt" id="pn-new">New case</button></div>
+<section class="wrap pn" aria-label="Simulator" id="pn" data-mode="learn">
+  <div class="pn-mode" role="group" aria-labelledby="pn-mode-l">
+    <span id="pn-mode-l" class="pn-mode-l">Mode</span>
+    <button type="button" class="dl-btn alt pn-mode-b" id="pn-mode-learn" aria-pressed="true" aria-describedby="pn-mode-help">Learn</button>
+    <button type="button" class="dl-btn alt pn-mode-b" id="pn-mode-test" aria-pressed="false" aria-describedby="pn-mode-help">Test</button>
+  </div>
+  <p class="pn-note" id="pn-mode-help"></p>
+  <div class="pn-bar"><p id="pn-case" class="pn-case" aria-live="polite"></p>
+    <div class="pn-pick">
+      <label class="pn-pick-l" for="pn-band">Case type</label>
+      <select id="pn-band" class="pn-select" aria-describedby="pn-band-help">
+        <option value="random" selected>Random (10 to 60°)</option>
+        <option value="mild">Mild (under 30°)</option>
+        <option value="moderate">Moderate (30 to 50°)</option>
+        <option value="severe">Severe (over 50°)</option>
+      </select>
+      <button type="button" class="dl-btn alt" id="pn-new">New case</button>
+    </div>
+  </div>
+  <p class="pn-note" id="pn-band-help">Case types use the Southwick slip-angle bands this page grades with. Changing the type starts a new case.</p>
+
+  <div class="pn-guide pn-learn-only" id="pn-guide" aria-labelledby="pn-guide-h" role="region">
+    <h2 class="pn-h" id="pn-guide-h">Step guide</h2>
+    <p class="pn-prog" id="pn-guide-prog"></p>
+    <progress id="pn-guide-bar" max="5" value="0" aria-labelledby="pn-guide-prog"></progress>
+    <ol class="pn-steps" id="pn-steps">
+      <li><span class="pn-tick" aria-hidden="true"></span><span>On the AP view, set the height and tilt so the wire aims at the centre of the epiphysis.</span> <span class="pn-vh pn-state"></span></li>
+      <li><span class="pn-tick" aria-hidden="true"></span><span>On the frog-lateral view, set the anterior offset and tilt so the wire aims at the centre of the epiphysis.</span> <span class="pn-vh pn-state"></span></li>
+      <li><span class="pn-tick" aria-hidden="true"></span><span>Advance the wire until the tip is 5 to 8 mm short of the joint.</span> <span class="pn-vh pn-state"></span></li>
+      <li><span class="pn-tick" aria-hidden="true"></span><span>Screen through the arc: turn the beam from 0° to 175° and check the tip looks inside the head at every angle.</span> <span class="pn-vh pn-state"></span></li>
+      <li><span class="pn-tick" aria-hidden="true"></span><span>Check placement.</span> <span class="pn-vh pn-state"></span></li>
+    </ol>
+  </div>
+
+  <p class="pn-stats pn-test-only" id="pn-stats"><span>Images: <b id="pn-images">0</b></span><span>Wire passes: <b id="pn-passes">0</b></span><span>Time: <b id="pn-time">00:00</b></span></p>
+  <svg class="pn-defs" id="pn-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="pn-fov"><circle cx="10" cy="0" r="54"/></clipPath>
+      <radialGradient id="pn-fieldg">
+        <stop offset="0" stop-color="#4a4f56"/><stop offset=".7" stop-color="#33373d"/><stop offset="1" stop-color="#16181b"/>
+      </radialGradient>
+      <radialGradient id="pn-headg"><stop offset="0" stop-color="#8a8e95"/><stop offset=".78" stop-color="#a3a7ad"/><stop offset="1" stop-color="#c9ccd1"/></radialGradient>
+      <linearGradient id="pn-boneg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9da1a7"/><stop offset=".5" stop-color="#80848b"/><stop offset="1" stop-color="#959aa0"/>
+      </linearGradient>
+      <filter id="pn-soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".45"/></filter>
+      <filter id="pn-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="7" stitchTiles="stitch"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.55"/>
+      </filter>
+    </defs>
+  </svg>
   <div class="pn-views">
-    <figure><svg id="pn-ap" viewBox="-48 -56 116 112" role="img" aria-label="AP view of the schematic hip with the guidewire"></svg></figure>
-    <figure><svg id="pn-lat" viewBox="-48 -56 116 112" role="img" aria-label="Frog-lateral view of the schematic hip with the guidewire"></svg></figure>
+    <figure id="pn-ap-fig"><svg id="pn-ap" viewBox="-48 -56 116 112" role="img" aria-label="AP view of the schematic hip with the guidewire"></svg></figure>
+    <figure id="pn-lat-fig"><svg id="pn-lat" viewBox="-48 -56 116 112" role="img" aria-label="Frog-lateral view of the schematic hip with the guidewire"></svg></figure>
+  </div>
+  <p class="pn-note pn-schem">Schematic, not an anatomical model. The views are drawn to look like an image intensifier; the femur outline, trochanters and acetabular roof are decoration only and nothing is measured from them.</p>
+  <div class="pn-bar pn-shots pn-test-only">
+    <button type="button" class="dl-btn" id="pn-shot-ap">Take AP image</button>
+    <button type="button" class="dl-btn" id="pn-shot-lat">Take lateral image</button>
   </div>
   <div class="pn-controls">
     <fieldset><legend>AP view</legend>
@@ -56,33 +111,50 @@
     <label class="pn-sl"><span>Tilt <output id="pn-apDeg-v"></output>°</span><input type="range" id="pn-apDeg" min="-10" max="60" step="1" value="0"></label>
     </fieldset>
     <fieldset><legend>Frog-lateral view</legend>
-    <label class="pn-sl"><span>Anterior offset at the neck base <output id="pn-latZ-v"></output> mm</span><input type="range" id="pn-latZ" min="-20" max="60" step="1" value="20"></label>
+    <label class="pn-sl"><span>Anterior offset at the neck base <output id="pn-latZ-v"></output> mm</span><input type="range" id="pn-latZ" min="-20" max="90" step="1" value="20"></label>
     <label class="pn-sl"><span>Tilt <output id="pn-latDeg-v"></output>°</span><input type="range" id="pn-latDeg" min="-60" max="20" step="1" value="0"></label>
     </fieldset>
     <fieldset><legend>Advance</legend>
-    <label class="pn-sl"><span>Depth past the neck base <output id="pn-depth-v"></output> mm</span><input type="range" id="pn-depth" min="20" max="110" step="1" value="40"></label>
+    <label class="pn-sl"><span>Depth past the neck base <output id="pn-depth-v"></output> mm</span><input type="range" id="pn-depth" min="20" max="130" step="1" value="40"></label>
     </fieldset>
   </div>
   <div class="pn-bar">
     <button type="button" class="dl-btn" id="pn-check">Check placement</button>
-    <button type="button" class="dl-btn alt" id="pn-ideal" aria-pressed="false">Show centre-centre wire</button>
+    <button type="button" class="dl-btn alt pn-learn-only" id="pn-ideal" aria-pressed="false">Show centre-centre wire</button>
+    <button type="button" class="dl-btn alt" id="pn-retry" hidden>Try this case again</button>
   </div>
-  <div class="pn-out" id="pn-out" aria-live="polite"></div>
+  <div class="pn-out" id="pn-out" aria-live="polite" tabindex="-1"></div>
+  <div class="pn-vh" id="pn-sr" aria-live="polite"></div>
 
   <h2 class="pn-h">Screen through the arc</h2>
   <p class="pn-note">A tip just through the joint can look inside the head on both standard views. Turn the beam from AP (0°) towards lateral (90°) and beyond, as you would rotate the hip under the image intensifier.</p>
   <div class="pn-arc">
-    <figure><svg id="pn-arc" viewBox="-48 -56 116 112" role="img" aria-label="Screening view at the chosen beam angle"></svg></figure>
+    <figure id="pn-arc-fig"><svg id="pn-arc" viewBox="-48 -56 116 112" role="img" aria-label="Screening view at the chosen beam angle"></svg></figure>
     <div>
     <label class="pn-sl"><span>Beam angle <output id="pn-rot-v"></output>°</span><input type="range" id="pn-rot" min="0" max="175" step="5" value="0"></label>
+      <button type="button" class="dl-btn pn-test-only" id="pn-shot-arc">Take image at this angle</button>
       <p id="pn-arc-read" class="pn-read" aria-live="polite"></p>
     </div>
   </div>
 
+  <div class="pn-hist" id="pn-hist" hidden>
+    <h2 class="pn-h" id="pn-hist-h">Your attempts this session</h2>
+    <div class="pn-tablewrap" role="region" aria-labelledby="pn-hist-h" tabindex="0">
+    <table class="pn-table">
+      <thead><tr><th scope="col">Attempt</th><th scope="col">Case</th><th scope="col">AP centre</th><th scope="col">Lateral centre</th><th scope="col">Tip 5 to 8 mm short</th><th scope="col">Joint not entered</th><th scope="col">Images</th><th scope="col">Wire passes</th><th scope="col">Time</th></tr></thead>
+      <tbody id="pn-hist-b"></tbody>
+    </table>
+    </div>
+    <p class="pn-note">Kept on this page only while it is open. Nothing is stored or sent.</p>
+  </div>
+
   <h2 class="pn-h">3D view</h2>
+  <div class="pn-learn-only">
   <button type="button" class="dl-btn alt" id="pn-3d">Load the 3D view</button>
   <div id="pn-3d-host" class="pn-3d" hidden></div>
-  <p class="pn-note">Tolerances are drafts for review: the centre zone is the central third of the head in each view, and the tip must stop at least 5 mm (up to 8 mm) short of the articular surface. That margin is stricter than the about 3 mm in the technique paper below.</p>
+  </div>
+  <p class="pn-note pn-test-only">The 3D view shows the wire all the time, so it is available in Learn mode only.</p>
+  <p class="pn-note">Tolerances: the centre zone (the central third of the head in each view), the 5 mm minimum and the 8 mm upper limit were approved by the site owner on 20 Dec 2026. The technique paper below (Chlebeck) describes stopping about 3 mm short of the articular surface, so this page's margin is stricter.</p>
 </section>
 
 <section class="wrap dl-refs" aria-labelledby="h-src">
