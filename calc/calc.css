@@ -46,3 +46,48 @@
 .c-ang{font:600 16px var(--sans);fill:var(--ink)}
 @media (prefers-reduced-motion:no-preference){#scfe-epi{transition:transform .12s}}
 .c-flag{border:1px solid var(--amber);background:#fdf6ea;border-radius:12px;padding:10px 14px;margin:0 0 16px;max-width:52em}
+
+/* points beside each predictor */
+.c-pts{flex:none;margin-left:auto;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;line-height:22px;color:var(--teal-ink);background:var(--teal-soft)}
+
+/* toolbar: practise, reset, copy */
+.c-calc [hidden]{display:none !important}
+.c-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.c-btn{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.c-btn:hover{border-color:var(--teal)}
+.c-btn-main{background:var(--teal-ink);border-color:var(--teal-ink);color:#fff}
+.c-btn-main:hover{background:var(--teal)}
+.c-btn:disabled{opacity:.5;cursor:not-allowed}
+.c-status{font-size:14px;color:var(--muted);min-height:1em}
+
+/* practice panel */
+.c-practice{border:2px solid var(--teal);border-radius:14px;padding:14px 16px;margin:0 0 18px;background:#fff}
+.c-ph{font-size:20px;margin:0}
+.c-ph:focus{outline:none}
+.c-ph:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.c-tally{font-size:14px;color:var(--muted);margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.c-vig{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.c-vig li{padding:8px 12px;border-radius:10px;background:var(--porcelain);overflow-wrap:anywhere}
+.c-vl{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.c-question{font-weight:700;margin:12px 0 4px}
+.c-options{display:grid;gap:8px;margin:10px 0}
+.c-opt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:600 16px var(--sans);text-align:left;cursor:pointer}
+.c-opt:hover:not(:disabled){border-color:var(--teal)}
+.c-opt:disabled{cursor:default;color:var(--ink)}
+.c-opt.is-answer{border:2px solid var(--teal-ink);background:var(--teal-soft)}
+.c-opt.is-wrong{border:2px solid var(--amber);background:#fdf6ea}
+.c-tag{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}
+.c-feedback{font-weight:600;margin:6px 0 10px}
+.c-feedback:empty{display:none}
+.c-practising .c-form{opacity:.45}
+
+/* findings that decided a practice case */
+.c-form label.c-drove{background:#fdf6ea;box-shadow:inset 4px 0 0 var(--amber);border-radius:8px;padding-left:10px;padding-right:8px}
+.c-why{flex:none;margin-left:auto;font-size:12px;font-weight:700;color:#7a4d0c;text-transform:uppercase;letter-spacing:.04em}
+.c-range .c-why{flex:1 1 auto;text-align:right}
+
+/* copy fallback buffer, kept off screen */
+.c-copybuf{position:fixed;left:-9999px;top:0;white-space:pre}
+
+@media (max-width:420px){.c-calc{padding:20px 14px}.c-tools .c-btn{flex:1 1 auto}.c-form fieldset{padding:10px 10px 12px}}
+@media (prefers-reduced-motion:no-preference){.c-opt,.c-btn{transition:border-color .12s,background-color .12s}}
