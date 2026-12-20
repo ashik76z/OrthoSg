@@ -33,6 +33,83 @@
   topic.addEventListener('change', () => { store('osg-finals-topic', topic.value); fill(); if (status) status.textContent = ''; });
   fill();
 
+  // ---- priority tiers, progress and "suggest my next topic" ----
+  // Tiers come from the original topic list. Progress is opt-in: nothing is kept unless "Keep my progress" is ticked,
+  // and then only {topic: {on, conf, due}} in localStorage. Review spacing: not yet 1 day, shaky 3, secure 10.
+  const D = window.FINALS_DOMAINS || [];
+  const tierOf = (t) => { for (const d of D) if (d.tiers && d.tiers[t]) return d.tiers[t]; return null; };
+  const SHORT = { 'must know, must see': 'must see', 'must know, good to see': 'must know', 'good to know': 'good to know' };
+  const DUE = [1, 3, 10], CONF = ['not yet', 'shaky', 'secure'];
+  const day = (n = 0) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const nice = (iso) => new Date(iso + 'T00:00:00+08:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Singapore' });
+  const PKEY = 'osg-finals-progress';
+  const keepBox = document.getElementById('keep-progress'), mustOnly = document.getElementById('must-only');
+  const info = document.getElementById('t-info'), dom = document.getElementById('t-domain'), suggestBtn = document.getElementById('suggest');
+  let prog = null;
+  try { prog = JSON.parse(localStorage.getItem(PKEY) || 'null'); } catch {}
+  const kept = !!prog; prog = prog || {};
+  if (keepBox) keepBox.checked = kept;
+  const persist = () => { try { if (keepBox && keepBox.checked) localStorage.setItem(PKEY, JSON.stringify(prog)); else localStorage.removeItem(PKEY); } catch {} };
+
+  const rebuild = () => {
+    if (!D.length || !mustOnly) return;
+    const keep = topic.value, first = topic.options[0].cloneNode(true);
+    topic.replaceChildren(first);
+    D.forEach((d) => {
+      const g = document.createElement('optgroup'); g.label = d.title;
+      d.topics.filter((t) => !mustOnly.checked || d.tiers[t] !== 'good to know').forEach((t) => {
+        const o = document.createElement('option'); o.value = t; o.dataset.tier = d.tiers[t]; o.textContent = `${t} · ${SHORT[d.tiers[t]]}`; g.append(o);
+      });
+      if (g.children.length) topic.append(g);
+    });
+    pick(topic, keep);
+  };
+  const describe = () => {
+    if (!info) return;
+    const t = topic.value, tier = tierOf(t), p = prog[t];
+    if (!tier) { info.textContent = ''; if (dom) dom.textContent = ''; return; }
+    let line = `Priority: ${tier}.`;
+    if (p) line += ` Last practised ${nice(p.on)}, felt ${CONF[p.conf]}; ${p.due <= day() ? 'due again now' : `revisit on ${nice(p.due)}`}.`;
+    info.textContent = line;
+    document.querySelectorAll('input[name="conf"]').forEach((r) => { r.checked = !!p && +r.value === p.conf; });
+    const d = D.find((x) => x.topics.includes(t));
+    if (dom && d) {
+      const done = d.topics.filter((x) => prog[x]), due = done.filter((x) => prog[x].due <= day()).length;
+      const left = d.topics.filter((x) => d.tiers[x] === 'must know, must see' && !prog[x]).length;
+      dom.textContent = `${d.title}: ${done.length} of ${d.topics.length} topics practised, ${done.filter((x) => prog[x].conf === 2).length} secure, ${due} due. Must-see topics not yet practised: ${left}.`;
+    }
+  };
+  document.querySelectorAll('input[name="conf"]').forEach((r) => r.addEventListener('change', () => {
+    const t = topic.value; if (!tierOf(t)) return;
+    prog[t] = { on: day(), conf: +r.value, due: day(DUE[+r.value]) };
+    persist(); describe();
+  }));
+  keepBox?.addEventListener('change', () => { if (!keepBox.checked) prog = {}; persist(); describe(); });
+  mustOnly?.addEventListener('change', () => { store('osg-finals-must', mustOnly.checked ? '1' : '0'); rebuild(); fill(); describe(); });
+  // next topic: anything due first (earliest due), then unpractised topics by priority, current domain first
+  const suggest = () => {
+    const today = day(), all = D.flatMap((d) => d.topics.map((t) => [t, d]));
+    const due = all.filter(([t]) => prog[t] && prog[t].due <= today).sort((a, b) => prog[a[0]].due.localeCompare(prog[b[0]].due) || prog[a[0]].conf - prog[b[0]].conf);
+    if (due.length) return [due[0][0], 'due for review'];
+    const cur = D.find((d) => d.topics.includes(topic.value));
+    const ordered = cur ? [...all.filter(([, d]) => d === cur), ...all.filter(([, d]) => d !== cur)] : all;
+    for (const tier of ['must know, must see', 'must know, good to see', 'good to know']) {
+      if (mustOnly?.checked && tier === 'good to know') break;
+      const next = ordered.find(([t, d]) => d.tiers[t] === tier && !prog[t]);
+      if (next) return [next[0], `not yet practised, ${tier}`];
+    }
+    const shaky = all.filter(([t]) => prog[t]).sort((a, b) => prog[a[0]].conf - prog[b[0]].conf || prog[a[0]].due.localeCompare(prog[b[0]].due));
+    return shaky.length ? [shaky[0][0], 'your least secure topic'] : [null, ''];
+  };
+  suggestBtn?.addEventListener('click', () => {
+    const [t, why] = suggest(); if (!t) return;
+    topic.value = t; store('osg-finals-topic', t); fill(); describe();
+    if (status) status.textContent = `Suggested: ${t} (${why}).`;
+  });
+  if (mustOnly && store('osg-finals-must') === '1') { mustOnly.checked = true; rebuild(); fill(); }
+  topic.addEventListener('change', describe);
+  describe();
+
   const select = (tab, focus) => {
     tabs.forEach((t) => {
       const on = t === tab;
