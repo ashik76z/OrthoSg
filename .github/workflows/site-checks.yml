@@ -1,9 +1,10 @@
 # Checks every pull request that touches the shared registry, the homepage, the About page or a page
-# whose list feeds them (Atlas, Arcade, Finals, Research), and the shared header, search and safety banner on every page. Free: GitHub-hosted runner, no secrets, no network.
+# whose list feeds them (Atlas, Arcade, Finals, Research), the shared header, search and safety banner on every page,
+# and the unlisted weekly viva cards (/viva). Free: GitHub-hosted runner, no secrets, no network.
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "viva/**", "tools/viva/**"]
 permissions:
   contents: read
 jobs:
@@ -19,7 +20,11 @@ jobs:
         run: node tools/site/build.mjs --check
       - name: Literature blocks still match their data
         run: node tools/literature/build.mjs --check
+      - name: Weekly viva cards are valid, private, approval-gated and unlisted
+        run: node tools/viva/build.mjs --check
+      - name: Weekly viva rotation and checks
+        run: node --test tools/viva/viva.test.mjs
       - name: "Fellowship page stays unlisted: noindex, no links, not in sitemap, banner, own fonts"
         run: node tools/fellowship/check.mjs
       - name: Scripts parse
-        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js; do node --check "$f"; done
+        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js viva/viva.js viva/cards.js; do node --check "$f"; done

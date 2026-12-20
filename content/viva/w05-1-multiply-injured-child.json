@@ -1,0 +1,74 @@
+{
+  "week": 5,
+  "order": 1,
+  "slug": "multiply-injured-child",
+  "title": "The multiply injured child",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Paediatric primary survey and compensated shock, acute stabilisation of the pelvis, cervical spine and femur, the second-hit phenomenon, and damage control orthopaedics versus early total care.",
+  "stem": "A 7-year-old pedestrian is struck by a car at 50 km/h and arrives immobilised in a collar. Respiratory rate is 28, heart rate 142, blood pressure 98/64 and GCS 13. He has pubic symphysis tenderness, a swollen deformed right thigh and blood at the urethral meatus.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Despite a blood pressure of 98/64, what are your immediate life- and limb-threatening priorities in the primary survey?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you classify paediatric pelvic ring injuries, and which anatomical and radiographic differences govern cervical spine assessment in a 7-year-old?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Outline your immediate orthopaedic management of the pelvic fracture, the suspected cervical spine injury and the femoral fracture during resuscitation."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "Lactate is 4.8 and base deficit minus 8, with a pulmonary contusion, a splenic laceration, an unstable pelvic ring injury and a femoral shaft fracture. Would you choose early total care or damage control orthopaedics, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain how the immature pelvis and spine differ biomechanically from the adult, and describe the cellular basis of the second-hit phenomenon."
+    }
+  ],
+  "distinction": "Contrast early definitive fixation for this 7-year-old with that for a 14-year-old with the same injuries once each is physiologically stable.",
+  "safety_trap": "Relying on a normal systolic pressure to proceed to early total care, springing the pelvis, or catheterising before urethral injury is excluded.",
+  "references": [
+    {
+      "label": "Orthobullets: Pelvis fractures (paediatric)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/pediatrics/3000/pelvis-fractures--pediatric"
+    },
+    {
+      "label": "RCH Clinical Practice Guidelines: Trauma, pelvic injury",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Trauma_-_Pelvic_injury/"
+    },
+    {
+      "label": "Orthobullets: Paediatric cervical trauma overview",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/spine/2047/pediatric-cervical-trauma-overview"
+    },
+    {
+      "label": "Orthobullets: Paediatric spinal cord injury",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/spine/2068/pediatric-spinal-cord-injury"
+    },
+    {
+      "label": "Orthobullets: Evaluation, resuscitation and damage control orthopaedics",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/trauma/1005/evaluation-resuscitation-and-dco"
+    }
+  ]
+}

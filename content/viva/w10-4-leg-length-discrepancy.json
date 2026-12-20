@@ -1,0 +1,43 @@
+{
+  "week": 10,
+  "order": 4,
+  "slug": "leg-length-discrepancy",
+  "title": "Leg length discrepancy",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "True versus functional discrepancy and the block test, excluding active pathology, bone age and growth prediction methods, timing of epiphysiodesis, treatment by predicted discrepancy, and the basic science of distraction osteogenesis and growth around the knee.",
+  "stem": "An 11-year-old boy has a limp and a right-sided pelvic tilt three years after a Salter-Harris Type IV distal femoral fracture. The right leg looks short, and his right shoe wears out faster at the toe.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How do you separate a true structural discrepancy from a functional one, and which associated examinations must you do before planning equalisation?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe your imaging and bone age protocol, and explain the multiplier method, the Shapiro patterns and the rule-of-thumb method for predicting the discrepancy at maturity."
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "The scanogram shows 2.2 cm of femoral shortening with 3.5 cm predicted at maturity and a 25% central distal femoral physeal bar. What is your non-operative management and follow-up?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "Outline treatment for predicted discrepancies under 2 cm, 2 to 5 cm and over 5 cm. When would you do a contralateral epiphysiodesis for a predicted 3.6 cm discrepancy in a boy, and what are the complications of epiphysiodesis and lengthening?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the principles and phases of distraction osteogenesis with its rate and rhythm, and state the growth contributions of the physes around the knee."
+    }
+  ],
+  "distinction": "A 13.5-year-old with a narrow femoral canal, an open distal femoral physis and mild acetabular dysplasia has a predicted 6.5 cm femoral discrepancy. Compare lengthening over a nail, a magnetic lengthening nail and an external fixator.",
+  "safety_trap": "Lengthening the femur without first securing a dysplastic hip, risking subluxation during distraction.",
+  "references": []
+}
