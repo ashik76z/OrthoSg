@@ -161,6 +161,6 @@
     const p = current(); const ok = await copy(text(p));
     copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
     setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 1800);
-    if (status) status.textContent = ok ? `“${p.querySelector('h2').textContent}” prompt copied. Paste it into a new chat.` : 'Copy failed. Select the prompt text and copy it manually.';
+    if (status) status.textContent = ok ? `“${p.querySelector('h2').textContent}” prompt copied. Paste it into a new chat. When it rates your grasp, record it under Track this topic.` : 'Copy failed. Select the prompt text and copy it manually.';
   });
 })();
