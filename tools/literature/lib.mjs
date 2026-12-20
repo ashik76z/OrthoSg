@@ -227,7 +227,7 @@ h1{font-weight:500;letter-spacing:-.025em}.issue{color:var(--accent);font-style:
 .triage button[aria-pressed=true]{background:var(--ink);color:#fff}
 .link{font-weight:600;text-decoration:none}.link:hover{text-decoration:underline}
 .end{max-width:none;padding:24px 0 90px}
-.caution{background:#f9e6de;border-radius:14px;padding:22px 26px;color:var(--ink);font-size:16px;margin:0}.caution b{display:block;color:var(--accent);margin-bottom:4px}
+.caution{background:#f9e6de;border-radius:14px;padding:22px 26px;color:var(--ink);font-size:16px;margin:0}.caution b{display:block;color:#9c3d1d;margin-bottom:4px}
 .steps{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
 .steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--ink)}
 .steps li::before{content:counter(s);display:block;font:300 34px/1 var(--serif);color:var(--accent);margin-bottom:10px}

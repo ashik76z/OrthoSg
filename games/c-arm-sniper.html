@@ -130,7 +130,7 @@ const Shell = {
   store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
   init(slug,title){
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
-    const top=document.createElement("div");
+    const top=document.createElement("section");top.setAttribute("aria-label","Game header");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
       '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
     const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);

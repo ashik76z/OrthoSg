@@ -17,6 +17,8 @@ site-data.js     GENERATED runtime data for the Daily Round, journeys, previews 
 content/site/registry.json     Single source of truth: resources, visitor pathways, topic journeys, Daily Round viva topics, feedback form
 content/about/changelog.json   Change log (homepage shows 3, About shows 3 with earlier entries on request); each entry has a type
 tools/site/build.mjs           Builds site-data.js and the generated blocks of index.html and about.html; --check in CI
+tools/site/atlas-pages.mjs     Atlas page breadcrumb, review line, contents and previous/next, from each page's own headings and approval line
+atlas/atlas-index.js, atlas/atlas-page.js  Atlas region filter, opt-in "opened" marks (this device only), current-section highlight
 img/home-dark-*.webp|.jpg      Homepage opening plate (derived from the earlier homepage cover artwork)
 404.html, styles.css           Branded not-found page
 favicon.svg, og.png, og-home.jpg, sitemap.xml, robots.txt
@@ -43,7 +45,7 @@ Counts in summaries ("Six so far", "Eleven prompts", "Ten short games") are writ
 3. Daily Round viva topic: add a topic exactly as written on /finals to `daily.viva_topics`.
 4. Run `node tools/site/build.mjs` and commit the regenerated `index.html`, `about.html` and `site-data.js`.
 
-New Atlas pages and games need no registry change: link the page from `atlas/index.html` or add it to the Arcade list, then rebuild. The literature workflows run the site build after each issue.
+New Atlas pages and games need no registry change: link the page from `atlas/index.html` (a card with a `data-region` and a 640 × 400 `img/atlas-<slug>.webp`) or add it to the Arcade list, then rebuild. An Atlas page needs `<h1><span class="h1-t">` + its title, the `site:crumbs`, `site:trust`, `site:toc` and `site:pn` markers, and `/atlas/atlas-page.js`. The literature workflows run the site build after each issue.
 
 ## Local preview
 

@@ -33,7 +33,10 @@
     const add = (group, t, h, s = '', m = '', extra = '') => items.push({ group, t, h, s, m, key: fold(`${t} ${s} ${m} ${extra}`), tk: fold(t) });
     OSG.topics.forEach((t) => add('Topics', t.title, t.steps[0].href, t.steps.map((s) => s.label).join(' · '), `${t.steps.length} linked pages`, t.steps.map((s) => s.kind).join(' ')));
     OSG.resources.forEach((r) => add('Resources', r.title, r.href, r.summary, OSG.labels[r.review], `${r.intent} ${r.audience}`));
-    OSG.atlas.forEach((a) => add('Atlas', a.title, a.href, a.desc, 'Atlas', 'radiograph film x-ray'));
+    OSG.atlas.forEach((a) => {
+      add('Atlas', a.title, a.href, a.desc, 'Atlas', 'radiograph film x-ray');
+      (a.sections || []).forEach((x) => add('In Atlas pages', x.t, `${a.href}#${x.id}`, a.title, 'Section', a.title));
+    });
     OSG.formats.forEach((f) => add('Finals practice', f.name, f.href, f.for, 'Finals', 'prompt practice exam'));
     OSG.viva.forEach((v) => add('Finals practice', `Spoken viva: ${v.topic}`, v.href, 'A five-minute viva prompt on this topic', 'Finals', 'viva oral'));
     OSG.games.forEach((g) => add('Arcade', g.name, `/games/${g.slug}.html`, g.desc, 'Game', 'game play arcade'));
@@ -41,7 +44,48 @@
     OSG.research.forEach((r) => add('Research Studio', r.label, r.href, '', 'Research', 'research project study'));
     OSG.about.forEach((r) => add('About OrthoSG', r.label, r.href, '', 'About', 'about editor review checked feedback error'));
   };
-  const ORDER = ['Topics', 'Resources', 'Atlas', 'Finals practice', 'Literature', 'Arcade', 'Research Studio', 'About OrthoSG'];
+
+  // other names people type for the same thing (terminology only): each typed word also matches its alternatives
+  const SYN = Object.entries({
+    scfe: ['sufe', 'slipped upper femoral', 'slipped capital femoral', 'slipped epiphysis'],
+    ddh: ['hip dysplasia', 'cdh', 'developmental dysplasia', 'clicky hip'],
+    perthes: ['lcpd', 'legg', 'calve'],
+    clubfoot: ['ctev', 'talipes', 'club foot', 'ponseti'],
+    'salter-harris': ['salter', 'physeal', 'physis', 'growth plate'],
+    supracondylar: ['gartland', 'scf', 'humeral line'],
+    scoliosis: ['ais', 'cobb'],
+    ossification: ['critoe', 'crmtole', 'ossification centre', 'ossification center'],
+    limp: ['limping', 'antalgic'],
+    'genu varum': ['bow legs', 'bowlegs', 'bowed legs'],
+    viva: ['oral', 'spoken'],
+    sba: ['mcq', 'single best answer', 'multiple choice'],
+    'x-ray': ['xray', 'radiograph', 'film', 'plain film'],
+    paediatric: ['pediatric', 'paeds', 'peds', 'children'],
+    orthopaedic: ['orthopedic', 'ortho'],
+  });
+  const alts = (t) => {
+    const out = new Set([t]);
+    for (const [k, vs] of SYN) {
+      const all = [k, ...vs];
+      if (all.some((w) => w === t || (t.length >= 3 && w.startsWith(t)))) all.forEach((w) => out.add(w));
+    }
+    return [...out];
+  };
+  // wrap the matched words in <mark>, comparing case- and accent-blind
+  const hl = (text, words) => {
+    const span = document.createDocumentFragment();
+    if (!words.length) { span.append(text); return span; }
+    const f = []; const map = [];
+    [...text].forEach((ch, i) => { const c = fold(ch); for (const x of c) { f.push(x); map.push(i); } });
+    const fs = f.join(''); const chars = [...text]; const on = new Array(chars.length).fill(false);
+    for (const w of words) { if (w.length < 2) continue; let i = fs.indexOf(w); while (i >= 0) { for (let j = i; j < i + w.length; j++) on[map[j]] = true; i = fs.indexOf(w, i + w.length); } }
+    let buf = '', cur = false;
+    const flush = () => { if (!buf) return; span.append(cur ? el('mark', { text: buf }) : buf); buf = ''; };
+    chars.forEach((ch, i) => { if (on[i] !== cur) { flush(); cur = on[i]; } buf += ch; });
+    flush();
+    return span;
+  };
+  const ORDER = ['Topics', 'Resources', 'Atlas', 'In Atlas pages', 'Finals practice', 'Literature', 'Arcade', 'Research Studio', 'About OrthoSG'];
 
   const lens = el('span', { 'aria-hidden': 'true' });
   lens.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -69,12 +113,19 @@
     if (!items.length) { out.append(el('p', { class: 'srch-none', text: dataP ? 'Loading the index…' : 'Search is unavailable just now. Use the menu instead.' })); setActive(-1); return; }
     const q = fold(input.value.trim());
     const terms = q.split(/\s+/).filter(Boolean);
+    const marks = [...new Set(terms.flatMap(alts))];
     let hits;
     if (!terms.length) hits = items.filter((x) => x.group === 'Topics' || x.group === 'Resources');
     else {
       hits = items.map((x) => {
         let s = 0;
-        for (const t of terms) { if (!x.key.includes(t)) return null; s += x.tk.startsWith(t) ? 6 : x.tk.includes(t) ? 3 : 1; }
+        for (const t of terms) {
+          const as = alts(t), hit = as.find((a) => x.key.includes(a));
+          if (!hit) return null;
+          s += as.some((a) => x.tk.startsWith(a)) ? 6 : as.some((a) => x.tk.includes(a)) ? 3 : 1;
+          if (hit !== t) s -= 0.5;   // an exact word beats a synonym
+        }
+        if (x.group === 'In Atlas pages') s -= 1;   // a whole page before one of its sections
         return { ...x, s2: s };
       }).filter(Boolean).sort((a, b) => b.s2 - a.s2).slice(0, 40);
     }
@@ -87,7 +138,7 @@
       out.append(el('p', { class: 'srch-g', id: gid, text: terms.length ? g : g === 'Topics' ? 'Follow a topic' : 'Start with a resource' }));
       const ul = el('ul', { role: 'group', 'aria-labelledby': gid });
       for (const h of v) {
-        const a = el('a', { href: h.h, role: 'option', id: `srch-o-${n++}`, tabindex: '-1' }, [el('span', { class: 'srch-t', text: h.t }), el('span', { class: 'srch-m', text: h.m }), h.s ? el('span', { class: 'srch-s', text: h.s }) : null]);
+        const a = el('a', { href: h.h, role: 'option', id: `srch-o-${n++}`, tabindex: '-1' }, [el('span', { class: 'srch-t' }, hl(h.t, marks)), el('span', { class: 'srch-m', text: h.m }), h.s ? el('span', { class: 'srch-s' }, hl(h.s, marks)) : null]);
         if (/^https?:/.test(h.h)) a.rel = 'noopener noreferrer';
         a.addEventListener('mousemove', (e) => { const k = `${e.clientX},${e.clientY}`; if (k === lastXY) return; lastXY = k; setActive(links.indexOf(a)); });
         ul.append(el('li', { role: 'presentation' }, a)); links.push(a);

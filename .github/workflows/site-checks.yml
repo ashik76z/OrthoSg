@@ -21,5 +21,7 @@ jobs:
         run: node tools/literature/build.mjs --check
       - name: "Fellowship page stays unlisted: noindex, no links, not in sitemap, banner, own fonts"
         run: node tools/fellowship/check.mjs
+      - name: Atlas page furniture (breadcrumb, review line, contents, previous and next) behaves
+        run: node --test tools/site/atlas-pages.test.mjs
       - name: Scripts parse
-        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js; do node --check "$f"; done
+        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js atlas/atlas-index.js atlas/atlas-page.js; do node --check "$f"; done

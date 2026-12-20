@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/search.css">
 <script src="/shell.js" defer></script>
 <script src="/search.js" defer></script>
+<script src="/atlas/atlas-index.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,43 +40,51 @@
   </div>
 </header>
 <main id="main" class="wrap">
-  <header class="head">
+  <header class="head head-sm">
     <div>
       <span class="kicker">Atlas</span>
       <h1>Paediatric orthopaedics, visually</h1>
-      <p class="dek">Short reference pages you can manipulate. Each one is referenced, reviewed by a paediatric orthopaedic surgeon before it is published, and takes a few minutes.</p>
+      <p class="dek">Short reference pages you can manipulate. Each one is referenced and approved by a paediatric orthopaedic surgeon before it is published.</p>
     </div>
     <dl class="meta">
       <dt>For</dt><dd>Medical students and junior residents</dd>
       <dt>Cost</dt><dd>Free, no log-in</dd>
     </dl>
   </header>
-  <ol class="idx">
-    <li><a href="/atlas/elbow-ossification">
-      <span class="num">01</span>
-      <div><h2>Elbow ossification centres</h2><p>Drag through sixteen years and watch six centres appear. Why CRITOE is only approximately right.</p></div>
-      <span class="tag">Interactive</span></a></li>
-    <li><a href="/atlas/salter-harris">
-      <span class="num">02</span>
-      <div><h2>Salter–Harris classification</h2><p>Trace each fracture line through the growth plate, then classify cases you have not seen.</p></div>
-      <span class="tag">Interactive</span></a></li>
-    <li><a href="/atlas/gartland">
-      <span class="num">03</span>
-      <div><h2>Gartland classification</h2><p>Displace a supracondylar fracture and watch the anterior humeral line leave the capitellum.</p></div>
-      <span class="tag">Interactive</span></a></li>
-    <li><a href="/atlas/ddh">
-      <span class="num">04</span>
-      <div><h2>DDH radiographic lines</h2><p>Drag the femur and watch the IHDI grade change. Hilgenreiner's, Perkin's and the diagonal line.</p></div>
-      <span class="tag">Interactive</span></a></li>
-    <li><a href="/atlas/perthes">
-      <span class="num">05</span>
-      <div><h2>Perthes lateral pillar classification</h2><p>Collapse the lateral pillar of a fragmenting femoral head and watch the Herring group change.</p></div>
-      <span class="tag">Interactive</span></a></li>
-    <li><a href="/atlas/scfe">
-      <span class="num">06</span>
-      <div><h2>SCFE and Klein's line</h2><p>Rotate a 3D hip as the femoral neck slips, and watch the modified Klein's line catch the slip first.</p></div>
-      <span class="tag">Interactive</span></a></li>
+  <div class="filt" role="group" aria-label="Filter by region" hidden>
+    <button type="button" aria-pressed="true" data-f="all">All <span class="n">6</span></button>
+    <button type="button" aria-pressed="false" data-f="elbow">Elbow <span class="n">2</span></button>
+    <button type="button" aria-pressed="false" data-f="physis">Growth plate <span class="n">1</span></button>
+    <button type="button" aria-pressed="false" data-f="hip">Hip <span class="n">3</span></button>
+    <p class="filt-st" role="status" aria-live="polite"></p>
+  </div>
+  <ol class="cards">
+    <li data-region="elbow"><a href="/atlas/elbow-ossification">
+      <img src="/img/atlas-elbow-ossification.webp" width="640" height="400" alt="" loading="eager" decoding="async">
+      <div class="card-b"><span class="card-r">Elbow</span><h2>Elbow ossification centres</h2><p>Drag through sixteen years and watch six centres appear. Why CRITOE is only approximately right.</p>
+      <span class="card-m"><span>4 min</span><span>Interactive</span><span class="seen" hidden>Opened</span></span></div></a></li>
+    <li data-region="physis"><a href="/atlas/salter-harris">
+      <img src="/img/atlas-salter-harris.webp" width="640" height="400" alt="" loading="eager" decoding="async">
+      <div class="card-b"><span class="card-r">Growth plate</span><h2>Salter–Harris classification</h2><p>Trace each fracture line through the growth plate, then classify cases you have not seen.</p>
+      <span class="card-m"><span>5 min</span><span>Interactive</span><span class="seen" hidden>Opened</span></span></div></a></li>
+    <li data-region="elbow"><a href="/atlas/gartland">
+      <img src="/img/atlas-gartland.webp" width="640" height="400" alt="" loading="eager" decoding="async">
+      <div class="card-b"><span class="card-r">Elbow</span><h2>Gartland classification</h2><p>Displace a supracondylar fracture and watch the anterior humeral line leave the capitellum.</p>
+      <span class="card-m"><span>5 min</span><span>Interactive</span><span class="seen" hidden>Opened</span></span></div></a></li>
+    <li data-region="hip"><a href="/atlas/ddh">
+      <img src="/img/atlas-ddh.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+      <div class="card-b"><span class="card-r">Hip</span><h2>DDH radiographic lines</h2><p>Drag the femur and watch the IHDI grade change. Hilgenreiner's, Perkin's and the diagonal line.</p>
+      <span class="card-m"><span>5 min</span><span>Interactive</span><span class="seen" hidden>Opened</span></span></div></a></li>
+    <li data-region="hip"><a href="/atlas/perthes">
+      <img src="/img/atlas-perthes.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+      <div class="card-b"><span class="card-r">Hip</span><h2>Perthes lateral pillar classification</h2><p>Collapse the lateral pillar of a fragmenting femoral head and watch the Herring group change.</p>
+      <span class="card-m"><span>5 min</span><span>Interactive</span><span class="seen" hidden>Opened</span></span></div></a></li>
+    <li data-region="hip"><a href="/atlas/scfe">
+      <img src="/img/atlas-scfe.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+      <div class="card-b"><span class="card-r">Hip</span><h2>SCFE and Klein's line</h2><p>Rotate a 3D hip as the femoral neck slips, and watch the modified Klein's line catch the slip first.</p>
+      <span class="card-m"><span>5 min</span><span>Interactive</span><span class="seen" hidden>Opened</span></span></div></a></li>
   </ol>
+  <p class="mem" hidden><label><input type="checkbox" id="mem"> Mark the pages I have opened</label> <span>Kept on this device only. Nothing is sent. Untick to forget.</span></p>
 </main>
 <footer class="foot">
   <div class="wrap">
