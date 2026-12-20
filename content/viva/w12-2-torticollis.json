@@ -1,0 +1,43 @@
+{
+  "week": 12,
+  "order": 2,
+  "slug": "torticollis",
+  "title": "Torticollis and atlantoaxial rotatory subluxation",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Separating congenital muscular torticollis from red-flag secondary causes, Fielding-Hawkins classification and dynamic CT for atlantoaxial rotatory subluxation, physiological pseudosubluxation, and treatment timed to duration.",
+  "stem": "A 6-year-old developed an acute painful neck tilt five days after a throat infection. The head is tilted to the right and rotated to the left.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What red flags do you check for immediately, and what is your differential diagnosis?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the Fielding-Hawkins classification of atlantoaxial rotatory subluxation, and how imaging separates true subluxation from physiological pseudosubluxation."
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "A 3-week-old has a firm, non-tender swelling in the right sternocleidomastoid and a head tilt. Outline the natural history, your management and the screening you must arrange."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "How does management of atlantoaxial rotatory subluxation change with symptom duration, and when is surgery indicated for congenital muscular torticollis?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the biomechanics of the atlantoaxial joint and the anatomical basis of Grisel syndrome."
+    }
+  ],
+  "distinction": "A 9-year-old has four months of fixed torticollis after a neglected neck injury, with an irreducible Fielding-Hawkins type II subluxation on CT. Outline your work-up, traction protocol and operative plan if closed reduction fails.",
+  "safety_trap": "Forceful manipulation under anaesthesia of a chronic rotatory subluxation, risking cord or brainstem injury.",
+  "references": []
+}

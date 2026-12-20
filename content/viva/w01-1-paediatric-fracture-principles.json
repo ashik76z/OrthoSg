@@ -1,0 +1,43 @@
+{
+  "week": 1,
+  "order": 1,
+  "slug": "paediatric-fracture-principles",
+  "title": "General principles of paediatric fractures",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Compartment syndrome in young children, cast safety, the Salter-Harris classification with operative thresholds for intra-articular physeal injuries, and the basic science of immature bone, the physis and remodelling.",
+  "stem": "A 5-year-old child had closed reduction and a long-arm cast for a displaced distal third forearm fracture. Four hours later the child is crying inconsolably and needing more analgesia than expected.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your immediate clinical checks to rule out acute compartment syndrome in this child, and what do you do at the bedside straight away?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the Salter-Harris classification of physeal injuries, and outline the principles of definitive surgical management for Types III and IV."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Compare the material and structural properties of paediatric and adult bone, and explain how these differences produce the fracture patterns seen in children."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the zonal anatomy of the physis and its matrix biochemistry, and explain why the zone of provisional calcification is the mechanical weak point."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "What determines remodelling potential after a paediatric fracture, and what are the mechanical principles of three-point moulding and the cast index?"
+    }
+  ],
+  "distinction": "A 7-year-old has a 25% anteromedial physeal bar six months after a Salter-Harris Type IV distal tibial fracture, with 6 degrees of varus and about five years of growth left. How do you assess the bar, and how do you choose between bar resection, guided growth and corrective osteotomy?",
+  "safety_trap": "Telling parents that a 25-degree rotational malalignment will remodel with growth because the child is young.",
+  "references": []
+}

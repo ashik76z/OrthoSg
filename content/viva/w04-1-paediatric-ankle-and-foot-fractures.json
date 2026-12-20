@@ -1,0 +1,43 @@
+{
+  "week": 4,
+  "order": 1,
+  "slug": "paediatric-ankle-and-foot-fractures",
+  "title": "Paediatric ankle and foot fractures",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Skin tenting, occult paediatric Lisfranc injuries and foot compartment syndrome, the Dias-Tachdjian classification, Tillaux and triplane fractures with CT and a 2 mm reduction threshold, fifth metatarsal base zones, and the physeal closure sequence that shapes transitional fractures.",
+  "stem": "A 13-year-old twists his right ankle in external rotation playing basketball. He cannot bear weight and has anterolateral swelling with skin tenting over the anteromedial distal tibia. Both foot pulses are present.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your bedside priorities before formal imaging, and which associated foot injuries must you actively screen for?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Outline the Dias-Tachdjian classification, distinguish Tillaux from triplane fractures, and state the radiographic alignment lines for Lisfranc injuries and the fifth metatarsal base."
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Post-reduction films show an anterolateral epiphyseal fragment. Why do you need a CT, what is your threshold for surgery, and what closed reduction manoeuvre do you try?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "CT shows a 3.5 mm step-off after closed reduction. Describe your approach and screw placement for a Tillaux and a triplane fracture, and contrast the management of an unstable Lisfranc injury and a Zone 2 fifth metatarsal fracture."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the sequence of distal tibial physeal closure and how it determines transitional fracture patterns, and describe the vascular watershed at the base of the fifth metatarsal."
+    }
+  ],
+  "distinction": "A 10-year-old has progressive ankle varus nine months after a Salter-Harris IV medial malleolar fracture, with a 35% physeal bar and about 3.5 years of growth left. Plan the reconstruction, weighing bar resection against completion epiphysiodesis and supramalleolar osteotomy.",
+  "safety_trap": "Accepting a 3.5 mm step-off on plain films without a CT, or putting a compression screw across a wide-open distal tibial physis.",
+  "references": []
+}
