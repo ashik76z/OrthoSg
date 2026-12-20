@@ -250,25 +250,26 @@ function wristLat(o){ // lateral wrist, dorsal to the left
   s+='<text x="12" y="290" fill="#9fb3ad" font-size="11" font-family="monospace">DORSAL</text>';
   return svg(s,"Stylised lateral wrist radiograph")}
 const ITEMS=[
- {v:"Lateral elbow · age 7",d:()=>elbowLat({ahl:1}),a:0,x:"Anterior humeral line through the middle third of the capitellum: the commonest normal finding.",s:["HERMAN09"]},
- {v:"Lateral elbow · age 7",d:()=>elbowLat({ahl:1,cx:143,crack:1,postFat:1}),a:1,x:"Capitellum lies entirely posterior to the anterior humeral line, with a posterior fat pad: extension-type supracondylar fracture.",s:["HERMAN09","AAOS_SCH"]},
- {v:"Lateral elbow · age 2",d:()=>elbowLat({ahl:1,cx:164}),a:0,x:"Trap: under 4 years the line passes through the anterior third about as often as the middle third. Not on its own a fracture.",s:["HERMAN09"]},
- {v:"Lateral elbow · age 6 · after a fall",d:()=>elbowLat({postFat:1}),a:1,x:"Lines look normal, but a visible posterior fat pad (with a lifted anterior pad) signals an effusion: treat as an occult fracture and immobilise.",s:["AAOS_SCH"]},
- {v:"Lateral elbow · age 8",d:()=>elbowLat({rcl:1}),a:0,x:"Radiocapitellar line drawn along the radial neck passes through the capitellum: aligned.",s:["RAMIREZ"]},
- {v:"Lateral elbow · age 8 · ulna looks bowed",d:()=>elbowLat({rcl:1,rx:222}),a:1,x:"Radial-neck line misses the capitellum: suspect radial head dislocation (look for a Monteggia ulna). Suggestive rather than diagnostic, and the shaft line misses in ~16% of normal elbows.",s:["RAMIREZ","KUNKEL"]},
- {v:"AP elbow · age 6",d:()=>elbowAP({c:"CRI"}),a:0,x:"Capitellum, radial head and medial (internal) epicondyle present, trochlea not yet: the expected CRITOE order.",s:["PATEL"]},
- {v:"AP elbow · age 11 · fell on outstretched hand",d:()=>elbowAP({c:"CRIT",miIn:1}),a:1,x:"Trochlea is ossified but the medial epicondyle is not in its usual place, and an ossicle sits in the joint: suspect an avulsed, incarcerated medial epicondyle.",s:["PATEL"]},
- {v:"Lateral wrist · age 9",d:()=>wristLat({}),a:0,x:"Smooth, uniform physeal lucency with intact metaphyseal cortices: normal growth plate.",s:["SALTER92"]},
- {v:"Lateral wrist · age 8",d:()=>wristLat({buckle:1}),a:1,x:"Dorsal metaphyseal cortical bulge: buckle fracture. A removable splint gave better function than a cast in an RCT.",s:["PLINT"]},
- {v:"Lateral wrist · age 12",d:()=>wristLat({slip:1}),a:1,x:"Widened physis with the epiphysis displaced dorsally: a physeal (Salter-Harris) injury.",s:["SALTER92"]},
- {v:"AP elbow · age 10",d:()=>elbowAP({c:"CRIT"}),a:0,x:"Medial epicondyle in its normal place before the trochlea appears: normal CRITOE sequence.",s:["PATEL"]}];
+ {v:"Lateral elbow · age 7",d:()=>elbowLat({ahl:1}),t:"Anterior humeral line drawn. It runs through the middle third of the capitellum. The anterior fat pad is small and lies flat against the humerus; no posterior fat pad is visible.",a:0,x:"Anterior humeral line through the middle third of the capitellum: the commonest normal finding.",s:["HERMAN09"]},
+ {v:"Lateral elbow · age 7",d:()=>elbowLat({ahl:1,cx:143,crack:1,postFat:1}),t:"Anterior humeral line drawn. The whole capitellum lies behind the line. A lucent line crosses the distal humerus. The anterior fat pad is lifted away from the humerus and a posterior fat pad is visible.",a:1,x:"Capitellum lies entirely posterior to the anterior humeral line, with a posterior fat pad: extension-type supracondylar fracture.",s:["HERMAN09","AAOS_SCH"]},
+ {v:"Lateral elbow · age 2",d:()=>elbowLat({ahl:1,cx:164}),t:"Anterior humeral line drawn. It runs through the anterior third of the capitellum. The anterior fat pad is small and lies flat against the humerus; no posterior fat pad is visible.",a:0,x:"Trap: under 4 years the line passes through the anterior third about as often as the middle third. Not on its own a fracture.",s:["HERMAN09"]},
+ {v:"Lateral elbow · age 6 · after a fall",d:()=>elbowLat({postFat:1}),t:"No reference lines drawn. The anterior fat pad is lifted away from the humerus and a posterior fat pad is visible. No lucent line is drawn across the bones.",a:1,x:"Lines look normal, but a visible posterior fat pad (with a lifted anterior pad) signals an effusion: treat as an occult fracture and immobilise.",s:["AAOS_SCH"]},
+ {v:"Lateral elbow · age 8",d:()=>elbowLat({rcl:1}),t:"Radiocapitellar line drawn along the radial neck. It runs through the capitellum.",a:0,x:"Radiocapitellar line drawn along the radial neck passes through the capitellum: aligned.",s:["RAMIREZ"]},
+ {v:"Lateral elbow · age 8 · ulna looks bowed",d:()=>elbowLat({rcl:1,rx:222}),t:"Radiocapitellar line drawn along the radial neck. It passes in front of the capitellum and misses it.",a:1,x:"Radial-neck line misses the capitellum: suspect radial head dislocation (look for a Monteggia ulna). Suggestive rather than diagnostic, and the shaft line misses in ~16% of normal elbows.",s:["RAMIREZ","KUNKEL"]},
+ {v:"AP elbow · age 6",d:()=>elbowAP({c:"CRI"}),t:"Ossification centres seen: capitellum, radial head and medial epicondyle, each in its usual place. No trochlear centre is seen.",a:0,x:"Capitellum, radial head and medial (internal) epicondyle present, trochlea not yet: the expected CRITOE order.",s:["PATEL"]},
+ {v:"AP elbow · age 11 · fell on outstretched hand",d:()=>elbowAP({c:"CRIT",miIn:1}),t:"Ossification centres seen: capitellum, radial head and trochlea. Nothing is seen at the usual medial epicondyle site; a small round ossicle lies inside the joint, between the humerus and the forearm bones.",a:1,x:"Trochlea is ossified but the medial epicondyle is not in its usual place, and an ossicle sits in the joint: suspect an avulsed, incarcerated medial epicondyle.",s:["PATEL"]},
+ {v:"Lateral wrist · age 9",d:()=>wristLat({}),t:"The distal radial growth plate is a smooth, even, narrow dark band. The epiphysis sits squarely on the metaphysis and the metaphyseal cortices are smooth.",a:0,x:"Smooth, uniform physeal lucency with intact metaphyseal cortices: normal growth plate.",s:["SALTER92"]},
+ {v:"Lateral wrist · age 8",d:()=>wristLat({buckle:1}),t:"The distal radial growth plate is even and the epiphysis is in line. The dorsal cortex of the metaphysis, just proximal to the growth plate, has a small outward bulge.",a:1,x:"Dorsal metaphyseal cortical bulge: buckle fracture. A removable splint gave better function than a cast in an RCT.",s:["PLINT"]},
+ {v:"Lateral wrist · age 12",d:()=>wristLat({slip:1}),t:"The distal radial growth plate is wider than usual and the epiphysis is shifted towards the dorsal side. The metaphyseal cortices are smooth.",a:1,x:"Widened physis with the epiphysis displaced dorsally: a physeal (Salter-Harris) injury.",s:["SALTER92"]},
+ {v:"AP elbow · age 10",d:()=>elbowAP({c:"CRIT"}),t:"Ossification centres seen: capitellum, radial head, trochlea and medial epicondyle, each in its usual place.",a:0,x:"Medial epicondyle in its normal place before the trochlea appears: normal CRITOE sequence.",s:["PATEL"]}];
 let st;
 const MODES=[{id:"practice",label:"Practice"},{id:"std",label:"Standard"},{id:"hard",label:"Hard"}],
   MODE_INFO={practice:"Practice: no timer. Each of the 12 films once; the explanation stays up until you press Next. No best recorded.",std:"Standard: the sixty-second blitz. Your personal best is recorded.",hard:"Hard: forty seconds instead of sixty. No best recorded."},
   SECS={std:60,hard:40};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function next(){if(!st.deck.length){if(st.mode==="practice")return over();st.deck=shuffle(ITEMS.slice())}st.cur=st.deck.pop();st.t0=performance.now();st.wait=false;
-  document.getElementById("svg").innerHTML=st.cur.d();view.textContent=st.cur.v;nextw.hidden=true;ansOn(true);hud()}
+function desc(){return st.cur.v+". "+st.cur.t}
+function next(pre){if(!st.deck.length){if(st.mode==="practice")return over();st.deck=shuffle(ITEMS.slice())}st.cur=st.deck.pop();st.t0=performance.now();st.wait=false;
+  document.getElementById("svg").innerHTML=st.cur.d();view.textContent=st.cur.v;const g=document.querySelector("#svg svg");if(g)g.setAttribute("aria-label",desc());nextw.hidden=true;ansOn(true);hud();if(pre!==undefined)Shell.say(pre+"Next film: "+desc())}
 function ansOn(on){bn.disabled=bi.disabled=!on}
 function hud(){score.textContent=st.score;mult.textContent=st.mult;corr.textContent=st.ok;time.textContent=Math.max(0,Math.ceil(st.left));prog.textContent=Math.min(st.n+(st.wait?0:1),st.total)+"/"+st.total}
 function answer(a){if(!st||!st.on||st.paused||st.wait||st.freeze>0)return;const c=st.cur,fb=document.getElementById("fb");
@@ -276,9 +277,9 @@ function answer(a){if(!st||!st.on||st.paused||st.wait||st.freeze>0)return;const 
   else{st.mult=1;st.log.push("🟥");fb.className="fb bad";fb.innerHTML="✗ Incorrect. "+c.x+" "+c.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. "+c.x);st.misses.push(c)}
   st.n++;
   if(st.mode==="practice"){st.wait=true;ansOn(false);nextb.textContent=st.deck.length?"Next film (Enter)":"See results (Enter)";nextw.hidden=false;nextb.focus({preventScroll:true})}
-  else if(a===c.a)next();else{st.freeze=2;ansOn(false)}
+  else if(a===c.a)next("Correct. "+c.x+" ");else{st.freeze=2;ansOn(false)}
   hud()}
-bn.onclick=()=>answer(0);bi.onclick=()=>answer(1);nextb.onclick=()=>{if(st&&st.on&&st.wait)next()};
+bn.onclick=()=>answer(0);bi.onclick=()=>answer(1);nextb.onclick=()=>{if(st&&st.on&&st.wait)next("")};
 pauseb.onclick=()=>setPause(!(st&&st.paused));
 function setPause(on){if(!st||!st.on||st.mode==="practice"||st.paused===on)return;st.paused=on;let ov=document.getElementById("pz");
   if(on){ov=document.createElement("div");ov.id="pz";ov.className="osg-paused";ov.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pzh"><h2 id="pzh">Paused</h2><p class="muted">The clock has stopped. Press Resume, P or Esc to carry on.</p><button class="btn" id="pzr">Resume</button></div>';
@@ -290,15 +291,15 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(IN
   if(e.key==="p"||e.key==="P"||e.key==="Escape"){if(st&&st.on&&st.mode!=="practice"){e.preventDefault();setPause(!st.paused)}return}
   if(st&&st.paused)return;
   if(e.key==="ArrowLeft"||e.key==="1")answer(0);if(e.key==="ArrowRight"||e.key==="2")answer(1);
-  if(e.key==="Enter"&&st&&st.on&&st.wait&&!(e.target.closest&&e.target.closest("button,a,summary"))){e.preventDefault();next()}});
+  if(e.key==="Enter"&&st&&st.on&&st.wait&&!(e.target.closest&&e.target.closest("button,a,summary"))){e.preventDefault();next("")}});
 function loop(now){if(!st.on)return;const dt=Math.min(.1,(now-(st.last||now))/1000);st.last=now;
-  if(!st.paused){if(st.freeze>0){st.freeze-=dt;if(st.freeze<=0){st.freeze=0;if(st.on)next()}}else st.left-=dt}
+  if(!st.paused){if(st.freeze>0){st.freeze-=dt;if(st.freeze<=0){st.freeze=0;if(st.on)next("")}}else st.left-=dt}
   bar.style.width=Math.max(0,st.left/st.secs*100)+"%";hud();if(st.left<=0)return over();requestAnimationFrame(loop)}
 function begin(mode,deck){mode=mode||Shell.mode("level","std");const pr=mode==="practice",secs=SECS[mode]||60;
   intro.style.display="none";end.innerHTML="";fb.textContent="";fb.className="fb";const old=document.getElementById("pz");if(old)old.remove();
   st={on:true,mode,retry:!!deck,secs,score:0,mult:1,ok:0,n:0,left:secs,log:[],misses:[],deck:pr?shuffle((deck||ITEMS).slice()):[],total:pr?(deck||ITEMS).length:0,paused:false,freeze:0,wait:false};
   timebox.hidden=timerbar.hidden=pauseb.hidden=pr;progbox.hidden=!pr;pauseb.textContent="Pause (P)";
-  next();hud();Shell.say((pr?"Practice":mode==="hard"?"Hard":"Standard")+" started. "+st.cur.v);
+  next();hud();Shell.say((pr?"Practice":mode==="hard"?"Hard":"Standard")+" started. "+desc());
   try{document.querySelector(".hud").scrollIntoView({behavior:Shell.reduced()?"auto":"smooth",block:"start"})}catch(e){}
   if(!pr)requestAnimationFrame(loop)}
 function over(){if(!st.on)return;st.on=false;st.freeze=0;ansOn(false);nextw.hidden=true;pauseb.hidden=true;const pz=document.getElementById("pz");if(pz)pz.remove();

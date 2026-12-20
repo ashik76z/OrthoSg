@@ -252,8 +252,8 @@ function decide(a){
   let res,msg;
   if(a===c.t){state.score+=10*state.mult;state.mult=Math.min(5,state.mult+1);state.correct++;res="✅";fb.className="fb good";msg="✓ Correct — "+WHY[c.t];Shell.beep("good")}
   else if(a<c.t&&a===0){res="💀";state.miss.push({c:snap(c),a});
-    if(!pr()){state.log.push(res);return over("Missed compartment syndrome. "+WHY[c.t])}
-    state.mult=1;fb.className="fb bad";msg="✗ Unsafe: missed compartment syndrome. "+WHY[c.t];Shell.beep("bad")}
+    if(!pr()){state.log.push(res);return over((c.t===1?"Missed evolving compartment syndrome. ":"Missed compartment syndrome. ")+WHY[c.t])}
+    state.mult=1;fb.className="fb bad";msg="✗ Unsafe: missed "+(c.t===1?"evolving ":"")+"compartment syndrome. "+WHY[c.t];Shell.beep("bad")}
   else if(c.t===2&&a===1){state.miss.push({c:snap(c),a});state.mult=1;res="⚠️";fb.className="fb bad";msg="✗ Delay: "+WHY[2];Shell.beep("bad");
     if(!pr()){state.hearts--;if(state.hearts<=0){state.log.push(res);return over("Repeated delays to decompression. "+WHY[2])}}}
   else{state.miss.push({c:snap(c),a});state.mult=1;res="🟡";fb.className="fb bad";msg="✗ Over-called ("+LABEL[a]+"). "+WHY[c.t];Shell.beep("bad")}
