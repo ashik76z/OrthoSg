@@ -9,7 +9,7 @@
   const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
   const fix = (n) => (Math.round(n * 10) / 10).toString();
 
-  const S = { seed: 1, cas: P.makeCase(1), apY: -15, apDeg: 0, latZ: 20, latDeg: 0, depth: 40, rot: 0, showIdeal: false, checked: false, mode: 'learn', arc: null };
+  const S = { seed: 1, band: 'random', cas: P.makeCase(1, 'random'), apY: -15, apDeg: 0, latZ: 20, latDeg: 0, depth: 40, rot: 0, showIdeal: false, checked: false, mode: 'learn', arc: null };
   const SLIDERS = ['apY', 'apDeg', 'latZ', 'latDeg', 'depth', 'rot'];
   const WIRE_KEYS = ['apY', 'apDeg', 'latZ', 'latDeg', 'depth'];
   const UNITS = { apY: 'mm', apDeg: 'deg', latZ: 'mm', latDeg: 'deg', depth: 'mm', rot: 'deg' };
@@ -35,37 +35,71 @@
   const pt = (p, view) => proj(p, view).map(fix).join(',');
   const settings = (o) => ({ apY: o.apY, apDeg: o.apDeg, latZ: o.latZ, latDeg: o.latDeg, depth: o.depth });
 
+  // image-intensifier look: circular field of view, greyscale bone with a brighter cortical rim, grain and slight blur
+  // (shared defs in the page's hidden #pn-defs svg). The femur outline and acetabular roof are decorative and schematic.
+  const FOV = { cx: 10, cy: 0, r: 54 };
+  const sc2 = (q) => [q.u, -q.w];                 // view coordinates (w up) to SVG (y down)
+  const pts = (list) => list.map((q) => sc2(q).map(fix).join(',')).join(' ');
+  function fovFrame(svg) {
+    el('rect', { x: -48, y: -56, width: 116, height: 112, class: 'pn-bg' }, svg);
+    const g = el('g', { 'clip-path': 'url(#pn-fov)' }, svg);
+    el('circle', { cx: FOV.cx, cy: FOV.cy, r: FOV.r, class: 'pn-field' }, g);
+    return g;
+  }
+  function fovRing(svg) { el('circle', { cx: FOV.cx, cy: FOV.cy, r: FOV.r, class: 'pn-ring' }, svg); }
+  function arcPath(r, from, to) {
+    const p = (d) => { const t = (d * Math.PI) / 180; return `${fix(r * Math.cos(t))},${fix(-r * Math.sin(t))}`; };
+    return `M${p(from)} A${r},${r} 0 ${to - from > 180 ? 1 : 0} 0 ${p(to)}`;
+  }
+  /** the schematic femur (neck, shaft, trochanters) as one silhouette with a cortical rim: shapes drawn once with a
+   *  bright stroke and again on top without, so only the outer edge of the union keeps its rim */
+  function femur(g, view) {
+    const o = P.femurOutline(S.cas.slip, view);
+    const [bx, by] = sc2(o.base), len = Math.hypot(bx, by) || 1, nx = -by / len * o.neckR, ny = bx / len * o.neckR;
+    const shapes = (cls) => {
+      const s = el('g', { class: cls }, g);
+      el('polygon', { points: [[nx, ny], [bx + nx, by + ny], [bx - nx, by - ny], [-nx, -ny]].map((q) => q.map(fix).join(',')).join(' ') }, s);
+      el('circle', { cx: fix(bx), cy: fix(by), r: 13 }, s);
+      el('polygon', { points: pts(o.shaft) }, s);
+      for (const e of [o.gt, o.lt]) if (e) { const [cx, cy] = sc2(e.c); el('ellipse', { cx: fix(cx), cy: fix(cy), rx: e.rx, ry: e.ry, transform: `rotate(${fix(-e.tilt)} ${fix(cx)} ${fix(cy)})` }, s); }
+    };
+    el('path', { d: arcPath(o.roof.r, o.roof.from, o.roof.to), class: 'pn-roof' }, g);
+    shapes('pn-cortex'); shapes('pn-bone');
+  }
+
   /** draw one view. `set` holds the wire settings and depth to show, or is null for an empty image; `ideal` overlays the centre-centre wire */
   function draw(svg, view, label, set, ideal) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.parentNode.classList.toggle('pn-off', !set);
     if (!set) {
+      el('rect', { x: -48, y: -56, width: 116, height: 112, class: 'pn-bg' }, svg); fovRing(svg);
       const e = el('text', { x: 10, y: 2, class: 'pn-empty', 'text-anchor': 'middle' }, svg); e.textContent = 'No image yet';
       const t = el('text', { x: -46, y: -50, class: 'pn-label' }, svg); t.textContent = label;
       return;
     }
-    const a = P.neckAxis(S.cas.slip);
-    const L = (P.ENTRY_X + 14) / a.x;
-    const base = { x: a.x * L, y: a.y * L, z: a.z * L };
-    const [x0, y0] = proj({ x: 0, y: 0, z: 0 }, view), [x1, y1] = proj(base, view);
-    const len = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / len * P.NECK_R, ny = (x1 - x0) / len * P.NECK_R;
-    if (view === 'ap') el('path', { d: `M${fix(x1 - 6)},${fix(y1 - 16)} L${fix(x1 + 18)},${fix(y1 - 16)} L${fix(x1 + 22)},60 L${fix(x1 - 2)},60 Z`, class: 'pn-bone' }, svg);
-    el('polygon', { points: [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]].map((q) => q.map(fix).join(',')).join(' '), class: 'pn-bone' }, svg);
-    el('circle', { cx: 0, cy: 0, r: P.R, class: 'pn-head' }, svg);
-    el('polyline', { points: P.physisRim(S.cas.slip).concat([P.physisRim(S.cas.slip)[0]]).map((q) => pt(q, view)).join(' '), class: 'pn-physis' }, svg);
+    const g = fovFrame(svg);
+    const anat = el('g', { filter: 'url(#pn-soft)' }, g);
+    femur(anat, view);
+    el('circle', { cx: 0, cy: 0, r: P.R, class: 'pn-head' }, anat);
+    el('polyline', { points: P.physisRim(S.cas.slip).concat([P.physisRim(S.cas.slip)[0]]).map((q) => pt(q, view)).join(' '), class: 'pn-physis' }, g);
+    el('rect', { x: -48, y: -56, width: 116, height: 112, class: 'pn-grain', filter: 'url(#pn-grain)' }, g);
     if (ideal) {
       const i = P.idealSettings(S.cas.slip), w = P.wire(i);
       const t = { x: w.entry.x + w.dir.x * i.depth, y: w.entry.y + w.dir.y * i.depth, z: w.entry.z + w.dir.z * i.depth };
-      el('line', { x1: proj(w.entry, view)[0], y1: proj(w.entry, view)[1], x2: proj(t, view)[0], y2: proj(t, view)[1], class: 'pn-ideal' }, svg);
+      const c = { x1: fix(proj(w.entry, view)[0]), y1: fix(proj(w.entry, view)[1]), x2: fix(proj(t, view)[0]), y2: fix(proj(t, view)[1]) };
+      el('line', { ...c, class: 'pn-halo' }, g); el('line', { ...c, class: 'pn-ideal' }, g);
     }
     const w = P.wire(set), back = { x: w.entry.x - w.dir.x * 16, y: w.entry.y - w.dir.y * 16, z: w.entry.z - w.dir.z * 16 };
     const tip = { x: w.entry.x + w.dir.x * set.depth, y: w.entry.y + w.dir.y * set.depth, z: w.entry.z + w.dir.z * set.depth };
     const [bx, by] = proj(back, view), [tx, ty] = proj(tip, view);
-    el('line', { x1: fix(bx), y1: fix(by), x2: fix(tx), y2: fix(ty), class: 'pn-wire' }, svg);
+    const wl = { x1: fix(bx), y1: fix(by), x2: fix(tx), y2: fix(ty) };
+    el('line', { ...wl, class: 'pn-halo' }, g); el('line', { ...wl, class: 'pn-wire' }, g);
     const inside = typeof view === 'number' ? P.looksInside(tip, view) : P.looksInside(tip, view === 'ap' ? 0 : 90);
-    el('circle', { cx: fix(tx), cy: fix(ty), r: 1.8, class: inside ? 'pn-tip' : 'pn-tip out' }, svg);
+    el('circle', { cx: fix(tx), cy: fix(ty), r: 1.9, class: inside ? 'pn-tip' : 'pn-tip out' }, g);
+    fovRing(svg);
     const t = el('text', { x: -46, y: -50, class: 'pn-label' }, svg); t.textContent = label;
     const m = el('text', { x: 64, y: -50, class: 'pn-label', 'text-anchor': 'end' }, svg); m.textContent = view === 'lat' ? 'anterior ↑' : 'lateral →';
+    const sch = el('text', { x: -46, y: 53, class: 'pn-tag' }, svg); sch.textContent = 'schematic';
   }
 
   const describe = (set, view) => P.describeImage(P.wire(set), set.depth, view);
@@ -78,7 +112,8 @@
 
   function render() {
     for (const k of SLIDERS) { $('pn-' + k + '-v').textContent = S[k]; $('pn-' + k).setAttribute('aria-valuetext', P.sayNumber(S[k], UNITS[k])); }
-    $('pn-case').textContent = `Slip angle ${S.cas.slip}° (${S.cas.grade}, schematic case ${S.seed})`;
+    const caseTxt = `Slip angle ${S.cas.slip}° (${S.cas.grade}, schematic case ${S.seed})`;
+    if ($('pn-case').textContent !== caseTxt) $('pn-case').textContent = caseTxt;   // live region: announce only a new case
     const live = settings(S), test = S.mode === 'test';
     const sc = P.score(P.wire(S), S.depth, S.cas.slip);
     let apSet = live, latSet = live, arcSet = live, arcRot = S.rot, ideal = S.showIdeal, sfx = '';
@@ -144,6 +179,11 @@
       const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = String(v); dl.append(dt, dd);
     }
     out.appendChild(dl);
+    const cmp = P.compareToIdeal(settings(S), S.cas.slip);
+    const ch = document.createElement('h4'); ch.className = 'pn-cmp-h'; ch.textContent = 'Your wire and the centre-centre wire';
+    const cl = document.createElement('ul'); cl.className = 'pn-cmp';
+    for (const v of [cmp.ap, cmp.lat]) { const li = document.createElement('li'); li.textContent = v.text; cl.appendChild(li); }
+    out.append(ch, cl);
     const n = document.createElement('p'); n.className = 'pn-note';
     n.textContent = 'The dashed gold line on the AP and lateral views is the centre-centre wire. No published target is used for images, passes or time; compare with your own previous attempts below.';
     out.appendChild(n);
@@ -240,11 +280,13 @@
     });
     $('pn-check').addEventListener('click', check);
     $('pn-ideal').addEventListener('click', (e) => { if (S.mode !== 'learn') return; S.showIdeal = !S.showIdeal; e.currentTarget.setAttribute('aria-pressed', String(S.showIdeal)); render(); });
-    $('pn-new').addEventListener('click', () => {
-      S.seed = (S.seed % 999) + 1; S.cas = P.makeCase(S.seed); S.checked = false; S.showIdeal = false; S.arc = null; $('pn-ideal').setAttribute('aria-pressed', 'false');
+    const newCase = () => {
+      S.seed = (S.seed % 999) + 1; S.cas = P.makeCase(S.seed, S.band); S.checked = false; S.showIdeal = false; S.arc = null; $('pn-ideal').setAttribute('aria-pressed', 'false');
       if (S.mode === 'test') startAttempt();
       render();
-    });
+    };
+    $('pn-new').addEventListener('click', newCase);
+    $('pn-band').addEventListener('change', (e) => { S.band = P.BANDS[e.target.value] ? e.target.value : 'random'; newCase(); });
     $('pn-retry').addEventListener('click', () => { startAttempt(); render(); $('pn-shot-ap').focus(); });
     $('pn-mode-learn').addEventListener('click', () => setMode('learn'));
     $('pn-mode-test').addEventListener('click', () => setMode('test'));

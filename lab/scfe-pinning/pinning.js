@@ -125,11 +125,58 @@
     for (let i = 0; i < 8; i++) next();
     return next;
   }
-  /** a teaching case: slip angle 10 to 40 degrees, graded with the Southwick bands used in the calculators */
-  function makeCase(seed) {
+  /** slip-angle ranges (whole degrees) for the case selector. The edges follow the Southwick bands in makeCase():
+   *  mild under 30, moderate 30 to 50, severe over 50. The page draws slips of 10 to 60 degrees. */
+  const SLIP_MIN = 10, SLIP_MAX = 60;
+  const BANDS = { random: [SLIP_MIN, SLIP_MAX], mild: [SLIP_MIN, 29], moderate: [30, 50], severe: [51, SLIP_MAX] };
+  const gradeOf = (slip) => (slip < 30 ? 'mild' : slip <= 50 ? 'moderate' : 'severe');
+  /** a teaching case: slip angle 10 to 60 degrees (or within one band), graded with the Southwick bands used in the calculators */
+  function makeCase(seed, band = 'random') {
+    const [lo, hi] = BANDS[band] || BANDS.random;
     const r = rng(seed);
-    const slip = Math.round(10 + r() * 30);
-    return { seed, slip, grade: slip < 30 ? 'mild' : slip <= 50 ? 'moderate' : 'severe' };
+    const slip = Math.min(hi, lo + Math.floor(r() * (hi - lo + 1)));
+    return { seed, band: BANDS[band] ? band : 'random', slip, grade: gradeOf(slip) };
+  }
+
+  /** Decorative outline of a schematic proximal femur and acetabular roof for one view, in view coordinates (u to the right,
+   *  w up; as project()). Rendering only: nothing here is scored or measured. The neck is drawn from the head to the
+   *  reference plane at the neck base, where a straight shaft joins it. On the AP view a greater trochanter (lateral,
+   *  above the neck base) and a lesser trochanter hint (medial, below it) are added. The roof is an arc around the head
+   *  on the side away from the neck (above the head on the AP). */
+  function femurOutline(slipDeg, view) {
+    const a = neckAxis(slipDeg), k = ENTRY_X / a.x;
+    const base = project(scale(a, k), view);
+    const t = rad(view === 'ap' ? 0 : view === 'lat' ? 90 : Number(view) || 0);
+    const dl = Math.hypot(0.15 + 0.85 * Math.sin(t), Math.cos(t));
+    const d = { u: (0.15 + 0.85 * Math.sin(t)) / dl, w: -Math.cos(t) / dl };   // down the shaft
+    const n = { u: -d.w, w: d.u };                                             // across the shaft, lateral side on the AP
+    const at = (i, j) => ({ u: base.u + d.u * i + n.u * j, w: base.w + d.w * i + n.w * j });
+    const tilt = deg(Math.atan2(d.w, d.u));
+    const shaft = [at(0, 12), at(90, 11), at(90, -11), at(0, -12)];
+    const ap = view === 'ap';
+    const gt = ap ? { c: at(-14, 9), rx: 11, ry: 7, tilt } : null;
+    const lt = ap ? { c: at(14, -13), rx: 6, ry: 4, tilt } : null;
+    const mid = ap ? 100 : deg(Math.atan2(-base.w, -base.u));
+    const roof = { r: R + 3.5, from: mid - 85, to: mid + 85 };
+    return { base, neckR: NECK_R, shaft, gt, lt, roof };
+  }
+
+  /** where the tip of a wire lies relative to the centre-centre wire, as seen on the AP (superior or inferior) and on the
+   *  lateral (anterior or posterior): the distance across the view from the tip to the centre-centre wire's line, and the
+   *  difference in tilt. Uses the same idealSettings() line the page draws. `set` holds the wire settings and depth. */
+  function compareToIdeal(set, slipDeg) {
+    const w = wire(set), id = wire(idealSettings(slipDeg));
+    const tip = add(w.entry, scale(w.dir, set.depth));
+    const one = (view) => {
+      const k = view === 'ap' ? 'y' : 'z', key = view === 'ap' ? 'apDeg' : 'latDeg';
+      const lineAt = id.entry[k] + ((tip.x - id.entry.x) * id.dir[k]) / id.dir.x;
+      const mm = Math.round(tip[k] - lineAt) || 0, dg = Math.round(set[key] - idealSettings(slipDeg)[key]) || 0;   // || 0 turns -0 into 0
+      const [pos, neg] = view === 'ap' ? ['superior', 'inferior'] : ['anterior', 'posterior'];
+      const where = mm === 0 ? 'level with the centre-centre wire' : `${Math.abs(mm)} mm ${mm > 0 ? pos : neg} to the centre-centre wire`;
+      const tiltTxt = dg === 0 ? 'at the same tilt' : `tilted ${Math.abs(dg)}° more ${dg > 0 ? pos : neg}ly`;
+      return { mm, deg: dg, text: `On the ${view === 'ap' ? 'AP' : 'lateral'} your wire ends ${where}, ${tiltTxt}.` };
+    };
+    return { ap: one('ap'), lat: one('lat') };
   }
 
   // ---- Practice mechanics: tallies and wording for the Learn and Test modes. Teaching mechanics, not clinical rules. ----
@@ -216,7 +263,7 @@
     return `${name}: tip ${across}, ${within}${line}.`;
   }
 
-  const api = { SOURCES, R, PHYSIS, NECK_R, ENTRY_X, TOL, neckAxis, wire, idealSettings, viewOffset, score, looksInside, revealingAngles, project, physisRim, makeCase, rng,
+  const api = { SOURCES, R, PHYSIS, NECK_R, ENTRY_X, TOL, neckAxis, wire, idealSettings, viewOffset, score, looksInside, revealingAngles, project, physisRim, makeCase, rng, SLIP_MIN, SLIP_MAX, BANDS, femurOutline, compareToIdeal,
     AIM_KEYS, PASS_DEPTH, ARC_MAX, passStart, passStep, formatTime, CRITERIA, placementResult, attemptSummary, arcVisit, guideSteps, sayNumber, describeImage };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_PIN = Object.freeze(api);
