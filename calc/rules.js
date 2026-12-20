@@ -124,7 +124,7 @@
   // Monthly multipliers copied verbatim from Mills and Nelson 2016, Table 1 ("from the Multiplier app"), PMC4940249,
   // opened 20 Dec 2026. Index = age in whole months: boys 0 to 204 (17 y 0 m), girls 0 to 168 (14 y 0 m).
   // null: the 12 y 9 m row is absent from the source table for both sexes.
-  // UNVERIFIED against Paley 2000's own table, which could not be opened.
+  // Not checked against Paley 2000's own table, which could not be opened. Values approved by the site owner on 20 Dec 2026.
   const PALEY_MONTHS = {
     boys: [
       5.08, 4.93, 4.77, 4.62, 4.47, 4.31, 4.16, 4.01, 3.85, 3.7, 3.55, 3.39, // 0 y
@@ -499,7 +499,7 @@
   // ---- Epiphysiodesis timing (Mills and Nelson 2016, appendix), congenital discrepancy only. Teaching draft. ----
   // Delta_m = Delta x M; M_eps = (L x M) / (L x M - Delta_m / kappa); kappa as Mills and Nelson give it for the
   // Multiplier and Paley Growth apps. The timing is the first month in the same sex's table whose multiplier is
-  // M_eps or less. Uses the same monthly multipliers, so it carries the same unverified flag.
+  // M_eps or less. Uses the same monthly multipliers.
   const EPI_KAPPA = { femur: 0.71, tibia: 0.57, both: 0.67 };
   const EPI_RANGE = { femurMm: [150, 500], tibiaMm: [120, 420] };
   const TINY = 1e-9;

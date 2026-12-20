@@ -191,7 +191,8 @@ test("Paley: congenital prediction by month and its edges", () => {
 });
 
 test("Paley: the page has a months slider, the updated flag and Kelly 2008 by DOI only", () => {
-  assert.match(page, /Unverified values\./);
+  assert.doesNotMatch(page, /Unverified values/);
+  assert.match(page, /Values approved by the site owner on 20 Dec 2026\./);
   assert.match(page, /checked month by month against Mills and Nelson&rsquo;s Table 1 \(2016\)/);
   assert.match(page, /<input type="range" name="ageMonths" min="0" max="11" step="1"/);
   assert.match(page, /<input type="range" name="ageYears" min="0" max="17" step="1"/);
@@ -516,11 +517,11 @@ test("Epiphysiodesis: no multiplier, no discrepancy, no solution and invalid inp
   assert.deepEqual(C.EPI_KAPPA, { femur: 0.71, tibia: 0.57, both: 0.67 });
 });
 
-test("Epiphysiodesis: page part is flagged, uses the same unverified flag, keeps the two caveats, sliders in range", () => {
+test("Epiphysiodesis: page part is flagged as a teaching draft, keeps the two caveats, sliders in range", () => {
   const part = page.slice(page.indexOf('id="epi"'), page.indexOf("</section>", page.indexOf('id="epi"')));
   assert.ok(part.length > 0);
   assert.match(part, /Draft for clinician review\./);
-  assert.match(part, /Unverified values\./);
+  assert.doesNotMatch(part, /Unverified values/);
   assert.match(part, /Mills and Nelson suggest using skeletal age after 10 years\./);
   assert.match(part, /Mills and Nelson note that clinical judgement must still decide which epiphysiodesis, if any, is appropriate\./);
   assert.match(part, /<input type="range" name="femurMm" min="150" max="500" step="1"[^>]*form="f-paley"/);
