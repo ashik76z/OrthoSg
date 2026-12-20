@@ -1,0 +1,69 @@
+{
+  "_about": "Candidate open-licence radiographs for the Draw-the-Line drills. Nothing here is shown on the site. A film is used only after the site owner approves it, checks it carries no burned-in names, dates or numbers, and marks its reference lines. Licences read from PubMed Central on 19 Dec 2026. Image files are not copied into this repository until approval.",
+  "status": "DRAFT FOR CLINICIAN REVIEW",
+  "rules": [
+    "Licence must be CC BY (any version) or CC0; NC, ND and SA licences are excluded.",
+    "Credit line shown under the film: authors, title, journal, year, DOI, licence, and 'cropped and annotated' if changed.",
+    "Teaching lines are marked by the reviewer, never by software; a published measurement is a check, not the answer key."
+  ],
+  "candidates": [
+    {
+      "id": "scfe-valgus-1", "drills": ["klein"], "use": "Klein's line looks normal in a valgus slip: a 'trap' film, not a basic one",
+      "figure": "Figure 1b, AP right hip (1a and 1c frog-lateral)", "pmid": "28154765", "pmcid": "PMC5244004", "doi": "10.1155/2017/8981250",
+      "credit": "Kotoura Y et al. Valgus slipped capital femoral epiphysis in patient with hypopituitarism. Case Rep Orthop 2017.",
+      "licence": "CC BY 4.0", "published_values": "Neck-shaft angle 160 (right) and 155 (left) degrees; Klein's line normal on AP",
+      "approved": false
+    },
+    {
+      "id": "scfe-valgus-2", "drills": ["klein"], "use": "Bilateral valgus slip seen only on the frog-lateral; Klein's line normal on AP",
+      "figure": "Figure 1, frog-leg lateral pelvis", "pmid": "30680259", "pmcid": "PMC6338410", "doi": "10.7759/cureus.3598",
+      "credit": "Almedaifer et al. Bilateral valgus slipped capital femoral epiphysis in an 11-year-old girl. Cureus 2018.",
+      "licence": "CC BY 3.0", "published_values": "Neck-shaft angle 154.3 (right) and 148.2 (left) degrees",
+      "approved": false
+    },
+    {
+      "id": "elbow-sch-bilateral", "drills": ["ahl", "baumann"], "use": "Displaced supracondylar fractures, AP and lateral of both elbows, before and after pinning",
+      "figure": "Figure 1 (injury) and Figure 2 (day 1 after pinning)", "pmid": "31341691", "pmcid": "PMC6612407", "doi": "10.1155/2019/4893563",
+      "credit": "Alanazi B et al. Bilateral supracondylar humerus fracture in pediatric after a fall on an outstretched hand. Case Rep Orthop 2019.",
+      "licence": "CC BY 4.0", "published_values": "Described as Gartland IV; no angles published",
+      "approved": false
+    },
+    {
+      "id": "elbow-sch-vascular", "drills": ["ahl", "baumann"], "use": "Displaced supracondylar fractures; figures not yet inspected",
+      "figure": "To confirm on review", "pmid": "42509963", "pmcid": "PMC13406362", "doi": "10.3390/children13070938",
+      "credit": "Radman M, Bosak Versic A. Brachial artery entrapment due to supracondylar humerus fracture: two case reports. Children (Basel) 2026.",
+      "licence": "CC BY 4.0", "published_values": "None checked",
+      "approved": false
+    },
+    {
+      "id": "spine-ais-1", "drills": ["cobb"], "use": "Double curve, AP standing film",
+      "figure": "Fig. 3 (case 1 AP) and Fig. 7 (case 2 AP); use the radiographs only, not the clinical photographs", "pmid": "26242231", "pmcid": "PMC4524392", "doi": "10.1186/s12891-015-0629-8",
+      "credit": "Luciano RP et al. Adolescent idiopathic scoliosis without limb weakness: a differential diagnosis of core myopathy? BMC Musculoskelet Disord 2015.",
+      "licence": "CC BY 4.0", "published_values": "Case 1: right thoracic 53, left lumbar 52 degrees. Case 2: T5-T11 62, T12-L4 55 degrees",
+      "approved": false
+    },
+    {
+      "id": "spine-ais-2", "drills": ["cobb"], "use": "Double curve before fusion",
+      "figure": "Figure 1A, preoperative AP", "pmid": "30648057", "pmcid": "PMC6318113", "doi": "10.7759/cureus.3522",
+      "credit": "Aya et al. Acute appendicitis after spine fusion for adolescent idiopathic scoliosis: a case report. Cureus 2018.",
+      "licence": "CC BY 3.0", "published_values": "Right thoracic 53, left lumbar 49 degrees",
+      "approved": false
+    },
+    {
+      "id": "pelvis-dislocation-1", "drills": ["shenton"], "use": "Shenton's line broken then restored: posterior dislocation and post-reduction AP pelvis",
+      "figure": "Image 1 (dislocated) and Image 2 (reduced)", "pmid": "31061967", "pmcid": "PMC6497190", "doi": "10.5811/cpcem.2019.1.41131",
+      "credit": "Capehart et al. Emergency physician reduction of pediatric hip dislocation. Clin Pract Cases Emerg Med 2019.",
+      "licence": "CC BY 4.0", "published_values": "Right hip dislocated, then reduced",
+      "approved": false
+    },
+    {
+      "id": "pelvis-dislocation-2", "drills": ["shenton"], "use": "Shenton's line broken then restored in a young child",
+      "figure": "Figure 1 (dislocated) and Figure 4 (reduced)", "pmid": "28690745", "pmcid": "PMC5491732", "doi": "10.11604/pamj.2017.26.231.12283",
+      "credit": "El Bakkaly A et al. Closed reduction of a traumatic hip dislocation in children: case report. Pan Afr Med J 2017.",
+      "licence": "CC BY 2.0", "published_values": "Caution: the paper names the dislocated side as left in one place and right in another; confirm on the film",
+      "approved": false
+    }
+  ],
+  "gaps": ["No CC BY film found yet for CRITOE ossification order", "No CC BY film of a classic posteromedial (varus) slip yet"],
+  "excluded_examples": "Radiographs under CC BY-NC, CC BY-NC-SA or CC BY-NC-ND (for example several Journal of Orthopaedic Case Reports and JBJS Case Connector papers) were left out."
+}

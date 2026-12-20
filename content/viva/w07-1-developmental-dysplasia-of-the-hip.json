@@ -1,0 +1,131 @@
+{
+  "week": 7,
+  "order": 1,
+  "slug": "developmental-dysplasia-of-the-hip",
+  "title": "Developmental dysplasia of the hip",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:d009e740b93afb02280c4795c3f89dda1dbb896b4cf34efeb4d8fcad9657f05c"
+  },
+  "exam_angle": "Neonatal examination and the Graf ultrasound classification, Pavlik harness safety, the age-based treatment algorithm, closed reduction within a safe zone, pelvic osteotomy types, and the basic science of concentric loading, epiphyseal blood supply and obstacles to reduction.",
+  "stem": "A 6-week-old girl born by breech delivery is seen for routine hip screening.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How do you examine her hips, what are the Graf ultrasound criteria, and what safety rules govern Pavlik harness treatment?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Outline management by age, from birth to 6 months, 6 to 18 months and 18 months to 3 years, and distinguish redirectional, reshaping and salvage pelvic osteotomies."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain reciprocal concentric loading in acetabular development, and the pathomechanics of eccentric loading in a neglected dislocation."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the blood supply of the infant capital femoral epiphysis, and the mechanism of avascular necrosis during reduction and casting."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Which anatomical obstacles prevent closed reduction of a neglected dislocated hip, and what is the mechanical principle of the safe zone?"
+    }
+  ],
+  "distinction": "A 3-year-old has an untreated high-riding complete dislocation with an acetabular index of 45 degrees. Plan a single-stage open reconstruction, justifying femoral shortening, your choice of pelvic osteotomy and the order of soft-tissue releases.",
+  "safety_trap": "Holding a dislocated infant hip in extreme abduction beyond 70 degrees in a harness or spica.",
+  "references": [
+    {
+      "label": "Mulpuri K, Song KM, Goldberg MJ, Sevarino K. Detection and nonoperative management of pediatric developmental dysplasia of the hip in infants up to six months of age. J Am Acad Orthop Surg 2015;23(3):202-5",
+      "doi": "10.5435/JAAOS-D-15-00006",
+      "pmid": "25656273",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25656273/",
+      "for": [
+        "q1",
+        "q2"
+      ],
+      "kind": "guideline",
+      "support": "AAOS evidence-based clinical practice guideline (endorsed by AAP and POSNA) with nine recommendations on detection, imaging and non-operative treatment of DDH up to six months.",
+      "strength": "partial"
+    },
+    {
+      "label": "Ramsey PL, Lasser S, MacEwen GD. Congenital dislocation of the hip. Use of the Pavlik harness in the child during the first six months of life. J Bone Joint Surg Am 1976;58(7):1000-4",
+      "doi": null,
+      "pmid": "977608",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/977608/",
+      "for": [
+        "q1",
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Pavlik harness reduced 24 of 27 dislocated hips under six months without avascular necrosis, by reduction in flexion while avoiding forced abduction (the safe-zone principle).",
+      "strength": "strong"
+    },
+    {
+      "label": "Galpin RD, Roach JW, Wenger DR, Herring JA, Birch JG. One-stage treatment of congenital dislocation of the hip in older children, including femoral shortening. J Bone Joint Surg Am 1989;71(5):734-41",
+      "doi": null,
+      "pmid": "2732262",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2732262/",
+      "for": [
+        "distinction",
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "In untreated dislocations aged two or older, single-stage open reduction with femoral shortening (and often pelvic osteotomy) without preliminary traction gave mostly good Severin results with low avascular necrosis.",
+      "strength": "strong"
+    },
+    {
+      "label": "Novais EN, Hill MK, Carry PM, Heyn PC. Is Age or Surgical Approach Associated With Osteonecrosis in Patients With Developmental Dysplasia of the Hip? A Meta-analysis. Clin Orthop Relat Res 2016;474(5):1166-77",
+      "doi": "10.1007/s11999-015-4590-5",
+      "pmid": "26472583",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26472583/",
+      "for": [
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Meta-analysis finding osteonecrosis in about 8% after closed and about 18 to 20% after open reduction, unrelated to age at reduction before or after 12 months or to medial versus anterior approach, so delaying reduction to protect the head was not supported.",
+      "strength": "partial"
+    },
+    {
+      "label": "Roposch A, Stöhr KK, Dobson M. The effect of the femoral head ossific nucleus in the treatment of developmental dysplasia of the hip. A meta-analysis. J Bone Joint Surg Am 2009;91(4):911-8",
+      "doi": "10.2106/JBJS.H.00096",
+      "pmid": "19339576",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19339576/",
+      "for": [
+        "q4"
+      ],
+      "kind": "systematic_review",
+      "support": "Meta-analysis of six observational studies: the ossific nucleus did not change overall osteonecrosis rates after reduction, but seemed to protect against grade II or worse necrosis after closed reduction; evidence quality was moderate.",
+      "strength": "partial"
+    },
+    {
+      "label": "Chung SM. The arterial supply of the developing proximal end of the human femur. J Bone Joint Surg Am 1976;58(7):961-70",
+      "doi": null,
+      "pmid": "977628",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/977628/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Perfusion study of fetal and childhood femora describing the circumflex-derived extracapsular ring and the intra-articular ring at the head-neck junction that feed the capital epiphysis, with the physis separating epiphyseal from metaphyseal flow.",
+      "strength": "partial"
+    },
+    {
+      "label": "Harris NH. Acetabular growth potential in congenital dislocation of the hip and some factors upon which it may depend. Clin Orthop Relat Res 1976;(119):99-106",
+      "doi": null,
+      "pmid": "954330",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/954330/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Prospective study of 74 reduced hips: concentric congruity achieved before about four years allowed acetabular growth to continue to age 8 or later, whereas later congruity more than doubled the risk of a dysplastic acetabulum.",
+      "strength": "partial"
+    }
+  ]
+}

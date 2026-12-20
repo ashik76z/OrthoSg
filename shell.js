@@ -21,3 +21,10 @@
     if (e.key === 'Escape' && shell.classList.contains('open')) { set(false); btn.focus(); }
   });
 })();
+
+// Offline copy of the live Atlas and Finals pages (see /sw.js). Off on pages not served over https or localhost.
+(() => {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  if (!document.querySelector('link[rel="manifest"]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = '/manifest.webmanifest'; document.head.appendChild(l); }
+  addEventListener('load', () => { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}); });
+})();

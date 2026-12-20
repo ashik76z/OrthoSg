@@ -1,0 +1,131 @@
+// node --test tools/viva/viva.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadCards, validate, contentHash, isApproved, leaks, sgtWeek, mondayOf, pick, byWeek, CYCLE, REVIEW_DAYS, reviewDays } from "./lib.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const rd = (p) => readFileSync(join(ROOT, p), "utf8");
+const { cards, problems } = loadCards(ROOT);
+const clone = (c) => JSON.parse(JSON.stringify(c));
+const DATE = (s) => Date.parse(s);
+
+test("every card is valid and every week of the cycle has one", () => {
+  assert.deepEqual(problems, []);
+  for (let w = 1; w <= CYCLE; w++) assert.ok(cards.some((c) => c.week === w), `week ${w}`);
+});
+
+test("the week changes at Monday 00:00 Singapore time, not before", () => {
+  const sun = DATE("2026-12-20T23:59:59+08:00"), mon = DATE("2026-12-21T00:00:00+08:00"), sunNext = DATE("2026-12-27T23:59:59+08:00");
+  assert.equal(sgtWeek(mon), sgtWeek(sun) + 1);
+  assert.equal(sgtWeek(sunNext), sgtWeek(mon));
+  assert.equal(mondayOf(sgtWeek(DATE("2026-12-24T15:00:00+08:00"))).getTime(), mon);
+});
+
+test("13 consecutive weeks show weeks 1 to 13 once each", () => {
+  const bw = byWeek(cards), start = sgtWeek(DATE("2026-12-21T00:00:00+08:00"));
+  const seen = Array.from({ length: CYCLE }, (_, i) => pick(bw, start + i).week).sort((a, b) => a - b);
+  assert.deepEqual(seen, Array.from({ length: CYCLE }, (_, i) => i + 1));
+});
+
+test("a week with several cards shows each in turn over later rounds", () => {
+  const bw = byWeek(cards);
+  for (const [week, list] of Object.entries(bw)) {
+    const w0 = +week - 1; // a week number whose slot is this syllabus week, in round 0
+    const shown = new Set(Array.from({ length: list.length }, (_, r) => pick(bw, w0 + r * CYCLE).card.slug));
+    assert.equal(shown.size, list.length, `week ${week}`);
+  }
+});
+
+test("the content hash ignores key order and the approval block, and changes with the wording", () => {
+  const c = clone(cards[0]);
+  const reordered = Object.fromEntries(Object.entries(c).reverse());
+  assert.equal(contentHash(reordered), contentHash(c));
+  const other = clone(c); other.approval = { status: "approved", statement: "x", content_hash: "y" };
+  assert.equal(contentHash(other), contentHash(c));
+  const edited = clone(c); edited.stem += " Edited.";
+  assert.notEqual(contentHash(edited), contentHash(c));
+});
+
+test("approval gate: exact statement and a matching hash, nothing less", () => {
+  const c = clone(cards[0]);
+  c.approval = { status: "draft", statement: null, content_hash: null };
+  assert.equal(isApproved(c), false);
+  c.approval = { status: "approved", statement: "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027", content_hash: contentHash(c) };
+  assert.equal(isApproved(c), true);
+  assert.deepEqual(validate(c), []);
+  const changed = clone(c); changed.questions[0].prompt = "What would you do first, and why does it matter here?";
+  assert.equal(isApproved(changed), false);
+  assert.ok(validate(changed).some((m) => /content_hash does not match/.test(m)));
+  const badWords = clone(c); badWords.approval.statement = "Approved by A/Prof Mohd Ashik, 4 Jan 2027";
+  assert.equal(isApproved(badWords), false);
+  const draftWithStatement = clone(cards[0]); draftWithStatement.approval.status = "draft"; draftWithStatement.approval.statement = "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027";
+  assert.ok(validate(draftWithStatement).length > 0);
+});
+
+test("the strip list catches institutions, rooms, people, dates and times, and spares eponyms", () => {
+  for (const s of ["Presented at KKH", "SingHealth teaching", "Meeting Room E2", "Dr Tan presents", "A/Prof Lim", "Consultant review",
+    "Tuesday, 1 December 2026", "07:30 to 08:30", "7.30 am", "uploaded to Panopto", "on Microsoft Teams", "S1234567D"])
+    assert.ok(leaks(s).length, s);
+  for (const s of ["Herring lateral pillar", "Salter-Harris type II", "Ponseti casting", "Graf type IIa", "Dega osteotomy",
+    "Langenskiöld stage", "GMFCS level IV", "a 1:30 ratio", "Rodda and Graham groups"])
+    assert.deepEqual(leaks(s), [], s);
+  const c = clone(cards[0]); c.stem = "Seen by Dr Lee at KKH on 3 Dec 2026.";
+  assert.ok(validate(c).length >= 3);
+});
+
+test("the page is unlisted and uses the same rotation as the Arcade", () => {
+  const page = rd("viva/index.html");
+  assert.match(page, /<meta name="robots" content="noindex">/);
+  assert.ok(page.includes("Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data."));
+  for (const f of ["sitemap.xml", "site-data.js", "index.html", "about.html", "robots.txt"]) assert.doesNotMatch(rd(f), /\/viva\b/, f);
+  const arcade = rd("games/index.html").match(/function sgtWeek\(\)\{[^}]+\}/)[0];
+  assert.ok(rd("viva/viva.js").includes(arcade), "viva.js sgtWeek must match the Arcade's");
+  assert.equal(rd("viva/cards.js").includes("approval"), false, "the approval block is not published");
+});
+
+test("references map to real prompts, and PubMed links match their PMIDs", () => {
+  const c = clone(cards.find((x) => x.references.some((r) => r.for)));
+  assert.deepEqual(validate(c), []);
+  const bad = clone(c); bad.references[bad.references.findIndex((r) => r.for)].for = ["q6"];
+  assert.ok(validate(bad).some((m) => /for must list/.test(m)));
+  const wrongUrl = clone(c); const r = wrongUrl.references.find((x) => x.pmid); r.url = "https://pubmed.ncbi.nlm.nih.gov/1/";
+  assert.ok(validate(wrongUrl).some((m) => /must match the pmid/.test(m)));
+  const extra = clone(c); extra.references[0].note = "x";
+  assert.ok(validate(extra).some((m) => /unknown field/.test(m)));
+  const kind = clone(c); kind.references[0].kind = "blog";
+  assert.ok(validate(kind).some((m) => /kind must be/.test(m)));
+});
+
+test("every card now carries at least two checked references, and each supports a named prompt", () => {
+  for (const c of cards) {
+    assert.ok(c.references.length >= 2, c.slug);
+    assert.ok(c.references.some((r) => (r.for ?? []).length), `${c.slug}: no reference tied to a prompt`);
+  }
+});
+
+test("the weakest mark sets the review interval, and the page uses the same rule", () => {
+  assert.equal(reviewDays([8, 8, 7, 6, 8]), 7);
+  assert.equal(reviewDays([4, 8]), 2);
+  assert.equal(reviewDays([null, 7]), 14);
+  assert.equal(reviewDays([]), null);
+  const js = rd("viva/viva.js");
+  assert.ok(js.includes(`const REVIEW_DAYS = ${JSON.stringify(REVIEW_DAYS).replace(/"/g, "")};`), "viva.js REVIEW_DAYS must match lib.mjs");
+  assert.match(js, /localStorage/); assert.match(js, /keep\.checked/, "marks are kept only after opting in");
+});
+
+test("a marking guide cites only the card's references and holds approval back until it is approved too", async () => {
+  const { loadGuides, validateGuide } = await import("./lib.mjs");
+  const { guides, problems: gp } = loadGuides(ROOT, cards);
+  assert.deepEqual(gp, []);
+  const g = guides["perthes-disease"]; const card = cards.find((c) => c.slug === "perthes-disease");
+  assert.ok(g && Object.keys(g.prompts).length >= 2);
+  const bad = clone(g); bad.prompts.q2.pmids = ["99999999"];
+  assert.ok(validateGuide(bad, card).some((m) => /must be a reference on the card/.test(m)));
+  const data = rd("viva/cards.js");
+  assert.match(data, new RegExp(`"slug":"perthes-disease"[^]*?"guide":\\{"approved":${isApproved(g)}`));
+  const unapproved = clone(g); unapproved.prompts.q2.pass += " Edited.";
+  assert.equal(isApproved(unapproved), false, "editing an approved guide breaks its approval");
+});

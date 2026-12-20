@@ -1,0 +1,129 @@
+{
+  "week": 5,
+  "order": 2,
+  "slug": "non-accidental-injury",
+  "title": "Non-accidental injury: the orthopaedic perspective",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:7c5dbec57f62f898b61722f3470c07452bd5c2da68af034f45df62e618a39001"
+  },
+  "exam_angle": "Fractures in non-ambulant infants, the TEN-4 bruising rule, objective documentation and safeguarding escalation, fracture patterns by specificity for abuse, the skeletal survey with its two-week repeat, and the basic science of rib fractures, metaphyseal lesions and fracture dating.",
+  "stem": "A 4-month-old is brought in with an isolated undisplaced midshaft femoral fracture. The caregivers say the infant rolled off a 30 cm sofa.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your immediate clinical checks, safeguarding steps and documentation rules?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Classify fracture patterns by their specificity for physical abuse, describe the imaging and laboratory work-up for suspected non-accidental injury, and outline the fracture management."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the material properties of infant bone and the loading that produces posterior rib fractures compared with anterior or lateral rib fractures."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the microscopic plane of cleavage of the classic metaphyseal lesion, and explain why it is so specific to infant abuse."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Describe the histological stages of paediatric fracture healing, how you date fractures radiographically, and why fractures at different stages of healing matter."
+    }
+  ],
+  "distinction": "The parents of an 8-month-old with several unexplained healing fractures and blue sclerae present a genetic report showing a collagen gene variant of unknown significance and demand discharge. How do you handle the clinical, diagnostic and safeguarding issues?",
+  "safety_trap": "Discharging an infant with an unexplained femoral fracture because the explanation sounded plausible.",
+  "references": [
+    {
+      "label": "Kemp AM, Dunstan F, Harrison S, Morris S, Mann M, et al. Patterns of skeletal fractures in child abuse: systematic review. BMJ 2008;337:a1518",
+      "doi": "10.1136/bmj.a1518",
+      "pmid": "18832412",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18832412/",
+      "for": [
+        "q2"
+      ],
+      "kind": "systematic_review",
+      "support": "Systematic review of 32 comparative studies: once major trauma is excluded, rib fractures carry the highest probability of abuse; humeral, femoral and skull fracture probabilities depend on fracture type and developmental stage, and no single fracture is diagnostic.",
+      "strength": "strong"
+    },
+    {
+      "label": "Kleinman PK, Marks SC, Blackbourne B. The metaphyseal lesion in abused infants: a radiologic-histopathologic study. AJR Am J Roentgenol 1986;146(5):895-905",
+      "doi": "10.2214/ajr.146.5.895",
+      "pmid": "3485907",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3485907/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Radiologic-histologic correlation showing the classic metaphyseal lesion is a planar series of microfractures through the most immature primary spongiosa, producing corner or bucket-handle appearances depending on projection.",
+      "strength": "strong"
+    },
+    {
+      "label": "Flaherty EG, Perez-Rossello JM, Levine MA, Hennrikus WL. Evaluating children with fractures for child physical abuse. Pediatrics 2014;133(2):e477-89",
+      "doi": "10.1542/peds.2013-3793",
+      "pmid": "24470642",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24470642/",
+      "for": [
+        "q2",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "AAP clinical report on fracture specificity, fracture mechanisms and the medical conditions (including bone fragility disorders) that must be considered in an evidence-based differential before diagnosing abuse.",
+      "strength": "strong"
+    },
+    {
+      "label": "Christian CW. The evaluation of suspected child physical abuse. Pediatrics 2015;135(5):e1337-54",
+      "doi": "10.1542/peds.2015-0356",
+      "pmid": "25917988",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25917988/",
+      "for": [
+        "q1"
+      ],
+      "kind": "guideline",
+      "support": "AAP Committee on Child Abuse and Neglect clinical report setting out the clinician's role in recognising suspicious injuries, evaluating them, reporting to child protection services and coordinating care.",
+      "strength": "partial"
+    },
+    {
+      "label": "Prosser I, Maguire S, Harrison SK, Mann M, Sibert JR, et al. How old is this fracture? Radiologic dating of fractures in children: a systematic review. AJR Am J Roentgenol 2005;184(4):1282-6",
+      "doi": "10.2214/ajr.184.4.01841282",
+      "pmid": "15788611",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15788611/",
+      "for": [
+        "q5"
+      ],
+      "kind": "systematic_review",
+      "support": "Systematic review concluding that radiological fracture dating in young children rests mainly on personal experience with little validated evidence, so any dating offered in child protection work must be cautious and given as a range.",
+      "strength": "partial"
+    },
+    {
+      "label": "Kleinman PK, Marks SC, Nimkin K, Rayder SM, Kessler SC. Rib fractures in 31 abused infants: postmortem radiologic-histopathologic study. Radiology 1996;200(3):807-10",
+      "doi": "10.1148/radiology.200.3.8756936",
+      "pmid": "8756936",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8756936/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Post-mortem study of 31 abused infants: ribs held half of all fractures, only about a third were seen on skeletal survey, and lateral and anterior arc fractures were impacted along the inner cortex, pointing to a compressive mechanism.",
+      "strength": "partial"
+    },
+    {
+      "label": "Worn MJ, Jones MD. Rib fractures in infancy: establishing the mechanisms of cause from the injuries--a literature review. Med Sci Law 2007;47(3):200-12",
+      "doi": "10.1258/rsmmsl.47.3.200",
+      "pmid": "17725233",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17725233/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Biomechanical review of infant rib fracture mechanisms, linking the gripping and squeezing of the thorax seen in inflicted injury to fracture, and judging standard two-finger CPR forces to lie below the fracture threshold.",
+      "strength": "partial"
+    }
+  ]
+}

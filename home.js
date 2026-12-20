@@ -125,3 +125,10 @@
     if (hash) { const r = rows.find((x) => x.li.id === `path-${hash[1]}`); if (r) show(r); }
   }
 })();
+
+// Offline copy of the live Atlas and Finals pages (see /sw.js).
+(() => {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  if (!document.querySelector('link[rel="manifest"]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = '/manifest.webmanifest'; document.head.appendChild(l); }
+  addEventListener('load', () => { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}); });
+})();

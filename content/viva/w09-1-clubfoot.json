@@ -1,0 +1,141 @@
+{
+  "week": 9,
+  "order": 1,
+  "slug": "clubfoot",
+  "title": "Clubfoot (congenital talipes equinovarus)",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:6ea4942a26cd8eb7e0626f44b56d4d6816d4b654196fb9e863ca5168aca64328"
+  },
+  "exam_angle": "Screening for syndromic and neurogenic causes, Pirani scoring, the Ponseti sequence, Achilles tenotomy and bracing, and the basic science of tarsal pathoanatomy, subtalar coupling, collagen remodelling and tibialis anterior transfer.",
+  "stem": "A 3-day-old newborn is referred with bilateral severe, rigid clubfeet.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How do you examine the whole baby to exclude syndromic and neurogenic causes, how do you calculate the Pirani score, and which casting precautions prevent skin and bone complications?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Explain the Ponseti manipulation and casting sequence, the indications and technique for percutaneous Achilles tenotomy, and the bracing regimen afterwards."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Describe the three-dimensional pathoanatomy of the talus, navicular and calcaneus, and the subtalar coupling that allows the deformity to be corrected."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the histopathology of the contracted soft tissues, and the mechanobiology that lets infant collagen and cartilage remodel under serial casting."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain dynamic swing-phase supination in a relapsed clubfoot, and the principles and technique of tibialis anterior tendon transfer."
+    }
+  ],
+  "distinction": "A 4-year-old whose bracing stopped at 18 months has a rigid recurrence with fixed equinus and hindfoot varus. Contrast a Ponseti-based relapse pathway with posteromedial release, using long-term outcome evidence.",
+  "safety_trap": "Correcting equinus before adductus and varus, or pronating the foot, producing a rocker-bottom foot.",
+  "references": [
+    {
+      "label": "Morcuende JA, Dolan LA, Dietz FR, Ponseti IV. Radical reduction in the rate of extensive corrective surgery for clubfoot using the Ponseti method. Pediatrics 2004;113(2):376-80",
+      "doi": "10.1542/peds.113.2.376",
+      "pmid": "14754952",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14754952/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "In 256 clubfeet, Ponseti casting corrected 98% (most in five casts or fewer); only 2.5% needed extensive surgery, and relapses were linked to brace non-compliance.",
+      "strength": "strong"
+    },
+    {
+      "label": "Dobbs MB, Rudzki JR, Purcell DB, Walton T, Porter KR, et al. Factors predictive of outcome after use of the Ponseti method for the treatment of idiopathic clubfeet. J Bone Joint Surg Am 2004;86(1):22-7",
+      "doi": "10.2106/00004623-200401000-00005",
+      "pmid": "14711941",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14711941/",
+      "for": [
+        "q2",
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Brace non-compliance was by far the strongest predictor of recurrence after Ponseti correction (odds ratio 183), with lower parental education also a risk factor.",
+      "strength": "strong"
+    },
+    {
+      "label": "Dobbs MB, Nunley R, Schoenecker PL. Long-term follow-up of patients with clubfeet treated with extensive soft-tissue release. J Bone Joint Surg Am 2006;88(5):986-96",
+      "doi": "10.2106/JBJS.E.00114",
+      "pmid": "16651573",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16651573/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "At a mean of 30 years after posterior or posteromedial-lateral release, most patients had limited foot function; impairment rose with the extent and number of releases, producing stiff, painful, arthritic feet.",
+      "strength": "strong"
+    },
+    {
+      "label": "Cooper DM, Dietz FR. Treatment of idiopathic clubfoot. A thirty-year follow-up note. J Bone Joint Surg Am 1995;77(10):1477-89",
+      "doi": "10.2106/00004623-199510000-00002",
+      "pmid": "7593056",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7593056/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "About 30 years after Ponseti-type manipulation and casting, 78% had excellent or good results against 85% of normal controls; warns against over-lengthening the triceps surae.",
+      "strength": "strong"
+    },
+    {
+      "label": "Bettuzzi C, Abati CN, Salvatori G, Zanardi A, Lampasi M. Interobserver reliability of Diméglio and Pirani score and their subcomponents in the evaluation of idiopathic clubfoot in a clinical setting: a need for improved scoring systems. J Child Orthop 2019;13(5):478-485",
+      "doi": "10.1302/1863-2548.13.190010",
+      "pmid": "31695815",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31695815/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "Two trained surgeons scoring 56 clubfeet during Ponseti casting showed high total-score correlation but poor kappa for most Pirani items, with only equinus and lateral border curvature reliable, so scores need consistent technique.",
+      "strength": "partial"
+    },
+    {
+      "label": "Khan AM, Ryan MG, Gruber MM, Haralabatos SP, Badalamente MA. Connective tissue structures in clubfoot: a morphologic study. J Pediatr Orthop 2001;21(6):708-12",
+      "doi": null,
+      "pmid": "11675541",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11675541/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Light and electron microscopy of capsule, fascia, ligament and tendon-sheath specimens from nine idiopathic clubfeet found fibroblasts and mast cells but no true myofibroblasts, arguing against retracting fibrosis as the cause of contracture.",
+      "strength": "partial"
+    },
+    {
+      "label": "Zimny ML, Willig SJ, Roberts JM, D'Ambrosia RD. An electron microscopic study of the fascia from the medial and lateral sides of clubfoot. J Pediatr Orthop 1985;5(5):577-81",
+      "doi": "10.1097/01241398-198509000-00014",
+      "pmid": "4044817",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4044817/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Electron microscopy found myofibroblast-like cells and mast cells in medial clubfoot fascia but not lateral, suggesting an active cellular contracture on the medial side; this conflicts with later work that found no myofibroblasts.",
+      "strength": "partial"
+    },
+    {
+      "label": "Cahuzac JP, Navascues J, Baunin C, Salles De Gauzy J, Estivalezes E, et al. Assessment of the position of the navicular by three-dimensional magnetic resonance imaging in infant foot deformities. J Pediatr Orthop B 2002;11(2):134-8",
+      "doi": "10.1097/00009957-200204000-00009",
+      "pmid": "11943987",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11943987/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Three-dimensional MRI of unossified infant feet showed that in clubfoot the navicular and cuboid are displaced far medially on the talus with slight pronation, whereas in normal feet the navicular sits laterally.",
+      "strength": "partial"
+    }
+  ]
+}

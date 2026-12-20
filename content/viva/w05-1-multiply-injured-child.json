@@ -1,0 +1,133 @@
+{
+  "week": 5,
+  "order": 1,
+  "slug": "multiply-injured-child",
+  "title": "The multiply injured child",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:07ec8d6be8b6c3a3b9514dfb86e9bf618571a06d6b2c880721b1aaa9f0248145"
+  },
+  "exam_angle": "Paediatric primary survey and compensated shock, acute stabilisation of the pelvis, cervical spine and femur, the second-hit phenomenon, and damage control orthopaedics versus early total care.",
+  "stem": "A 7-year-old pedestrian is struck by a car at 50 km/h and arrives immobilised in a collar. Respiratory rate is 28, heart rate 142, blood pressure 98/64 and GCS 13. He has pubic symphysis tenderness, a swollen deformed right thigh and blood at the urethral meatus.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Despite a blood pressure of 98/64, what are your immediate life- and limb-threatening priorities in the primary survey?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How do you classify paediatric pelvic ring injuries, and which anatomical and radiographic differences govern cervical spine assessment in a 7-year-old?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Outline your immediate orthopaedic management of the pelvic fracture, the suspected cervical spine injury and the femoral fracture during resuscitation."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "Lactate is 4.8 and base deficit minus 8, with a pulmonary contusion, a splenic laceration, an unstable pelvic ring injury and a femoral shaft fracture. Would you choose early total care or damage control orthopaedics, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain how the immature pelvis and spine differ biomechanically from the adult, and describe the cellular basis of the second-hit phenomenon."
+    }
+  ],
+  "distinction": "Contrast early definitive fixation for this 7-year-old with that for a 14-year-old with the same injuries once each is physiologically stable.",
+  "safety_trap": "Relying on a normal systolic pressure to proceed to early total care, springing the pelvis, or catheterising before urethral injury is excluded.",
+  "references": [
+    {
+      "label": "Orthobullets: Pelvis fractures (paediatric)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/pediatrics/3000/pelvis-fractures--pediatric",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "topic_page"
+    },
+    {
+      "label": "RCH Clinical Practice Guidelines: Trauma, pelvic injury",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Trauma_-_Pelvic_injury/",
+      "for": [
+        "q3"
+      ],
+      "kind": "guideline",
+      "strength": "partial"
+    },
+    {
+      "label": "Orthobullets: Paediatric cervical trauma overview",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/spine/2047/pediatric-cervical-trauma-overview",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "topic_page"
+    },
+    {
+      "label": "Orthobullets: Paediatric spinal cord injury",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/spine/2068/pediatric-spinal-cord-injury",
+      "for": [
+        "q2"
+      ],
+      "kind": "topic_page"
+    },
+    {
+      "label": "Orthobullets: Evaluation, resuscitation and damage control orthopaedics",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.orthobullets.com/trauma/1005/evaluation-resuscitation-and-dco",
+      "for": [
+        "q4"
+      ],
+      "kind": "topic_page"
+    },
+    {
+      "label": "Lahoti O, Arya A. Management of Orthopaedic Injuries in Multiply Injured Child. Indian J Orthop 2018;52(5):454-461",
+      "doi": "10.4103/ortho.IJOrtho_359_17",
+      "pmid": "30237602",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30237602/",
+      "for": [
+        "q1"
+      ],
+      "kind": "review",
+      "support": "Review stating that initial care of the multiply injured child follows paediatric advanced life support and ATLS, life before limb, with gross contamination, compartment syndrome and vascular injury flagged as needing urgent attention.",
+      "strength": "partial"
+    },
+    {
+      "label": "Flynn JM, Schwend RM. Management of pediatric femoral shaft fractures. J Am Acad Orthop Surg 2004;12(5):347-59",
+      "doi": "10.5435/00124635-200409000-00009",
+      "pmid": "15469229",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15469229/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "review",
+      "support": "Review showing that femoral fixation choice is driven by age, associated injuries and multiple trauma: school-age children and high-energy cases usually need surgery, while skeletally mature teenagers get rigid intramedullary nails, with osteonecrosis a risk of rigid antegrade nailing.",
+      "strength": "partial"
+    },
+    {
+      "label": "Nguyen ATM, Drynan DP, Holland AJA. Paediatric pelvic fractures - an updated literature review. ANZ J Surg 2022;92(12):3182-3194",
+      "doi": "10.1111/ans.17890",
+      "pmid": "35781759",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35781759/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review of 143 studies noting that the paediatric pelvis responds to force differently from the adult pelvis, that pelvic fracture in a child signals high energy with frequent associated injury, and that significant pelvic deformity does not remodel.",
+      "strength": "partial"
+    }
+  ]
+}

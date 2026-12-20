@@ -1,0 +1,104 @@
+{
+  "week": 1,
+  "order": 1,
+  "slug": "paediatric-fracture-principles",
+  "title": "General principles of paediatric fractures",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:401cf381d18cfeb2e5309c23bccc4c128bba5bb039501d9aee8470f366f6b3cd"
+  },
+  "exam_angle": "Compartment syndrome in young children, cast safety, the Salter-Harris classification with operative thresholds for intra-articular physeal injuries, and the basic science of immature bone, the physis and remodelling.",
+  "stem": "A 5-year-old child had closed reduction and a long-arm cast for a displaced distal third forearm fracture. Four hours later the child is crying inconsolably and needing more analgesia than expected.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your immediate clinical checks to rule out acute compartment syndrome in this child, and what do you do at the bedside straight away?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the Salter-Harris classification of physeal injuries, and outline the principles of definitive surgical management for Types III and IV."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Compare the material and structural properties of paediatric and adult bone, and explain how these differences produce the fracture patterns seen in children."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the zonal anatomy of the physis and its matrix biochemistry, and explain why the zone of provisional calcification is the mechanical weak point."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "What determines remodelling potential after a paediatric fracture, and what are the mechanical principles of three-point moulding and the cast index?"
+    }
+  ],
+  "distinction": "A 7-year-old has a 25% anteromedial physeal bar six months after a Salter-Harris Type IV distal tibial fracture, with 6 degrees of varus and about five years of growth left. How do you assess the bar, and how do you choose between bar resection, guided growth and corrective osteotomy?",
+  "safety_trap": "Telling parents that a 25-degree rotational malalignment will remodel with growth because the child is young.",
+  "references": [
+    {
+      "label": "Bae DS, Kadiyala RK, Waters PM. Acute compartment syndrome in children: contemporary diagnosis, treatment, and outcome. J Pediatr Orthop 2001;21(5):680-8",
+      "doi": null,
+      "pmid": "11521042",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11521042/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "In 36 paediatric compartment syndromes the classic five Ps were unreliable, whereas a rising analgesic requirement was the most sensitive warning sign; early fasciotomy restored function in over 90%.",
+      "strength": "strong"
+    },
+    {
+      "label": "Chess DG, Hyndman JC, Leahey JL, Brown DC, Sinclair AM. Short arm plaster cast for distal pediatric forearm fractures. J Pediatr Orthop 1994;14(2):211-3",
+      "doi": "10.1097/01241398-199403000-00015",
+      "pmid": "8188836",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8188836/",
+      "for": [
+        "q5"
+      ],
+      "kind": "landmark",
+      "support": "Source of the cast index: in 761 distal forearm fractures, angulation loss over 5 degrees was linked to poor moulding shown by a high cast index.",
+      "strength": "strong"
+    },
+    {
+      "label": "Hasler CC, Foster BK. Secondary tethers after physeal bar resection: a common source of failure? Clin Orthop Relat Res 2002;(405):242-9",
+      "doi": "10.1097/00003086-200212000-00031",
+      "pmid": "12461380",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12461380/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "landmark",
+      "support": "Restates the selection rule for bar resection (bar under 50% of the physis, more than two years of growth left) and shows that failures come from poor residual physeal function, incomplete resection or bar recurrence, with MRI/CT mapping key.",
+      "strength": "strong"
+    },
+    {
+      "label": "Currey JD, Butler G. The mechanical properties of bone tissue in children. J Bone Joint Surg Am 1975;57(6):810-4",
+      "doi": null,
+      "pmid": "1158919",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1158919/",
+      "for": [
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Bending tests of femoral cortex from ages 2 to 48 showed children's bone has lower stiffness, strength and mineral content but deflects further and absorbs more energy before and after cracking, producing greenstick-type failure.",
+      "strength": "strong"
+    },
+    {
+      "label": "Podeszwa DA, Mubarak SJ. Physeal fractures of the distal tibia and fibula (Salter-Harris Type I, II, III, and IV fractures). J Pediatr Orthop 2012;32 Suppl 1:S62-8",
+      "doi": "10.1097/BPO.0b013e318254c7e5",
+      "pmid": "22588106",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22588106/",
+      "for": [
+        "q2"
+      ],
+      "kind": "review",
+      "support": "Review advising gentle reduction without repeated attempts, suspicion of entrapped periosteum with physeal gapping over 3 mm, and open reduction of displaced Salter-Harris III and IV fractures to restore joint congruity and reduce physeal arrest.",
+      "strength": "partial"
+    }
+  ]
+}
