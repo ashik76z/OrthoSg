@@ -226,8 +226,7 @@ test('page: modes, image buttons, honest tolerance note, no targets, tolerances 
   assert.match(html, /Take AP image/); assert.match(html, /Take lateral image/); assert.match(html, /Take image at this angle/);
   assert.match(html, /id="pn-sr"[^>]*aria-live="polite"|aria-live="polite"[^>]*id="pn-sr"/);
   assert.ok(html.includes(`${P.TOL.tipMin} to ${P.TOL.tipMax} mm short of the joint`));
-  assert.match(html, /central third of the head in each view\) and the 8 mm upper limit are this site's draft choices/);
-  assert.match(html, /The 5 mm minimum was set by the site owner/);
+  assert.match(html, /central third of the head in each view\), the 5 mm minimum and the 8 mm upper limit were approved by the site owner on 20 Dec 2026/);
   assert.match(html, /about 3 mm/);
   assert.match(ui, /No published target is used for images, passes or time; compare with your own previous attempts\./);
   assert.deepEqual(P.TOL, { centre: P.R / 3, tipMin: 5, tipMax: 8, tipTarget: 6 });
