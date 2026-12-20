@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const P = createRequire(import.meta.url)('../../lab/scfe-pinning/pinning.js');
 
-test('the centre-centre wire scores as a pass for every slip from 10 to 40 degrees', () => {
-  for (let s = 10; s <= 40; s++) {
+test('the centre-centre wire scores as a pass for every slip from 10 to 60 degrees', () => {
+  for (let s = 10; s <= 60; s++) {
     const i = P.idealSettings(s), sc = P.score(P.wire(i), i.depth, s);
     assert.ok(sc.apCentre && sc.latCentre && sc.tipOk && !sc.penetrated, 'slip ' + s);
     assert.ok(Math.abs(sc.gap - P.TOL.tipTarget) <= 0.6 && sc.gap >= 5, 'tip at least 5 mm short at slip ' + s);
@@ -15,7 +15,7 @@ test('the centre-centre wire scores as a pass for every slip from 10 to 40 degre
 });
 
 test('advancing 8 mm further goes through the joint', () => {
-  for (const s of [10, 25, 40]) {
+  for (const s of [10, 25, 40, 50, 60]) {
     const i = P.idealSettings(s), sc = P.score(P.wire(i), i.depth + 8, s);
     assert.equal(sc.penetrated, true); assert.ok(sc.gap < 0); assert.equal(sc.tipOk, false);
     assert.ok(sc.revealedAt.length > 0, 'some beam angle shows it');
@@ -48,7 +48,7 @@ test('a short wire has not crossed the physis', () => {
 test('cases are reproducible and spread across the range', () => {
   const a = Array.from({ length: 60 }, (_, k) => P.makeCase(k + 1).slip);
   assert.deepEqual(a, Array.from({ length: 60 }, (_, k) => P.makeCase(k + 1).slip));
-  assert.ok(Math.min(...a) >= 10 && Math.max(...a) <= 40 && new Set(a).size > 15);
+  assert.ok(Math.min(...a) >= 10 && Math.max(...a) <= 60 && new Set(a).size > 15);
 });
 
 test('physis rim lies on the head surface and on the physis plane', () => {
@@ -226,11 +226,121 @@ test('page: modes, image buttons, honest tolerance note, no targets, tolerances 
   assert.match(html, /Take AP image/); assert.match(html, /Take lateral image/); assert.match(html, /Take image at this angle/);
   assert.match(html, /id="pn-sr"[^>]*aria-live="polite"|aria-live="polite"[^>]*id="pn-sr"/);
   assert.ok(html.includes(`${P.TOL.tipMin} to ${P.TOL.tipMax} mm short of the joint`));
-  assert.match(html, /central third of the head in each view\) and the 8 mm upper limit are this site's draft choices/);
-  assert.match(html, /The 5 mm minimum was set by the site owner/);
+  assert.match(html, /central third of the head in each view\), the 5 mm minimum and the 8 mm upper limit were approved by the site owner on 20 Dec 2026/);
   assert.match(html, /about 3 mm/);
   assert.match(ui, /No published target is used for images, passes or time; compare with your own previous attempts\./);
   assert.deepEqual(P.TOL, { centre: P.R / 3, tipMin: 5, tipMax: 8, tipTarget: 6 });
   assert.deepEqual([P.R, P.PHYSIS, P.NECK_R, P.ENTRY_X], [22, 8, 14, 45]);
   assert.ok(!/!/.test(html.replace(/<!doctype html>|<!--[\s\S]*?-->/gi, '').replace(/<[^>]*>/g, (t) => t.replace(/!/g, ''))), 'no exclamation marks in page text');
+});
+
+// ---- Round 2: wider case range, case selector, decorative outline, comparison with the centre-centre wire ----
+
+const sliderRanges = () => {
+  const html = readFileSync('lab/scfe-pinning/index.html', 'utf8'), out = {};
+  for (const t of html.match(/<input[^>]*>/g)) {
+    const id = /id="pn-(\w+)"/.exec(t)[1];
+    out[id] = { min: +/min="(-?\d+)"/.exec(t)[1], max: +/max="(-?\d+)"/.exec(t)[1] };
+  }
+  return out;
+};
+
+test('every integer slip 10 to 60: the centre-centre settings sit inside the slider ranges, with room to overshoot', () => {
+  const r = sliderRanges();
+  assert.deepEqual(r.apY, { min: -60, max: 20 }); assert.deepEqual(r.apDeg, { min: -10, max: 60 }); assert.deepEqual(r.latDeg, { min: -60, max: 20 });
+  for (let s = P.SLIP_MIN; s <= P.SLIP_MAX; s++) {
+    const i = P.idealSettings(s);
+    for (const k of ['apY', 'apDeg', 'latZ', 'latDeg', 'depth']) assert.ok(i[k] >= r[k].min && i[k] <= r[k].max, `${k} ${i[k]} at slip ${s}`);
+    assert.ok(i.depth + 8 <= r.depth.max, 'the wire can still be pushed 8 mm through the joint at slip ' + s);
+    assert.ok(i.latZ + 12 <= r.latZ.max, 'the aim can still be set 12 mm anterior at slip ' + s);
+  }
+  assert.deepEqual([P.SLIP_MIN, P.SLIP_MAX], [10, 60]);
+});
+
+test('the centre-centre wire at the centre-centre depth passes every criterion for every slip 10 to 60', () => {
+  for (let s = 10; s <= 60; s++) {
+    const i = P.idealSettings(s);
+    assert.deepEqual(P.placementResult(P.score(P.wire(i), i.depth, s)), { ap: true, lat: true, tip: true, joint: true, all: true }, 'slip ' + s);
+  }
+});
+
+test('case types: random covers 10 to 60 with all three grades; each band stays inside its Southwick range', () => {
+  const rand = Array.from({ length: 400 }, (_, k) => P.makeCase(k + 1));
+  assert.ok(rand.every((c) => c.slip >= 10 && c.slip <= 60 && Number.isInteger(c.slip) && c.band === 'random'));
+  assert.deepEqual(new Set(rand.map((c) => c.grade)), new Set(['mild', 'moderate', 'severe']));
+  assert.equal(Math.min(...rand.map((c) => c.slip)), 10); assert.equal(Math.max(...rand.map((c) => c.slip)), 60);
+  const want = { mild: [10, 29], moderate: [30, 50], severe: [51, 60] };
+  for (const [band, [lo, hi]] of Object.entries(want)) {
+    const cs = Array.from({ length: 300 }, (_, k) => P.makeCase(k + 1, band));
+    assert.ok(cs.every((c) => c.grade === band && c.slip >= lo && c.slip <= hi && c.band === band), band);
+    assert.equal(Math.min(...cs.map((c) => c.slip)), lo, band + ' reaches its lower edge');
+    assert.equal(Math.max(...cs.map((c) => c.slip)), hi, band + ' reaches its upper edge');
+  }
+  assert.deepEqual(P.makeCase(5, 'severe'), P.makeCase(5, 'severe'), 'reproducible');
+  assert.equal(P.makeCase(5, 'nonsense').band, 'random');
+  assert.equal(P.makeCase(1).slip, P.makeCase(1, 'random').slip);
+});
+
+test('decorative femur outline: shaft joins the neck base, trochanters on the AP only, roof arc around the head away from the neck', () => {
+  for (const s of [10, 35, 60]) for (const view of ['ap', 'lat', 0, 45, 90, 175]) {
+    const o = P.femurOutline(s, view), a = P.neckAxis(s), b = P.project({ x: a.x * P.ENTRY_X / a.x, y: a.y * P.ENTRY_X / a.x, z: a.z * P.ENTRY_X / a.x }, view);
+    assert.ok(Math.abs(o.base.u - b.u) < 1e-9 && Math.abs(o.base.w - b.w) < 1e-9, 'base at the reference plane');
+    const m = { u: (o.shaft[0].u + o.shaft[3].u) / 2, w: (o.shaft[0].w + o.shaft[3].w) / 2 };
+    assert.ok(Math.hypot(m.u - o.base.u, m.w - o.base.w) < 1e-9, 'shaft starts at the neck base');
+    assert.ok(o.roof.r > P.R && o.roof.to - o.roof.from < 180, 'roof is outside the head and less than a half circle');
+    assert.ok([...o.shaft, o.base].every((q) => Number.isFinite(q.u) && Number.isFinite(q.w)));
+    assert.equal(!!o.gt, view === 'ap'); assert.equal(!!o.lt, view === 'ap');
+  }
+  const ap = P.femurOutline(20, 'ap');
+  assert.ok(ap.gt.c.u > ap.base.u && ap.gt.c.w > ap.base.w, 'greater trochanter lateral to and above the neck base');
+  assert.ok(ap.lt.c.u < ap.base.u && ap.lt.c.w < ap.base.w, 'lesser trochanter medial to and below the neck base');
+  assert.ok(ap.shaft[1].w < ap.base.w - 50, 'shaft runs down the AP view');
+  const mid = (ap.roof.from + ap.roof.to) / 2; assert.ok(mid > 45 && mid < 135, 'roof above the head on the AP');
+  const lat = P.femurOutline(20, 'lat'), lmid = ((lat.roof.from + lat.roof.to) / 2) * Math.PI / 180;
+  assert.ok(Math.cos(lmid) * lat.base.u + Math.sin(lmid) * lat.base.w < 0, 'roof on the side away from the neck on the lateral');
+});
+
+test('outline is decoration only: score() does not depend on it', () => {
+  const src = readFileSync('lab/scfe-pinning/pinning.js', 'utf8');
+  const body = src.slice(src.indexOf('function score('), src.indexOf('function looksInside('));
+  assert.ok(!/femurOutline|roof|shaft/.test(body));
+});
+
+test('your wire vs the centre-centre wire, in words, per view', () => {
+  const s = 30, i = P.idealSettings(s);
+  const same = P.compareToIdeal(i, s);
+  assert.deepEqual([same.ap.mm, same.ap.deg, same.lat.mm, same.lat.deg], [0, 0, 0, 0]);
+  assert.equal(same.ap.text, 'On the AP your wire ends level with the centre-centre wire, at the same tilt.');
+  assert.equal(same.lat.text, 'On the lateral your wire ends level with the centre-centre wire, at the same tilt.');
+  const post = P.compareToIdeal({ ...i, latZ: i.latZ - 4 }, s);   // parallel shift: same distance at any depth
+  assert.equal(post.lat.text, 'On the lateral your wire ends 4 mm posterior to the centre-centre wire, at the same tilt.');
+  assert.equal(post.ap.mm, 0);
+  const sup = P.compareToIdeal({ ...i, apY: i.apY + 3 }, s);
+  assert.equal(sup.ap.text, 'On the AP your wire ends 3 mm superior to the centre-centre wire, at the same tilt.');
+  assert.equal(P.compareToIdeal({ ...i, apY: i.apY - 6 }, s).ap.text, 'On the AP your wire ends 6 mm inferior to the centre-centre wire, at the same tilt.');
+  const ant = P.compareToIdeal({ ...i, latZ: i.latZ + 7 }, s);
+  assert.match(ant.lat.text, /7 mm anterior to the centre-centre wire/);
+  const tilt = P.compareToIdeal({ ...i, apDeg: i.apDeg + 5, latDeg: i.latDeg - 3 }, s);
+  assert.ok(tilt.ap.mm > 0 && tilt.ap.deg === 5); assert.match(tilt.ap.text, /tilted 5° more superiorly\.$/);
+  assert.ok(tilt.lat.mm < 0 && tilt.lat.deg === -3); assert.match(tilt.lat.text, /posterior .*tilted 3° more posteriorly\.$/);
+  // the AP offset is the vertical distance in the AP image from the tip to the drawn centre-centre line
+  const set = { ...i, apY: i.apY + 2, apDeg: i.apDeg - 4, depth: i.depth - 10 };
+  const w = P.wire(set), id = P.wire(i), tip = { x: w.entry.x + w.dir.x * set.depth, y: w.entry.y + w.dir.y * set.depth };
+  const lineY = id.entry.y + (tip.x - id.entry.x) * id.dir.y / id.dir.x;
+  assert.equal(P.compareToIdeal(set, s).ap.mm, Math.round(tip.y - lineY));
+});
+
+test('page: case selector, shared defs, schematic note, comparison shown after a Test check', () => {
+  const html = readFileSync('lab/scfe-pinning/index.html', 'utf8'), ui = readFileSync('lab/scfe-pinning/ui.js', 'utf8');
+  assert.match(html, /<select id="pn-band"/); assert.match(html, /<label class="pn-pick-l" for="pn-band">Case type<\/label>/);
+  for (const v of ['random', 'mild', 'moderate', 'severe']) assert.ok(html.includes(`<option value="${v}"`), v);
+  for (const label of ['Random', 'Mild', 'Moderate', 'Severe']) assert.match(html, new RegExp(`>${label} \\(`));
+  assert.equal((html.match(/<defs>/g) || []).length, 1, 'one shared defs set');
+  for (const id of ['pn-fov', 'pn-soft', 'pn-grain', 'pn-headg', 'pn-boneg', 'pn-fieldg']) assert.ok(html.includes(`id="${id}"`), id);
+  assert.match(html, /feTurbulence/); assert.match(html, /feGaussianBlur/);
+  assert.match(html, /id="pn-defs"[^>]*aria-hidden="true"/);
+  assert.match(html, /Schematic, not an anatomical model/);
+  assert.match(html, /It is not an anatomical model, not a radiograph and not a patient image\./, 'limits wording kept');
+  assert.match(ui, /P\.compareToIdeal\(/); assert.match(ui, /Your wire and the centre-centre wire/);
+  assert.ok(!/<image|\.png|\.jpe?g|\.webp/i.test(html + ui), 'no image files');
 });
