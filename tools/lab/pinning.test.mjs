@@ -66,12 +66,12 @@ test('sources carry PMID, DOI and the fact the page uses', () => {
   assert.match(P.SOURCES.chlebeck2016.fact, /about 3 mm/);
 });
 
-test('page: banner, indexable, draft notice, integer sliders only, no storage, no network, no institution names', () => {
+test('page: banner, indexable, no draft notice, integer sliders only, no storage, no network, no institution names', () => {
   const html = readFileSync('lab/scfe-pinning/index.html', 'utf8');
   const js = ['pinning.js', 'ui.js', 'view3d.js'].map((f) => readFileSync('lab/scfe-pinning/' + f, 'utf8')).join('\n');
   assert.ok(html.includes('Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.'));
   assert.doesNotMatch(html, /<meta name="robots" content="noindex">/);
-  assert.match(html, /Draft for clinician review/);
+  assert.doesNotMatch(html, /Draft for clinician review/);
   const inputs = html.match(/<input[^>]*>/g) || [];
   assert.ok(inputs.length === 6 && inputs.every((t) => /type="range"/.test(t) && /step="\d+"/.test(t)));
   assert.ok(!/<textarea|<form/i.test(html));
