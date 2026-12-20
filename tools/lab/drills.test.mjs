@@ -301,3 +301,160 @@ test("page: banner, noindex, schematic notice, no storage or network, no unliste
   assert.ok(!/\/fellowship|href="\/viva|href="\/tools/.test(page));
   assert.ok(!/\b(KKH|SingHealth|Duke-NUS|NUS|NUH|YLLSoM|NTU|Panopto|Elentra)\b/.test(page + js));
 });
+
+// ---------- round 2: Varied level, film look, explain the miss ----------
+const SEEDS200 = Array.from({ length: 200 }, (_, i) => i + 1);
+const near = (a, b, eps = 1e-9) => Math.abs(a - b) < eps;
+const samePt = (a, b) => near(a.x, b.x, 1e-6) && near(a.y, b.y, 1e-6);
+const sameSeg = (s, t) => (samePt(s[0], t[0]) && samePt(s[1], t[1])) || (samePt(s[0], t[1]) && samePt(s[1], t[0]));
+const sameSet = (a, b) => a.length === b.length && a.every((q) => b.some((r) => samePt(q, r)));
+const VARIANTS = [{ mirror: true, scale: 1 }, { mirror: true, scale: 0.85 }, { mirror: true, scale: 1.15 }, { mirror: false, scale: 0.85 }, { mirror: false, scale: 1.15 }];
+
+test("variant: reproducible, mirrors both ways, scale between 85% and 115%", () => {
+  const mirrors = new Set(), scales = [];
+  for (const s of SEEDS200) {
+    const v = D.variant(s);
+    assert.deepEqual(v, D.variant(s));
+    assert.ok(v.scale >= 0.85 && v.scale <= 1.15, `scale ${v.scale}`);
+    mirrors.add(v.mirror); scales.push(v.scale);
+  }
+  assert.deepEqual([...mirrors].sort(), [false, true]);
+  assert.ok(Math.min(...scales) < 0.9 && Math.max(...scales) > 1.1, "the whole range is used");
+  assert.deepEqual(D.vpt(p(13.5, 77), D.IDENTITY), p(13.5, 77));
+});
+
+test("variant: the point transform matches the SVG matrix and keeps the centre fixed", () => {
+  for (const v of [...VARIANTS, D.IDENTITY]) {
+    const [a, b, c, d, e, f] = D.variantMatrix(v);
+    for (const q of [p(0, 0), p(400, 400), p(37, 251), p(200, 200)]) {
+      const t = D.vpt(q, v);
+      assert.ok(samePt(t, p(a * q.x + c * q.y + e, b * q.x + d * q.y + f)), JSON.stringify(v));
+    }
+    assert.ok(samePt(D.vpt(p(200, 200), v), p(200, 200)));
+  }
+  assert.ok(D.vpt(p(100, 50), { mirror: true, scale: 1 }).x === 300);
+});
+
+test("Varied: Klein and AHL answers are unchanged by mirroring and scaling (200 seeds), and follow the drawn geometry", () => {
+  let swapsIfNaive = 0;
+  for (const s of SEEDS200) {
+    const k = D.klein(s), a = D.ahl(s);
+    for (const v of [D.variant(s), ...VARIANTS]) {
+      const kv = D.applyVariant(k, v), av = D.applyVariant(a, v);
+      assert.equal(kv.answer, k.answer); assert.equal(D.kleinReading(kv), k.answer, `klein seed ${s}`);
+      assert.equal(av.answer, a.answer); assert.equal(D.ahlReading(av), a.answer, `ahl seed ${s} ${JSON.stringify(v)}`);
+      // without the mirror correction the anterior and posterior thirds would swap
+      const naive = D.ahlThird(D.signedDist(av.capitellum.c, ...av.ref), av.capitellum.r);
+      if (v.mirror && (a.answer === "anterior" || a.answer === "posterior")) { assert.notEqual(naive, a.answer); swapsIfNaive++; }
+    }
+  }
+  assert.ok(swapsIfNaive > 50);
+});
+
+test("Varied: the transformed reference line scores as a pass with the scaled tolerance (200 seeds)", () => {
+  for (const s of SEEDS200) {
+    const v = D.variant(s), t = D.scaledTol(D.tolFor("varied"), v.scale);
+    for (const sc of [D.applyVariant(D.klein(s), v), D.applyVariant(D.ahl(s), v)]) {
+      const r = D.scoreLine(sc.ref, sc.ref, t);
+      assert.equal(r.pass, true); assert.equal(r.angleError, 0); assert.equal(r.offset, 0);
+    }
+    const b = D.applyVariant(D.baumann(s), v);
+    assert.equal(D.scoreLine(b.shaft, b.shaft, t).pass, true); assert.equal(D.scoreLine(b.physis, b.physis, t).pass, true);
+    assert.ok(near(D.angleBetween(b.shaft, b.physis), D.baumann(s).baumann, 0.051), "Baumann angle kept");
+    const c = D.applyVariant(D.cobb(s), v), r = D.scoreCobb([c.refTop, c.refBottom], c, t.cobb);
+    assert.equal(r.pass, true); assert.equal(r.error, 0); assert.equal(r.upper.chosen, c.upper); assert.equal(r.lower.chosen, c.lower);
+    assert.equal(r.upper.edge, "sup"); assert.equal(r.lower.edge, "inf");
+    assert.deepEqual(D.endVertebrae(c.vertebrae), { upper: c.upper, lower: c.lower });
+    assert.ok(sameSeg(c.refTop, D.endplate(c.vertebrae[c.upper], "sup")) && sameSeg(c.refBottom, D.endplate(c.vertebrae[c.lower], "inf")));
+    // a neighbouring vertebra still fails after mirroring
+    assert.equal(D.scoreCobb([D.endplate(c.vertebrae[c.upper - 1], "sup"), c.refBottom], c, t.cobb).pass, false);
+    // Shenton: the transformed smooth arc traced through three of its own points passes
+    const sh = D.applyVariant(D.shenton(s), v), ov = D.shentonOverlay(sh);
+    const arc = D.scoreArc([ov.medial[0], D.vpt(D.quadPoint(...D.SHENTON.lateral, 0), v), ov.lateral[2]], D.shentonRef(v), t.arc);
+    assert.equal(arc.pass, true, `shenton ${s}`);
+    // reference lines stay on the 400-unit stage, where a handle can reach them
+    for (const q of [...D.applyVariant(D.klein(s), v).ref, ...D.applyVariant(D.ahl(s), v).ref, ...c.refTop, ...c.refBottom, ...b.shaft, ...b.physis])
+      assert.ok(q.x >= 4 && q.x <= 396 && q.y >= 4 && q.y <= 396, `seed ${s} ${q.x},${q.y}`);
+  }
+});
+
+test("Varied: unit limits scale with the figure; angle limits do not", () => {
+  const t = D.scaledTol(D.tolFor("varied"), 1.15);
+  assert.equal(t.angle, 5); assert.ok(near(t.offset, 11.5)); assert.ok(near(t.arc, 17.25)); assert.equal(t.cobb, 5);
+  const ref = [p(100, 200), p(300, 200)];
+  assert.equal(D.scoreLine(shiftBy(ref, 0, 11.4), ref, t).pass, true);
+  assert.equal(D.scoreLine(shiftBy(ref, 0, 11.6), ref, t).pass, false);
+  assert.equal(D.scoreLine(shiftBy(ref, 0, 8.4), ref, D.scaledTol(D.tolFor("varied"), 0.85)).pass, true);
+  assert.equal(D.scoreLine(shiftBy(ref, 0, 8.6), ref, D.scaledTol(D.tolFor("varied"), 0.85)).pass, false);
+  assert.match(D.tolNote("varied"), /^Varied level\. .*mirrored left to right at random and drawn at 85 to 115% of its size/);
+  assert.ok(!/mirrored/.test(D.tolNote("standard")));
+});
+
+test("Varied: hints and Show me follow the figure", () => {
+  for (const s of SEEDS.slice(0, 40)) {
+    const v = { mirror: true, scale: 0.9 + (s % 5) * 0.05 };
+    const c = D.applyVariant(D.cobb(s), v);
+    const polys = D.hintGlow(c);
+    assert.ok(sameSet(polys[0].pts, D.vertebraCorners(c.vertebrae[c.upper])) && sameSet(polys[1].pts, D.vertebraCorners(c.vertebrae[c.lower])));
+    const steps = D.demoSteps(c);
+    assert.ok(sameSeg([steps[1].draw[0].p, steps[1].draw[0].q], c.refTop) && sameSeg([steps[2].draw[0].p, steps[2].draw[0].q], c.refBottom));
+    assert.equal(steps.at(-1).caption, D.demoSteps(D.cobb(s)).at(-1).caption);
+    const k = D.applyVariant(D.klein(s), v);
+    assert.ok(sameSeg([D.hintGlow(k)[0].p, D.hintGlow(k)[0].q], k.ref));
+    const circ = D.demoSteps(k)[2].glow[0]; assert.ok(samePt(circ.c, k.epiphysis.c) && near(circ.r, k.epiphysis.r));
+    const b = D.applyVariant(D.baumann(s), v), bd = D.demoSteps(b);
+    assert.ok(sameSeg([bd[0].draw[0].p, bd[0].draw[0].q], b.shaft) && sameSeg([bd[1].draw[0].p, bd[1].draw[0].q], b.physis));
+    const sh = D.applyVariant(D.shenton(s), v), g = D.hintGlow(sh), ov = D.shentonOverlay(sh);
+    assert.ok(sameSet(g[1].pts, ov.neck));
+    assert.ok(near(g[0].rx, D.SHENTON.foramen.rx * v.scale));
+  }
+  const cr = D.applyVariant({ id: "critoe" }, { mirror: true, scale: 1.1 });
+  assert.deepEqual(D.hintGlow(cr, ["capitellum"]), [{ type: "centre", key: "radialHead" }]);
+  assert.equal(D.demoSteps(cr).length, 4);
+  // the identity variant leaves Standard and Exam figures exactly as before
+  const k = D.klein(5), ki = D.applyVariant(k, D.IDENTITY);
+  assert.deepEqual(ki.ref, k.ref); assert.deepEqual(D.hintGlow(ki), D.hintGlow(k)); assert.deepEqual(D.demoSteps(ki), D.demoSteps(k));
+});
+
+test("figure labels: a mirrored figure swaps right and left, the marker and the direction label", () => {
+  assert.deepEqual(D.figureLabel("klein", false), { view: "AP, left hip", axis: "MEDIAL \u2190  \u2192 LATERAL", side: "L", say: "AP, left hip, marker L; medial is on the left of the figure, lateral on the right." });
+  const m = D.figureLabel("klein", true);
+  assert.equal(m.view, "AP, right hip"); assert.equal(m.side, "R"); assert.equal(m.axis, "LATERAL \u2190  \u2192 MEDIAL");
+  assert.equal(D.figureLabel("ahl", true).axis, "ANTERIOR \u2190  \u2192 POSTERIOR");
+  assert.equal(D.figureLabel("ahl", false).axis, "POSTERIOR \u2190  \u2192 ANTERIOR");
+  assert.equal(D.figureLabel("cobb", true).side, "L"); assert.equal(D.figureLabel("cobb", true).axis, "");
+  for (const id of ["klein", "ahl", "cobb", "baumann", "shenton", "critoe"]) {
+    assert.notEqual(D.figureLabel(id, false).side, D.figureLabel(id, true).side, id);
+    assert.ok(!/!/.test(JSON.stringify(D.figureLabel(id, true))));
+  }
+  assert.equal(D.figureLabel("nope"), null);
+});
+
+test("explain the miss: angle error versus parallel shift, with the numbers", () => {
+  const ref = [p(100, 200), p(300, 200)], t = D.tolFor("standard");
+  assert.equal(D.explainMiss(D.scoreLine(ref, ref, t), t), null); // a pass needs no explanation
+  assert.equal(D.explainMiss({ valid: false }, t), null);
+  const rotated = D.scoreLine(rot(ref, 9), ref, t); // turned about the reference midpoint: offset 0
+  const a = D.explainMiss(rotated, t);
+  assert.equal(a.kind, "angle"); assert.match(a.text, /^Mostly an angle error: 9\u00b0 off the reference direction \(limit 5\u00b0\), while it passes 0 units/);
+  const shifted = D.scoreLine(shiftBy(ref, 0, 16), ref, t); // parallel, 16 units away
+  const b = D.explainMiss(shifted, t);
+  assert.equal(b.kind, "position"); assert.match(b.text, /^Mostly a position error \(parallel but shifted\): it passes 16 units from the reference midpoint \(limit 10\), with the direction only 0\u00b0 off/);
+  const both = D.explainMiss(D.scoreLine(shiftBy(rot(ref, 6), 0, 30), ref, t), t); // 6/5 = 1.2 against 30/10 = 3: position leads
+  assert.equal(both.kind, "position"); assert.match(both.text, /^Mostly a position error: it passes [\d.]+ units .* and the direction is also 6\u00b0 off \(limit 5\u00b0\)\.$/);
+  const mostlyAngle = D.explainMiss(D.scoreLine(shiftBy(rot(ref, 12), 0, 11), ref, t), t); // 2.4 against about 1.1
+  assert.equal(mostlyAngle.kind, "angle");
+  assert.match(D.explainMiss(rotated, t, "shaft line").text, /^Mostly an angle error on the shaft line:/);
+  const scaled = D.scaledTol(t, 1.15); assert.match(D.explainMiss(D.scoreLine(shiftBy(ref, 0, 20), ref, scaled), scaled).text, /\(limit 11\.5\)/);
+  for (const r of [a, b, both, mostlyAngle]) assert.ok(!r.text.includes("!"));
+});
+
+test("page: Varied level and the film look switch are wired; film look is drawn from code, not images", () => {
+  assert.match(page, /data-level="varied" aria-pressed="false"/);
+  assert.match(page, /data-look="film" aria-pressed="true"/);
+  assert.match(page, /data-look="line" aria-pressed="false"/);
+  for (const k of ["feTurbulence", "feColorMatrix", "feGaussianBlur", "radialGradient", "dl-f-film", "dl-f-haze", "dl-marker"]) assert.ok(js.includes(k), k);
+  assert.ok(!/<image|\.png|\.jpe?g|\.webp/.test(js + page), "no raster images");
+  assert.ok(!/<animate|animation/.test(js.match(/feTurbulence[\s\S]{0,400}/)[0]), "texture is never animated");
+  assert.match(js, /explainMiss/);
+});

@@ -1,6 +1,8 @@
 'use strict';
 // /lab/draw-the-line: renders the schematic drills and handles drawing, hints, worked demonstrations and the session tally.
 // Nothing is stored or sent: the tally lives in a variable and is gone when the tab closes.
+// Two stacked SVGs: the figure (with the film look, drawn once per figure) below, and the lines, handles, hints and
+// reference overlays above it, unfiltered, so dragging never repaints or regenerates the filtered figure.
 (() => {
   const D = window.OSG_DRILLS;
   const host = document.getElementById('dl-stage');
@@ -14,9 +16,44 @@
   const quadD = ([p0, c, p2]) => `M ${f1(p0.x)} ${f1(p0.y)} Q ${f1(c.x)} ${f1(c.y)} ${f1(p2.x)} ${f1(p2.y)}`;
   const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  const svg = svgEl('svg', { viewBox: '0 0 400 400', class: 'dl-svg', role: 'img', 'aria-labelledby': 'dl-svg-t' }, host);
+  // ---------- the figure layer: one shared set of gradients and filters, built once ----------
+  const back = svgEl('svg', { viewBox: '0 0 400 400', class: 'dl-svg dl-back', focusable: 'false' }, host);
+  const defs = svgEl('defs', {}, back);
+  const grad = (id, stops, attrs = {}) => { const g = svgEl('radialGradient', { id, ...attrs }, defs); for (const [o, c] of stops) svgEl('stop', { offset: o, 'stop-color': c }, g); };
+  grad('dl-g-bone', [[0, '#353d44'], [0.55, '#59636b'], [0.85, '#87929a'], [1, '#b3bdc4']], { cx: 0.5, cy: 0.5, r: 0.62 }); // denser towards the cortex
+  grad('dl-g-epi', [[0, '#3a434a'], [0.7, '#66717a'], [1, '#a9b3ba']], { cx: 0.5, cy: 0.5, r: 0.6 });
+  grad('dl-g-vig', [[0, '#171e26'], [1, '#06080b']], { cx: 0.5, cy: 0.45, r: 0.75 });
+  const filter = (id, attrs, prims) => { const f = svgEl('filter', { id, 'color-interpolation-filters': 'sRGB', ...attrs }, defs); for (const [tag, a] of prims) svgEl(tag, a, f); };
+  // trabecular grain: static fractal noise, greyed, clipped to bone, multiplied in, edges softened. Never animated.
+  filter('dl-f-film', { x: '-3%', y: '-3%', width: '106%', height: '106%' }, [
+    ['feTurbulence', { type: 'fractalNoise', baseFrequency: '0.9 0.32', numOctaves: 2, seed: 11, stitchTiles: 'stitch', result: 'n' }],
+    ['feColorMatrix', { in: 'n', type: 'matrix', values: '0.45 0 0 0 0.62  0.45 0 0 0 0.62  0.45 0 0 0 0.62  0 0 0 0 1', result: 'g' }],
+    ['feComposite', { in: 'g', in2: 'SourceAlpha', operator: 'in', result: 'gc' }],
+    ['feBlend', { in: 'SourceGraphic', in2: 'gc', mode: 'multiply', result: 'm' }],
+    ['feGaussianBlur', { in: 'm', stdDeviation: 0.6 }]]);
+  // soft-tissue haze: the bone outline grown and blurred into a faint glow
+  filter('dl-f-haze', { x: '-30%', y: '-30%', width: '160%', height: '160%' }, [
+    ['feMorphology', { in: 'SourceAlpha', operator: 'dilate', radius: 16, result: 'd' }],
+    ['feGaussianBlur', { in: 'd', stdDeviation: 14, result: 'b' }],
+    ['feFlood', { 'flood-color': '#a7b3bb', 'flood-opacity': 0.14 }],
+    ['feComposite', { in2: 'b', operator: 'in' }]]);
+  // burned-in marker: a little bloom around the letter
+  filter('dl-f-burn', { x: '-20%', y: '-20%', width: '140%', height: '140%' }, [
+    ['feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 1.1, result: 'bl' }],
+    ['feMerge', {}]]);
+  { const m = defs.lastChild.querySelector('feMerge'); svgEl('feMergeNode', { in: 'bl' }, m); svgEl('feMergeNode', { in: 'SourceGraphic' }, m); }
+  // fills that point at the gradients live in an SVG style element, so url(#...) resolves in this document
+  svgEl('style', {}, defs).textContent = '.dl-film .dl-bone{fill:url(#dl-g-bone);fill-opacity:1;stroke:#cfd7dc;stroke-width:2;stroke-opacity:.85}.dl-film .dl-epi{fill:url(#dl-g-epi)}';
+  svgEl('rect', { class: 'dl-vig', x: 0, y: 0, width: 400, height: 400, fill: 'url(#dl-g-vig)' }, back);
+  const scene = svgEl('g', { id: 'dl-scene' }, back);
+  svgEl('use', { href: '#dl-bones', class: 'dl-haze', filter: 'url(#dl-f-haze)', 'aria-hidden': 'true' }, scene);
+  const tex = svgEl('g', { class: 'dl-tex' }, scene);
+  const bones = svgEl('g', { id: 'dl-bones' }, tex);
+  const labels = svgEl('g', { class: 'dl-labels', 'aria-hidden': 'true' }, back); // never mirrored, so the words read
+
+  // ---------- the drawing layer ----------
+  const svg = svgEl('svg', { viewBox: '0 0 400 400', class: 'dl-svg dl-top', role: 'img', 'aria-labelledby': 'dl-svg-t' }, host);
   const title = svgEl('title', { id: 'dl-svg-t' }, svg);
-  const scene = svgEl('g', { id: 'dl-scene' }, svg);
   const glowG = svgEl('g', { class: 'dl-glowg', 'aria-hidden': 'true' }, svg);
   const overlay = svgEl('g', { class: 'dl-ref' }, svg);
   const ink = svgEl('g', { class: 'dl-ink' }, svg);
@@ -26,15 +63,17 @@
 
   const NAMES = { klein: 'Klein\u2019s line', ahl: 'Anterior humeral line', cobb: 'Cobb angle', baumann: 'Baumann\u2019s angle', shenton: 'Shenton\u2019s line', critoe: 'CRITOE order' };
   const NEED_LINES = { klein: 1, ahl: 1, cobb: 2, baumann: 2, shenton: 0, critoe: 0 };
-  let drill = 'klein', seed = 1, level = 'standard', sc = null, lines = [], arc = null, tapOrder = [], state = 'draw';
+  let drill = 'klein', seed = 1, level = 'standard', sc = null, bsc = null, lines = [], arc = null, tapOrder = [], state = 'draw', film = true;
   let mode = 'scored', hintTier = 0, timers = [], tally = D.newTally();
   let vbEls = [], centreEls = {};
   const tol = () => D.tolFor(level);
+  const tolNow = () => D.scaledTol(tol(), sc && sc.variant ? sc.variant.scale : 1); // unit limits scale with a Varied figure
 
   // ---------- handles: draggable by pointer or keyboard ----------
   function makeHandle(obj, key, label, onMove) {
+    const hc = svgEl('circle', { r: 13, class: 'dl-h-case' }, ink); // dark ring keeps the handle visible on pale bone
     const h = svgEl('circle', { r: 11, class: 'dl-h', tabindex: 0, role: 'slider', 'aria-label': `${label}. Arrow keys move it; hold Shift for larger steps.`, 'aria-valuetext': '' }, ink);
-    const sync = () => { h.setAttribute('cx', obj[key].x); h.setAttribute('cy', obj[key].y); h.setAttribute('aria-valuetext', `x ${Math.round(obj[key].x)}, y ${Math.round(obj[key].y)}`); onMove(); };
+    const sync = () => { h.setAttribute('cx', obj[key].x); h.setAttribute('cy', obj[key].y); hc.setAttribute('cx', obj[key].x); hc.setAttribute('cy', obj[key].y); h.setAttribute('aria-valuetext', `x ${Math.round(obj[key].x)}, y ${Math.round(obj[key].y)}`); onMove(); };
     h.addEventListener('pointerdown', (e) => { if (state !== 'draw') return; h.setPointerCapture(e.pointerId); h.dataset.drag = '1'; h.dataset.touch = e.pointerType === 'touch' ? '1' : ''; });
     h.addEventListener('pointermove', (e) => { if (!h.dataset.drag) return; obj[key] = clamp(toSvg(e)); sync(); showLoupe(e, obj[key], h.dataset.touch); });
     const end = () => { delete h.dataset.drag; hideLoupe(); };
@@ -48,16 +87,16 @@
   }
   function makeLine(a, b, idx) {
     const line = { a: { ...a }, b: { ...b } };
-    const seg = svgEl('line', { class: 'dl-seg' }, ink);
-    const draw = () => { seg.setAttribute('x1', line.a.x); seg.setAttribute('y1', line.a.y); seg.setAttribute('x2', line.b.x); seg.setAttribute('y2', line.b.y); };
+    const segs = [svgEl('line', { class: 'dl-case' }, ink), svgEl('line', { class: 'dl-seg' }, ink)];
+    const draw = () => { for (const seg of segs) { seg.setAttribute('x1', line.a.x); seg.setAttribute('y1', line.a.y); seg.setAttribute('x2', line.b.x); seg.setAttribute('y2', line.b.y); } };
     makeHandle(line, 'a', `Start point, line ${idx + 1}`, draw)(); makeHandle(line, 'b', `End point, line ${idx + 1}`, draw)();
     return line;
   }
   // Shenton: three handles on a quadratic arc; the middle handle sits on the curve
   function makeArc() {
     const a = { p0: { x: 60, y: 340 }, m: { x: 120, y: 320 }, p2: { x: 180, y: 340 } };
-    const path = svgEl('path', { class: 'dl-seg dl-seg-arc' }, ink);
-    const draw = () => path.setAttribute('d', quadD([a.p0, D.controlThrough(a.p0, a.m, a.p2), a.p2]));
+    const paths = [svgEl('path', { class: 'dl-case dl-seg-arc' }, ink), svgEl('path', { class: 'dl-seg dl-seg-arc' }, ink)];
+    const draw = () => { const d = quadD([a.p0, D.controlThrough(a.p0, a.m, a.p2), a.p2]); for (const path of paths) path.setAttribute('d', d); };
     makeHandle(a, 'p0', 'Arc start', draw)(); makeHandle(a, 'm', 'Arc middle, on the curve', draw)(); makeHandle(a, 'p2', 'Arc end', draw)();
     return a;
   }
@@ -73,70 +112,76 @@
     loupe.querySelector('svg').setAttribute('viewBox', `${p.x - 25} ${p.y - 25} 50 50`);
   }
   function hideLoupe() { if (loupe) loupe.hidden = true; }
-  if (loupe) { const ls = svgEl('svg', { viewBox: '0 0 50 50', 'aria-hidden': 'true' }, loupe); svgEl('use', { href: '#dl-scene' }, ls); svgEl('use', { href: '#dl-inkref' }, ls); }
+  // the loupe shows the figure without its filters (cheap to redraw every move) under the same transform, plus the ink
+  let loupeG = null;
+  if (loupe) { const ls = svgEl('svg', { viewBox: '0 0 50 50', 'aria-hidden': 'true' }, loupe); loupeG = svgEl('g', {}, ls); svgEl('use', { href: '#dl-bones' }, loupeG); svgEl('use', { href: '#dl-inkref' }, ls); }
   ink.id = 'dl-inkref';
 
   // ---------- figures (original schematics, not radiographs) ----------
   const fig = {
     klein() {
-      const [a, b] = sc.ref, e = sc.epiphysis, u = { x: (b.x - a.x) / 170, y: (b.y - a.y) / 170 }, n = { x: -u.y, y: u.x };
-      svgEl('path', { class: 'dl-soft', d: `M ${e.c.x - 70} ${e.c.y - 75} A 78 78 0 0 1 ${e.c.x + 62} ${e.c.y - 40}` }, scene); // acetabular roof
+      const [a, b] = bsc.ref, e = bsc.epiphysis, u = { x: (b.x - a.x) / 170, y: (b.y - a.y) / 170 }, n = { x: -u.y, y: u.x };
+      svgEl('path', { class: 'dl-soft', d: `M ${e.c.x - 70} ${e.c.y - 75} A 78 78 0 0 1 ${e.c.x + 62} ${e.c.y - 40}` }, bones); // acetabular roof
       const neck = [a, b, { x: b.x + 40 * n.x, y: b.y + 40 * n.y }, { x: b.x + 40 * n.x + 60 * n.x - 20 * u.x, y: 396 }, { x: b.x - 40 * u.x, y: 396 }, { x: a.x + 70 * n.x, y: a.y + 70 * n.y }];
-      svgEl('polygon', { class: 'dl-bone', points: neck.map(P).join(' ') }, scene);
-      svgEl('circle', { class: 'dl-bone dl-epi', cx: e.c.x, cy: e.c.y, r: e.r }, scene);
-      svgEl('text', { class: 'dl-lab', x: 12, y: 24 }, scene).textContent = 'AP, right hip. MEDIAL \u2190  \u2192 LATERAL';
+      svgEl('polygon', { class: 'dl-bone', points: neck.map(P).join(' ') }, bones);
+      svgEl('circle', { class: 'dl-bone dl-epi', cx: e.c.x, cy: e.c.y, r: e.r }, bones);
       return 'Schematic AP view of a hip. Draw Klein\u2019s line along the superior border of the femoral neck, then say whether it meets the epiphysis.';
     },
     ahl() {
-      const [a, b] = sc.ref, u = { x: (b.x - a.x) / 190, y: (b.y - a.y) / 190 }, n = { x: -u.y, y: u.x }, c = sc.capitellum;
+      const [a, b] = bsc.ref, u = { x: (b.x - a.x) / 190, y: (b.y - a.y) / 190 }, n = { x: -u.y, y: u.x }, c = bsc.capitellum;
       const shaft = [a, b, { x: b.x - 46 * n.x, y: b.y - 46 * n.y }, { x: a.x - 46 * n.x, y: a.y - 46 * n.y }];
-      svgEl('polygon', { class: 'dl-bone', points: shaft.map(P).join(' ') }, scene);
-      svgEl('ellipse', { class: 'dl-soft', cx: b.x - 20, cy: b.y + 50, rx: 62, ry: 48 }, scene); // distal humerus cartilage
-      svgEl('circle', { class: 'dl-bone dl-epi', cx: c.c.x, cy: c.c.y, r: c.r }, scene);
-      svgEl('rect', { class: 'dl-bone', x: c.c.x + 30, y: c.c.y + 20, width: 150, height: 34, rx: 10 }, scene); // forearm forward
-      svgEl('text', { class: 'dl-lab', x: 12, y: 24 }, scene).textContent = 'True lateral, elbow at 90\u00b0. POSTERIOR \u2190  \u2192 ANTERIOR';
+      svgEl('polygon', { class: 'dl-bone', points: shaft.map(P).join(' ') }, bones);
+      svgEl('ellipse', { class: 'dl-soft', cx: b.x - 20, cy: b.y + 50, rx: 62, ry: 48 }, bones); // distal humerus cartilage
+      svgEl('circle', { class: 'dl-bone dl-epi', cx: c.c.x, cy: c.c.y, r: c.r }, bones);
+      svgEl('rect', { class: 'dl-bone', x: c.c.x + 30, y: c.c.y + 20, width: 150, height: 34, rx: 10 }, bones); // forearm forward
       return 'Schematic lateral view of an elbow. Draw the anterior humeral line along the anterior cortex, then say where it crosses the capitellum.';
     },
     cobb() {
-      vbEls = sc.vertebrae.map((v) => svgEl('polygon', { class: 'dl-bone', points: D.vertebraCorners(v).map(P).join(' ') }, scene));
-      svgEl('text', { class: 'dl-lab', x: 12, y: 24 }, scene).textContent = 'Standing PA, schematic spine';
+      vbEls = bsc.vertebrae.map((v) => svgEl('polygon', { class: 'dl-bone', points: D.vertebraCorners(v).map(P).join(' ') }, bones));
       return 'Schematic spine. Find the most tilted vertebrae at each end of the curve. Draw one line along the upper endplate of the top one and one along the lower endplate of the bottom one.';
     },
     baumann() {
-      svgEl('polygon', { class: 'dl-bone', points: D.baumannBand(sc).map(P).join(' ') }, scene);
-      const [p1, p2] = sc.physis, s2 = sc.shaft[1], pm = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
-      svgEl('path', { class: 'dl-bone', d: `M ${P(s2)} L ${P(p1)} L ${P(p2)} Z` }, scene); // metaphysis flare
-      svgEl('ellipse', { class: 'dl-bone dl-epi', cx: pm.x + 8, cy: pm.y + 22, rx: 34, ry: 18 }, scene); // capitellum below the physis
-      svgEl('line', { class: 'dl-physis', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }, scene);
-      svgEl('text', { class: 'dl-lab', x: 12, y: 24 }, scene).textContent = 'AP, elbow. MEDIAL \u2190  \u2192 LATERAL';
+      svgEl('polygon', { class: 'dl-bone', points: D.baumannBand(bsc).map(P).join(' ') }, bones);
+      const [p1, p2] = bsc.physis, s2 = bsc.shaft[1], pm = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+      svgEl('path', { class: 'dl-bone', d: `M ${P(s2)} L ${P(p1)} L ${P(p2)} Z` }, bones); // metaphysis flare
+      svgEl('ellipse', { class: 'dl-bone dl-epi', cx: pm.x + 8, cy: pm.y + 22, rx: 34, ry: 18 }, bones); // capitellum below the physis
+      svgEl('line', { class: 'dl-physis', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }, bones);
       return 'Schematic AP view of an elbow. Draw the long axis of the humeral shaft, then a line along the lateral condylar physis.';
     },
     shenton() {
       const F = D.SHENTON.foramen;
-      svgEl('ellipse', { class: 'dl-soft', cx: F.cx, cy: F.cy, rx: F.rx, ry: F.ry }, scene); // obturator foramen
-      svgEl('path', { class: 'dl-bone', d: 'M 40 120 Q 150 70 230 150 L 226 210 Q 200 230 196 262 L 104 262 Q 90 200 40 190 Z' }, scene); // hemipelvis
-      svgEl('path', { class: 'dl-bone', transform: `translate(${f1(sc.dx)} ${f1(sc.dy)})`, d: 'M 236 176 m 0 0 a 34 34 0 1 1 0.1 0 Z M 250 200 L 300 240 L 330 396 L 270 396 L 262 290 Q 230 250 206 226 Z' }, scene);
-      svgEl('text', { class: 'dl-lab', x: 12, y: 24 }, scene).textContent = 'AP, right hip. MEDIAL \u2190  \u2192 LATERAL';
+      svgEl('path', { class: 'dl-bone', d: 'M 40 120 Q 150 70 230 150 L 226 210 Q 200 230 196 262 L 104 262 Q 90 200 40 190 Z' }, bones); // hemipelvis
+      svgEl('ellipse', { class: 'dl-soft dl-hole', cx: F.cx, cy: F.cy, rx: F.rx, ry: F.ry }, bones); // obturator foramen, a gap in the bone
+      svgEl('path', { class: 'dl-bone', transform: `translate(${f1(bsc.dx)} ${f1(bsc.dy)})`, d: 'M 236 176 m 0 0 a 34 34 0 1 1 0.1 0 Z M 250 200 L 300 240 L 330 396 L 270 396 L 262 290 Q 230 250 206 226 Z' }, bones);
       return 'Schematic AP view of a hip. Drag the three handles to trace Shenton\u2019s line along the top of the obturator foramen and on into the inferior femoral neck, check it, then say whether the arc is intact or broken.';
     },
     critoe() {
       const centres = { capitellum: [250, 250, 22], radialHead: [262, 318, 14], medialEpicondyle: [112, 214, 14], trochlea: [176, 262, 16], olecranon: [196, 196, 15], lateralEpicondyle: [292, 214, 10] };
-      svgEl('path', { class: 'dl-soft', d: 'M 140 20 L 140 170 Q 100 210 110 236 Q 200 300 300 236 Q 300 200 262 170 L 262 20 Z' }, scene);
-      svgEl('rect', { class: 'dl-soft', x: 234, y: 300, width: 56, height: 96, rx: 10 }, scene);
-      svgEl('rect', { class: 'dl-soft', x: 150, y: 290, width: 66, height: 106, rx: 10 }, scene);
+      svgEl('path', { class: 'dl-soft', d: 'M 140 20 L 140 170 Q 100 210 110 236 Q 200 300 300 236 Q 300 200 262 170 L 262 20 Z' }, bones);
+      svgEl('rect', { class: 'dl-soft', x: 234, y: 300, width: 56, height: 96, rx: 10 }, bones);
+      svgEl('rect', { class: 'dl-soft', x: 150, y: 290, width: 66, height: 106, rx: 10 }, bones);
       centreEls = {};
       for (const [k, [x, y, r]] of Object.entries(centres)) {
-        const g = svgEl('g', { class: 'dl-tap', tabindex: 0, role: 'button', 'aria-label': CNAMES[k] }, scene);
+        const g = svgEl('g', { class: 'dl-tap', tabindex: 0, role: 'button', 'aria-label': CNAMES[k] }, bones);
         svgEl('circle', { class: 'dl-bone dl-epi', cx: x, cy: y, r }, g);
-        const t = svgEl('text', { class: 'dl-num', x, y: y + 5 }, g);
-        centreEls[k] = { g, t, x, y, r };
+        const at = D.vpt({ x, y }, sc.variant); // numbers sit in the unmirrored label layer, over the transformed centre
+        const t = svgEl('text', { class: 'dl-num', x: f1(at.x), y: f1(at.y + 5) }, labels);
+        centreEls[k] = { g, t, x: at.x, y: at.y, r: r * sc.variant.scale };
         const pick = () => { if (state !== 'draw' || tapOrder.includes(k)) return; tapOrder.push(k); t.textContent = String(tapOrder.length); g.classList.add('on'); if (hintTier >= 2) glow(D.hintGlow(sc, tapOrder)); if (tapOrder.length === 6) check(); };
         g.addEventListener('click', pick); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       }
-      svgEl('text', { class: 'dl-lab', x: 12, y: 24 }, scene).textContent = 'AP, right elbow. All six centres drawn';
       return 'Schematic AP view of an elbow with all six ossification centres shown. Tap them in the order they appear during childhood.';
     },
   };
+  /** orientation words top left and a side marker top right, outside the mirrored group so they read normally */
+  function drawLabels(lab) {
+    svgEl('text', { class: 'dl-lab', x: 12, y: 22 }, labels).textContent = lab.view;
+    if (lab.axis) svgEl('text', { class: 'dl-lab', x: 12, y: 38 }, labels).textContent = lab.axis;
+    const m = svgEl('g', { class: 'dl-marker' }, labels);
+    if (film) m.setAttribute('filter', 'url(#dl-f-burn)');
+    svgEl('rect', { x: 352, y: 10, width: 36, height: 32, rx: 3 }, m);
+    svgEl('text', { x: 370, y: 33 }, m).textContent = lab.side;
+  }
   const CNAMES = { capitellum: 'Capitellum', radialHead: 'Radial head', medialEpicondyle: 'Medial (internal) epicondyle', trochlea: 'Trochlea', olecranon: 'Olecranon', lateralEpicondyle: 'Lateral (external) epicondyle' };
 
   // ---------- drawing helpers for overlays ----------
@@ -150,7 +195,10 @@
     return null;
   }
   const glow = (shapes) => { glowG.replaceChildren(); for (const s of shapes) shape(s, 'dl-glow', glowG); };
-  const refLine = ([p, q], cls = 'dl-refline') => { const v = { x: q.x - p.x, y: q.y - p.y }; svgEl('line', { class: cls, x1: p.x - v.x * 0.6, y1: p.y - v.y * 0.6, x2: q.x + v.x * 0.6, y2: q.y + v.y * 0.6 }, overlay); };
+  const refLine = ([p, q], cls = 'dl-refline') => {
+    const v = { x: q.x - p.x, y: q.y - p.y }, at = { x1: p.x - v.x * 0.6, y1: p.y - v.y * 0.6, x2: q.x + v.x * 0.6, y2: q.y + v.y * 0.6 };
+    svgEl('line', { class: 'dl-case', ...at }, overlay); svgEl('line', { class: cls, ...at }, overlay);
+  };
   function errArc(drawn, ref) {
     const a = D.errorArc(drawn, ref);
     const g = svgEl('g', { class: 'dl-err', 'aria-hidden': 'true' }, overlay);
@@ -166,10 +214,15 @@
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
   function start() {
     clearTimers();
-    scene.replaceChildren(); glowG.replaceChildren(); overlay.replaceChildren(); ink.replaceChildren(); answers.replaceChildren(); out.replaceChildren();
+    bones.replaceChildren(); labels.replaceChildren(); glowG.replaceChildren(); overlay.replaceChildren(); ink.replaceChildren(); answers.replaceChildren(); out.replaceChildren();
     lines = []; arc = null; tapOrder = []; state = 'draw'; mode = 'scored'; hintTier = 0; vbEls = [];
-    sc = drill === 'critoe' ? { id: 'critoe' } : D[drill](seed);
-    const p = fig[drill](); prompt.textContent = p; title.textContent = p;
+    bsc = drill === 'critoe' ? { id: 'critoe' } : D[drill](seed);
+    const v = tol().vary ? D.variant(seed) : D.IDENTITY;
+    sc = D.applyVariant(bsc, v); // what is drawn and scored; bsc is drawn inside the same transform
+    const m = `matrix(${D.variantMatrix(v).map((n) => +n.toFixed(4)).join(' ')})`;
+    scene.setAttribute('transform', m); if (loupeG) loupeG.setAttribute('transform', m);
+    const p = fig[drill](), lab = D.figureLabel(drill, v.mirror);
+    drawLabels(lab); prompt.textContent = p; title.textContent = `${p} ${lab.say}`;
     for (let i = 0; i < NEED_LINES[drill]; i++) lines.push(makeLine({ x: 40, y: 330 - i * 40 }, { x: 140, y: 330 - i * 40 }, i));
     if (drill === 'shenton') arc = makeArc();
     btnCheck.hidden = drill === 'critoe'; btnCheck.disabled = false; btnNext.hidden = true;
@@ -195,11 +248,14 @@
 
   function check() {
     state = 'done'; btnCheck.disabled = true; lockAids();
-    const L = lines.map((l) => [l.a, l.b]), t = tol();
+    const L = lines.map((l) => [l.a, l.b]), t = tolNow();
     if (drill === 'klein' || drill === 'ahl') {
       const r = D.scoreLine(L[0], sc.ref, t); refLine(sc.ref);
       if (!r.valid) said('Line too short to judge.', 'Dashed teal: the reference line.');
-      else { errArc(L[0], sc.ref); said(`${r.pass ? 'Line within tolerance.' : 'Line outside tolerance.'} Angle off by ${r.angleError}\u00b0, ${r.offset} units from the reference.`, 'Dashed teal: the reference line. Red arc: the angle between your line and the reference direction.'); }
+      else {
+        errArc(L[0], sc.ref); const why = D.explainMiss(r, t);
+        said(`${r.pass ? 'Line within tolerance.' : 'Line outside tolerance.'} Angle off by ${r.angleError}\u00b0, ${r.offset} units from the reference.`, ...(why ? [why.text] : []), 'Dashed teal: the reference line. Red arc: the angle between your line and the reference direction.');
+      }
       choices(READ_OPTS[drill], (a) => reveal(a, { linePass: !!r.pass, angleError: r.valid ? r.angleError : null }));
     } else if (drill === 'cobb') {
       const r = D.scoreCobb(L, sc, t.cobb); refLine(sc.refTop); refLine(sc.refBottom);
@@ -219,12 +275,13 @@
       const mine = Math.round(D.angleBetween(L[0], L[1]) * 10) / 10, diff = Math.round(Math.abs(mine - sc.baumann) * 10) / 10;
       const pass = a1.pass && a2.pass;
       said(`Shaft line off by ${a1.angleError}\u00b0; physis line off by ${a2.angleError}\u00b0. Your Baumann angle ${mine}\u00b0; reference ${sc.baumann}\u00b0. ${pass ? 'Both lines within tolerance.' : 'Not yet: both lines need to be within tolerance.'}`,
+        ...[D.explainMiss(a1, t, 'shaft line'), D.explainMiss(a2, t, 'physis line')].filter(Boolean).map((w) => w.text),
         `Williamson measured a mean of 72\u00b0 (SD 4\u00b0) in 114 normal elbows; 95% lay between 64\u00b0 and 81\u00b0. This schematic is ${sc.within95 ? 'inside' : 'outside'} that range.`);
       record(pass, diff); next();
     } else if (drill === 'shenton') {
-      const r = D.scoreArc([arc.p0, arc.m, arc.p2], D.shentonRef(), t.arc);
+      const r = D.scoreArc([arc.p0, arc.m, arc.p2], D.shentonRef(sc.variant), t.arc);
       showShentonRef();
-      said(r.valid ? `Your arc sits ${r.meanDist} units from the smooth arc on average, ${r.pass ? 'within' : 'outside'} ${t.arc} units. The reading below is what counts.` : 'Arc too short to judge. The reading below is what counts.',
+      said(r.valid ? `Your arc sits ${r.meanDist} units from the smooth arc on average, ${r.pass ? 'within' : 'outside'} ${Math.round(t.arc * 10) / 10} units. The reading below is what counts.` : 'Arc too short to judge. The reading below is what counts.',
         'Dashed teal: the smooth arc. Solid white: the inferior femoral neck on this figure.');
       choices(READ_OPTS.shenton, (a) => reveal(a, {}));
     } else if (drill === 'critoe') {
@@ -235,9 +292,9 @@
     }
   }
   function showShentonRef() {
-    const S = D.SHENTON;
-    svgEl('path', { class: 'dl-refline', d: `${quadD(S.medial)} Q ${f1(S.lateral[1].x)} ${f1(S.lateral[1].y)} ${f1(S.lateral[2].x)} ${f1(S.lateral[2].y)}` }, overlay);
-    svgEl('path', { class: 'dl-arc', d: quadD(S.neckBorder.map((p) => ({ x: p.x + sc.dx, y: p.y + sc.dy }))) }, overlay);
+    const S = D.shentonOverlay(sc), d = `${quadD(S.medial)} Q ${f1(S.lateral[1].x)} ${f1(S.lateral[1].y)} ${f1(S.lateral[2].x)} ${f1(S.lateral[2].y)}`;
+    svgEl('path', { class: 'dl-case', d }, overlay); svgEl('path', { class: 'dl-refline', d }, overlay);
+    svgEl('path', { class: 'dl-case', d: quadD(S.neck) }, overlay); svgEl('path', { class: 'dl-arc', d: quadD(S.neck) }, overlay);
   }
   function reveal(a, { linePass = true, angleError = null }) {
     state = 'done';
@@ -303,16 +360,26 @@
     }));
   }
   function setLevel(l) {
-    level = l;
+    const was = !!tol().vary; level = l;
     document.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
     if (note) note.textContent = D.tolNote(level);
     renderTally();
+    if (sc && was !== !!tol().vary) start(); // into or out of Varied: redraw this figure with or without its variant
+  }
+  // Film look (default) or the round-1 line drawing. Only classes and filter attributes change; nothing is rebuilt.
+  function setLook(l) {
+    film = l !== 'line';
+    host.classList.toggle('dl-film', film);
+    if (film) tex.setAttribute('filter', 'url(#dl-f-film)'); else tex.removeAttribute('filter');
+    labels.querySelectorAll('.dl-marker').forEach((g) => (film ? g.setAttribute('filter', 'url(#dl-f-burn)') : g.removeAttribute('filter')));
+    document.querySelectorAll('[data-look]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.look === 'line') !== film)));
   }
 
   btnCheck.addEventListener('click', () => { if (state === 'draw') check(); });
   btnNext.addEventListener('click', () => { seed += 1; start(); });
   document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => { drill = b.dataset.drill; seed = 1 + Math.floor(Math.random() * 100000); start(); }));
   document.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => setLevel(b.dataset.level)));
+  document.querySelectorAll('[data-look]').forEach((b) => b.addEventListener('click', () => setLook(b.dataset.look)));
 
   // sources, from drills.js so page and code cite the same records
   document.querySelectorAll('.dl-src').forEach((ol) => ol.dataset.src.split(' ').forEach((k) => {
@@ -323,6 +390,7 @@
     if (s.via) li.append(` (cited on ${s.via})`);
     ol.append(li);
   }));
+  setLook('film');
   setLevel('standard');
   start();
 })();
