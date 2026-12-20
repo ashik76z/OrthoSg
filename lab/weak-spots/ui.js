@@ -161,7 +161,8 @@
       const b = W.fromBackup(t);
       if (!b) { say('That file is not a weak spots backup, so nothing changed.'); return; }
       const before = state.items.length; state = W.merge(state, b); commit();
-      say(`Backup restored: ${state.items.length - before} new topics, ${b.items.length} in the file. Where a topic was in both, the more recent review was kept.`);
+      const added = state.items.length - before;
+      say(`Backup restored: ${added} new ${added === 1 ? 'topic' : 'topics'} from ${b.items.length} in the file. Where a topic was in both, the more recent review was kept.`);
     }, () => say('That file could not be read.'));
   }
 
