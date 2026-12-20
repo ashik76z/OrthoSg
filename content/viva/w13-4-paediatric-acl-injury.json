@@ -4,9 +4,9 @@
   "slug": "paediatric-acl-injury",
   "title": "ACL injury in children and adolescents",
   "approval": {
-    "status": "draft",
-    "statement": null,
-    "content_hash": null
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:690a5b5c77c2af86f3420efa44642cd5655d75cddbb1bc981c4617edb9edb40f"
   },
   "exam_angle": "Acute haemarthrosis, the locked bucket-handle meniscal tear and occult knee dislocation, skeletal maturity and the choice of physeal-sparing, physeal-respecting or transphyseal reconstruction, graft biology, tunnel placement and lateral extra-articular tenodesis.",
   "stem": "A 16-year-old netball player has a non-contact pivoting injury with an audible pop, and her knee swells within two hours.",
@@ -39,5 +39,69 @@
   ],
   "distinction": "A 13-year-old footballer with wide-open physes has a complete ACL tear and a repairable bucket-handle medial meniscal tear. His parents ask whether they can wait until he is 16. How do you weigh the risks and counsel them?",
   "safety_trap": "Bracing until skeletal maturity in a child with a locked bucket-handle tear and ACL rupture.",
-  "references": []
+  "references": [
+    {
+      "label": "Ardern CL, Ekås GR, Grindem H, Moksnes H, Anderson AF, et al. 2018 International Olympic Committee consensus statement on prevention, diagnosis and management of paediatric anterior cruciate ligament (ACL) injuries. Br J Sports Med 2018;52(7):422-38",
+      "doi": "10.1136/bjsports-2018-099060",
+      "pmid": "29478021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29478021/",
+      "for": [
+        "q1",
+        "q4",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "Multisociety IOC consensus covering six core questions on paediatric ACL prevention, diagnosis and management, emphasising shared decision-making with children and parents.",
+      "strength": "partial"
+    },
+    {
+      "label": "Lawrence JT, Argawal N, Ganley TJ. Degeneration of the knee joint in skeletally immature patients with a diagnosis of an anterior cruciate ligament tear: is there harm in delay of treatment? Am J Sports Med 2011;39(12):2582-7",
+      "doi": "10.1177/0363546511420818",
+      "pmid": "21917611",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21917611/",
+      "for": [
+        "distinction",
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "In children 14 or under, reconstruction more than 12 weeks after injury was independently linked to more irreparable medial meniscal tears and chondral damage, especially with instability symptoms.",
+      "strength": "strong"
+    },
+    {
+      "label": "Kocher MS, Garg S, Micheli LJ. Physeal sparing reconstruction of the anterior cruciate ligament in skeletally immature prepubescent children and adolescents. J Bone Joint Surg Am 2005;87(11):2371-9",
+      "doi": "10.2106/JBJS.D.02802",
+      "pmid": "16264110",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16264110/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Physeal-sparing combined intra- and extra-articular iliotibial band reconstruction in 44 Tanner 1-2 children gave excellent function, low revision and no growth disturbance at mean 5.3 years.",
+      "strength": "strong"
+    },
+    {
+      "label": "Pauzenberger L, Syré S, Schurz M. \"Ligamentization\" in hamstring tendon grafts after anterior cruciate ligament reconstruction: a systematic review of the literature and a glimpse into the future. Arthroscopy 2013;29(10):1712-21",
+      "doi": "10.1016/j.arthro.2013.05.009",
+      "pmid": "23859954",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23859954/",
+      "for": [
+        "q5"
+      ],
+      "kind": "systematic_review",
+      "support": "Systematic review of histological studies showing hamstring ACL grafts pass through three recognisable remodelling phases of changing cellularity, vascularity and collagen organisation, more slowly in humans than in animal models.",
+      "strength": "partial"
+    },
+    {
+      "label": "D'Ambrosi R, Di Maria F, Ursino C, Ursino N, Di Feo F, et al. Magnetic resonance imaging shows low sensitivity but good specificity in detecting ramp lesions in children and adolescents with ACL injury: A systematic review. J ISAKOS 2024;9(3):371-377",
+      "doi": "10.1016/j.jisako.2023.12.005",
+      "pmid": "38135056",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38135056/",
+      "for": [
+        "q2"
+      ],
+      "kind": "systematic_review",
+      "support": "Pooled paediatric data: about 23% of ACL-injured knees had ramp lesions, MRI sensitivity was only 50% with 75% specificity, and a posteromedial tibial bone bruise or a thin fluid line behind the medial meniscus should prompt suspicion.",
+      "strength": "partial"
+    }
+  ]
 }
