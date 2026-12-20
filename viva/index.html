@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly viva card · OrthoSG</title>
+<meta name="description" content="One paediatric orthopaedic viva card a week: a fictional case, five examiner questions, a distinction question, self-marking on the 4 to 8 viva scale, verified references and a timer.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="canonical" href="https://www.orthosg.org/viva">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/search.css">
+<link rel="stylesheet" href="/finals/finals.css">
+<link rel="stylesheet" href="/viva/viva.css">
+<script src="/shell.js" defer></script>
+<script src="/search.js" defer></script>
+<script src="/viva/cards.js" defer></script>
+<script src="/viva/viva.js" defer></script>
+</head>
+<body>
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/atlas">Atlas</a><a href="/finals">Finals</a><a href="/literature">Literature</a><a href="/research">Research</a><a href="/games">Arcade</a><a href="/about.html">About</a></nav>
+    <button type="button" class="find osg-find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap intro" aria-labelledby="title">
+  <p class="v-kicker" id="v-week">Weekly viva card</p>
+  <h1 id="title">Weekly viva card</h1>
+  <p class="lede">One paediatric orthopaedic viva a week. Read the case, answer each question aloud against the timer, mark yourself on the 4 to 8 viva scale, then check the evidence behind each question. A new card appears at midnight each Monday, Singapore time.</p>
+</section>
+<section class="wrap limits" aria-label="Limits">
+  <p>A formative study aid, not a validated assessment. The case is fictional. Never paste a patient&rsquo;s name, NRIC, case number, date of birth or images into any AI assistant.</p>
+</section>
+<noscript><p class="wrap">This page needs JavaScript to show this week&rsquo;s card.</p></noscript>
+<article class="wrap v-card" id="v-card" hidden aria-labelledby="v-title">
+  <p class="v-status" id="v-status"></p>
+  <h2 id="v-title"></h2>
+  <p class="v-angle"><span class="v-label">Exam angle</span> <span id="v-angle"></span></p>
+  <div class="v-stem"><span class="v-label">Case</span><p id="v-stem"></p></div>
+  <details class="v-scale">
+    <summary>How the viva is marked: the 4 to 8 scale</summary>
+    <p>The exit viva runs about five minutes a topic and climbs from an opening question to core competence, then to higher-order discussion. Each answer is marked on a closed scale:</p>
+    <dl id="v-scale"></dl>
+    <p class="v-src">Scale and structure as described in <a href="https://assets.cambridge.org/97811087/22155/excerpt/9781108722155_excerpt.pdf" rel="noopener noreferrer">Postgraduate Orthopaedics (Cambridge University Press), sample chapter</a>. Descriptors here are a summary, not the official wording.</p>
+  </details>
+  <ol class="v-qs" id="v-qs"></ol>
+  <div class="v-dist" id="v-dist-box"><span class="v-label">For distinction</span><p id="v-dist"></p></div>
+  <div class="v-tools" role="group" aria-label="Practice tools">
+    <div class="v-timer">
+      <span class="v-clock" id="v-clock" aria-live="off">1:00</span>
+      <button type="button" class="v-btn" id="v-start">Start</button>
+      <button type="button" class="v-btn alt" id="v-reset">Reset</button>
+      <label class="v-mode"><input type="radio" name="v-mode" value="60" checked> 60 s a question</label>
+      <label class="v-mode"><input type="radio" name="v-mode" value="300"> 5 min station</label>
+      <span class="v-sr" id="v-done" aria-live="polite"></span>
+    </div>
+    <button type="button" class="v-btn alt" id="v-copy">Copy examiner prompt</button>
+    <span class="v-sr" id="v-copied" aria-live="polite"></span>
+  </div>
+  <section class="v-result" aria-labelledby="v-result-h">
+    <h3 id="v-result-h">Your marks</h3>
+    <p id="v-summary" aria-live="polite">Mark each answer after you give it. Your weakest answer sets when to try this card again.</p>
+    <label class="v-keep"><input type="checkbox" id="v-unsafe"> I said something unsafe (the card counts as 4)</label>
+    <label class="v-keep"><input type="checkbox" id="v-keep"> Keep my marks on this device (stored only in this browser)</label>
+    <button type="button" class="v-btn alt" id="v-forget" hidden>Forget my marks</button>
+  </section>
+  <details class="v-drawer" id="v-evidence">
+    <summary>Safety trap and verified references</summary>
+    <p><span class="v-label">Common unsafe answer</span> <span id="v-trap"></span></p>
+    <p class="v-src">Each reference was opened and checked against the question it supports. &ldquo;Partial&rdquo; means it supports part of the question only. Summaries are ours, not the authors&rsquo;.</p>
+    <ol id="v-refs" class="v-refs"></ol>
+  </details>
+</article>
+<section class="wrap v-all" aria-labelledby="v-all-h">
+  <details>
+    <summary id="v-all-h">All cards in the 13-week cycle</summary>
+    <p id="v-due" class="v-due"></p>
+    <ol id="v-list"></ol>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/">ortho<span>SG</span></a>
+      <p>Independent orthopaedic education. Free, no account.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/atlas">Atlas</a>
+      <a href="/literature">Literature</a>
+      <a href="/games">Arcade</a>
+      <a href="/about.html">About and review</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report a problem</a>
+    </nav>
+    <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+    <p class="copy">&copy; 2026 OrthoSG</p>
+  </div>
+</footer>
+</body>
+</html>

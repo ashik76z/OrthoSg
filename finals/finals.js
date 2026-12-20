@@ -8,8 +8,23 @@
   const status = document.getElementById('status'), copyBtn = document.getElementById('copy');
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 
+  // "Also on OrthoSG" links for the chosen topic's domain, from /finals/domains.js
+  const links = document.getElementById('domain-links');
+  const showLinks = () => {
+    if (!links) return;
+    const d = (window.FINALS_DOMAINS || []).find((x) => x.topics.includes(topic.value));
+    links.replaceChildren();
+    if (!d || !d.links.length) { links.hidden = true; return; }
+    links.append(`Also on OrthoSG for ${d.title}: `);
+    d.links.forEach((l, i) => {
+      if (i) links.append(', ');
+      const a = document.createElement('a'); a.href = l.href; a.textContent = `${l.label} (${l.kind})`; links.append(a);
+    });
+    links.hidden = false;
+  };
   const fill = () => {
     document.querySelectorAll('[data-v="topic"]').forEach((s) => { s.textContent = topic.value; });
+    showLinks();
   };
   const pick = (sel, saved) => { if (saved && [...sel.options].some((o) => o.value === saved)) sel.value = saved; };
   pick(topic, store('osg-finals-topic'));

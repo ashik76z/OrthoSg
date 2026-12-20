@@ -1,0 +1,106 @@
+{
+  "week": 11,
+  "order": 1,
+  "slug": "cerebral-palsy-assessment",
+  "title": "Cerebral palsy: principles and assessment",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
+    "content_hash": "sha256:d3f8caeb3ef8fa311bad094209899a04ebe54c91b0ebf69ec8eab63cd91838e6"
+  },
+  "exam_angle": "Hip surveillance in non-ambulant children using the migration percentage, physiological, topographical and GMFCS classification, telling dynamic spasticity from fixed contracture, and the basic science of upper motor neurone lesions and spastic muscle.",
+  "stem": "A 4-year-old boy with spastic quadriplegic cerebral palsy (GMFCS level IV) attends for routine review in a supportive wheelchair. He has never walked independently. His parents report increasing difficulty with perineal hygiene and nappy changes over three months, though he seems comfortable at rest.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What silent orthopaedic problem must you actively screen for in this child, which examination findings are red flags, and what surveillance protocol governs your assessment?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Outline the GMFCS levels, how you measure Reimer's migration percentage and its thresholds, and the physiological and topographical classifications of cerebral palsy."
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "How do you distinguish dynamic spasticity from fixed myostatic contracture in clinic, and why does that distinction decide between non-operative and surgical treatment?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "His right hip has a migration percentage of 45% and an acetabular index of 32 degrees. Outline your reconstruction plan and the complications you would discuss with his parents."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Explain the pathophysiology of an upper motor neurone lesion in cerebral palsy, and the changes in sarcomeres, satellite cells and extracellular matrix that drive fixed contracture."
+    }
+  ],
+  "distinction": "A 5-year-old with GMFCS level II spastic diplegia has marked dynamic gastrocnemius spasticity and mild hamstring spasticity. Weigh botulinum toxin with serial casting against selective dorsal rhizotomy and early surgical lengthening, considering gait maturation, weakness and predictors of walking.",
+  "safety_trap": "Waiting for hip pain before taking a pelvic radiograph in a non-ambulant child, so that silent subluxation progresses to dislocation.",
+  "references": [
+    {
+      "label": "Palisano R, Rosenbaum P, Walter S, Russell D, Wood E, et al. Development and reliability of a system to classify gross motor function in children with cerebral palsy. Dev Med Child Neurol 1997;39(4):214-23",
+      "doi": "10.1111/j.1469-8749.1997.tb07414.x",
+      "pmid": "9183258",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9183258/",
+      "for": [
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Original development and reliability testing of the five-level Gross Motor Function Classification System.",
+      "strength": "strong"
+    },
+    {
+      "label": "Soo B, Howard JJ, Boyd RN, Reid SM, Lanigan A, et al. Hip displacement in cerebral palsy. J Bone Joint Surg Am 2006;88(1):121-9",
+      "doi": "10.2106/JBJS.E.00071",
+      "pmid": "16391257",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16391257/",
+      "for": [
+        "q1",
+        "q2"
+      ],
+      "kind": "landmark",
+      "support": "Population cohort: hip displacement (migration percentage over 30%) occurred in 35% overall, rising linearly from 0% at GMFCS I to 90% at GMFCS V.",
+      "strength": "strong"
+    },
+    {
+      "label": "Hägglund G, Alriksson-Schmidt A, Lauge-Pedersen H, Rodby-Bousquet E, Wagner P, et al. Prevention of dislocation of the hip in children with cerebral palsy: 20-year results of a population-based prevention programme. Bone Joint J 2014;96-B(11):1546-52",
+      "doi": "10.1302/0301-620X.96B11.34385",
+      "pmid": "25371472",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25371472/",
+      "for": [
+        "q1",
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Swedish CPUP surveillance with timely preventive surgery cut hip dislocation from 8% in historical controls to near zero; dislocated hips were consistently painful.",
+      "strength": "strong"
+    },
+    {
+      "label": "McLaughlin J, Bjornson K, Temkin N, Steinbok P, Wright V, et al. Selective dorsal rhizotomy: meta-analysis of three randomized controlled trials. Dev Med Child Neurol 2002;44(1):17-25",
+      "doi": "10.1017/s0012162201001608",
+      "pmid": "11811645",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11811645/",
+      "for": [
+        "distinction"
+      ],
+      "kind": "systematic_review",
+      "support": "Pooled data from three RCTs in spastic diplegia (mostly GMFCS II-III, under 8): SDR plus physiotherapy reduced spasticity and gave a small additional gain in gross motor function over physiotherapy alone.",
+      "strength": "strong"
+    },
+    {
+      "label": "Handsfield GG, Williams S, Khuu S, Lichtwark G, Stott NS. Muscle architecture, growth, and biological Remodelling in cerebral palsy: a narrative review. BMC Musculoskelet Disord 2022;23(1):233",
+      "doi": "10.1186/s12891-022-05110-5",
+      "pmid": "35272643",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35272643/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review describing CP muscle as smaller with fewer, overstretched sarcomeres in series, satellite cells reduced by 40 to 70% with poor regenerative capacity, and an expanded extracellular matrix, giving stiff, short and weak muscle.",
+      "strength": "strong"
+    }
+  ]
+}
