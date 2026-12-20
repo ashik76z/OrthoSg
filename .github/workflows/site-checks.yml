@@ -19,14 +19,16 @@ jobs:
         run: node tools/site/build.mjs --check
       - name: Literature blocks still match their data
         run: node tools/literature/build.mjs --check
-      - name: "SCFE pinning simulator: geometry, scoring, sources and privacy"
-        run: node --test tools/lab/pinning.test.mjs
+      - name: "My weak spots: scheduling, validation, opt-in storage and privacy"
+        run: node --test tools/lab/weak.test.mjs
       - name: Weekly viva cards are valid, private, approval-gated and unlisted
         run: node tools/viva/build.mjs --check
       - name: Weekly viva rotation and checks
         run: node --test tools/viva/viva.test.mjs
       - name: "Fellowship page stays unlisted: noindex, no links, not in sitemap, banner, own fonts"
         run: node tools/fellowship/check.mjs
+      - name: "SCFE pinning simulator: geometry, scoring, sources and privacy"
+        run: node --test tools/lab/pinning.test.mjs
       - name: "Draw-the-line drills: geometry, scoring, sources and privacy"
         run: node --test tools/lab/drills.test.mjs
       - name: "Open-licence film shortlist: licences, credits, nothing approved or shown yet"
@@ -38,4 +40,4 @@ jobs:
       - name: Finals domain tests
         run: node --test tools/finals/finals.test.mjs
       - name: Scripts parse
-        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js lab/scfe-pinning/pinning.js lab/scfe-pinning/ui.js viva/viva.js viva/cards.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js finals/domains.js; do node --check "$f"; done
+        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js viva/viva.js viva/cards.js lab/scfe-pinning/pinning.js lab/scfe-pinning/ui.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js finals/domains.js; do node --check "$f"; done
