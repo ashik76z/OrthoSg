@@ -44,7 +44,7 @@
 <noscript><p class="wrap">This page needs JavaScript to work the calculators. The rules and their sources are listed under each heading.</p></noscript>
 
 <nav class="wrap c-tabs" aria-label="Calculators">
-  <a href="#kocher">Kocher criteria</a><a href="#ottawa-ankle">Ottawa ankle rules</a><a href="#ottawa-knee">Ottawa knee rule</a><a href="#mess">MESS</a><a href="#scfe">SCFE slip angle and stability</a><a href="#pirani">Pirani score</a><a href="#paley">Paley multiplier</a>
+  <a href="#kocher">Kocher criteria</a><a href="#ottawa-ankle">Ottawa ankle rules</a><a href="#ottawa-knee">Ottawa knee rule</a><a href="#mess">MESS</a><a href="#scfe">SCFE slip angle and stability</a><a href="#pirani">Pirani score</a><a href="#paley">Paley multiplier</a><a href="#epi">Epiphysiodesis timing</a>
 </nav>
 
 <section class="wrap c-calc" id="kocher" aria-labelledby="h-kocher">
@@ -207,7 +207,7 @@
   <h2 id="h-paley">Paley multiplier: congenital limb-length discrepancy at maturity</h2>
   <p class="c-what">In a congenital discrepancy the short limb grows in proportion to the long one, so the discrepancy at skeletal maturity is the current discrepancy times a multiplier for age and sex.</p>
   <p class="c-flag"><strong>Unverified values.</strong> Values checked month by month against Mills and Nelson&rsquo;s Table 1 (2016), which reproduces the Multiplier app; whole-year values agree with the earlier build; rounded checkpoints in Kelly and Dim&eacute;glio&rsquo;s 2008 review agree; Paley&rsquo;s own 2000 table could not be opened, so the values remain unverified against the original.</p>
-  <form class="c-form" data-calc="paley" aria-describedby="out-paley">
+  <form class="c-form" data-calc="paley" id="f-paley" aria-describedby="out-paley">
     <fieldset><legend>Child</legend>
       <label><input type="radio" name="sex" value="boys"> Boy</label>
       <label><input type="radio" name="sex" value="girls"> Girl</label>
@@ -220,7 +220,27 @@
   </form>
   <div class="c-out" id="out-paley" aria-live="polite"></div>
   <div class="c-formula"><span class="c-label">How it works</span><p>Discrepancy at maturity = current discrepancy &times; multiplier for age and sex. This applies to congenital discrepancies, where the proportion of growth stays constant. Developmental discrepancies, such as after a growth arrest, use a different formula with growth inhibition and are not built here.</p></div>
-  <div class="c-caveat"><span class="c-label">Where it fails</span><p>The multiplier uses chronological age. Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. This explorer does not time an epiphysiodesis.</p></div>
+  <div class="c-caveat"><span class="c-label">Where it fails</span><p>The multiplier uses chronological age. Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. This first part does not time an epiphysiodesis; the second part below works through the timing arithmetic as a teaching draft.</p></div>
+
+  <div class="c-part" id="epi" role="group" aria-labelledby="h-epi">
+    <h3 id="h-epi" class="c-h3">Second part: epiphysiodesis timing explorer (teaching)</h3>
+    <p class="c-flag"><strong>Draft for clinician review.</strong> A teaching walk-through of the timing arithmetic in Mills and Nelson&rsquo;s 2016 appendix, not a plan for any child. <strong>Unverified values.</strong> It uses the same monthly multipliers as the first part, which remain unverified against Paley&rsquo;s own 2000 table.</p>
+    <p class="c-what">It uses the boy or girl, the age and the current discrepancy set above. Choose the physis to be arrested in the long limb and set the current length of the long-side bone or bones.</p>
+    <div class="c-xform">
+      <fieldset><legend>Physis to be arrested (long limb)</legend>
+        <label><input type="radio" name="physis" value="femur" form="f-paley"> Distal femur (&kappa; 0.71)</label>
+        <label><input type="radio" name="physis" value="tibia" form="f-paley"> Proximal tibia (&kappa; 0.57)</label>
+        <label><input type="radio" name="physis" value="both" form="f-paley"> Both together (&kappa; 0.67)</label>
+      </fieldset>
+      <fieldset><legend>Current length in the long limb (schematic ranges)</legend>
+        <label class="c-range">Femur: <output id="v-femur">400</output>&nbsp;mm<input type="range" name="femurMm" min="150" max="500" step="1" value="400" form="f-paley"></label>
+        <label class="c-range">Tibia: <output id="v-tibia">320</output>&nbsp;mm<input type="range" name="tibiaMm" min="120" max="420" step="1" value="320" form="f-paley"></label>
+      </fieldset>
+    </div>
+    <div class="c-out" id="out-epi" aria-live="polite"></div>
+    <div class="c-formula"><span class="c-label">How it works</span><p>Congenital discrepancy at maturity: &Delta;m = &Delta; &times; M. Timing of epiphysiodesis: M&epsilon; = (L &times; M) / (L &times; M &minus; &Delta;m / &kappa;), where L is the current length of the bone or bones to be arrested in the long limb, M the current multiplier, &Delta;m the discrepancy at maturity, and &kappa; the growth constant: 0.71 distal femur, 0.57 proximal tibia, 0.67 both together. Mills and Nelson state these are the constants used by the Multiplier and Paley Growth apps. The explorer then finds the first month in the table, for the same sex, whose multiplier is M&epsilon; or less; months with no usable value are skipped.</p></div>
+    <div class="c-caveat"><span class="c-label">Where it fails</span><p>Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. Mills and Nelson note that clinical judgement must still decide which epiphysiodesis, if any, is appropriate.</p></div>
+  </div>
   <ol class="c-src" data-src="paley2000 mills2016 kelly2008"></ol>
 </section>
 </main>
