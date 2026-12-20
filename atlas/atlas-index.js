@@ -47,6 +47,18 @@
       li.querySelector('.seen').hidden = !on;
       li.classList.toggle('is-seen', on);
     });
+    // "carry on": the last page opened, or the first not yet opened
+    const cont = document.querySelector('.cont');
+    if (cont) {
+      const link = (li) => li.querySelector('a');
+      const name = (li) => li.querySelector('h2').textContent;
+      const last = Array.isArray(s) && s.length ? cards.find((li) => link(li).getAttribute('href') === `/atlas/${s[s.length - 1]}`) : null;
+      const fresh = Array.isArray(s) ? cards.find((li) => !s.includes(link(li).getAttribute('href').split('/').pop())) : null;
+      cont.textContent = '';
+      if (last) { cont.append('Last opened: '); const a = document.createElement('a'); a.href = link(last).getAttribute('href'); a.textContent = name(last); cont.append(a); }
+      if (fresh) { cont.append(last ? ' · Not yet opened: ' : 'Start with: '); const a = document.createElement('a'); a.href = link(fresh).getAttribute('href'); a.textContent = name(fresh); cont.append(a); }
+      cont.hidden = !(last || fresh) || !Array.isArray(s);
+    }
   };
   box.addEventListener('change', () => { if (box.checked) store.setItem(KEY, '[]'); else store.removeItem(KEY); paint(); });
   mem.hidden = false;
