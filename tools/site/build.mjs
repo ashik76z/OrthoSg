@@ -13,6 +13,7 @@
 //   node tools/site/build.mjs --check   fail if anything committed differs from the data, or a link points nowhere (CI)
 // Zero dependencies (Node 20+). Fails closed.
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BANNER, NAV, sectionOf, shellHeader, homeNavLinks, SHELL_ASSETS } from "./shell.mjs";
@@ -47,7 +48,8 @@ const atlas = atlasOrder.map((slug) => {
   const desc = dec((h.match(/<meta name="description" content="([^"]+)"/) ?? fail(`atlas/${slug}: description`))[1]);
   const approved = (h.match(/Approved for publication by [^,]+, (\d{1,2} \w{3} \d{4})/) ?? [])[1] ?? null;
   if (!approved) fail(`atlas/${slug}: no approval line; only approved pages are listed`);
-  return { slug, href: `/atlas/${slug}`, title, desc, approved };
+  const sections = articleIds(h, `atlas/${slug}/index.html`, fail).heads.filter((x) => x.id !== "refs").map((x) => ({ id: x.id, t: dec(x.t) }));
+  return { slug, href: `/atlas/${slug}`, title, desc, approved, sections };
 });
 
 // Games: the Arcade's own list
@@ -151,7 +153,7 @@ const data = {
   banner: BANNER, form: FORM,
   labels: Object.fromEntries(Object.entries(labels).map(([k, v]) => [k, v.label])),
   resources: resources.map(({ id, title, href, intent, summary, audience, time, review, review_after, preview, links }) => ({ id, title, href, intent, summary, audience, time, review, review_after: review_after ?? null, preview, links })),
-  atlas: atlas.map(({ slug, href, title, desc }) => ({ slug, href, title, desc })),
+  atlas: atlas.map(({ slug, href, title, desc, sections }) => ({ slug, href, title, desc, sections })),
   film: film.map((a) => a.slug),
   games: games.map(({ slug, name, desc }) => ({ slug, name, desc })),
   formats,
@@ -356,6 +358,15 @@ for (const a of atlas) {
     isPartOf: { "@type": "WebSite", name: "OrthoSG", url: `${SITE}/` } };
   seoPage(f, h, `${card(h, { title: `${a.title} · OrthoSG Atlas`, desc: a.desc, url, type: "article" })}\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`);
 }
+// Atlas page furniture (breadcrumb, approval and references, contents, previous and next): tools/site/atlas-pages.mjs
+{
+  const regions = regionsFromIndex(rd("atlas/index.html"), fail);
+  atlas.forEach((a, i) => {
+    const f = `atlas/${a.slug}/index.html`;
+    if (!exists(`/img/atlas-${a.slug}.webp`)) fail(`atlas/index.html: /img/atlas-${a.slug}.webp (the card picture) is missing`);
+    out.set(f, atlasPage({ html: out.get(f) ?? rd(f), file: f, slug: a.slug, title: a.title, approved: a.approved, prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
+  });
+}
 // Section pages: a CollectionPage or LearningResource that lists only live, listed pages (never /fellowship or drafts).
 const ldTag = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const site = { "@type": "WebSite", name: "OrthoSG", url: `${SITE}/` };
@@ -365,6 +376,10 @@ const learners = { "@type": "Audience", audienceType: "Medical students and orth
   const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: `${SITE}/atlas`, name: "OrthoSG Atlas", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site,
     hasPart: atlas.map((a) => ({ "@type": "MedicalWebPage", name: a.title, url: `${SITE}${a.href}` })) };
   seoPage(f, h, `${card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/), desc, url: `${SITE}/atlas` })}\n${ldTag(ld)}`);
+}
+{ // the Atlas cards' facts line, after the index's own search metadata
+  const pages = Object.fromEntries(atlas.map((a) => [a.slug, { html: out.get(`atlas/${a.slug}/index.html`), approved: a.approved }]));
+  out.set("atlas/index.html", atlasCards(out.get("atlas/index.html") ?? rd("atlas/index.html"), pages, fail));
 }
 {
   const f = "games/index.html", h = rd(f), desc = metaOf(h, /<meta name="description" content="([^"]+)"/);

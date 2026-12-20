@@ -12,7 +12,7 @@
 .dl-epi{fill-opacity:.32}
 .dl-soft{fill:none;stroke:#7f8c95;stroke-width:2;stroke-dasharray:5 5}
 .dl-physis{stroke:#0b0e14;stroke-width:5}
-.dl-arc{fill:none;stroke:#f2b04a;stroke-width:3}
+.dl-arc{fill:none;stroke:#eef3f6;stroke-width:2.5}
 .dl-lab{font:600 12px var(--sans);fill:#9fb0ba}
 .dl-seg{stroke:#f2b04a;stroke-width:3}
 .dl-h{fill:#f2b04a;fill-opacity:.35;stroke:#f2b04a;stroke-width:2;cursor:grab}
@@ -32,3 +32,51 @@
 .dl-refs h2{font-size:24px}
 .dl-src{font-size:14px;color:var(--muted);padding-left:20px}
 .dl-src a{color:var(--teal-ink)}
+/* level switch, scoreboard and session tally */
+.dl-level{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.dl-level-l{font-weight:600;font-size:14px;color:var(--muted)}
+.dl-score{font-size:14px;font-weight:600;margin:0 0 8px;max-width:48em}
+.dl-tally-wrap{overflow-x:auto;max-width:100%}
+.dl-tally{border-collapse:collapse;font-size:14px;min-width:100%}
+.dl-tally th,.dl-tally td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.dl-tally tbody th{font-weight:600}
+.dl-tally tr.on{background:var(--teal-soft)}
+.dl-tallys h2{font-size:24px}
+/* drawn arc, hints, demonstration and error arcs */
+.dl-seg-arc{fill:none}
+.dl-glow{fill:#7fe3d6;fill-opacity:.12;stroke:#7fe3d6;stroke-width:7;stroke-opacity:.55;stroke-linecap:round;filter:drop-shadow(0 0 4px #7fe3d6)}
+path.dl-glow{fill:none}
+.dl-demo{fill:none;stroke:#36c7b8;stroke-width:3;stroke-linecap:round}
+.dl-anim{stroke-dasharray:1;stroke-dashoffset:1;animation:dl-draw .8s ease-out forwards}
+@keyframes dl-draw{to{stroke-dashoffset:0}}
+.dl-endv{fill:#36c7b8;fill-opacity:.38;stroke:#36c7b8}
+.dl-wrongv{stroke:#ff8a80;stroke-width:3;stroke-dasharray:5 3}
+.dl-err-arc{fill:none;stroke:#ff8a80;stroke-width:2.5}
+.dl-err-stub{stroke:#ff8a80;stroke-width:1.5;stroke-dasharray:3 3}
+.dl-err-lab{font:700 13px var(--sans);fill:#ff8a80;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#0b0e14;stroke-width:4px}
+.dl-steps{margin:4px 0;padding-left:22px}
+.dl-steps li{margin:2px 0}
+@media (prefers-reduced-motion:reduce){.dl-anim{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+/* round 2: two stacked layers. The figure (.dl-back) sits on its own layer and is never repainted while a handle moves;
+   the drawing layer (.dl-top) passes pointer events through except on its handles */
+.dl-stage .dl-back{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;will-change:transform}
+.dl-stage .dl-top{position:relative;pointer-events:none}
+.dl-top .dl-h{pointer-events:all}
+.dl-vig,.dl-haze{display:none}
+.dl-film .dl-vig,.dl-film .dl-haze{display:inline}
+.dl-h-case{fill:none;stroke:#0b0e14;stroke-width:3;stroke-opacity:.8}
+.dl-case{fill:none;stroke:#0b0e14;stroke-width:6;stroke-opacity:.7;stroke-linecap:round}
+.dl-hole{fill:none}
+.dl-num{pointer-events:none}
+.dl-marker rect{fill:none;stroke:#9fb0ba;stroke-width:1.5}
+.dl-marker text{font:700 20px var(--sans);fill:#9fb0ba;text-anchor:middle}
+/* film look: gradient fills are set in the figure's own SVG style element; these need no url() */
+.dl-film .dl-soft{stroke:#8f9aa2;stroke-opacity:.5;stroke-width:3;stroke-dasharray:none}
+.dl-film .dl-hole{fill:#0e1319;fill-opacity:.92;stroke:#6f7a82;stroke-opacity:.6}
+.dl-film .dl-bone.dl-endv{fill:#36c7b8;fill-opacity:.6;stroke:#7fe3d6}
+.dl-film .dl-bone.dl-wrongv{stroke:#ff8a80;stroke-width:3;stroke-dasharray:5 3;stroke-opacity:1}
+.dl-film .dl-tap.on .dl-bone{fill:#f2b04a;fill-opacity:.8}
+.dl-film .dl-tap:focus-visible .dl-bone{stroke:#fff;stroke-width:4;stroke-opacity:1}
+.dl-film .dl-marker rect{stroke:#e6ecef;stroke-width:2.5}
+.dl-film .dl-marker text{fill:#f4f7f9}
+.dl-film .dl-lab{fill:#b7c4cc}
