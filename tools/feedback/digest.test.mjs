@@ -25,7 +25,7 @@ test('last 7 days only; needs action first, critical and high on top, each with 
   assert.equal(d.total, 3); assert.equal(d.safety, 2); assert.equal(d.high, 1);
   assert.ok(d.body.indexOf('High - unsafe') < d.body.indexOf('[Low]'));
   assert.ok(d.body.indexOf('NEEDS ACTION') < d.body.indexOf('THIS WEEK IN NUMBERS'));
-  assert.match(d.body, /row 4\)\n   Reported: wrong or unsafe AI answer/);
+  assert.match(d.body, /row 4, respond by 2026-12-23\)\n   Reported: wrong or unsafe AI answer/);
   assert.match(d.html, /#gid=7&amp;range=A4|#gid=7&range=A4/); assert.ok(!/https:\/\/docs/.test(d.body), 'plain text names rows; links stay in the HTML');
   assert.match(d.body, /Perthes viva/); assert.match(d.body, /bigger text/); assert.ok(!/ignored/.test(d.body));
   assert.match(d.subject, /^OrthoSG: 2 to triage \(1 high\) · 3 responses$/); assert.ok(d.subject.length <= 60);
@@ -72,7 +72,7 @@ test('optional Triage status column closes rows and lists older open reports', (
     row({ Timestamp: '2026-12-20T00:00:00Z', [ERR]: 'Yes', 'Triage status': 'fixed' }, h)];
   const d = buildDigest(v, now, opts);
   assert.equal(d.safety, 0); assert.equal(d.open, 1);
-  assert.match(d.body, /STILL OPEN FROM EARLIER WEEKS\n- \[High\] Atlas, open 20 days \(row 2\)/);
+  assert.match(d.body, /STILL OPEN FROM EARLIER WEEKS\n- \[High\] Atlas, open 20 days, 17 past target \(row 2\)/);
   assert.match(d.subject, /· 1 open$/);
 });
 
@@ -122,5 +122,21 @@ test('set-up check names any form question that is missing or renamed', () => {
 test('parts with no change and no ratings are folded into one line', () => {
   const v = [H, row({ Timestamp: '2026-12-19T00:00:00Z', [PART]: 'Atlas' }), row({ Timestamp: '2026-12-10T00:00:00Z', [PART]: 'Atlas' }), row({ Timestamp: '2026-12-19T00:00:00Z', [PART]: 'Finals' })];
   const d = buildDigest(v, now, opts);
-  assert.match(d.body, /- Finals: 1 \(\+1 on last week\)\n- Same as last week: Atlas/);
+  assert.match(d.body, /- Finals: 1 \(\+1 on last week\)\n- Other parts: Atlas/);
+});
+
+test('response-time targets: due date on each report, overdue open reports first, previous digest date shown', () => {
+  const h = H.concat('Triage status');
+  const v = [h, row({ Timestamp: '2026-12-10T00:00:00Z', [ERR]: 'Yes', Severity: 'Low', [PART]: 'Arcade' }, h), row({ Timestamp: '2026-12-12T00:00:00Z', [ERR]: 'Yes', Severity: 'Critical', [PART]: 'Atlas' }, h),
+    row({ Timestamp: '2026-12-20T00:00:00Z', [ERR]: 'Yes', Severity: 'Critical', [PART]: 'Finals' }, h)];
+  const d = buildDigest(v, now, { ...opts, lastRun: '2026-12-14' });
+  assert.match(d.body, /row 4, respond by 2026-12-21\)/);
+  assert.match(d.body, /STILL OPEN FROM EARLIER WEEKS\n- \[Critical\] Atlas, open 9 days, 8 past target \(row 3\)\n- \[Low\] Arcade, open 11 days \(row 2\)/);
+  assert.match(d.body, /Previous digest: 2026-12-14\./);
+});
+
+test('at most 3 parts are listed in full; the rest are named on one line', () => {
+  const v = [H]; for (const p of ['A', 'B', 'C', 'D', 'E']) for (let i = 0; i < p.charCodeAt(0) - 64; i++) v.push(row({ Timestamp: '2026-12-19T00:00:00Z', [PART]: p }));
+  const d = buildDigest(v, now, opts);
+  assert.match(d.body, /- E: 5 \(\+5 on last week\)\n- D: 4 \(\+4 on last week\)\n- C: 3 \(\+3 on last week\)\n- Other parts: B, A/);
 });

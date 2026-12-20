@@ -9,6 +9,8 @@ What it sends, only to the Google address of whoever installs it:
 
 Privacy: anything in the free-text answers that looks like an identifier (NRIC or FIN, record or case numbers, names after a title such as Mr, Mrs or Dr or after words like patient or child, phone number, email, full date, a run of 7 or more digits) is replaced before it is emailed, and the digest lists those rows so you can clear them from the sheet. The script never edits the sheet.
 
+Each error or safety report shows a "respond by" date from draft targets set at the top of the script (critical 1 day, high 3, medium 7, low 14; change them to suit). Each digest also says when the previous one went out, so a stopped schedule is easy to spot.
+
 Optional: add a column headed **Triage status** to the sheet. Rows marked done, fixed, closed, resolved or no action drop out of the digest; error and safety reports from earlier weeks that are not marked appear under "Still open from earlier weeks" for up to 90 days (the 5 oldest are listed, with a count of the rest).
 
 To install it (about 5 minutes, done by the sheet's owner):
