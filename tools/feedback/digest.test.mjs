@@ -28,7 +28,7 @@ test('last 7 days only; needs action first, critical and high on top, each with 
   assert.match(d.body, /row 4\)\n   Reported: wrong or unsafe AI answer/);
   assert.match(d.body, /#gid=7&range=A4/);
   assert.match(d.body, /Perthes viva/); assert.match(d.body, /bigger text/); assert.ok(!/ignored/.test(d.body));
-  assert.match(d.subject, /2 to triage \(1 high\), 3 responses/);
+  assert.match(d.subject, /^OrthoSG: 2 to triage \(1 high\) · 3 responses$/); assert.ok(d.subject.length <= 60);
 });
 
 test('week-on-week change, 4-week tally and average ratings by part', () => {
@@ -38,7 +38,7 @@ test('week-on-week change, 4-week tally and average ratings by part', () => {
   const d = buildDigest(v, now, opts);
   assert.match(d.body, /- Responses: 3 \(\+2 on last week\)/);
   assert.match(d.body, /- Last 4 weeks, oldest first: 1 · 1 · 1 · 3/);
-  assert.match(d.body, /- Atlas: 3 \(\+2 on last week\), useful 4\.3\/5, easy to use 5\/5/);
+  assert.match(d.body, /- Atlas: 3 \(\+2 on last week\), useful 4\.3\/5 \(3 ratings\), easy to use 5\/5 \(3 ratings\)/);
   assert.match(d.html, /<th scope="col"[^>]*>Useful<\/th>/);
 });
 
@@ -54,7 +54,9 @@ test('identifier-like text is removed before it is emailed, and the rows are nam
   assert.equal(redact('Pt S1234567D seen').text, 'Pt [NRIC/FIN removed] seen');
   assert.equal(redact('call 9123 4567 or +65 6123-4567').n, 2);
   assert.equal(redact('mail jane.doe@example.com').text, 'mail [email removed]');
-  assert.equal(redact('DOB 03/04/2015, MRN 12345678').text, 'DOB [date removed], MRN [number removed]');
+  assert.equal(redact('DOB 03/04/2015, MRN 12345678').text, 'DOB [date removed], [record number removed]');
+  assert.equal(redact('Mrs Tan said patient Aisyah, 6, case no. 448812').text, '[name removed] said patient [name removed], 6, [record number removed]');
+  assert.equal(redact('the Cobb angle in Perthes disease').n, 0, 'eponyms and capitalised terms stay');
   assert.equal(redact('Cobb angle 25 degrees, page 12, 2026 edition').n, 0, 'ordinary numbers stay');
   const v = [H, row({ Timestamp: '2026-12-20T00:00:00Z', [ERR]: 'Yes', Severity: 'High', 'What should it say?': 'My patient T7654321Z had this', [MISSING]: 'call me 81234567' })];
   const d = buildDigest(v, now, opts);
@@ -70,7 +72,7 @@ test('optional Triage status column closes rows and lists older open reports', (
   const d = buildDigest(v, now, opts);
   assert.equal(d.safety, 0); assert.equal(d.open, 1);
   assert.match(d.body, /STILL OPEN FROM EARLIER WEEKS\n- \[High\] Atlas \(2026-12-01, row 2\)/);
-  assert.match(d.subject, /1 still open/);
+  assert.match(d.subject, /· 1 open$/);
 });
 
 test('a failed patient-identifier check counts as a safety report', () => {
@@ -95,4 +97,18 @@ test('HTML escapes what people typed; long text is clipped; an empty week report
 test('the script sends only to its installer and never writes to the sheet', () => {
   assert.ok(!/setValue|setValues|appendRow|deleteRow|insertRow|clear\(|UrlFetchApp|GmailApp|DriveApp/.test(src));
   for (const m of src.matchAll(/MailApp\.sendEmail\(([^;]*)\)/g)) assert.match(m[1], /Session\.getEffectiveUser\(\)\.getEmail\(\)/);
+});
+
+test('averages need 3 ratings; recurring places are flagged; old open reports are capped at 5; held alerts are noted', () => {
+  const h = H.concat('Triage status');
+  const v = [h, row({ Timestamp: '2026-12-19T00:00:00Z', [PART]: 'Atlas', 'How useful was this?': '5' }, h),
+    row({ Timestamp: '2026-12-19T00:00:00Z', [PART]: 'Atlas', [ERR]: 'Yes', Severity: 'Medium', 'Where is it? (page or section)': 'SCFE page /atlas/scfe' }, h),
+    row({ Timestamp: '2026-12-08T00:00:00Z', [PART]: 'Atlas', [ERR]: 'Yes', Severity: 'Low', 'Where is it? (page or section)': 'SCFE page  /atlas/scfe', 'Triage status': 'done' }, h)];
+  for (let i = 0; i < 7; i++) v.push(row({ Timestamp: `2026-11-${10 + i}T00:00:00Z`, [ERR]: 'Yes', Severity: 'Low' }, h));
+  const d = buildDigest(v, now, { ...opts, held: 2 });
+  assert.ok(!/useful 5\/5/.test(d.body), 'one rating is not averaged');
+  assert.match(d.body, /Recurring: the same place was reported 1 more time in the 3 weeks before/);
+  assert.match(d.body, /Page: https:\/\/www\.orthosg\.org\/atlas\/scfe/);
+  assert.equal(d.open, 7); assert.match(d.body, /- and 2 more/);
+  assert.match(d.body, /2 urgent alerts were held back/);
 });

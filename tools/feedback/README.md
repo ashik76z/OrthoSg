@@ -4,12 +4,12 @@
 
 What it sends, only to the Google address of whoever installs it:
 
-- **Every Monday at 08:00** (the script's time zone): the last 7 days. It opens with what needs action: error and safety reports, critical and high first, each with what was reported, a suggested next step and a link straight to its row. Then the week's numbers against the week before, a 4-week tally, responses and average ratings by part of the site, topic requests grouped with a count (most asked first) and suggested changes. Nothing is sent in a week with no responses and nothing still open.
-- **Straight away**, when a new response reports critical or high severity, an unsafe AI answer or a failed patient-identifier paste check: a short alert with a link to the row. At most 10 alerts a day.
+- **Every Monday at 08:00** (the script's time zone): the last 7 days. It opens with what needs action: error and safety reports, critical and high first, each with what was reported, a suggested next step and a link straight to its row. Reports about a place already reported in the 3 weeks before are marked as recurring. Then the week's numbers against the week before, a 4-week tally, responses and average ratings by part of the site (shown once a part has 3 ratings), topic requests grouped with a count (most asked first) and suggested changes. Nothing is sent in a week with no responses and nothing still open.
+- **Straight away**, when a new response reports critical or high severity, an unsafe AI answer or a failed patient-identifier paste check: a short alert with a link to the row. At most 10 alerts a day; the next digest says if any were held back.
 
-Privacy: anything in the free-text answers that looks like an identifier (NRIC or FIN, phone number, email, full date, a run of 7 or more digits) is replaced before it is emailed, and the digest lists those rows so you can clear them from the sheet. The script never edits the sheet.
+Privacy: anything in the free-text answers that looks like an identifier (NRIC or FIN, record or case numbers, names after a title such as Mr, Mrs or Dr or after words like patient or child, phone number, email, full date, a run of 7 or more digits) is replaced before it is emailed, and the digest lists those rows so you can clear them from the sheet. The script never edits the sheet.
 
-Optional: add a column headed **Triage status** to the sheet. Rows marked done, fixed, closed, resolved or no action drop out of the digest; error and safety reports from earlier weeks that are not marked appear under "Still open from earlier weeks" for up to 90 days.
+Optional: add a column headed **Triage status** to the sheet. Rows marked done, fixed, closed, resolved or no action drop out of the digest; error and safety reports from earlier weeks that are not marked appear under "Still open from earlier weeks" for up to 90 days (the 5 oldest are listed, with a count of the rest).
 
 To install it (about 5 minutes, done by the sheet's owner):
 
@@ -17,8 +17,10 @@ To install it (about 5 minutes, done by the sheet's owner):
 2. Replace the editor's contents with `digest.gs` and save.
 3. Check **Project Settings > Time zone** is your own (for example Singapore), so Monday 08:00 is yours.
 4. Choose `installTriggers` in the function menu and press **Run**. Google asks you to allow reading the sheet and sending email as you; the script needs both.
-5. Optional: run `sendWeeklyDigest` once to see this week's digest now.
+5. Optional: run `sendTestDigest` to get this week's digest now, marked TEST, even if the week is empty.
 
 To stop it, open **Triggers** (clock icon) in the Apps Script editor and delete both triggers.
 
 The column names must match the form's questions exactly. `tools/feedback/digest.test.mjs` checks the digest against those names, and checks the redaction, grouping, trends and alerts.
+
+The identifier check works by pattern, so it can miss a name with no title or an unusual number format. It reduces what leaves the sheet; it does not replace clearing the sheet.
