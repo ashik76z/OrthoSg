@@ -1,0 +1,43 @@
+{
+  "week": 7,
+  "order": 1,
+  "slug": "developmental-dysplasia-of-the-hip",
+  "title": "Developmental dysplasia of the hip",
+  "approval": {
+    "status": "draft",
+    "statement": null,
+    "content_hash": null
+  },
+  "exam_angle": "Neonatal examination and the Graf ultrasound classification, Pavlik harness safety, the age-based treatment algorithm, closed reduction within a safe zone, pelvic osteotomy types, and the basic science of concentric loading, epiphyseal blood supply and obstacles to reduction.",
+  "stem": "A 6-week-old girl born by breech delivery is seen for routine hip screening.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How do you examine her hips, what are the Graf ultrasound criteria, and what safety rules govern Pavlik harness treatment?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Outline management by age, from birth to 6 months, 6 to 18 months and 18 months to 3 years, and distinguish redirectional, reshaping and salvage pelvic osteotomies."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain reciprocal concentric loading in acetabular development, and the pathomechanics of eccentric loading in a neglected dislocation."
+    },
+    {
+      "id": "q4",
+      "type": "basic_science",
+      "prompt": "Describe the blood supply of the infant capital femoral epiphysis, and the mechanism of avascular necrosis during reduction and casting."
+    },
+    {
+      "id": "q5",
+      "type": "basic_science",
+      "prompt": "Which anatomical obstacles prevent closed reduction of a neglected dislocated hip, and what is the mechanical principle of the safe zone?"
+    }
+  ],
+  "distinction": "A 3-year-old has an untreated high-riding complete dislocation with an acetabular index of 45 degrees. Plan a single-stage open reconstruction, justifying femoral shortening, your choice of pelvic osteotomy and the order of soft-tissue releases.",
+  "safety_trap": "Holding a dislocated infant hip in extreme abduction beyond 70 degrees in a harness or spica.",
+  "references": []
+}

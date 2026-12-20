@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/**", "content/finals/**", "tools/finals/**", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/**", "content/finals/**", "tools/finals/**", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "finals/index.html", "viva/**", "tools/viva/**"]
 permissions:
   contents: read
 jobs:
@@ -25,5 +25,9 @@ jobs:
         run: node --test tools/finals/finals.test.mjs
       - name: "Fellowship page stays unlisted: noindex, no links, not in sitemap, banner, own fonts"
         run: node tools/fellowship/check.mjs
+      - name: Weekly viva cards are valid, private, approval-gated and unlisted
+        run: node tools/viva/build.mjs --check
+      - name: Weekly viva rotation and checks
+        run: node --test tools/viva/viva.test.mjs
       - name: Scripts parse
-        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js finals/domains.js; do node --check "$f"; done
+        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js finals/domains.js viva/viva.js viva/cards.js; do node --check "$f"; done
