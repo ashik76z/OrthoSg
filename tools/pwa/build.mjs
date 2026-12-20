@@ -1,5 +1,5 @@
 // Writes sw.js: an offline copy of OrthoSG's live, reviewed pages (home, Atlas, Finals) and the files they load.
-// Draft and unlisted pages (/fellowship, /lab, /tools, /calc, /viva) are never cached.
+// The fellowship, lab, tools, calc and viva pages are never cached, whether or not they are listed.
 // Usage: node tools/pwa/build.mjs        (write)   node tools/pwa/build.mjs --check   (CI: fail if out of date)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';

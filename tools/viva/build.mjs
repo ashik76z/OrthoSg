@@ -1,4 +1,4 @@
-// OrthoSG weekly viva cards (/viva, unlisted).
+// OrthoSG weekly viva cards (/viva).
 // Reads content/viva/*.json, checks every card (shape, 13-week coverage, privacy strip list, approval gate),
 // and writes viva/cards.js, the only data the page loads. Cards stay marked as drafts until approved:
 // approval.status "approved", the statement "Approved for publication by A/Prof Mohd Ashik, D Mmm YYYY",
@@ -6,7 +6,7 @@
 //   node tools/viva/build.mjs                 write viva/cards.js
 //   node tools/viva/build.mjs --check         fail if anything is wrong or viva/cards.js is out of date (CI)
 //   node tools/viva/build.mjs --hash <file>   print the content hash to paste into an approved card
-// Also checks that /viva stays unlisted: noindex, and absent from the nav, sitemap, search data and Home.
+// Also checks that /viva is listed: indexable, and present in the nav, sitemap, search data and Home.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,19 +48,20 @@ window.VIVA = ${JSON.stringify(data)};
 const scan = JSON.stringify({ ...data, cards: data.cards.map((c) => ({ ...c, approved_on: null })) });
 for (const why of leaks(scan)) fail(`viva/cards.js would contain: ${why}`);
 
-// the page itself: unlisted, banner, shared header, no leaks
+// the page itself: indexable, banner, shared header, no leaks
 const page = rd("viva/index.html");
-if (!/<meta name="robots" content="noindex">/.test(page)) fail("viva/index.html must carry <meta name=\"robots\" content=\"noindex\">");
+if (/<meta name="robots" content="noindex">/.test(page)) fail("viva/index.html is listed, so it must not carry noindex");
 if (!page.includes("Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.")) fail("viva/index.html: safety banner missing");
 if ((page.match(/<script src="\/viva\/cards\.js" defer><\/script>/g) ?? []).length !== 1) fail("viva/index.html must load /viva/cards.js once");
 for (const why of leaks(page.replace(/<header class="osg-shell">[\s\S]*?<\/header>/, ""))) fail(`viva/index.html contains: ${why}`);
 
-// unlisted: nowhere in navigation, sitemap, search data, Home, About or robots
+// listed: in navigation, sitemap, search data and Home; never blocked in robots
 const reg = JSON.parse(rd("content/site/registry.json"));
 const listed = /["'(\s=]\/viva(\/|\b)/;
-if (JSON.stringify(reg.nav).match(/\/viva/)) fail("registry.json nav must not link /viva");
-for (const f of ["sitemap.xml", "site-data.js", "index.html", "about.html", "robots.txt", "content/site/registry.json"])
-  if (existsSync(join(ROOT, f)) && listed.test(rd(f))) fail(`${f} mentions /viva, which must stay unlisted`);
+if (!JSON.stringify(reg.nav).match(/"\/viva"/)) fail("registry.json nav must link /viva");
+for (const f of ["sitemap.xml", "site-data.js", "index.html", "content/site/registry.json"])
+  if (!existsSync(join(ROOT, f)) || !/\/viva\b/.test(rd(f))) fail(`${f} must list /viva`);
+if (listed.test(rd("robots.txt"))) fail("robots.txt must not block /viva");
 
 const out = "viva/cards.js";
 if (CHECK) { if (!existsSync(join(ROOT, out)) || rd(out) !== js) fail(`${out} is out of date. Run node tools/viva/build.mjs and commit.`); }

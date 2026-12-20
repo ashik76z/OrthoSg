@@ -66,18 +66,18 @@ test('sources carry PMID, DOI and the fact the page uses', () => {
   assert.match(P.SOURCES.chlebeck2016.fact, /about 3 mm/);
 });
 
-test('page: banner, noindex, draft notice, integer sliders only, no storage, no network, no institution names', () => {
+test('page: banner, indexable, draft notice, integer sliders only, no storage, no network, no institution names', () => {
   const html = readFileSync('lab/scfe-pinning/index.html', 'utf8');
   const js = ['pinning.js', 'ui.js', 'view3d.js'].map((f) => readFileSync('lab/scfe-pinning/' + f, 'utf8')).join('\n');
   assert.ok(html.includes('Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.'));
-  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /<meta name="robots" content="noindex">/);
   assert.match(html, /Draft for clinician review/);
   const inputs = html.match(/<input[^>]*>/g) || [];
   assert.ok(inputs.length === 6 && inputs.every((t) => /type="range"/.test(t) && /step="\d+"/.test(t)));
   assert.ok(!/<textarea|<form/i.test(html));
   assert.ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|innerHTML/.test(js));
   assert.ok(!/KKH|SingHealth|Duke-NUS|\bNUS\b|NTU|Panopto|Elentra/i.test(html + js));
-  assert.ok(!readFileSync('sitemap.xml', 'utf8').includes('/lab/'));
+  assert.ok(readFileSync('sitemap.xml', 'utf8').includes('https://www.orthosg.org/lab/scfe-pinning/'));
 });
 
 test('margin is at least 5 mm: a tip 3 mm short now fails, 5 to 8 mm passes', () => {

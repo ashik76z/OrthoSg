@@ -82,9 +82,9 @@ test("every source cited on the page exists, with a PMID or, where the PMID is n
   assert.equal(C.SOURCES.kelly2008.pmid, null); // not opened: PMID not confirmed
 });
 
-test("page: exact banner, noindex, no free text, no storage, no unlisted links, no institutional names", () => {
+test("page: exact banner, indexable, no free text, no storage, no institutional names", () => {
   assert.ok(page.includes("Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data."));
-  assert.match(page, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
   const types = [...page.matchAll(/<input type="([a-z]+)"/g)].map((m) => m[1]);
   assert.ok(types.length > 0 && types.every((t) => ["checkbox", "radio", "range"].includes(t)), types.join());
   // sliders are whole degrees only
@@ -92,7 +92,6 @@ test("page: exact banner, noindex, no free text, no storage, no unlisted links, 
   assert.ok(!/<textarea|<select/.test(page));
   const js = readFileSync(join(ROOT, "calc/calc.js"), "utf8") + readFileSync(join(ROOT, "calc/rules.js"), "utf8");
   assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon/.test(js));
-  assert.ok(!/\/fellowship|href="\/viva/.test(page));
   assert.ok(!/\b(KKH|SingHealth|Duke-NUS|NUS|NUH|YLLSoM|NTU|Panopto|Elentra)\b/.test(page + js));
 });
 

@@ -1,8 +1,10 @@
 {
-  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). Never list /fellowship.",
+  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is listed as a resource; it keeps its own header and is never cached offline.",
   "nav": [
     { "label": "Atlas", "href": "/atlas" },
     { "label": "Finals", "href": "/finals" },
+    { "label": "Viva", "href": "/viva" },
+    { "label": "Tools", "href": "/tools" },
     { "label": "Literature", "href": "/literature" },
     { "label": "Research", "href": "/research" },
     { "label": "Arcade", "href": "/games" },
@@ -74,6 +76,73 @@
       ]
     },
     {
+      "id": "viva",
+      "title": "Weekly viva card",
+      "href": "/viva",
+      "intent": "I want one viva question to work through this week.",
+      "summary": "One fictional paediatric orthopaedic case a week, with five examiner questions, a distinction question, self-marking on the 4 to 8 viva scale and the evidence behind each answer.",
+      "audience": "Orthopaedic trainees",
+      "time": "About 5 minutes a card",
+      "review": "ok",
+      "visible": true,
+      "links": []
+    },
+    {
+      "id": "tools",
+      "title": "Teaching calculators",
+      "href": "/tools",
+      "intent": "I want to see how a decision rule works.",
+      "summary": "Explorers for the decision rules and scores examiners ask about, showing what goes in, what comes out and where each one fails. Each can set you a practice case.",
+      "audience": "Students and trainees",
+      "time": "A few minutes a rule",
+      "review": "form",
+      "visible": true,
+      "links": [
+        { "label": "Kocher criteria", "href": "/tools#kocher" },
+        { "label": "Ottawa ankle rules", "href": "/tools#ottawa-ankle" },
+        { "label": "SCFE slip angle and stability", "href": "/tools#scfe" },
+        { "label": "Pirani clubfoot score", "href": "/tools#pirani" },
+        { "label": "Paley multiplier", "href": "/tools#paley" },
+        { "label": "Mangled Extremity Severity Score", "href": "/tools#mess" }
+      ]
+    },
+    {
+      "id": "draw-the-line",
+      "title": "Draw the line",
+      "href": "/lab/draw-the-line/",
+      "intent": "I want to practise drawing the lines on a film.",
+      "summary": "Short drills on schematic figures: Klein’s line, the anterior humeral line, the Cobb angle, Baumann’s angle, Shenton’s line and elbow ossification order.",
+      "audience": "Students and trainees",
+      "time": "About 60 seconds a drill",
+      "review": "form",
+      "visible": true,
+      "links": []
+    },
+    {
+      "id": "scfe-pinning",
+      "title": "SCFE pinning in situ",
+      "href": "/lab/scfe-pinning/",
+      "intent": "I want to rehearse pinning a slipped epiphysis.",
+      "summary": "Aim a guidewire on schematic AP and frog-lateral views, advance it short of the joint, then screen the hip through an arc.",
+      "audience": "Orthopaedic trainees",
+      "time": "About 5 minutes a case",
+      "review": "form",
+      "visible": true,
+      "links": []
+    },
+    {
+      "id": "weak-spots",
+      "title": "My weak spots",
+      "href": "/lab/weak-spots/",
+      "intent": "I want to go back over what I keep forgetting.",
+      "summary": "Flag the viva cards, calculators and drills you find hardest and review them on a spaced schedule. Off until you turn it on, and kept in your browser only.",
+      "audience": "Students and trainees",
+      "time": "A few minutes a day",
+      "review": "form",
+      "visible": true,
+      "links": []
+    },
+    {
       "id": "literature",
       "title": "Literature digest",
       "href": "/literature",
@@ -129,6 +198,23 @@
       "visible": true,
       "preview": "/img/about-res-arcade.webp",
       "links": "games"
+    },
+    {
+      "id": "fellowship",
+      "title": "Clinical Fellowship",
+      "href": "/fellowship",
+      "intent": "I want to train in paediatric orthopaedics as a fellow.",
+      "summary": "The KKH Paediatric Orthopaedics Clinical Fellowship: 6 or 12 months, two tracks, a month-by-month pathway, research deliverables and how to enquire.",
+      "audience": "Orthopaedic doctors",
+      "time": "About 10 minutes to read",
+      "review": "ok",
+      "visible": true,
+      "links": [
+        { "label": "Tracks", "href": "/fellowship#tracks" },
+        { "label": "Month-by-month pathway", "href": "/fellowship#pathway" },
+        { "label": "Research deliverables", "href": "/fellowship#research" },
+        { "label": "Enquire", "href": "/fellowship#apply" }
+      ]
     }
   ],
   "daily": {

@@ -292,13 +292,12 @@ test("every source has a PMID, a DOI or an approved Atlas page", () => {
   for (const k of keys) { const s = D.SOURCES[k]; assert.ok(s, k); assert.ok(s.pmid || s.doi || s.href, k); if (s.pmid) assert.match(s.pmid, /^\d+$/); }
 });
 
-test("page: banner, noindex, schematic notice, no storage or network, no unlisted links, no institutional names", () => {
+test("page: banner, indexable, schematic notice, no storage or network, no institutional names", () => {
   assert.ok(page.includes("Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data."));
-  assert.match(page, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
   assert.match(page, /original schematic/i);
   assert.ok(!/<input|<textarea|<select/.test(page));
   assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|innerHTML/.test(js));
-  assert.ok(!/\/fellowship|href="\/viva|href="\/tools/.test(page));
   assert.ok(!/\b(KKH|SingHealth|Duke-NUS|NUS|NUH|YLLSoM|NTU|Panopto|Elentra)\b/.test(page + js));
 });
 
