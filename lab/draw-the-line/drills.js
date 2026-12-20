@@ -46,13 +46,16 @@
   const LEVELS = {
     standard: { label: 'Standard', angle: 5, offset: 10, cobb: 5, arc: 15 },
     exam: { label: 'Exam', angle: 3, offset: 6, cobb: 3, arc: 9 },
+    // Varied keeps the Standard tolerances but mirrors and rescales each figure (see variant below)
+    varied: { label: 'Varied', angle: 5, offset: 10, cobb: 5, arc: 15, vary: true },
   };
   const tolFor = (level) => LEVELS[level] || LEVELS.standard;
   /** the tolerance sentence shown under the stage */
   function tolNote(level) {
     const t = tolFor(level);
     return `${t.label} level. A line passes within ${t.angle}\u00b0 of the reference direction and ${t.offset} units of its midpoint on a 400-unit figure. ` +
-      `The Cobb angle passes within ${t.cobb}\u00b0 once both end vertebrae are right. A traced Shenton arc passes within ${t.arc} units of the smooth arc on average.`;
+      `The Cobb angle passes within ${t.cobb}\u00b0 once both end vertebrae are right. A traced Shenton arc passes within ${t.arc} units of the smooth arc on average.` +
+      (t.vary ? ` Each figure is mirrored left to right at random and drawn at ${Math.round(VARY.min * 100)} to ${Math.round(VARY.max * 100)}% of its size; the unit limits scale with it.` : '');
   }
   function scoreLine(drawn, ref, tol = TOL) {
     if (!drawn || len(sub(drawn[1], drawn[0])) < 10) return { valid: false };
@@ -219,7 +222,7 @@
   /** shortest distance from point c to a polyline */
   function polyDist(c, pts) { let d = Infinity; for (let i = 1; i < pts.length; i++) d = Math.min(d, segDist(c, pts[i - 1], pts[i])); return d; }
   /** the smooth reference arc as a polyline */
-  const shentonRef = () => [...sampleQuad(...SHENTON.medial), ...sampleQuad(...SHENTON.lateral).slice(1)];
+  const shentonRef = (v) => { const pts = [...sampleQuad(...SHENTON.medial), ...sampleQuad(...SHENTON.lateral).slice(1)]; return v ? pts.map((p) => vpt(p, v)) : pts; };
   /** lenient score for a traced arc (three handles: start, a point on the curve, end): mean distance both ways between
    *  the traced arc and the reference, so a short arc in the right place does not pass */
   function scoreArc(handles, ref = shentonRef(), tol = 15) {
@@ -265,7 +268,7 @@
   };
   const hintText = (drill) => HINTS[drill] || '';
   /** shapes to highlight for the second hint: the structure to draw along. Shapes: line, poly, circle, ellipseTop, quad, centre */
-  function hintGlow(sc, tapped = []) {
+  function baseHintGlow(sc, tapped = []) {
     switch (sc.id) {
       case 'klein': return [{ type: 'line', p: sc.ref[0], q: sc.ref[1] }];
       case 'ahl': return [{ type: 'line', p: sc.ref[0], q: sc.ref[1] }];
@@ -277,7 +280,7 @@
     }
   }
   /** worked demonstration: 2 to 4 steps, each with a caption and what to add to the figure (lines, quads, glows, centre labels) */
-  function demoSteps(sc) {
+  function baseDemoSteps(sc) {
     const L = (p, q) => ({ type: 'line', p, q });
     switch (sc.id) {
       case 'klein': return [
@@ -289,7 +292,7 @@
         { caption: 'Draw the anterior humeral line along it.', draw: [L(...sc.ref)] },
         { caption: 'Then see where it crosses the capitellum.', glow: [{ type: 'circle', c: sc.capitellum.c, r: sc.capitellum.r }] }];
       case 'cobb': return [
-        { caption: 'Pick the most tilted vertebra at each end of the curve.', glow: hintGlow(sc) },
+        { caption: 'Pick the most tilted vertebra at each end of the curve.', glow: baseHintGlow(sc) },
         { caption: 'Draw a line along the upper endplate of the top one.', draw: [L(...sc.refTop)] },
         { caption: 'Draw a line along the lower endplate of the bottom one.', draw: [L(...sc.refBottom)] },
         { caption: `The Cobb angle is the angle between the two lines: ${sc.cobb}\u00b0.` }];
@@ -308,6 +311,108 @@
         { caption: 'The lateral epicondyle comes last.', label: [['lateralEpicondyle', '6']] }];
       default: return [];
     }
+  }
+
+  // ---------- Varied level: each figure mirrored left to right and scaled about the centre of the 400-unit stage ----------
+  // A rendering and ground-truth transform only. Every scenario keeps its answer; the transformed scenario carries the
+  // same geometry the page draws, so scoring stays exact. Lengths scale with the figure, angles do not change.
+  const STAGE_CENTRE = 200;
+  const VARY = { min: 0.85, max: 1.15 };
+  const IDENTITY = Object.freeze({ mirror: false, scale: 1 });
+  /** the mirror and scale for a seed: independent of the scenario's own random draws */
+  function variant(seed) {
+    const r = rng((seed >>> 0) ^ 0x2545f491);
+    const mirror = r() < 0.5;
+    return { mirror, scale: Math.round(between(r, VARY.min, VARY.max) * 100) / 100 };
+  }
+  const isIdentity = (v) => !v || (!v.mirror && v.scale === 1);
+  /** a point under the variant: mirrored about x = 200 when mirror is set, then scaled about (200, 200) */
+  function vpt(p, v) {
+    if (isIdentity(v)) return { x: p.x, y: p.y };
+    const m = v.mirror ? -1 : 1;
+    return { x: STAGE_CENTRE + m * v.scale * (p.x - STAGE_CENTRE), y: STAGE_CENTRE + v.scale * (p.y - STAGE_CENTRE) };
+  }
+  /** the same transform as an SVG matrix(a b c d e f), for drawing the untransformed figure */
+  function variantMatrix(v) {
+    const s = isIdentity(v) ? 1 : v.scale, a = (v && v.mirror ? -1 : 1) * s;
+    return [a, 0, 0, s, STAGE_CENTRE * (1 - a), STAGE_CENTRE * (1 - s)];
+  }
+  /** tolerances in units grow or shrink with the figure; angle limits do not */
+  function scaledTol(t, scale = 1) { return { ...t, offset: t.offset * scale, arc: t.arc * scale }; }
+  /** a hint or demonstration shape under the variant */
+  function vShape(s, v) {
+    const P = (p) => vpt(p, v), k = isIdentity(v) ? 1 : v.scale;
+    switch (s.type) {
+      case 'line': return { ...s, p: P(s.p), q: P(s.q) };
+      case 'poly': case 'quad': return { ...s, pts: s.pts.map(P) };
+      case 'circle': return { ...s, c: P(s.c), r: s.r * k };
+      case 'ellipseTop': { const c = P({ x: s.cx, y: s.cy }); return { ...s, cx: c.x, cy: c.y, rx: s.rx * k, ry: s.ry * k }; }
+      default: return { ...s };
+    }
+  }
+  /** the scenario as drawn under the variant. `base` keeps the untransformed scenario for drawing inside a matrix */
+  function applyVariant(sc, v = IDENTITY) {
+    const P = (p) => vpt(p, v), L = (l) => l.map(P), k = isIdentity(v) ? 1 : v.scale;
+    const out = { ...sc, variant: { mirror: !!(v && v.mirror), scale: k }, base: sc };
+    switch (sc.id) {
+      case 'klein': out.ref = L(sc.ref); out.epiphysis = { c: P(sc.epiphysis.c), r: sc.epiphysis.r * k }; break;
+      case 'ahl': out.ref = L(sc.ref); out.capitellum = { c: P(sc.capitellum.c), r: sc.capitellum.r * k }; break;
+      case 'cobb':
+        out.vertebrae = sc.vertebrae.map((b) => ({ ...P(b), tilt: v && v.mirror ? -b.tilt : b.tilt, hw: b.hw * k, hh: b.hh * k }));
+        out.refTop = L(sc.refTop); out.refBottom = L(sc.refBottom); break;
+      case 'baumann': out.shaft = L(sc.shaft); out.physis = L(sc.physis); break;
+      default: break;
+    }
+    return out;
+  }
+  /** Klein's reading from the drawn geometry: a similarity transform keeps it */
+  const kleinReading = (sc) => (perpDist(sc.epiphysis.c, ...sc.ref) < sc.epiphysis.r ? 'intersects' : 'misses');
+  /** AHL reading from the drawn geometry. Mirroring swaps which side is anterior, so the signed distance flips with it */
+  const ahlReading = (sc) => ahlThird((sc.variant && sc.variant.mirror ? -1 : 1) * signedDist(sc.capitellum.c, ...sc.ref), sc.capitellum.r);
+  /** Shenton overlays under the variant: the smooth arc as two quadratics and the inferior neck of this figure */
+  function shentonOverlay(sc) {
+    const v = sc.variant, P = (p) => vpt(p, v);
+    return { medial: SHENTON.medial.map(P), lateral: SHENTON.lateral.map(P), neck: SHENTON.neckBorder.map((p) => P({ x: p.x + sc.dx, y: p.y + sc.dy })) };
+  }
+  // Orientation labels and the side marker. On an AP displayed in the usual way (patient facing the viewer), a limb whose
+  // medial side is on the viewer's left is the patient's LEFT limb, so the unmirrored AP figures are labelled left (marker L).
+  // The lateral elbow and the PA spine keep R: their side cannot be read from the layout. Left-side labelling approved by the site owner on 20 Dec 2026.
+  // A mirrored figure swaps right and left and reverses the direction label.
+  const FIGURE_LABELS = {
+    klein: { view: (w) => `AP, ${w} hip`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
+    ahl: { view: (w) => `True lateral, ${w} elbow at 90\u00b0`, axis: ['POSTERIOR', 'ANTERIOR'], side: 'R' },
+    cobb: { view: () => 'Standing PA, schematic spine', axis: null, side: 'R' },
+    baumann: { view: (w) => `AP, ${w} elbow`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
+    shenton: { view: (w) => `AP, ${w} hip`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
+    critoe: { view: (w) => `AP, ${w} elbow. All six centres drawn`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
+  };
+  /** view line, direction line, marker letter and a plain sentence for screen readers */
+  function figureLabel(id, mirror = false) {
+    const f = FIGURE_LABELS[id]; if (!f) return null;
+    const side = mirror ? (f.side === 'R' ? 'L' : 'R') : f.side, word = side === 'R' ? 'right' : 'left';
+    const ax = f.axis ? (mirror ? [f.axis[1], f.axis[0]] : f.axis) : null;
+    const view = f.view(word);
+    return { view, axis: ax ? `${ax[0]} \u2190  \u2192 ${ax[1]}` : '', side,
+      say: `${view}, marker ${side}${ax ? `; ${ax[0].toLowerCase()} is on the left of the figure, ${ax[1].toLowerCase()} on the right` : ''}.` };
+  }
+
+  // ---------- explain the miss: was a failed line mostly off in angle or in position? ----------
+  /** one sentence naming the main error of a failed line, each error measured against its own limit.
+   *  r is a scoreLine result; what names the line ('shaft line') when a drill has more than one. Null for a pass or no line. */
+  function explainMiss(r, tol = TOL, what = '') {
+    if (!r || !r.valid || r.pass) return null;
+    const A = round1(tol.angle), O = round1(tol.offset), on = what ? ` on the ${what}` : '';
+    const angleRatio = r.angleError / tol.angle, offsetRatio = r.offset / tol.offset;
+    if (angleRatio >= offsetRatio) return { kind: 'angle', text: `Mostly an angle error${on}: ${r.angleError}\u00b0 off the reference direction (limit ${A}\u00b0), while it passes ${r.offset} units from the reference midpoint (limit ${O}).` };
+    if (r.angleError <= tol.angle) return { kind: 'position', text: `Mostly a position error (parallel but shifted)${on}: it passes ${r.offset} units from the reference midpoint (limit ${O}), with the direction only ${r.angleError}\u00b0 off (limit ${A}\u00b0).` };
+    return { kind: 'position', text: `Mostly a position error${on}: it passes ${r.offset} units from the reference midpoint (limit ${O}), and the direction is also ${r.angleError}\u00b0 off (limit ${A}\u00b0).` };
+  }
+  /** hint highlights and worked demonstrations follow the variant of the scenario they are drawn on */
+  function hintGlow(sc, tapped = []) { return sc && sc.base ? baseHintGlow(sc.base, tapped).map((s) => vShape(s, sc.variant)) : baseHintGlow(sc, tapped); }
+  function demoSteps(sc) {
+    if (!sc || !sc.base) return baseDemoSteps(sc);
+    const T = (list) => list.map((s) => vShape(s, sc.variant));
+    return baseDemoSteps(sc.base).map((st) => ({ ...st, ...(st.glow ? { glow: T(st.glow) } : {}), ...(st.draw ? { draw: T(st.draw) } : {}) }));
   }
 
   // ---------- visual error: a small arc between the drawn line and the reference direction ----------
@@ -350,7 +455,8 @@
     klein, ahl, ahlThird, cobb, scoreCobb, baumann, shenton, scoreCritoe,
     LEVELS, tolFor, tolNote, endplate, vertebraCorners, endVertebrae, segDist, nearestVertebra, ordinal, cobbFeedback,
     SHENTON, quadPoint, sampleQuad, controlThrough, polyDist, shentonRef, scoreArc, baumannBand, critoeNext,
-    hintText, hintGlow, demoSteps, errorArc, newTally, recordAttempt, tallyRow };
+    hintText, hintGlow, demoSteps, errorArc, newTally, recordAttempt, tallyRow,
+    VARY, IDENTITY, variant, vpt, variantMatrix, scaledTol, vShape, applyVariant, kleinReading, ahlReading, shentonOverlay, figureLabel, explainMiss };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_DRILLS = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

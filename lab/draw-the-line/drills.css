@@ -57,3 +57,26 @@ path.dl-glow{fill:none}
 .dl-steps{margin:4px 0;padding-left:22px}
 .dl-steps li{margin:2px 0}
 @media (prefers-reduced-motion:reduce){.dl-anim{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+/* round 2: two stacked layers. The figure (.dl-back) sits on its own layer and is never repainted while a handle moves;
+   the drawing layer (.dl-top) passes pointer events through except on its handles */
+.dl-stage .dl-back{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;will-change:transform}
+.dl-stage .dl-top{position:relative;pointer-events:none}
+.dl-top .dl-h{pointer-events:all}
+.dl-vig,.dl-haze{display:none}
+.dl-film .dl-vig,.dl-film .dl-haze{display:inline}
+.dl-h-case{fill:none;stroke:#0b0e14;stroke-width:3;stroke-opacity:.8}
+.dl-case{fill:none;stroke:#0b0e14;stroke-width:6;stroke-opacity:.7;stroke-linecap:round}
+.dl-hole{fill:none}
+.dl-num{pointer-events:none}
+.dl-marker rect{fill:none;stroke:#9fb0ba;stroke-width:1.5}
+.dl-marker text{font:700 20px var(--sans);fill:#9fb0ba;text-anchor:middle}
+/* film look: gradient fills are set in the figure's own SVG style element; these need no url() */
+.dl-film .dl-soft{stroke:#8f9aa2;stroke-opacity:.5;stroke-width:3;stroke-dasharray:none}
+.dl-film .dl-hole{fill:#0e1319;fill-opacity:.92;stroke:#6f7a82;stroke-opacity:.6}
+.dl-film .dl-bone.dl-endv{fill:#36c7b8;fill-opacity:.6;stroke:#7fe3d6}
+.dl-film .dl-bone.dl-wrongv{stroke:#ff8a80;stroke-width:3;stroke-dasharray:5 3;stroke-opacity:1}
+.dl-film .dl-tap.on .dl-bone{fill:#f2b04a;fill-opacity:.8}
+.dl-film .dl-tap:focus-visible .dl-bone{stroke:#fff;stroke-width:4;stroke-opacity:1}
+.dl-film .dl-marker rect{stroke:#e6ecef;stroke-width:2.5}
+.dl-film .dl-marker text{fill:#f4f7f9}
+.dl-film .dl-lab{fill:#b7c4cc}
