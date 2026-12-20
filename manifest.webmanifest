@@ -1,0 +1,11 @@
+{
+  "name": "OrthoSG",
+  "short_name": "OrthoSG",
+  "description": "Paediatric orthopaedic teaching: Atlas and Finals, with an offline copy for places with no signal.",
+  "start_url": "/atlas",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f6",
+  "theme_color": "#101820",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
