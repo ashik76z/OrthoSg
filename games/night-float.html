@@ -132,8 +132,18 @@ const Shell = {
   slug:"",muted:false,ctx:null,
   GAMES:[["ortho-connections","Ortho Connections"],["cast-patrol","Cast Patrol"],["c-arm-sniper","C-Arm Sniper"],["night-float","Night Float"],["fracture-or-physis","Fracture or Physis?"],["gait-detective","Gait Detective"],["cobb-angle-sniper","Cobb Angle Sniper"],["axis-hunter","Axis Hunter"],["ponseti-sculptor","Ponseti Sculptor"],["pavlik-fitter","Pavlik Fitter"]],
   store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}},
-  /* This visit only: sessionStorage is cleared when the tab closes, so nothing here carries over to a later visit. */
-  visit(k,v){try{if(v===undefined)return sessionStorage.getItem("orthosg-visit-"+k);sessionStorage.setItem("orthosg-visit-"+k,v)}catch(e){return null}},
+  /* This visit only: sessionStorage is cleared when the tab closes, unless the learner ticks "Keep my progress on this device"
+     (the site-wide orthosg-keep switch, also used by keep.js); then the same keys stay in this browser until they untick it. */
+  keep(){try{return localStorage.getItem("orthosg-keep")==="1"}catch(e){return false}},
+  visit(k,v){try{const s=this.keep()?localStorage:sessionStorage;if(v===undefined)return s.getItem("orthosg-visit-"+k);s.setItem("orthosg-visit-"+k,v)}catch(e){return null}},
+  /* Turning it on copies this visit into the browser; turning it off moves it back to this tab and forgets everything kept. */
+  setKeep(on){try{const L=localStorage,S=sessionStorage,mine=(st,p)=>{const o=[];for(let i=0;i<st.length;i++){const k=st.key(i);if(k&&k.indexOf(p)===0)o.push(k)}return o};
+    if(on){mine(S,"orthosg-visit-").forEach(k=>L.setItem(k,S.getItem(k)));L.setItem("orthosg-keep","1")}
+    else{mine(L,"orthosg-visit-").forEach(k=>{S.setItem(k,L.getItem(k));L.removeItem(k)});mine(L,"orthosg-kept-").forEach(k=>L.removeItem(k));L.removeItem("orthosg-keep")}}catch(e){}},
+  keepToggle(){const m=document.querySelector("main");if(!m||document.getElementById("osg-keep"))return;const p=document.createElement("p");p.className="disc osg-keep";
+    const l=document.createElement("label"),b=document.createElement("input");b.type="checkbox";b.id="osg-keep";b.checked=this.keep();
+    l.append(b," Keep my progress on this device (games played, modes and this visit’s state; stored only in this browser; untick to forget it)");p.append(l);m.appendChild(p);
+    b.onchange=()=>{this.setKeep(b.checked);this.toast(b.checked?"Progress will be kept on this device":"Kept progress forgotten")}},
   reduced(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},
   init(slug,title){
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
@@ -204,7 +214,7 @@ const Shell = {
   sources(keys,extra){const d=document.createElement("details");d.className="src";
     d.innerHTML='<summary>Sources & teaching notes</summary><ol>'+keys.map(k=>'<li><a href="'+SRC[k].u+'" target="_blank" rel="noopener">'+SRC[k].t+'</a></li>').join("")+'</ol>'+
       '<p class="disc">Synthetic, simplified scenarios for pattern-recognition practice. Not a substitute for local protocols or senior review. No patient data is collected; scores stay on this device.'+(extra?" "+extra:"")+'</p>';
-    document.querySelector("main").appendChild(d)},
+    document.querySelector("main").appendChild(d);this.keepToggle()},
   cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
 };
 

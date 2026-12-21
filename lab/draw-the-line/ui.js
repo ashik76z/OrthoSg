@@ -1,6 +1,7 @@
 'use strict';
 // /lab/draw-the-line: renders the schematic drills and handles drawing, hints, worked demonstrations and the session tally.
-// Nothing is stored or sent: the tally lives in a variable and is gone when the tab closes.
+// Nothing is sent. The tally lives in a variable and is gone when the tab closes, unless the learner ticks
+// "Keep my progress on this device" (keep.js), which keeps it in this browser only.
 // Two stacked SVGs: the figure (with the film look, drawn once per figure) below, and the lines, handles, hints and
 // reference overlays above it, unfiltered, so dragging never repaints or regenerates the filtered figure.
 (() => {
@@ -64,7 +65,22 @@
   const NAMES = { klein: 'Klein\u2019s line', ahl: 'Anterior humeral line', cobb: 'Cobb angle', baumann: 'Baumann\u2019s angle', shenton: 'Shenton\u2019s line', critoe: 'CRITOE order' };
   const NEED_LINES = { klein: 1, ahl: 1, cobb: 2, baumann: 2, shenton: 0, critoe: 0 };
   let drill = 'klein', seed = 1, level = 'standard', sc = null, bsc = null, lines = [], arc = null, tapOrder = [], state = 'draw', film = true;
-  let mode = 'scored', hintTier = 0, timers = [], tally = D.newTally();
+  // opt-in: the tally can be kept on this device (window.OSGKeep, off by default); only known drills and plain counts are read back
+  const KEEP = window.OSGKeep;
+  const FIELDS = ['attempts', 'passes', 'hinted', 'shown', 'streak', 'best', 'errSum', 'errN'];
+  function keptTally() {
+    const t = KEEP ? KEEP.load('drills-tally') : null, out = D.newTally();
+    if (!t || typeof t !== 'object') return out;
+    for (const k of Object.keys(NAMES)) {
+      const r = t[k]; if (!r || typeof r !== 'object') continue;
+      const row = {}; let ok = true;
+      for (const f of FIELDS) { const n = Number(r[f]); if (!Number.isFinite(n) || n < 0) { ok = false; break; } row[f] = n; }
+      if (ok) out[k] = row;
+    }
+    return out;
+  }
+  const keepTally = () => { if (KEEP) KEEP.save('drills-tally', tally); };
+  let mode = 'scored', hintTier = 0, timers = [], tally = keptTally();
   let vbEls = [], centreEls = {};
   const tol = () => D.tolFor(level);
   const tolNow = () => D.scaledTol(tol(), sc && sc.variant ? sc.variant.scale : 1); // unit limits scale with a Varied figure
@@ -243,7 +259,7 @@
   // record an attempt unless the figure was shown; a shown figure was recorded when Show me was pressed
   function record(pass, angleError = null) {
     if (mode !== 'shown') tally = D.recordAttempt(tally, drill, { mode, pass, angleError });
-    renderTally();
+    keepTally(); renderTally();
   }
 
   function check() {
@@ -321,7 +337,7 @@
   btnShow.addEventListener('click', () => {
     if (state !== 'draw') return;
     state = 'demo'; mode = 'shown'; lockAids(); btnCheck.hidden = true;
-    tally = D.recordAttempt(tally, drill, { mode: 'shown' }); renderTally();
+    tally = D.recordAttempt(tally, drill, { mode: 'shown' }); keepTally(); renderTally();
     ink.replaceChildren(); glowG.replaceChildren();
     const steps = D.demoSteps(sc), still = reducedMotion();
     out.replaceChildren(txt('p', 'Worked demonstration. This figure is marked as shown and does not count towards your score.'));
@@ -341,6 +357,10 @@
     if (still) steps.forEach((_, i) => run(i));
     else steps.forEach((_, i) => timers.push(setTimeout(() => run(i), i * 1400)));
   });
+
+  // the keep-on-this-device box sits under the tally note
+  const tallyNote = document.querySelector('.dl-tallys .dl-note');
+  if (KEEP && tallyNote) KEEP.toggle(tallyNote.parentNode.insertBefore(document.createElement('div'), tallyNote.nextSibling), (on) => { if (on) keepTally(); });
 
   // ---------- session tally ----------
   function renderTally() {
