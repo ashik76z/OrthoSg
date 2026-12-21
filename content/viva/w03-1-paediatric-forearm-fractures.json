@@ -5,8 +5,8 @@
   "title": "Paediatric forearm fractures",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:02268e188d9462cfc6e484dbb8272b60e62ed4dc993f5e66a666bea7d8537899"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:89a0d656ebec1a5dd9fea439301ac7ea6ce51b8aee702fedaf0aed7f7281c258"
   },
   "exam_angle": "Never missing a Monteggia lesion, posterior interosseous nerve palsy, the Bado and Judet classifications, elastic nailing and intramedullary radial neck reduction, and the biomechanics, blood supply and remodelling limits of the paediatric forearm.",
   "stem": "A 7-year-old falls onto an outstretched hand with pain and deformity of the right forearm. Forearm radiographs show a slightly angulated midshaft ulnar fracture with an apparently intact radius.",
@@ -100,6 +100,30 @@
       ],
       "kind": "landmark",
       "support": "In 36 children aged 4 to 12, coronal angulation of distal radius fractures remodelled at about 2 degrees per month, so angulation under about 24 degrees did not need remanipulation near the active distal physis.",
+      "strength": "partial"
+    },
+    {
+      "label": "Pritchett JW. Growth plate activity in the upper extremity. Clin Orthop Relat Res 1991;(268):235-42",
+      "doi": null,
+      "pmid": "2060215",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2060215/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Radiographic study of 200 children showing about 80% of radial and 85% of ulnar growth comes from the distal physes, rising with age. Partial: growth contributions only.",
+      "strength": "partial"
+    },
+    {
+      "label": "Yamaguchi K, Sweet FA, et al. The extraosseous and intraosseous arterial anatomy of the adult elbow. J Bone Joint Surg Am 1997;79(11):1653-62",
+      "doi": "10.2106/00004623-199711000-00007",
+      "pmid": "9384425",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9384425/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Cadaveric injection study showing the radial head has a dual supply from a radial recurrent branch and from vessels penetrating the capsular insertion at the radial neck. Partial: radial head and neck blood supply only, and in adult specimens.",
       "strength": "partial"
     }
   ]

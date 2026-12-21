@@ -18,7 +18,23 @@
   const START = { apY: -15, apDeg: 0, latZ: 20, latDeg: 0, depth: P.PASS_DEPTH, rot: 0 };
   // the Test attempt in progress: images taken, wire-pass tally, start and end time, last image of each view, done once checked
   let T = null;
-  const history = [];   // this session's Test attempts, in memory only
+  // this session's Test attempts, in memory only, unless the learner ticks "Keep my progress on this device" (keep.js)
+  const KEEP = window.OSGKeep;
+  const history = (() => {
+    const t = KEEP ? KEEP.load('pinning-history') : null, out = [];
+    if (!Array.isArray(t)) return out;
+    for (const r of t.slice(-200)) {
+      if (!r || typeof r !== 'object') continue;
+      const num = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) : null);
+      const row = { seed: num(r.seed), slip: num(r.slip), images: num(r.images), passes: num(r.passes), ms: num(r.ms) };
+      if (Object.values(row).some((v) => v === null)) continue;
+      for (const c of P.CRITERIA) row[c.key] = r[c.key] === true;
+      row.time = P.formatTime(row.ms);
+      out.push(row);
+    }
+    return out;
+  })();
+  const keepHistory = () => { if (KEEP) KEEP.save('pinning-history', history.slice(-200)); };
   let sayTimer = 0, clock = 0;
 
   const HELP = {
@@ -189,6 +205,11 @@
     out.appendChild(n);
   }
 
+  // the keep-on-this-device box sits under the attempts table
+  const histNote = document.querySelector('#pn-hist .pn-note');
+  if (KEEP && histNote) KEEP.toggle(histNote.parentNode, (on) => { if (on) keepHistory(); });
+  if (history.length) renderHistory();
+
   function renderHistory() {
     const tb = $('pn-hist-b'); tb.textContent = '';
     history.forEach((r, i) => {
@@ -249,7 +270,7 @@
     if (!T || T.done) return;
     T.done = true; T.end = Date.now(); clearInterval(clock);
     const row = P.attemptSummary({ cas: S.cas, sc, images: T.images, passes: T.pass.passes, ms: T.end - T.start });
-    history.push(row);
+    history.push(row); keepHistory();
     render(); summary(sc, row); renderHistory();
     $('pn-out').focus();
   }

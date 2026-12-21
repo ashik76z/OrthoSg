@@ -275,7 +275,9 @@
     const title = tidy(section.querySelector('h2').textContent);
     const short = tidy(document.querySelector(`.c-tabs a[href="#${id}"]`)?.textContent || title);
     const run = () => show[kind](read(form), out, form);
-    const ctx = { id, form, out, section, kind, run, right: 0, done: 0, current: null, answered: false };
+    const K = window.OSGKeep, kept = K ? K.load(`calc-${id}`) : null;
+    const ctx = { id, form, out, section, kind, run, right: kept && kept.right >= 0 ? kept.right | 0 : 0, done: kept && kept.done >= 0 ? kept.done | 0 : 0, current: null, answered: false };
+    ctx.keep = () => { if (K) K.save(`calc-${id}`, { done: ctx.done, right: ctx.right }); };
     calcs.set(id, ctx);
 
     // toolbar: practise, reset, copy
@@ -315,7 +317,8 @@
     (form.closest('.c-split') || form).before(tools, panel);
 
     const say = (text) => { status.textContent = ''; setTimeout(() => { status.textContent = text; }, 50); };
-    const showTally = () => { tally.textContent = ctx.done ? `${ctx.right} of ${ctx.done} correct this session` : 'No cases answered yet this session'; };
+    const showTally = () => { const when = window.OSGKeep && window.OSGKeep.on() ? 'so far (kept on this device)' : 'this session';
+      tally.textContent = ctx.done ? `${ctx.right} of ${ctx.done} correct ${when}` : `No cases answered yet ${when}`; };
 
     function openCase() {
       const c = C.practiceCase(kind, Math.floor(Math.random() * 4294967296));
@@ -347,6 +350,7 @@
       ctx.answered = true; ctx.done += 1;
       const right = k === c.answerIndex;
       if (right) ctx.right += 1;
+      ctx.keep();
       [...opts.children].forEach((b, n) => {
         b.disabled = true;
         if (n === c.answerIndex) { b.classList.add('is-answer'); b.append(el('span', 'correct answer', 'c-tag')); }
@@ -407,6 +411,7 @@
       });
     }
     form.addEventListener('submit', (e) => e.preventDefault());
+    ctx.showTally = showTally;
     showTally();
     run();
   });
@@ -422,4 +427,8 @@
   }
   restore();
   window.addEventListener('hashchange', restore);
+
+  // opt-in: keep practice tallies on this device (off by default; unticking forgets them)
+  const lim = document.querySelector('.c-limits');
+  if (window.OSGKeep && lim) window.OSGKeep.toggle(lim, (on) => calcs.forEach((c) => { if (on) c.keep(); if (c.showTally) c.showTally(); }));
 })();

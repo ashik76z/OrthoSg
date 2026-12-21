@@ -5,8 +5,8 @@
   "title": "Perthes disease",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:976ccd5e7ede488442abf840189b34751e5d4eb20234cb7b15e38fc913c68b04"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:c29bfb0b4c5125786fe56a23ad1e96a8d77c10b5c20ea2ff0409ac6819b7d650"
   },
   "exam_angle": "Referred knee pain and the irritable hip, the differential from sepsis, transient synovitis and epiphyseal dysplasia, Waldenström stages, the lateral pillar classification and age-based indications for containment, and the basic science of containment, epiphyseal blood supply, creeping substitution and hinge abduction.",
   "stem": "A 6-year-old boy has a painless limp for three months, now with mild medial knee and thigh pain. He has an antalgic gait with restricted internal rotation and abduction in flexion.",
@@ -113,6 +113,30 @@
       "kind": "landmark",
       "support": "Perfusion study of 150 fetal and child femora showing extracapsular and intra-articular arterial rings, the physis acting as a barrier between epiphyseal and metaphyseal circulations, and fewer ascending cervical arteries at ages 3 to 10, which may bear on Perthes.",
       "strength": "strong"
+    },
+    {
+      "label": "Beni R, Hussain SA, et al. Management of Legg-Calve-Perthes disease: a scoping review with advice on initial management. Arch Dis Child 2025;110(5):341-346",
+      "doi": "10.1136/archdischild-2024-327891",
+      "pmid": "39613451",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39613451/",
+      "for": [
+        "q1"
+      ],
+      "kind": "review",
+      "support": "Scoping review covering presentation as a painless limp, differential diagnosis, radiographic and MRI diagnosis, and interim management with physiotherapy and analgesia pending orthopaedic referral. Partial: initial management and differential diagnosis in general; the specific red flags are not listed in the abstract.",
+      "strength": "partial"
+    },
+    {
+      "label": "Payares-Lizano M. The Limping Child. Pediatr Clin North Am 2020;67(1):119-138",
+      "doi": "10.1016/j.pcl.2019.09.009",
+      "pmid": "31779828",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31779828/",
+      "for": [
+        "q1"
+      ],
+      "kind": "review",
+      "support": "Review of the limping child advising laboratory tests when infection, inflammatory arthritis or malignancy is considered and urgent referral for suspected septic joint. Partial: red flags (sepsis, malignancy) only; dysplasia or hypothyroidism mimics are not covered.",
+      "strength": "partial"
     }
   ]
 }

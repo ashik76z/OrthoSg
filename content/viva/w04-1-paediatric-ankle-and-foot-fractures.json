@@ -5,8 +5,8 @@
   "title": "Paediatric ankle and foot fractures",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:c07b2ac8eadecb30105d4ff4a391e48cbc216940f9ace0bde69710c444993268"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:99463fb4df82391f4029adf2c9590fef97daecae7a69ee223e5e86524d12c312"
   },
   "exam_angle": "Skin tenting, occult paediatric Lisfranc injuries and foot compartment syndrome, the Dias-Tachdjian classification, Tillaux and triplane fractures with CT and a 2 mm reduction threshold, fifth metatarsal base zones, and the physeal closure sequence that shapes transitional fractures.",
   "stem": "A 13-year-old twists his right ankle in external rotation playing basketball. He cannot bear weight and has anterolateral swelling with skin tenting over the anteromedial distal tibia. Both foot pulses are present.",
@@ -113,6 +113,30 @@
       ],
       "kind": "landmark",
       "support": "Injection study showing the tuberosity is fed by metaphyseal vessels and the proximal diaphysis by the nutrient artery, meeting just distal to the tuberosity, a watershed matching the zone of poor fracture healing.",
+      "strength": "partial"
+    },
+    {
+      "label": "Silas SI, Herzenberg JE, et al. Compartment syndrome of the foot in children. J Bone Joint Surg Am 1995;77(3):356-61",
+      "doi": "10.2106/00004623-199503000-00004",
+      "pmid": "7890783",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7890783/",
+      "for": [
+        "q1"
+      ],
+      "kind": "landmark",
+      "support": "Series of seven children with foot compartment syndrome, mostly after crush injury and often without major fracture, advising a high index of suspicion. Partial: supports screening for foot compartment syndrome only.",
+      "strength": "partial"
+    },
+    {
+      "label": "Kushare I, Wunderlich N, et al. Pediatric and adolescent Lisfranc injuries - Presentation, treatment and outcomes. Foot (Edinb) 2021;46:101737",
+      "doi": "10.1016/j.foot.2020.101737",
+      "pmid": "33853714",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33853714/",
+      "for": [
+        "q1"
+      ],
+      "kind": "primary_study",
+      "support": "Retrospective series of 30 paediatric Lisfranc injuries in which 20% were missed at first presentation, recommending a high index of suspicion and advanced imaging. Partial: supports screening for occult Lisfranc injury only; bedside skin and neurovascular priorities are not covered.",
       "strength": "partial"
     }
   ]

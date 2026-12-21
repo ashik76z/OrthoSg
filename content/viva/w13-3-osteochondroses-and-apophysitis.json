@@ -5,8 +5,8 @@
   "title": "Osteochondroses and traction apophysitis",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:87e0efcc45be67aa89545e4c1ba296352d3be7863f2bc928ecc029d9b7b222e3"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:4ccf9596a589dce549f5eab83fdb3d95afeee9788407cb540243747b7994811a"
   },
   "exam_angle": "Traction apophysitis (Osgood-Schlatter, Sinding-Larsen-Johansson, Sever) against compressive osteochondrosis (Kohler, Freiberg), red flags in a limping child, avoiding surgery on open physes, and joint-preserving osteotomy in Freiberg disease.",
   "stem": "A 12-year-old boy who plays competitive football has four months of right anterior knee pain, worse with sprinting, jumping and kneeling. There is no trauma, fever or night pain. The tibial tuberosity is prominent and tender, resisted knee extension is painful, and the hip examination is normal.",
@@ -83,6 +83,30 @@
         "distinction"
       ],
       "kind": "review"
+    },
+    {
+      "label": "Achar S, Yamanaka J. Apophysitis and Osteochondrosis: Common Causes of Pain in Growing Bones. Am Fam Physician 2019;99(10):610-618",
+      "doi": null,
+      "pmid": "31083875",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31083875/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Contrasts apophysitis as a traction injury at tendon attachments with osteochondrosis of epiphyseal ossification centres such as Freiberg and Köhler disease, of uncertain vascular, mechanical or genetic cause. Partial: traction versus epiphyseal distinction; no histological detail.",
+      "strength": "partial"
+    },
+    {
+      "label": "Talusan PG, Diaz-Collado PJ, et al. Freiberg's infraction: diagnosis and treatment. Foot Ankle Spec 2014;7(1):52-6",
+      "doi": "10.1177/1938640013510314",
+      "pmid": "24319044",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24319044/",
+      "for": [
+        "q5"
+      ],
+      "kind": "review",
+      "support": "Review of Freiberg infraction, mostly of the second and third metatarsal heads in adolescent girls, attributing it to vascular compromise, genetic predisposition and altered biomechanics. Partial: why Freiberg occurs where it does; Köhler and histology not covered.",
+      "strength": "partial"
     }
   ]
 }

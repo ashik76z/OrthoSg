@@ -5,8 +5,8 @@
   "title": "Cerebral palsy: lower limb management",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:c12e0636bdaf124634bc586c57dc3801cc9eb411546bdb682c2b9ad01d23e0c1"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:59634bd33d5252c073910543610440139c5e2da36e55c3303bf5b4d110256626"
   },
   "exam_angle": "Sagittal gait patterns in spastic diplegia, avoiding crouch gait from isolated tendo Achillis lengthening, lever-arm dysfunction, instrumented gait analysis and single-event multilevel surgery.",
   "stem": "An 8-year-old boy with spastic diplegic cerebral palsy (GMFCS level II) has worsening toe-walking and fatigue over 12 months. He has had no surgery and wears hinged ankle-foot orthoses inconsistently. He walks on his toes with flexed knees and mild internal rotation of both legs.",
@@ -105,6 +105,30 @@
       ],
       "kind": "review",
       "support": "Review of lessons from gait analysis in CP, stressing that bones act as lever arms through which muscles create joint moments, the role of two-joint muscles, and separating primary deviations from coping responses.",
+      "strength": "partial"
+    },
+    {
+      "label": "Sees JP, Truong WH, et al. What's New in the Orthopaedic Treatment of Ambulatory Children With Cerebral Palsy Using Gait Analysis. J Pediatr Orthop 2020;40(6):e498-e503",
+      "doi": "10.1097/BPO.0000000000001461",
+      "pmid": "32501922",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32501922/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Literature review concluding that 3D instrumented gait analysis remains essential to evaluation and surgical decision-making in ambulatory cerebral palsy. Partial: diagnostic plan only.",
+      "strength": "partial"
+    },
+    {
+      "label": "Dursun N, Gokbel T, et al. Randomized Controlled Trial on Effectiveness of Intermittent Serial Casting on Spastic Equinus Foot in Children with Cerebral Palsy After Botulinum Toxin-A Treatment. Am J Phys Med Rehabil 2017;96(4):221-225",
+      "doi": "10.1097/PHM.0000000000000627",
+      "pmid": "27631386",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27631386/",
+      "for": [
+        "q3"
+      ],
+      "kind": "primary_study",
+      "support": "RCT of 51 ambulatory children showing botulinum toxin with physiotherapy improved spastic equinus and that adding intermittent serial casting gave further gains in range, Tardieu angles and gait. Partial: non-operative plan for the calf only; hamstring and rectus findings not addressed.",
       "strength": "partial"
     }
   ]

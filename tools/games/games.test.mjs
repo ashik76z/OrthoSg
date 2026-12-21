@@ -1,5 +1,5 @@
 // Arcade checks: shared shell and sources identical on every page, safety banner, scripts parse,
-// no storage beyond the keys the Arcade already used, and this-visit state kept in sessionStorage only.
+// no storage beyond the keys the Arcade already used, and this-visit state in sessionStorage unless the learner opts in to keeping it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -48,6 +48,32 @@ test("long-term storage is limited to the keys the Arcade already used", () => {
     for (const m of h.matchAll(/Shell\.store\("([^"]+)"/g)) assert.match(m[1], allowed, f + ": new stored key " + m[1]);
   }
   const shell = block(read("index.html"), "Shell");
-  assert.equal((shell.match(/localStorage/g) || []).length, 2, "shell: localStorage used only inside store()");
-  assert.match(shell, /visit\(k,v\)\{try\{if\(v===undefined\)return sessionStorage/, "shell: this-visit state must use sessionStorage");
+  // localStorage only in store(), keep(), visit() (when the learner opted in) and setKeep()
+  assert.equal((shell.match(/localStorage/g) || []).length, 5, "shell: localStorage used only in store(), keep(), visit() and setKeep()");
+  assert.match(shell, /visit\(k,v\)\{try\{const s=this\.keep\(\)\?localStorage:sessionStorage;/, "shell: this-visit state uses sessionStorage unless kept");
+});
+
+// fake Web Storage for running the shared shell outside a browser
+const fakeStorage = () => { const m = new Map(); return { get length() { return m.size; }, key: (i) => [...m.keys()][i] ?? null,
+  getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), _m: m }; };
+const loadShell = (L, S) => { const ctx = { localStorage: L, sessionStorage: S }; vm.createContext(ctx);
+  vm.runInContext(block(read("index.html"), "Shell") + "\n};\nthis.Shell = Shell;", ctx); return ctx.Shell; };
+
+test("keeping progress is opt-in: nothing goes to localStorage until the learner ticks the box", () => {
+  const L = fakeStorage(), S = fakeStorage(), Sh = loadShell(L, S);
+  Sh.visit("played", "2"); Sh.visit("games", "cast-patrol");
+  assert.equal(L._m.size, 0, "nothing stored long-term by default");
+  assert.equal(S.getItem("orthosg-visit-played"), "2");
+  Sh.setKeep(true);
+  assert.equal(L.getItem("orthosg-keep"), "1");
+  assert.equal(L.getItem("orthosg-visit-played"), "2", "this visit is copied over when switched on");
+  Sh.visit("played", "3");
+  assert.equal(L.getItem("orthosg-visit-played"), "3");
+  L.setItem("orthosg-kept-drills-tally", "{}"); L.setItem("orthosg-best-x", "9");
+  Sh.setKeep(false);
+  assert.equal(L.getItem("orthosg-keep"), null);
+  assert.equal(L.getItem("orthosg-visit-played"), null, "unticking forgets kept visit state");
+  assert.equal(L.getItem("orthosg-kept-drills-tally"), null, "unticking forgets the tools' kept progress too");
+  assert.equal(L.getItem("orthosg-best-x"), "9", "best scores are untouched");
+  assert.equal(S.getItem("orthosg-visit-played"), "3", "the current visit carries on in this tab");
 });

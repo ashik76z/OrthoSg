@@ -5,8 +5,8 @@
   "title": "Principles of lower limb malalignment",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:2e4f997bd7caa50c1d9086c2fa1a5a15245e9c08de4c0f9631107e9746762c06"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:8efaa27077681f53cff7de1a26dec62ce0552bab9e45cc260ae9c5339592fce1"
   },
   "exam_angle": "Standing long-leg film quality, separating bony deformity from ligamentous laxity, reference angles and mechanical axis deviation, the centre of rotation of angulation and the osteotomy rules, and the basic science of joint contact stress, guided growth and distraction osteogenesis.",
   "stem": "You are planning correction of severe knee varus in a 14-year-old and are reviewing a full-length standing lower limb radiograph.",
@@ -87,6 +87,30 @@
       ],
       "kind": "landmark",
       "support": "Prospective adult cohort: varus alignment raised the odds of medial knee OA progression about four-fold and valgus raised lateral progression about five-fold over 18 months, with joint space loss scaling with the degree of malalignment.",
+      "strength": "partial"
+    },
+    {
+      "label": "Maderbacher G, Matussek J, et al. Lower Limb Malrotation Is Regularly Present in Long-Leg Radiographs Resulting in Significant Measurement Errors. J Knee Surg 2021;34(1):108-114",
+      "doi": "10.1055/s-0039-1693668",
+      "pmid": "31357220",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31357220/",
+      "for": [
+        "q1"
+      ],
+      "kind": "primary_study",
+      "support": "In 100 standing long-leg radiographs, malrotation judged by fibular overlap was common and altered every angular planning parameter, so correct limb rotation must be confirmed before measuring. Partial: positioning criteria only; adult cohort.",
+      "strength": "partial"
+    },
+    {
+      "label": "Park JG, Kim JM, et al. Increased preoperative medial and lateral laxity is a predictor of overcorrection in open wedge high tibial osteotomy. Knee Surg Sports Traumatol Arthrosc 2020;28(10):3164-3172",
+      "doi": "10.1007/s00167-019-05805-8",
+      "pmid": "31781797",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31781797/",
+      "for": [
+        "q1"
+      ],
+      "kind": "primary_study",
+      "support": "Shows that a raised joint line convergence angle and stress-radiograph laxity represent a soft-tissue contribution to apparent varus that leads to overcorrection if treated as bony deformity. Partial: laxity versus bony deformity only; adult osteotomy cohort.",
       "strength": "partial"
     }
   ]

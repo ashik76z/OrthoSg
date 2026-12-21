@@ -5,8 +5,8 @@
   "title": "Patellofemoral instability",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:7bc99edb24a0860a2859d062fcc32ad5070e0a705ed0de20c03ef309dbc27289"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:a3688360fffb6bdc795ad65e9575023c50d051d7667252fa608efbfa74f2b351"
   },
   "exam_angle": "Acute lateral patellar dislocation and osteochondral fracture, Dejour trochlear dysplasia, patellar height and TT-TG distance, physeal-sparing MPFL reconstruction, and the basic science of patellar restraints and the distal femoral physis.",
   "stem": "A 15-year-old netball player twists her right knee, feels it pop out and back in, and the knee swells within an hour.",
@@ -78,6 +78,30 @@
       "kind": "systematic_review",
       "support": "Across 298 immature femurs the MPFL femoral origin lay distal to the medial distal femoral physis in about 93%, mean about 7 mm, but with variation by age and sex, so tunnels must be placed with fluoroscopic care.",
       "strength": "strong"
+    },
+    {
+      "label": "Seeley M, Bowman KF, et al. Magnetic resonance imaging of acute patellar dislocation in children: patterns of injury and risk factors for recurrence. J Pediatr Orthop 2012;32(2):145-55",
+      "doi": "10.1097/BPO.0b013e3182471ac2",
+      "pmid": "22327448",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22327448/",
+      "for": [
+        "q5"
+      ],
+      "kind": "primary_study",
+      "support": "MRI study of 111 first-time dislocations showing osteochondral fractures in 34%, from the medial patellar facet and the lateral femoral condyle, the impact sites during dislocation and relocation. Partial: where and how often fragments arise; healing not covered.",
+      "strength": "partial"
+    },
+    {
+      "label": "Chotel F, Knorr G, et al. Knee osteochondral fractures in skeletally immature patients: French multicenter study. Orthop Traumatol Surg Res 2011;97(8 Suppl):S154-9",
+      "doi": "10.1016/j.otsr.2011.09.003",
+      "pmid": "22041573",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22041573/",
+      "for": [
+        "q5"
+      ],
+      "kind": "primary_study",
+      "support": "Multicentre series of 14 children with osteochondral fractures, mostly after patellar dislocation, reporting good healing capacity after repositioning and bony union in every case. Partial: healing potential of osteochondral fragments; chondral-only defects not addressed.",
+      "strength": "partial"
     }
   ]
 }

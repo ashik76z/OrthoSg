@@ -5,8 +5,8 @@
   "title": "Cerebral palsy: principles and assessment",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:d3f8caeb3ef8fa311bad094209899a04ebe54c91b0ebf69ec8eab63cd91838e6"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:9e7a13327f2d98be179a879fdca84a3e509a5e9daafd8a07b55c58b33613eaee"
   },
   "exam_angle": "Hip surveillance in non-ambulant children using the migration percentage, physiological, topographical and GMFCS classification, telling dynamic spasticity from fixed contracture, and the basic science of upper motor neurone lesions and spastic muscle.",
   "stem": "A 4-year-old boy with spastic quadriplegic cerebral palsy (GMFCS level IV) attends for routine review in a supportive wheelchair. He has never walked independently. His parents report increasing difficulty with perineal hygiene and nappy changes over three months, though he seems comfortable at rest.",
@@ -101,6 +101,30 @@
       "kind": "review",
       "support": "Review describing CP muscle as smaller with fewer, overstretched sarcomeres in series, satellite cells reduced by 40 to 70% with poor regenerative capacity, and an expanded extracellular matrix, giving stiff, short and weak muscle.",
       "strength": "strong"
+    },
+    {
+      "label": "Graham HK. Botulinum toxin type A management of spasticity in the context of orthopaedic surgery for children with spastic cerebral palsy. Eur J Neurol 2001;8 Suppl 5:30-9",
+      "doi": "10.1046/j.1468-1331.2001.00036.x",
+      "pmid": "11851732",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11851732/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Explains that musculoskeletal pathology in cerebral palsy progresses in stages and that understanding the stage underpins the choice between spasticity management with botulinum toxin and orthopaedic deformity correction. Partial: why the distinction decides treatment; clinic tests not detailed.",
+      "strength": "partial"
+    },
+    {
+      "label": "Wood KS, Daluiski A. Management of Joint Contractures in the Spastic Upper Extremity. Hand Clin 2018;34(4):517-528",
+      "doi": "10.1016/j.hcl.2018.06.011",
+      "pmid": "30286966",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30286966/",
+      "for": [
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Separates contracture from spasticity, secondary muscle contracture and joint contracture, notes botulinum toxin can act as a diagnostic tool, and links cause to non-operative versus surgical options. Partial: upper limb only.",
+      "strength": "partial"
     }
   ]
 }

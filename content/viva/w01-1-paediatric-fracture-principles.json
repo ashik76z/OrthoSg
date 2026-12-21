@@ -5,8 +5,8 @@
   "title": "General principles of paediatric fractures",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:401cf381d18cfeb2e5309c23bccc4c128bba5bb039501d9aee8470f366f6b3cd"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:e006181740c81983a2ee21665a8723c368e244bd3031c2f8c105624e3e437a90"
   },
   "exam_angle": "Compartment syndrome in young children, cast safety, the Salter-Harris classification with operative thresholds for intra-articular physeal injuries, and the basic science of immature bone, the physis and remodelling.",
   "stem": "A 5-year-old child had closed reduction and a long-arm cast for a displaced distal third forearm fracture. Four hours later the child is crying inconsolably and needing more analgesia than expected.",
@@ -98,6 +98,30 @@
       ],
       "kind": "review",
       "support": "Review advising gentle reduction without repeated attempts, suspicion of entrapped periosteum with physeal gapping over 3 mm, and open reduction of displaced Salter-Harris III and IV fractures to restore joint congruity and reduce physeal arrest.",
+      "strength": "partial"
+    },
+    {
+      "label": "Burdan F, Szumiło J, et al. Morphology and physiology of the epiphyseal growth plate. Folia Histochem Cytobiol 2009;47(1):5-16",
+      "doi": "10.2478/v10042-009-0007-1",
+      "pmid": "19419931",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19419931/",
+      "for": [
+        "q4"
+      ],
+      "kind": "review",
+      "support": "Describes the resting, proliferative and hypertrophic zones, the collagen (types II, IX, X, XI) and proteoglycan matrix, and matrix-vesicle mineralisation in the degenerative zone. Partial: covers zonal anatomy and matrix biochemistry, not the mechanical weak point.",
+      "strength": "partial"
+    },
+    {
+      "label": "Ogden JA, Ganey T, et al. The pathology of acute chondro-osseous injury in the child. Yale J Biol Med 1993;66(3):219-33",
+      "doi": null,
+      "pmid": "8209558",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8209558/",
+      "for": [
+        "q4"
+      ],
+      "kind": "review",
+      "support": "Histological study of injured paediatric physes showing that physeal fractures usually propagate through the part of the hypertrophic zone next to the metaphysis. Partial: supports the weak-point claim from injury pathology, not the matrix biochemistry.",
       "strength": "partial"
     }
   ]
