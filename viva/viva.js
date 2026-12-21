@@ -66,7 +66,7 @@
   const refs = $("v-refs"), num = new Map();
   card.references.forEach((r, i) => num.set(r, i + 1));
   const refsFor = (t) => card.references.filter((r) => (r.for || []).includes(t));
-  const KIND = { landmark: "Landmark study", systematic_review: "Systematic review", guideline: "Guideline", review: "Review", topic_page: "Topic page" };
+  const KIND = { landmark: "Landmark study", systematic_review: "Systematic review", guideline: "Guideline", review: "Review", topic_page: "Topic page", primary_study: "Clinical study" };
   const TARGET = (t) => t === "distinction" ? "distinction" : `Q${t.slice(1)}`;
   if (!card.references.length) refs.append(el("li", "No verified references listed yet."));
   card.references.forEach((r, i) => {

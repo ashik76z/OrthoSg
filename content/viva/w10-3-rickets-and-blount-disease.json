@@ -5,8 +5,8 @@
   "title": "Rickets and Blount's disease",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:0a5cd0afe55115266cd7c4377fcf0f53da91f7c15b05a3684a705998bd6a0a7b"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:26ccabdf15d6321009e36572cad07f3ddb0986b1af36a9054f5fb99216285ebc"
   },
   "exam_angle": "Physiological bowing versus Blount's disease and rickets, metabolic work-up before surgery, the metaphyseal-diaphyseal angle and Langenskiöld stages, bracing, osteotomy and guided growth, and the basic science of triplanar deformity and physeal failure.",
   "stem": "A 2.5-year-old has progressive, severe bilateral genu varum and a waddling gait.",
@@ -113,6 +113,30 @@
       "kind": "review",
       "support": "Review of growth modulation contrasting destructive, permanent epiphysiodesis with reversible stapling and tension-band plating, and discussing how the plates act and their complication risks.",
       "strength": "strong"
+    },
+    {
+      "label": "Sabbagh Y, Carpenter TO, et al. Hypophosphatemia leads to rickets by impairing caspase-mediated apoptosis of hypertrophic chondrocytes. Proc Natl Acad Sci U S A 2005;102(27):9637-42",
+      "doi": "10.1073/pnas.0502249102",
+      "pmid": "15976027",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15976027/",
+      "for": [
+        "q4"
+      ],
+      "kind": "landmark",
+      "support": "Mouse models show that low phosphate prevents apoptosis of late hypertrophic chondrocytes, expanding the hypertrophic layer and causing the rachitic physis. Partial: rickets side only.",
+      "strength": "partial"
+    },
+    {
+      "label": "Thompson GH, Carter JR. Late-onset tibia vara (Blount's disease). Current concepts. Clin Orthop Relat Res 1990;(255):24-35",
+      "doi": null,
+      "pmid": "2189629",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2189629/",
+      "for": [
+        "q4"
+      ],
+      "kind": "review",
+      "support": "Physeal histopathology in tibia vara was essentially identical across infantile and late-onset forms and points to varus stress growth suppression with disruption of endochondral ossification. Partial: Blount physeal biology only, mainly from late-onset cases.",
+      "strength": "partial"
     }
   ]
 }

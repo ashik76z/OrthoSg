@@ -5,8 +5,8 @@
   "title": "Leg length discrepancy",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:0b86a9f1e5ce579b3c5762c5b7703627ff682d39e3b02d9fd8ca4358fc251c4a"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:0f5e4666467e6bfddaba375824c459c902367d9629ea9fd0469037cfa70be96b"
   },
   "exam_angle": "True versus functional discrepancy and the block test, excluding active pathology, bone age and growth prediction methods, timing of epiphysiodesis, treatment by predicted discrepancy, and the basic science of distraction osteogenesis and growth around the knee.",
   "stem": "An 11-year-old boy has a limp and a right-sided pelvic tilt three years after a Salter-Harris Type IV distal femoral fracture. The right leg looks short, and his right shoe wears out faster at the toe.",
@@ -99,6 +99,30 @@
       ],
       "kind": "review",
       "support": "Review explaining that a physeal bridge produces angular or length disturbance in proportion to the growth left, and that bridge resection is generally reserved for children with at least two years or 2 cm of growth remaining.",
+      "strength": "partial"
+    },
+    {
+      "label": "Vogel F. Short-leg syndrome. Clin Podiatry 1984;1(3):581-99",
+      "doi": null,
+      "pmid": "6536410",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6536410/",
+      "for": [
+        "q1"
+      ],
+      "kind": "review",
+      "support": "Classifies discrepancy as structural (true) or functional (apparent, from contracture or foot function) and advises segmental limb examination plus assessment of foot, pelvic and spinal compensation. Strong for the concepts, though an older podiatry overview.",
+      "strength": "strong"
+    },
+    {
+      "label": "Sabharwal S, Kumar A. Methods for assessing leg length discrepancy. Clin Orthop Relat Res 2008;466(12):2910-22",
+      "doi": "10.1007/s11999-008-0524-9",
+      "pmid": "18836788",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18836788/",
+      "for": [
+        "q1"
+      ],
+      "kind": "systematic_review",
+      "support": "Systematic literature review comparing tape measure, standing blocks, scanogram, teleoroentgenogram and CT scanogram, noting clinical methods are screening tools only. Partial: measurement methods; associated examinations not covered.",
       "strength": "partial"
     }
   ]

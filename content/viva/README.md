@@ -17,7 +17,7 @@ Cards hold no answers, names, institutions, rooms, dates or session times; the b
 Every reference was opened and checked against the prompt it supports. Optional fields per reference:
 
 - `for`: the prompts it supports (`q1` to `q5`, `distinction`). The page shows "Evidence: [n]" under each prompt.
-- `kind`: `landmark`, `systematic_review`, `guideline`, `review` or `topic_page`.
+- `kind`: `landmark`, `systematic_review`, `guideline`, `review`, `topic_page` or `primary_study` (a cohort, case series or trial that is not a landmark; shown as "Clinical study").
 - `support`: one sentence, in our words, on what the source shows. Shown in the references drawer.
 - `strength`: `strong`, or `partial` when the source supports only part of the prompt.
 

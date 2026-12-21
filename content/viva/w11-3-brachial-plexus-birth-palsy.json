@@ -5,8 +5,8 @@
   "title": "Brachial plexus birth palsy",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 20 Dec 2026",
-    "content_hash": "sha256:69a624605f32d17405ffd5b87bd52290a30b7263e2b856d597ab911b720dcd5f"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
+    "content_hash": "sha256:784e8950ed7d40d39859b85ddef89e73879af0d260200cadf3ab606caa8c42e4"
   },
   "exam_angle": "Pre-ganglionic avulsion against post-ganglionic rupture, Horner syndrome and phrenic palsy, the Narakas classification and the three-month biceps milestone, nerve grafting against nerve transfer, and early posterior glenohumeral dysplasia.",
   "stem": "A 4.2 kg infant was born by difficult vacuum-assisted delivery complicated by shoulder dystocia. On day 2 the Moro reflex is asymmetrical and the left arm lies adducted, internally rotated and pronated.",
@@ -99,6 +99,30 @@
       ],
       "kind": "review",
       "support": "Review explaining that because denervated muscle stays viable only for a limited time and nerves regenerate slowly, nerve injuries including birth plexus palsy need early recognition and timely repair or nerve transfer to restore function.",
+      "strength": "partial"
+    },
+    {
+      "label": "Lewis SP, Sweeney JK. Comorbidities in Infants and Children with Neonatal Brachial Plexus Palsy: A Scoping Review to Inform Multisystem Screening. Phys Occup Ther Pediatr 2023;43(5):503-527",
+      "doi": "10.1080/01942638.2023.2169091",
+      "pmid": "36659827",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36659827/",
+      "for": [
+        "q1"
+      ],
+      "kind": "review",
+      "support": "Scoping review of 36 reports identifying associated musculoskeletal, neurological and cardiopulmonary comorbidities, most often clavicle fracture and torticollis, to guide multisystem screening. Partial: associated injuries; Horner syndrome and early limb handling are not in the abstract.",
+      "strength": "partial"
+    },
+    {
+      "label": "Al-Qattan MM. Obstetric brachial plexus palsy associated with breech delivery. Ann Plast Surg 2003;51(3):257-64",
+      "doi": "10.1097/01.SAP.0000063750.16982.E4",
+      "pmid": "12966236",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12966236/",
+      "for": [
+        "q1"
+      ],
+      "kind": "primary_study",
+      "support": "Series of 34 limbs in which three infants also had phrenic nerve palsy and six had bilateral lesions. Partial: shows phrenic nerve palsy can accompany birth palsy; breech-only cohort.",
       "strength": "partial"
     }
   ]
