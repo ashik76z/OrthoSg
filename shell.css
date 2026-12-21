@@ -37,4 +37,6 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
   .osg-shell.osg-js .osg-nav a{padding:12px 0;font-size:17px;color:#101820;border-top:1px solid #d9dfe0;min-height:44px}
   .osg-shell.osg-js .osg-nav a[aria-current=page]{box-shadow:none;color:#06615c}
 }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.osg-shell{background:#f7f8f6}}
+@media(max-width:700px){.osg-shell.open{background:#f7f8f6}}
 @media print{.osg-shell{position:static}.osg-toggle,.osg-nav,.osg-find{display:none}}

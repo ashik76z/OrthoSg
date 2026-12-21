@@ -80,3 +80,6 @@ path.dl-glow{fill:none}
 .dl-film .dl-marker rect{stroke:#e6ecef;stroke-width:2.5}
 .dl-film .dl-marker text{fill:#f4f7f9}
 .dl-film .dl-lab{fill:#b7c4cc}
+/* phone layout: give the sticky action bar a surface, and let it sit in the flow on small screens; let the tally wrap */
+.dl-bar{background:var(--paper,#fff);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 4px 14px rgba(19,35,43,.12)}
+@media (max-width:640px){.dl-bar{position:static;box-shadow:none}.dl-tally{font-size:13px}.dl-tally th,.dl-tally td{white-space:normal;padding:6px 5px;vertical-align:top}}

@@ -34,7 +34,7 @@
 .pn-mode{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .pn-mode-l{font-weight:600;margin-right:.2rem}
 .pn .pn-mode-b{min-width:6.5rem}
-.pn .pn-mode-b[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.pn .dl-btn.pn-mode-b[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 .pn[data-mode="test"] .pn-learn-only,.pn[data-mode="learn"] .pn-test-only{display:none}
 .pn-guide{border:1px solid var(--line,#d9d4c7);border-radius:10px;padding:.6rem .9rem}
 .pn-guide .pn-h{margin:0 0 .3rem;font-size:1.15rem}

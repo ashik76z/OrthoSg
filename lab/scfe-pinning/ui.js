@@ -293,7 +293,7 @@
     $('pn-shot-ap').addEventListener('click', () => shoot('ap'));
     $('pn-shot-lat').addEventListener('click', () => shoot('lat'));
     $('pn-shot-arc').addEventListener('click', () => shoot('arc'));
-    $('pn-3d').addEventListener('click', (e) => { e.currentTarget.disabled = true; import('/lab/scfe-pinning/view3d.js').then((m) => m.mount($('pn-3d-host'), P)).catch(() => { $('pn-3d-host').textContent = 'The 3D view could not load on this device. The two flat views show everything you need.'; }); });
+    $('pn-3d').addEventListener('click', (e) => { e.currentTarget.disabled = true; import('/lab/scfe-pinning/view3d.js').then((m) => m.mount($('pn-3d-host'), P)).catch(() => { $('pn-3d-host').hidden = false; $('pn-3d-host').textContent = 'The 3D view could not load on this device. The two flat views show everything you need.'; }); });
     $('pn-mode-help').textContent = HELP.learn;
     sources(); render();
   }
