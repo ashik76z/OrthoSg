@@ -117,3 +117,5 @@
 .c-steps li{margin:3px 0}
 .c-practising .c-xform{opacity:.45}
 @media (max-width:420px){.c-xform fieldset{padding:10px 10px 12px}}
+/* phone layout: long legends sit above the fieldset box instead of breaking its border */
+@media (max-width:520px){.c-form legend,.c-xform legend{float:left;width:100%;padding:0 0 6px;line-height:1.3}.c-form legend+*,.c-xform legend+*{clear:both}}

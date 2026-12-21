@@ -2,7 +2,7 @@
 import { stage, webglOK } from "/games/assets/vendor/stage3d.js";
 
 export function mount(host, P) {
-  if (!webglOK()) { host.textContent = "This device has no WebGL, so the 3D view is off. The two flat views show everything you need."; return; }
+  if (!webglOK()) { host.hidden = false; host.textContent = "This device has no WebGL, so the 3D view is off. The two flat views show everything you need."; return; }
   host.hidden = false;
   const S3 = stage(host, { target: [0, 1.4, 0], dist: 5, yaw: 0.9, pitch: 0.35 }), { THREE, scene } = S3;
   const k = 1 / 30, g = new THREE.Group(); g.position.set(0, 1.4, 0); scene.add(g);
