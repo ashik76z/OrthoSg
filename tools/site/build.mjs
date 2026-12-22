@@ -91,6 +91,7 @@ for (const e of log) {
   if (!e.title || !e.body) fail(`changelog ${e.date}: title and body`);
   prev = e.date;
 }
+if (log.length > 3) fail(`changelog: keep only the three most recent entries (found ${log.length}); older ones stay in the Git history`);
 
 // ---------- resolve the registry ----------
 const COUNTS = { atlas: atlas.length, games: games.length, finals: formats.length };
@@ -245,12 +246,7 @@ const logHome = log.slice(0, 3).map((e) => `      <li><time datetime="${e.date}"
 const logAboutItem = (e) => `<li><time datetime="${e.date}">${human(e.date)}</time><div><p class="log-type t-${e.type}">${TYPES[e.type]}</p><h3>${esc(e.title)}</h3><p>${esc(e.body)}</p></div></li>`;
 const logAbout = `      <ol class="ab-log">
 ${log.slice(0, 3).map((e) => `        ${logAboutItem(e)}`).join("\n")}
-      </ol>${log.length > 3 ? `
-      <details class="ab-earlier"><summary>Earlier changes <span>(${log.length - 3})</span></summary>
-      <ol class="ab-log">
-${log.slice(3).map((e) => `        ${logAboutItem(e)}`).join("\n")}
-      </ol>
-      </details>` : ""}`;
+      </ol>`;
 
 const resAbout = resources.map((r, i) => `      <li><span class="ab-num">${pad(i + 1)}</span><h3><a href="${esc(r.href)}">${esc(r.title)}</a></h3><p>${esc(r.summary)}</p><p class="ab-state">${mark(r.review)}${esc(labels[r.review].label)}</p>${r.preview ? `<figure class="ab-prev" aria-hidden="true"><img src="${esc(r.preview)}" alt="" width="640" height="400" loading="lazy" decoding="async"></figure>` : ""}<span class="ab-arrow" aria-hidden="true">→</span></li>`).join("\n");
 

@@ -276,13 +276,6 @@
 
 /* 07 typed change log, with earlier entries on request */
 .ab .ab-log .log-type{margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
-.ab .ab-earlier{margin-top:18px}
-.ab .ab-earlier summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--teal-ink);list-style:none}
-.ab .ab-earlier summary::-webkit-details-marker{display:none}
-.ab .ab-earlier summary:before{content:"+";margin-right:10px;font-weight:400;font-size:20px}
-.ab .ab-earlier[open] summary:before{content:"–"}
-.ab .ab-earlier summary span{color:var(--muted);font-weight:600;margin-left:6px}
-.ab .ab-earlier .ab-log{margin-top:8px}
 
 /* 08 invitation */
 .ab .ab-invite-sub{margin:22px 0 0;max-width:30em;font-size:18px;color:#c9d3dd}
