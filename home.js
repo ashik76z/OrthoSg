@@ -105,7 +105,13 @@
       panel.setAttribute('role', 'region'); panel.setAttribute('aria-labelledby', b.id);
       return { li, b, panel };
     });
-    const size = () => { const on = rows.find((r) => r.li.classList.contains('on')); list.style.setProperty('--ph', `${Math.max(on && wide.matches ? on.panel.offsetHeight + 30 : 0, 0)}px`); };
+    // wide screens: the open panel sits level with its own row (kept inside the list), so a lower row never opens a panel out of view
+    const size = () => {
+      const on = rows.find((r) => r.li.classList.contains('on'));
+      const h = on && wide.matches ? on.panel.offsetHeight : 0;
+      list.style.setProperty('--ph', `${h ? h + 30 : 0}px`);
+      if (on) on.panel.style.setProperty('--pt', `${h ? Math.max(0, Math.min(on.li.offsetTop - 26, list.offsetHeight - h)) : 0}px`);
+    };
     const show = (r, toggle) => {
       const closing = toggle && r.li.classList.contains('on') && !wide.matches;
       rows.forEach((x) => { const on = x === r && !closing; x.li.classList.toggle('on', on); x.b.setAttribute('aria-expanded', on); });

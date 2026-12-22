@@ -90,6 +90,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 .hx-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hx-meta{margin:22px 0 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8597a9}
 .hx :focus-visible{outline-color:#9ec1ff}
+/* every live resource, one tap from the first screen */
+.hx-quick{grid-column:1/-1;display:flex;align-items:baseline;gap:10px 22px;padding-top:22px;border-top:1px solid var(--rule-d)}
+.hx-quick-k{flex:none;margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8597a9}
+.hx-quick-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hx-quick-list a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border:1px solid #33475f;border-radius:999px;background:#ffffff08;color:#e9eef2;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.hx-quick-list a:hover{border-color:var(--teal-lt);background:#83d5c91a;color:#fff}
 
 /* the film card: a warm reading surface on the dark plate */
 .film{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,252px);grid-template-areas:"q fig" "more more";gap:22px 30px;padding:clamp(20px,2.4vw,30px);background:var(--porcelain);color:var(--ink);border-radius:var(--r);box-shadow:0 40px 80px -40px #000c,0 0 0 1px #ffffff14}
@@ -189,7 +195,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
   .js .paths.enh .path-row:after{content:none}
   .js .paths.enh .path.on .path-row{box-shadow:inset 0 -2px 0 var(--teal)}
   .js .paths.enh .path.on .path-i{transform:translateX(8px)}
-  .js .paths.enh .path-d{position:absolute;top:0;left:calc(54% + 56px);right:0;border-bottom:0;padding:26px 0 0}
+  .js .paths.enh .path-d{position:absolute;top:var(--pt,0px);left:calc(54% + 56px);right:0;border-bottom:0;padding:26px 0 0}
   .js .paths.enh .path.on .path-d{animation:fade-up .45s var(--ease)}
   .js .paths.enh .path-fig{max-width:none}
 }
@@ -277,7 +283,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 
 /* ---- responsive ---- */
 @media(max-width:1100px){.site nav{gap:18px;font-size:14px}.find-k{display:none}}
-@media(max-width:1199px){.hx-grid{grid-template-columns:1fr;gap:36px}.hx-copy{padding-top:0;max-width:44em}}
+@media(max-width:1199px){.hx-grid{grid-template-columns:1fr;gap:36px}.hx-copy{padding-top:0;max-width:44em}.hx-quick{order:1}.film{order:2}}
 @media(max-width:1000px){
   .nav-about{display:none}
   .hx-grid,.lit-grid,.close,.ed-grid{grid-template-columns:1fr;gap:36px}
@@ -311,6 +317,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
   .hx-lede{order:3;margin-top:14px;font-size:16px}
   .hx-who{font-size:14px;margin-top:6px}
   .film{order:4;margin-top:24px}
+  .hx-quick{order:3;display:block;margin:20px -18px 0;padding:0;border-top:0}
+  .hx-quick-k{padding:0 18px 8px;font-size:11px;letter-spacing:.12em}
+  .hx-quick-list{flex-wrap:nowrap;overflow-x:auto;padding:0 18px 4px;scroll-padding-inline:18px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .hx-quick-list::-webkit-scrollbar{display:none}
+  .hx-quick-list li{flex:none}
+  .hx-quick-list a{min-height:44px}
   .hx-actions{order:5;margin-top:24px}.hx-actions .btn{flex:1 1 220px;justify-content:center}
   .hx-meta{order:6;margin-top:16px;font-size:11px}
   .film{grid-template-columns:1fr;grid-template-areas:"q" "fig" "more";gap:18px;padding:18px 16px 20px}
@@ -341,5 +353,5 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 }
 @media(max-width:360px){.film-fig{grid-template-columns:minmax(0,150px) minmax(0,1fr)}.step{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-@media print{.site .bar,.find,.hx-cover,.hx-actions,.film-steps,.round-note .linkbtn,.foot-base .foot-top,.srch{display:none}.hx,.editor,.foot{background:#fff;color:#000}.hx h1,.ed-q,.foot-state,.ed-name{color:#000}.js .paths.enh .path-d,.js .journey{display:block!important;position:static!important}}
+@media print{.site .bar,.find,.hx-cover,.hx-actions,.hx-quick,.film-steps,.round-note .linkbtn,.foot-base .foot-top,.srch{display:none}.hx,.editor,.foot{background:#fff;color:#000}.hx h1,.ed-q,.foot-state,.ed-name{color:#000}.js .paths.enh .path-d,.js .journey{display:block!important;position:static!important}}
 html:not(.js) .film-steps,html:not(.js) .ab-try-steps{display:none}

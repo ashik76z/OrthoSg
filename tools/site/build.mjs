@@ -5,7 +5,7 @@
 //   content/about/changelog.json (change log).
 // Writes:
 //   site-data.js                      runtime data for the Daily Round, journeys, previews and search
-//   index.html  blocks: film, journey, round, paths, log, foot
+//   index.html  blocks: film, journey, quick, round, paths, log, foot
 //   about.html  blocks: film, res, log, foot
 //   every public page: the shared header (safety banner, main navigation from registry "nav", search button)
 //                      via tools/site/shell.mjs; Home and About keep their own header with the same nav entries
@@ -235,6 +235,12 @@ ${r.links.slice(0, 6).map((l) => `              <li><a href="${esc(l.href)}">${e
       </li>`).join("\n")}
     </ol>`;
 
+// Home opening: one row linking every live resource, so the first screen reaches every section (a phone included)
+const quickHtml = `      <p class="hx-quick-k" id="hx-quick-k">Go straight to</p>
+      <ul class="hx-quick-list">
+${resources.map((r) => `        <li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("\n")}
+      </ul>`;
+
 const logHome = log.slice(0, 3).map((e) => `      <li><time datetime="${e.date}">${human(e.date)}</time><div><p class="log-type t-${e.type}">${TYPES[e.type]}</p><h3>${esc(e.title)}</h3><p>${esc(e.body)}</p></div></li>`).join("\n");
 const logAboutItem = (e) => `<li><time datetime="${e.date}">${human(e.date)}</time><div><p class="log-type t-${e.type}">${TYPES[e.type]}</p><h3>${esc(e.title)}</h3><p>${esc(e.body)}</p></div></li>`;
 const logAbout = `      <ol class="ab-log">
@@ -310,6 +316,7 @@ ${roundItem("game", "04", "The game", `/games/${g0.slug}.html`, g0.name, g0.desc
 home = splice(home, "film", filmSvg("hf"), "index.html");
 home = splice(home, "journey", journeyHtml, "index.html");
 home = splice(home, "round", roundHtml, "index.html");
+home = splice(home, "quick", quickHtml, "index.html");
 home = splice(home, "paths", pathsHtml, "index.html");
 home = splice(home, "log", logHome, "index.html");
 home = splice(home, "foot", foot, "index.html");
