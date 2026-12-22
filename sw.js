@@ -2,7 +2,7 @@
 // Offline copy of OrthoSG's live pages. Pages are fetched from the network first and fall back to the copy.
 // Draft and unlisted pages are never stored. Nothing about the visitor is stored.
 'use strict';
-const VERSION = 'd513a9d66837';
+const VERSION = '4c60c5db3203';
 const CACHE = 'osg-offline-' + VERSION;
 const PRECACHE = ["/","/atlas","/finals","/atlas/elbow-ossification","/atlas/salter-harris","/atlas/gartland","/atlas/ddh","/atlas/perthes","/atlas/scfe","/atlas/atlas-index.js","/atlas/atlas-page.js","/atlas/atlas.css","/atlas/scfe/scfe3d.js","/favicon.svg","/finals/domains.js","/finals/finals.css","/finals/finals.js","/fonts/manrope-latin-wght-normal.woff2","/fonts/newsreader-latin-wght-normal.woff2","/home-motion.css","/home-motion.js","/home.css","/home.js","/img/about-res-arcade.webp","/img/about-res-atlas.webp","/img/about-res-finals.webp","/img/about-res-literature.webp","/img/about-res-research.webp","/img/atlas-ddh.webp","/img/atlas-elbow-ossification.webp","/img/atlas-gartland.webp","/img/atlas-perthes.webp","/img/atlas-salter-harris.webp","/img/atlas-scfe.webp","/img/home-dark.jpg","/img/home-elbow-lateral.webp","/manifest.webmanifest","/search.css","/search.js","/shell.css","/shell.js","/site-data.js","/site.js"];
 const NEVER = ["/fellowship","/lab/","/tools","/calc/","/viva","/_vercel/","/sw.js"];
