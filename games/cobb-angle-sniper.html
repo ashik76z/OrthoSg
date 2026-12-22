@@ -57,7 +57,7 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .lightbox #cv{touch-action:none}
 .lightbox .loupe{inset:auto;border-radius:50%;border:3px solid #ffcf5a;box-shadow:0 4px 18px #000a;pointer-events:none;z-index:3;cursor:none}
 .rv{font-size:14px;margin:10px 0}.rv summary{cursor:pointer;font-weight:bold;color:var(--green)}.rv li{margin:8px 0}
-@media(max-width:600px){.lightbox img{max-height:60vh}}
+@media(max-width:600px){.lightbox img{max-height:72vh}}
 @media(pointer:coarse){.kh{display:none}}
 #film:not([src]),#film[src=""]{visibility:hidden}
 </style><link rel="stylesheet" href="/shell.css">
@@ -228,7 +228,9 @@ function sgtWeek(){const d=new Date(Date.now()+8*3600e3);return Math.floor((d.ge
 function size(){const f=S&&S.f;if(!f)return;cv.width=f.w;cv.height=f.h;draw()}
 function toFilm(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
 function hit(p){const vs=S.f.vertebrae;let best=-1,bd=1e9;vs.forEach((v,i)=>{const a=-v.tilt*Math.PI/180,dx=p.x-v.x,dy=p.y-v.y,lx=dx*Math.cos(a)+dy*Math.sin(a),ly=-dx*Math.sin(a)+dy*Math.cos(a);
-  const d=Math.max(Math.abs(lx)-v.w/2,0)+Math.max(Math.abs(ly)-v.h/2-6,0)*2;if(d<bd){bd=d;best=i}});return bd<28?best:-1}
+  const d=Math.max(Math.abs(lx)-v.w/2,0)+Math.max(Math.abs(ly)-v.h/2-6,0)*2;if(d<bd){bd=d;best=i}});
+  /* Tolerance in screen terms: on any screen a tap up to 44 CSS px beside a body, or 22 px above or below the end ones, still picks it. */
+  const r=cv.getBoundingClientRect(),k=r.width?cv.width/r.width:1;return bd<Math.max(28,44*k)?best:-1}
 function endplate(v,top,col,len){const a=-v.tilt*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a),oy=(top?-1:1)*v.h/2;
   const cx=v.x-Math.sin(a)*oy,cy=v.y+Math.cos(a)*oy;g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(cx-ux*len,cy-uy*len);g.lineTo(cx+ux*len,cy+uy*len);g.stroke();return{cx,cy,ux,uy}}
 function outline(v,col){g.save();g.translate(v.x,v.y);g.rotate(-v.tilt*Math.PI/180);g.strokeStyle=col;g.lineWidth=2.5;g.strokeRect(-v.w/2-3,-v.h/2-3,v.w+6,v.h+6);g.restore()}

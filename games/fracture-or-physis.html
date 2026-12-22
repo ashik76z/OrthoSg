@@ -46,8 +46,9 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 [hidden]{display:none!important}
 
 .film{position:relative;max-width:420px;margin:0 auto}
-.film svg{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:#050807}
-.film .lbl{position:absolute;left:10px;top:8px;font:bold 11px monospace;letter-spacing:1px;color:#9fb3ad;text-transform:uppercase}
+.film svg{width:100%;aspect-ratio:1;display:block;border-radius:0 0 12px 12px;background:#050807}
+/* Caption sits in its own strip above the film so it never covers the bones. */
+.film .lbl{display:block;padding:8px 10px 4px;background:#050807;border-radius:12px 12px 0 0;font:bold 11px/1.35 monospace;letter-spacing:1px;color:#9fb3ad;text-transform:uppercase}
 .timer{height:8px;background:#cfd8d3;border-radius:4px;overflow:hidden;margin:10px auto;max-width:420px}.timer b{display:block;height:100%;background:var(--green)}
 .ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto}
 .ans .btn{margin:0;min-height:64px;font-size:16px}

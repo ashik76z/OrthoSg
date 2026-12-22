@@ -267,7 +267,7 @@ function draw(preview){
   // entry marker and labels (always visible: it's your hand position)
   const e=entryPt();g.fillStyle="#ffcf5a";g.beginPath();g.arc(e.x-30,e.y,7,0,7);g.fill();
   g.strokeStyle="#ffcf5a";g.lineWidth=2;g.beginPath();g.moveTo(e.x-30,e.y);g.lineTo(e.x-30+24*Math.cos(+ang.value*Math.PI/180),e.y-24*Math.sin(+ang.value*Math.PI/180));g.stroke();
-  g.fillStyle="#9fb3ad";g.font="bold 14px monospace";g.fillText("LATERAL",18,300);g.fillText("MEDIAL",516,300);g.fillText("AP · "+S.c.name,18,580);
+  g.fillStyle="#9fb3ad";g.font="bold 14px monospace";g.fillText("LATERAL",18,300);g.fillText("MEDIAL",516,300);{const cap="AP · "+S.c.name,cw=g.measureText(cap).width;g.fillStyle="#0b0f0ee6";g.beginPath();g.roundRect?g.roundRect(8,558,cw+20,30,6):g.rect(8,558,cw+20,30);g.fill();g.fillStyle="#9fb3ad";g.fillText(cap,18,578)}
   g.fillStyle="#d35e37";g.font="11px monospace";g.fillText("ulnar n.",ULNAR.x-18,ULNAR.y+40)}
 function log(m,cls){const d=document.createElement("div");d.innerHTML=m;if(cls)d.style.color=cls;document.getElementById("log").prepend(d)}
 /* Modes change only the clock; the K-wire rules and scoring are the same in all three. */
