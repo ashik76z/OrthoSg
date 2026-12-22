@@ -80,7 +80,7 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 
 <main>
 <div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Shift clock</b><span id="clock">22:00</span></div><div><b>Done</b><span id="done">0</span></div><div><b>Mode</b><span id="modeN">–</span></div><button type="button" class="btn alt" id="pz" hidden aria-keyshortcuts="P Escape">Pause</button></div>
-<div class="panel" id="intro"><h2>Night Float</h2><p class="muted">Two minutes of a paediatric ortho night. Bleeps pile up; you can do one thing at a time. Expired red bleeps hurt patient safety. Paperwork left to rot, or chosen while a red bleep waits, drains your registrar’s patience. Either meter at zero ends the night.</p><p class="muted" style="margin:10px 0 0">Mode:</p><div id="modes"></div><p class="muted keys">Keys: 1–9 take a bleep (1 is the bleep closest to expiring) · P or Esc pauses.</p><button class="btn" id="go">Take the bleep</button></div>
+<div class="panel" id="intro"><h2>Night Float</h2><p class="muted">Two minutes of a paediatric ortho night. Bleeps pile up; you can do one thing at a time. Expired red bleeps hurt patient safety. Paperwork left to rot, or chosen while a red bleep waits, drains your registrar’s patience. Either meter at zero ends the night. In Standard and Hard, bleeps arrive without a priority label: you judge how urgent each one is, and the label shows once you take it. Practice shows the labels.</p><p class="muted" style="margin:10px 0 0">Mode:</p><div id="modes"></div><p class="muted keys">Keys: 1–9 take a bleep (1 is the bleep closest to expiring) · P or Esc pauses.</p><button class="btn" id="go">Take the bleep</button></div>
 <div id="end"></div>
 <div class="meters"><div class="meter">Patient safety <span id="safeN">100%</span><i role="progressbar" aria-label="Patient safety" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><b id="safe" style="width:100%"></b></i></div><div class="meter">Registrar patience <span id="patN">100%</span><i role="progressbar" aria-label="Registrar patience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><b id="pat" style="width:100%"></b></i></div></div>
 <div class="you" id="you">You are free. Tap a bleep to take it.</div>
@@ -240,23 +240,25 @@ let N,uid=0;
 const $=id=>document.getElementById(id);
 function note(h){const n=$("note");n.innerHTML=h||"";n.hidden=!h}
 function teach(lead,k){return k.teach?"<b>"+lead+": "+k.t+"</b> — "+k.teach+(k.s?" "+Shell.cite(k.s):""):""}
-function spawn(){const t=TASKS[Math.floor(Math.random()*TASKS.length)],l=LIFE[t.p]*N.pace.life;N.q.push({...t,id:uid++,life:l,left:l});Shell.beep(t.p===1?"zap":"tick");if(t.p===1)Shell.say("New red bleep, "+t.who+": "+t.t)}
+/* Standard and Hard hide each bleep's priority until you take it, so the triage is yours; Practice shows it. */
+function shown(){return N&&N.mode==="practice"}
+function spawn(){const t=TASKS[Math.floor(Math.random()*TASKS.length)],l=LIFE[t.p]*N.pace.life;N.q.push({...t,id:uid++,life:l,left:l});Shell.beep(shown()&&t.p===1?"zap":"tick");Shell.say(shown()?"New "+TAG[t.p].toLowerCase()+" bleep, "+t.who+": "+t.t:"New bleep, "+t.who+": "+t.t)}
 function take(id){if(!N||!N.on||N.paused)return;if(N.busy){Shell.toast("Finish your current task first");return}const k=N.q.find(x=>x.id===id);if(!k)return;let m="";
   if(k.p===3&&N.q.some(x=>x.p===1)){N.pat-=14;N.safe-=4;Shell.toast("Registrar: “Why are you doing paperwork with a red bleep waiting?”",2200);Shell.beep("bad");m="Registrar: why are you doing paperwork with a red bleep waiting? "}
-  N.busy={k,left:WORK[k.p],total:WORK[k.p]};N.q=N.q.filter(x=>x!==k);Shell.say(m+"Working: "+k.t);render()}
+  N.busy={k,left:WORK[k.p],total:WORK[k.p]};N.q=N.q.filter(x=>x!==k);if(!shown()&&!m)Shell.toast(TAG[k.p]+" bleep",1400);Shell.say(m+(shown()?"":TAG[k.p]+" bleep. ")+"Working: "+k.t);render()}
 function meter(id,v){v=Math.max(0,Math.round(v));const b=$(id);b.style.width=v+"%";b.style.background=v<35?"#b3261e":v<65?"#c98a00":"#1f8a5b";b.parentNode.setAttribute("aria-valuenow",v);$(id+"N").textContent=v+"%"}
 function render(){
   meter("safe",N.safe);meter("pat",N.pat);
   $("score").textContent=N.score;$("done").textContent=N.done;
   const mins=Math.floor(N.t/120*600);$("clock").textContent=String((22+Math.floor(mins/60))%24).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");
-  $("you").innerHTML=N.busy?"Working: "+N.busy.k.t+'<i><b style="width:'+(100-100*N.busy.left/N.busy.total)+'%"></b></i>':N.on?"You are free. Tap a bleep to take it.":"";
+  $("you").innerHTML=N.busy?"Working: "+(shown()?"":TAG[N.busy.k.p]+" · ")+N.busy.k.t+'<i><b style="width:'+(100-100*N.busy.left/N.busy.total)+'%"></b></i>':N.on?"You are free. Tap a bleep to take it.":"";
   /* Update bleeps in place so a focused bleep keeps keyboard focus between frames. */
   const qd=$("queue"),a=document.activeElement,ai=a&&a.parentNode===qd?[...qd.children].indexOf(a):-1;
   const want=N.q.slice().sort((x,y)=>x.left-y.left),ids=new Set(want.map(k=>k.id));
   [...qd.children].forEach(b=>{if(!ids.has(+b.dataset.id))b.remove()});
   want.forEach((k,i)=>{let b=qd.querySelector('[data-id="'+k.id+'"]');
-    if(!b){b=document.createElement("button");b.type="button";b.dataset.id=k.id;b.innerHTML='<span class="src"><kbd></kbd>'+TAG[k.p]+" · "+k.who+'</span><span>'+k.t+'</span><span class="clock"></span>'}
-    b.className="bleep p"+k.p+(k.left<4?" urgent":"")+(N.busy?" busy":"");b.firstChild.firstChild.textContent=i<9?i+1:"";b.lastChild.textContent=Math.ceil(k.left)+"s";
+    if(!b){b=document.createElement("button");b.type="button";b.dataset.id=k.id;b.innerHTML='<span class="src"><kbd></kbd>'+(shown()?TAG[k.p]+" · ":"")+k.who+'</span><span>'+k.t+'</span><span class="clock"></span>'}
+    b.className="bleep"+(shown()?" p"+k.p:"")+(k.left<4?" urgent":"")+(N.busy?" busy":"");b.firstChild.firstChild.textContent=i<9?i+1:"";b.lastChild.textContent=Math.ceil(k.left)+"s";
     if(qd.children[i]!==b)qd.insertBefore(b,qd.children[i]||null)});
   if(ai>=0&&!qd.contains(a)&&qd.children.length)qd.children[Math.min(ai,qd.children.length-1)].focus({preventScroll:true})}
 $("queue").addEventListener("pointerdown",e=>{if(e.button>0)return;const b=e.target.closest(".bleep");if(b)take(+b.dataset.id)});

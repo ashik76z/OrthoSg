@@ -237,13 +237,17 @@ function angles(p,type,right){ // p in [0,1): 0 = initial contact
   return{hip,knee,ank,abd}}
 function leg(H,a){const s=(a.hip-a.knee)*R,K={x:H.x+L1*Math.sin(a.hip*R),y:H.y+L1*Math.cos(a.hip*R)},A={x:K.x+L2*Math.sin(s),y:K.y+L2*Math.cos(s)},
   f={x:Math.cos(s+a.ank*R),y:-Math.sin(s+a.ank*R)};return{K,A,heel:{x:A.x-6*f.x,y:A.y-6*f.y+3},toe:{x:A.x+20*f.x,y:A.y+20*f.y+3}}}
-let G={type:"antalgic",p:0,shift:0};
+let G={type:"antalgic",p:0,shift:0,side:"R"};
+/* The affected leg is chosen at random each round. Descriptions are written for the right leg and mirrored here for the left. */
+function sided(t,side){return side==="L"?t.replace(/\b(right|left|Right|Left)\b/g,w=>({right:"left",left:"right",Right:"Left",Left:"Right"})[w]):t}
+function sideName(side){return side==="L"?"left":"right"}
+function setViews(){const n=sideName(G.side),cap=document.querySelector(".views figcaption");if(cap)cap.textContent="Side view · "+n+" leg nearer";sag.setAttribute("aria-label","Animated walker, side view, "+n+" leg nearer. Use Describe it for a text description.")}
 function step(dt){const pr=G.p%1;let v=.9;if(G.type==="antalgic")v*=pr<.6?1.6:.72;G.p=(G.p+dt*v)%1;G.shift=(G.shift+dt*120)%40}
 function stancePhase(p){return p<.6?Math.sin(Math.PI*p/.6):0}
 function draw(){
   const pr=G.p,pl=(G.p+.5)%1,ar=angles(pr,G.type,true),al=angles(pl,G.type,false);
   // sagittal
-  let c=sag.getContext("2d");c.fillStyle="#0d1412";c.fillRect(0,0,480,300);const ground=262;
+  const mir=G.side==="L";let c=sag.getContext("2d");c.setTransform(1,0,0,1,0,0);c.fillStyle="#0d1412";c.fillRect(0,0,480,300);if(mir)c.setTransform(-1,0,0,1,480,0);const ground=262;
   c.strokeStyle="#3d4a46";c.lineWidth=2;c.beginPath();c.moveTo(0,ground);c.lineTo(480,ground);c.stroke();
   for(let x=-G.shift;x<480;x+=40){c.beginPath();c.moveTo(x,ground+6);c.lineTo(x+16,ground+6);c.stroke()}
   const H0={x:240,y:0},lr=leg(H0,ar),ll=leg(H0,al);const low=Math.max(lr.heel.y,lr.toe.y,ll.heel.y,ll.toe.y);const H={x:240,y:ground-low};
@@ -257,7 +261,7 @@ function draw(){
   seg([H,LR.K,LR.A,LR.heel,LR.toe,LR.A],"#ffcf5a",7);
   seg([sh,{x:sh.x+52*Math.sin(armL),y:sh.y+52*Math.cos(armL)}],"#e8eeeb",5);
   // frontal
-  c=fro.getContext("2d");c.fillStyle="#0d1412";c.fillRect(0,0,320,300);c.strokeStyle="#3d4a46";c.beginPath();c.moveTo(0,ground);c.lineTo(320,ground);c.stroke();
+  c.setTransform(1,0,0,1,0,0);c=fro.getContext("2d");c.setTransform(1,0,0,1,0,0);c.fillStyle="#0d1412";c.fillRect(0,0,320,300);if(mir)c.setTransform(-1,0,0,1,320,0);c.strokeStyle="#3d4a46";c.beginPath();c.moveTo(0,ground);c.lineTo(320,ground);c.stroke();
   const vert=(a,lg,Hy)=>Math.max(lg.heel.y,lg.toe.y)-Hy;
   const vr=vert(ar,lr,0)*Math.cos(ar.abd*R),vl=vert(al,ll,0);
   let tilt=0,trunk=0,hike=0;
@@ -274,7 +278,7 @@ function draw(){
   c.strokeStyle="#7fd1ff";c.lineWidth=4;c.beginPath();c.moveTo(hr.x-8,hr.y+(hr.y-hl.y)*.2);c.lineTo(hl.x+8,hl.y-(hr.y-hl.y)*.2);c.stroke();
   c.strokeStyle="#ffcf5a";c.lineWidth=7;c.beginPath();c.moveTo(hr.x,hr.y);c.lineTo(footR.x,footR.y);c.lineTo(footR.x-12,footR.y);c.stroke();
   c.strokeStyle="#6f7f7a";c.beginPath();c.moveTo(hl.x,hl.y);c.lineTo(footL.x,footL.y);c.lineTo(footL.x+12,footL.y);c.stroke();
-  c.fillStyle="#9fb3ad";c.font="11px monospace";c.fillText("R",hr.x-24,hr.y+4);c.fillText("pelvis",hl.x+14,hl.y+4)}
+  c.fillStyle="#9fb3ad";c.font="11px monospace";if(mir){c.setTransform(1,0,0,1,0,0);c.fillText("L",320-hr.x+16,hr.y+4);c.textAlign="right";c.fillText("pelvis",320-hl.x-14,hl.y+4);c.textAlign="left"}else{c.fillText("R",hr.x-24,hr.y+4);c.fillText("pelvis",hl.x+14,hl.y+4)}c.setTransform(1,0,0,1,0,0)}
 let S;const ROUND_T=10;
 const MODES=[{id:"practice",label:"Practice"},{id:"std",label:"Standard"},{id:"hard",label:"Hard"}],
   MODE_INFO={practice:"Practice: no timer and Describe it is free. The explanation stays up until you press Next. No best recorded.",std:"Standard: ten seconds per walker. Your personal best is recorded.",hard:"Hard: six seconds per walker. No best recorded."},
@@ -282,7 +286,7 @@ const MODES=[{id:"practice",label:"Practice"},{id:"std",label:"Standard"},{id:"h
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function setOpts(list,fn){opts.innerHTML="";list.forEach(([label,val],i)=>{const b=document.createElement("button");b.className="btn";b.innerHTML='<kbd>'+(i+1)+'</kbd> ';b.appendChild(document.createTextNode(label));b.setAttribute("aria-keyshortcuts",String(i+1));b.onclick=()=>fn(val);opts.appendChild(b)})}
 function pr(){return S&&S.mode==="practice"}
-function newRound(){S.stage="gait";S.left=S.rt;S.hinted=false;S.wait=0;hint.textContent="";fb.textContent="";fb.className="fb";nextw.hidden=true;G.type=S.order[S.i];G.p=Math.random();
+function newRound(){S.stage="gait";S.left=S.rt;S.hinted=false;S.wait=0;hint.textContent="";fb.textContent="";fb.className="fb";nextw.hidden=true;G.type=S.order[S.i];G.p=Math.random();G.side=Math.random()<.5?"L":"R";setViews();
   document.getElementById("prompt").firstChild.textContent=pr()?"Name the gait. ":"Name the gait before the timer runs out. ";hintb.style.display="";hintb.textContent=pr()?"Describe it (H)":"Describe it (−5)";
   setOpts(KEYS.map(k=>[GAITS[k].n,k]),pickGait);hud()}
 function hud(){const n=S.order.length;rnd.textContent=Math.min(S.i+1,n)+"/"+n;score.textContent=S.score;streak.textContent=S.streak}
@@ -291,15 +295,15 @@ function settle(secs){S.stage="wait";opts.innerHTML="";
 function pickGait(k){if(!S||S.stage!=="gait"||S.paused)return;const t=G.type,gt=GAITS[t];
   if(k===t){const pts=pr()?10:10+Math.ceil(S.left)*2-(S.hinted?5:0);S.score+=pts;S.streak++;S.gOk++;S.log.push("🟩");fb.className="fb good";fb.textContent="✓ "+gt.n+" (+"+pts+"). Bonus: what is the likely culprit?";Shell.beep("good");Shell.say("Correct: "+gt.n+". Bonus: what is the likely culprit?");
     S.stage="cause";hintb.style.display="none";const cs=shuffle([t].concat(shuffle(KEYS.filter(x=>x!==t)).slice(0,3)));setOpts(cs.map(x=>[GAITS[x].c,x]),pickCause);const f=opts.querySelector("button");if(f&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#opts,#nextw"))f.focus({preventScroll:true})}
-  else{S.streak=0;S.log.push("🟥");S.miss.push(t);fb.className="fb bad";fb.innerHTML="✗ That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. That was "+gt.n+". "+gt.x);settle(2.6)}
+  else{S.streak=0;S.log.push("🟥");S.miss.push(t);S.mside[t]=G.side;fb.className="fb bad";fb.innerHTML="✗ That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. That was "+gt.n+". "+gt.x);settle(2.6)}
   hud()}
 function pickCause(k){if(!S||S.stage!=="cause"||S.paused)return;const t=G.type,gt=GAITS[t];
   if(k===t){S.score+=15;S.cOk++;fb.className="fb good";fb.innerHTML="✓ Culprit correct (+15). "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("good");Shell.say("Correct culprit. "+gt.x)}
-  else{S.miss.push(t);fb.className="fb bad";fb.innerHTML="✗ Culprit: "+gt.c+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. Culprit: "+gt.c+". "+gt.x)}
+  else{S.miss.push(t);S.mside[t]=G.side;fb.className="fb bad";fb.innerHTML="✗ Culprit: "+gt.c+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. Culprit: "+gt.c+". "+gt.x)}
   hud();settle(2.2)}
 function adv(){if(!S||!S.on||S.stage!=="wait")return;S.i++;if(S.i>=S.order.length)return over();newRound();
   if(document.activeElement===nextb||document.activeElement===document.body){const f=opts.querySelector("button");if(f)f.focus({preventScroll:true})}}
-hintb.onclick=()=>{if(!S||S.stage!=="gait"||S.hinted||S.paused)return;S.hinted=true;hint.textContent=GAITS[G.type].d};
+hintb.onclick=()=>{if(!S||S.stage!=="gait"||S.hinted||S.paused)return;S.hinted=true;hint.textContent=sided(GAITS[G.type].d,G.side)};
 nextb.onclick=adv;pauseb.onclick=()=>setPause(!(S&&S.paused));
 function setPause(on){if(!S||!S.on||pr()||S.paused===on)return;S.paused=on;let ov=document.getElementById("pz");
   if(on){ov=document.createElement("div");ov.id="pz";ov.className="osg-paused";ov.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pzh"><h2 id="pzh">Paused</h2><p class="muted">The clock and the walker have stopped. Press Resume, P or Esc to carry on.</p><button class="btn" id="pzr">Resume</button></div>';
@@ -316,11 +320,11 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(IN
 let last=0;function loop(now){let dt=Math.min(.05,(now-(last||now))/1000);last=now;if(S&&S.paused)dt=0;step(dt);draw();
   if(S&&S.on&&S.stage==="wait"&&S.wait>0){S.wait-=dt;if(S.wait<=0){S.wait=0;adv()}}
   if(S&&S.on&&S.stage==="gait"&&!pr()){S.left-=dt;bar.style.width=Math.max(0,S.left/S.rt*100)+"%";
-    if(S.left<=0){S.streak=0;S.log.push("⏱️");S.miss.push(G.type);const gt=GAITS[G.type];fb.className="fb bad";fb.innerHTML="Time. That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Time. That was "+gt.n+". "+gt.x);hud();settle(2.6)}}
+    if(S.left<=0){S.streak=0;S.log.push("⏱️");S.miss.push(G.type);S.mside[G.type]=G.side;const gt=GAITS[G.type];fb.className="fb bad";fb.innerHTML="Time. That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Time. That was "+gt.n+". "+gt.x);hud();settle(2.6)}}
   requestAnimationFrame(loop)}
 function begin(mode,only){mode=mode||Shell.mode("level","std");intro.style.display="none";end.innerHTML="";const old=document.getElementById("pz");if(old)old.remove();
   const order=only?shuffle(only.slice()):shuffle(KEYS.concat(shuffle(KEYS.slice()).slice(0,3)));
-  S={on:true,mode,retry:!!only,rt:RT[mode]||ROUND_T,i:0,order,score:0,streak:0,log:[],miss:[],gOk:0,cOk:0,paused:false,wait:0};
+  S={on:true,mode,retry:!!only,rt:RT[mode]||ROUND_T,i:0,order,score:0,streak:0,log:[],miss:[],mside:{},gOk:0,cOk:0,paused:false,wait:0};
   timerbar.hidden=pauseb.hidden=mode==="practice";pauseb.textContent="Pause (P)";bar.style.width="100%";newRound();
   Shell.say((mode==="practice"?"Practice":mode==="hard"?"Hard":"Standard")+" clinic started. Walker 1 of "+order.length+".");
   try{document.querySelector(".hud").scrollIntoView({behavior:Shell.reduced()?"auto":"smooth",block:"start"})}catch(e){}
@@ -329,7 +333,7 @@ function over(){S.on=false;S.stage="done";opts.innerHTML="";nextw.hidden=true;pa
   const ranked=S.mode==="std"&&!S.retry,pb=ranked&&Shell.record(S.score);Shell.beep("win");const n=S.order.length,p=S.mode==="practice";
   const uniq=[...new Set(S.miss)];const text="Gait Detective 🚶 "+(p?"practice · ":S.mode==="hard"?"hard · ":"")+S.score+" pts\n"+S.log.join("");
   end.innerHTML='<div class="panel"><h2>Clinic closed</h2>'+Shell.rank((S.gOk+S.cOk)/(2*n))+'<p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · gaits named '+S.gOk+'/'+n+' · culprits '+S.cOk+'/'+n+(ranked?"":" · "+(p?"practice":"hard mode")+", no best recorded")+'</p><p style="font-size:20px" aria-hidden="true">'+S.log.join("")+'</p>'+
-  (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul>'+uniq.map(k=>"<li><b>"+GAITS[k].n+"</b> — "+GAITS[k].d+"<br><span class=\"muted\">Culprit: "+GAITS[k].c+". "+GAITS[k].x+" "+GAITS[k].s.map(Shell.cite).join(" ")+"</span></li>").join("")+"</ul>":"<p>No misses this clinic.</p>")+
+  (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul>'+uniq.map(k=>"<li><b>"+GAITS[k].n+"</b> — "+sided(GAITS[k].d,S.mside[k])+"<br><span class=\"muted\">Culprit: "+GAITS[k].c+". "+GAITS[k].x+" "+GAITS[k].s.map(Shell.cite).join(" ")+"</span></li>").join("")+"</ul>":"<p>No misses this clinic.</p>")+
   Shell.shareButtons(text)+'<button class="btn alt" id="again">Next clinic</button>'+(uniq.length?'<button class="btn alt" id="redo">Practise your misses ('+uniq.length+')</button>':'')+'<button class="btn alt" id="chg">Change mode</button>'+Shell.endExtras()+'</div>';
   document.getElementById("again").onclick=()=>begin(S.mode==="practice"&&S.retry?"practice":S.mode);const rd=document.getElementById("redo");if(rd)rd.onclick=()=>begin("practice",uniq);
   document.getElementById("chg").onclick=()=>{end.innerHTML="";intro.style.display="";Shell.focus(intro)};
