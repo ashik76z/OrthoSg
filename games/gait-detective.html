@@ -77,8 +77,8 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 </header>
 
 <main>
-<div class="panel" id="intro"><h2>Gait Detective</h2><p class="muted">Eight walkers, each shown in a side view and a front view and driven by a simple joint-angle model. Name the gait while the clock runs, then pick the likely culprit for a bonus. The abnormal side is always the right leg, the one nearer you in the side view.</p><div id="modebox"></div><p class="muted" id="modeinfo"></p><button class="btn" id="go">Start clinic</button><p class="keys">Keys: 1–5 pick an answer, H describe it, P or Esc pause, Enter next (practice).</p></div>
-<div class="hud"><div><b>Walker</b><span id="rnd">1/8</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Streak</b><span id="streak">0</span></div><button type="button" class="pill" id="pauseb" hidden aria-keyshortcuts="P">Pause (P)</button></div>
+<div class="panel" id="intro"><h2>Gait Detective</h2><p class="muted">Nine gaits over twelve walkers, each shown in a side view and a front view (with footprints) and driven by a simple joint-angle model. Name the gait while the clock runs, then pick the likely culprit for a bonus. For one-sided gaits the affected leg is chosen at random and drawn in yellow: it is the leg nearer you in the side view. Bilateral gaits look the same whichever side is shown.</p><div id="modebox"></div><p class="muted" id="modeinfo"></p><button class="btn" id="go">Start clinic</button><p class="keys">Keys: 1–9 pick an answer, H describe it, P or Esc pause, Enter next (practice).</p></div>
+<div class="hud"><div><b>Walker</b><span id="rnd">1/12</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Streak</b><span id="streak">0</span></div><button type="button" class="pill" id="pauseb" hidden aria-keyshortcuts="P">Pause (P)</button></div>
 <div class="views"><figure><figcaption>Side view · right leg nearer</figcaption><canvas id="sag" width="480" height="300" role="img" aria-label="Animated walker, side view, right leg nearer. Use Describe it for a text description."></canvas></figure><figure><figcaption>Front view · walking towards you</figcaption><canvas id="fro" width="320" height="300" role="img" aria-label="Animated walker, front view. Use Describe it for a text description."></canvas></figure></div>
 <div class="timer" id="timerbar"><b id="bar" style="width:100%"></b></div>
 <p id="prompt"><b>Name the gait before the timer runs out.</b> <button class="pill" id="hintb" aria-keyshortcuts="H">Describe it (−5)</button></p>
@@ -127,7 +127,72 @@ const SRC = {
   BOAST4:{t:"BOA/BAPRAS. BOAST: Open Fractures (Dec 2017)",u:"https://www.boa.ac.uk/resource/boast-4-pdf.html"},
   BOAST10:{t:"BOA/BAPRAS. BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities (updated Jul 2025)",u:"https://www.boa.ac.uk/resource/boast-10-pdf.html"},
   BOAST11:{t:"BOA/BSCOS. BOAST: Supracondylar Fractures of the Humerus in Children (Oct 2020)",u:"https://boa.ac.uk/resource/boast-11-pdf.html"},
-  BOASTLIST:{t:"BOA. Clinical BOASts index, incl. The Management of Children with Acute Musculoskeletal Infection (May 2022)",u:"https://www.boa.ac.uk/standards-guidance/boasts/trauma-boasts.html"}
+  BOASTLIST:{t:"BOA. Clinical BOASts index, incl. The Management of Children with Acute Musculoskeletal Infection (May 2022)",u:"https://www.boa.ac.uk/standards-guidance/boasts/trauma-boasts.html"},
+  FP_ROSSI:{t:"Rossi F, Dragoni S. Acute avulsion fractures of the pelvis in adolescent competitive athletes: prevalence, location and sports distribution of 203 cases collected. Skeletal Radiol 2001;30(3):127-31",u:"https://doi.org/10.1007/s002560000319"},
+  FP_PANDYA:{t:"Pandya NK et al. Tibial tubercle fractures: complications, classification, and the need for intra-articular assessment. J Pediatr Orthop 2012;32(8):749-59",u:"https://doi.org/10.1097/BPO.0b013e318271bb05"},
+  FP_HOUGHTON:{t:"Houghton GR, Ackroyd CE. Sleeve fractures of the patella in children: a report of three cases. J Bone Joint Surg Br 1979;61(2):165-8",u:"https://doi.org/10.1302/0301-620X.61B2.438267"},
+  FP_ATESOK:{t:"Atesok K et al. Symptomatic bipartite patella: treatment alternatives. J Am Acad Orthop Surg 2008;16(8):455-61",u:"https://doi.org/10.5435/00124635-200808000-00004"},
+  FP_HALSEY:{t:"Halsey MF et al. Toddler's fracture: presumptive diagnosis and treatment. J Pediatr Orthop 2001;21(2):152-6",u:"https://pubmed.ncbi.nlm.nih.gov/11242240/"},
+  FP_KLEIGER:{t:"Kleiger B, Mankin HJ. Fracture of the lateral portion of the distal tibial epiphysis. J Bone Joint Surg Am 1964;46:25-32",u:"https://pubmed.ncbi.nlm.nih.gov/14104312/"},
+  FP_SCHNETZ:{t:"Schnetzler KA, Hoernschemeyer D. The pediatric triplane ankle fracture. J Am Acad Orthop Surg 2007;15(12):738-47",u:"https://doi.org/10.5435/00124635-200712000-00007"},
+  FP_SONG:{t:"Song KS et al. Internal oblique radiographs for diagnosis of nondisplaced or minimally displaced lateral condylar fractures of the humerus in children. J Bone Joint Surg Am 2007;89(1):58-63",u:"https://doi.org/10.2106/JBJS.E.01387"},
+  FP_NWAWKA:{t:"Nwawka OK et al. Sesamoids and accessory ossicles of the foot: anatomical variability and related pathology. Insights Imaging 2013;4(5):581-93",u:"https://doi.org/10.1007/s13244-013-0277-1"},
+  CN_LODER:{t:"Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40",u:"https://doi.org/10.2106/00004623-199308000-00002"},
+  CN_GRAF:{t:"Graf R. Fundamentals of sonographic diagnosis of infant hip dysplasia. J Pediatr Orthop 1984;4(6):735-40",u:"https://doi.org/10.1097/01241398-198411000-00015"},
+  CN_ORTIZ:{t:"Ortiz-Neira CL, Paolucci EO, Donnon T. A meta-analysis of common risk factors associated with the diagnosis of developmental dysplasia of the hip in newborns. Eur J Radiol 2012;81(3):e344-51",u:"https://doi.org/10.1016/j.ejrad.2011.11.003"},
+  CN_NARAYANAN:{t:"Narayanan U et al. Reliability of a new radiographic classification for developmental dysplasia of the hip. J Pediatr Orthop 2015;35(5):478-84",u:"https://doi.org/10.1097/BPO.0000000000000318"},
+  CN_RHEE:{t:"Rhee PC et al. The Shenton line in the diagnosis of acetabular dysplasia in the skeletally mature patient. J Bone Joint Surg Am 2011;93(Suppl 2):35-9",u:"https://doi.org/10.2106/JBJS.J.01717"},
+  CN_GREEN:{t:"Green DW et al. A modification of Klein’s line to improve sensitivity of the anterior-posterior radiograph in slipped capital femoral epiphysis. J Pediatr Orthop 2009;29(5):449-53",u:"https://doi.org/10.1097/BPO.0b013e3181aa20cd"},
+  CN_MURNAGHAN:{t:"Murnaghan ML, Browne RH, Sucato DJ, Birch J. Femoral nerve palsy in Pavlik harness treatment for developmental dysplasia of the hip. J Bone Joint Surg Am 2011;93(5):493-9",u:"https://doi.org/10.2106/JBJS.J.01210"},
+  CN_ROMBOUTS:{t:"Rombouts JJ, Kaelin A. Inferior (obturator) dislocation of the hip in neonates. A complication of treatment by the Pavlik harness. J Bone Joint Surg Br 1992;74(5):708-10",u:"https://doi.org/10.1302/0301-620X.74B5.1527118"},
+  CN_JONES92:{t:"Jones GT, Schoenecker PL, Dias LS. Developmental hip dysplasia potentiated by inappropriate use of the Pavlik harness. J Pediatr Orthop 1992;12(6):722-6",u:"https://doi.org/10.1097/01241398-199211000-00004"},
+  CN_CATTERALL:{t:"Catterall A. The natural history of Perthes’ disease. J Bone Joint Surg Br 1971;53(1):37-53",u:"https://pubmed.ncbi.nlm.nih.gov/5578764/"},
+  CN_HERRING1:{t:"Herring JA, Kim HT, Browne R. Legg-Calve-Perthes disease. Part I: classification of radiographs with use of the modified lateral pillar and Stulberg classifications. J Bone Joint Surg Am 2004;86(10):2103-20",u:"https://pubmed.ncbi.nlm.nih.gov/15466719/"},
+  CN_HERRING2:{t:"Herring JA, Kim HT, Browne R. Legg-Calve-Perthes disease. Part II: prospective multicenter study of the effect of treatment on outcome. J Bone Joint Surg Am 2004;86(10):2121-34",u:"https://pubmed.ncbi.nlm.nih.gov/15466720/"},
+  CN_SALTERTH:{t:"Salter RB, Thompson GH. Legg-Calvé-Perthes disease. The prognostic significance of the subchondral fracture and a two-group classification of the femoral head involvement. J Bone Joint Surg Am 1984;66(4):479-89",u:"https://pubmed.ncbi.nlm.nih.gov/6707027/"},
+  CN_JOSEPH:{t:"Joseph B et al. Natural evolution of Perthes disease: a study of 610 children under 12 years of age at disease onset. J Pediatr Orthop 2003;23(5):590-600",u:"https://doi.org/10.1097/00004694-200309000-00005"},
+  CN_DYER:{t:"Dyer PJ, Davis N. The role of the Pirani scoring system in the management of club foot by the Ponseti method. J Bone Joint Surg Br 2006;88(8):1082-4",u:"https://doi.org/10.1302/0301-620X.88B8.17482"},
+  CN_WOODS:{t:"Woods CR et al. Clinical practice guideline by the Pediatric Infectious Diseases Society and the Infectious Diseases Society of America: 2021 guideline on diagnosis and management of acute hematogenous osteomyelitis in pediatrics. J Pediatric Infect Dis Soc 2021;10(8):801-44",u:"https://doi.org/10.1093/jpids/piab027"},
+  CN_YAGUPSKY:{t:"Yagupsky P. Kingella kingae: carriage, transmission, and disease. Clin Microbiol Rev 2015;28(1):54-79",u:"https://doi.org/10.1128/CMR.00028-14"},
+  CN_GRUNEWALD:{t:"Grünewald TGP et al. Ewing sarcoma. Nat Rev Dis Primers 2018;4(1):5",u:"https://doi.org/10.1038/s41572-018-0003-x"},
+  CN_MURPHEY:{t:"Murphey MD et al. From the radiologic pathology archives: Ewing sarcoma family of tumors: radiologic-pathologic correlation. Radiographics 2013;33(3):803-31",u:"https://doi.org/10.1148/rg.333135005"},
+  CN_HAKIM:{t:"Hakim DN, Pelly T, Kulendran M, Caris JA. Benign tumours of the bone: a review. J Bone Oncol 2015;4(2):37-41",u:"https://doi.org/10.1016/j.jbo.2015.02.001"},
+  CN_TEPELENIS:{t:"Tepelenis K et al. Osteoid osteoma: an updated review of epidemiology, pathogenesis, clinical presentation, radiological features, and treatment option. In Vivo 2021;35(4):1929-38",u:"https://doi.org/10.21873/invivo.12459"},
+  CN_KEMP:{t:"Kemp AM et al. Patterns of skeletal fractures in child abuse: systematic review. BMJ 2008;337:a1518",u:"https://doi.org/10.1136/bmj.a1518"},
+  CN_XU:{t:"Xu W et al. An analysis of clinical risk factors for adolescent scoliosis caused by spinal cord abnormalities in China: proposal for a selective whole-spine MRI examination scheme. BMC Musculoskelet Disord 2020;21(1):187",u:"https://doi.org/10.1186/s12891-020-3182-z"},
+  CN_SANDERS:{t:"Sanders JO et al. Predicting scoliosis progression from skeletal maturity: a simplified classification during adolescence. J Bone Joint Surg Am 2008;90(3):540-53",u:"https://doi.org/10.2106/JBJS.G.00004"},
+  CN_MCMASTER:{t:"McMaster MJ, Ohtsuka K. The natural history of congenital scoliosis. A study of two hundred and fifty-one patients. J Bone Joint Surg Am 1982;64(8):1128-47",u:"https://pubmed.ncbi.nlm.nih.gov/7130226/"},
+  CN_PALISANO:{t:"Palisano RJ, Rosenbaum P, Bartlett D, Livingston MH. Content validity of the expanded and revised Gross Motor Function Classification System. Dev Med Child Neurol 2008;50(10):744-50",u:"https://doi.org/10.1111/j.1469-8749.2008.03089.x"},
+  CN_ROBB:{t:"Robb JE, Hägglund G. Hip surveillance and management of the displaced hip in cerebral palsy. J Child Orthop 2013;7(5):407-13",u:"https://doi.org/10.1007/s11832-013-0515-6"},
+  CN_PAULI:{t:"Pauli RM. Achondroplasia: a comprehensive clinical review. Orphanet J Rare Dis 2019;14(1):1",u:"https://doi.org/10.1186/s13023-018-0972-6"},
+  CN_MARINI:{t:"Marini JC et al. Osteogenesis imperfecta. Nat Rev Dis Primers 2017;3:17052",u:"https://doi.org/10.1038/nrdp.2017.52"},
+  CN_ACHAR:{t:"Achar S, Yamanaka J. Apophysitis and osteochondrosis: common causes of pain in growing bones. Am Fam Physician 2019;99(10):610-8",u:"https://pubmed.ncbi.nlm.nih.gov/31083875/"},
+  CN_KRAMER:{t:"Kramer DE, Micheli LJ. Meniscal tears and discoid meniscus in children: diagnosis and treatment. J Am Acad Orthop Surg 2009;17(11):698-707",u:"https://doi.org/10.5435/00124635-200911000-00004"},
+  CN_KOCHEROCD:{t:"Kocher MS, Tucker R, Ganley TJ, Flynn JM. Management of osteochondritis dissecans of the knee: current concepts review. Am J Sports Med 2006;34(7):1181-91",u:"https://doi.org/10.1177/0363546506290127"},
+  CN_MOSIER:{t:"Mosier KM, Asher M. Tarsal coalitions and peroneal spastic flat foot. A review. J Bone Joint Surg Am 1984;66(7):976-84",u:"https://pubmed.ncbi.nlm.nih.gov/6480656/"},
+  CN_OESTREICH:{t:"Oestreich AE, Mize WA, Crawford AH, Morgan RC. The “anteater nose”: a direct sign of calcaneonavicular coalition on the lateral radiograph. J Pediatr Orthop 1987;7(6):709-11",u:"https://pubmed.ncbi.nlm.nih.gov/3429658/"},
+  CN_LATEUR:{t:"Lateur LM et al. Subtalar coalition: diagnosis with the C sign on lateral radiographs of the ankle. Radiology 1994;193(3):847-51",u:"https://doi.org/10.1148/radiology.193.3.7972836"},
+  CN_CARR:{t:"Carr JB, Yang S, Lather LA. Pediatric pes planus: a state-of-the-art review. Pediatrics 2016;137(3):e20151230",u:"https://doi.org/10.1542/peds.2015-1230"},
+  CN_STAHELI:{t:"Staheli LT, Corbett M, Wyss C, King H. Lower-extremity rotational problems in children. Normal values to guide management. J Bone Joint Surg Am 1985;67(1):39-47",u:"https://pubmed.ncbi.nlm.nih.gov/3968103/"},
+  CN_SABHARWAL:{t:"Sabharwal S. Blount disease. J Bone Joint Surg Am 2009;91(7):1758-76",u:"https://doi.org/10.2106/JBJS.H.01348"},
+  CN_MUNNS:{t:"Munns CF et al. Global consensus recommendations on prevention and management of nutritional rickets. J Clin Endocrinol Metab 2016;101(2):394-415",u:"https://doi.org/10.1210/jc.2015-2175"},
+  CN_BLANK:{t:"Blank KD, Otsuka NY. Pediatric pain management in plastic surgery. Clin Plast Surg 2020;47(2):215-9",u:"https://doi.org/10.1016/j.cps.2020.01.001"},
+  CN_NICE38:{t:"NICE. Fractures (non-complex): assessment and management. NICE guideline NG38 (2016), recommendations 1.3.3-1.3.4",u:"https://www.nice.org.uk/guidance/ng38/chapter/Recommendations"},
+  CN_GARTLAND:{t:"Gartland JJ. Management of supracondylar fractures of the humerus in children. Surg Gynecol Obstet 1959;109(2):145-54",u:"https://pubmed.ncbi.nlm.nih.gov/13675986/"},
+  CN_LEITCH:{t:"Leitch KK et al. Treatment of multidirectionally unstable supracondylar humeral fractures in children. A modified Gartland type-IV fracture. J Bone Joint Surg Am 2006;88(5):980-5",u:"https://doi.org/10.2106/JBJS.D.02956"},
+  CN_SKAGGS99:{t:"Skaggs DL, Mirzayan R. The posterior fat pad sign in association with occult fracture of the elbow in children. J Bone Joint Surg Am 1999;81(10):1429-33",u:"https://doi.org/10.2106/00004623-199910000-00007"},
+  CN_WILLIAMSON:{t:"Williamson DM, Coates CJ, Miller RK, Cole WG. Normal characteristics of the Baumann (humerocapitellar) angle: an aid in assessment of supracondylar fractures. J Pediatr Orthop 1992;12(5):636-9",u:"https://pubmed.ncbi.nlm.nih.gov/1517426/"},
+  CN_ANDERSON:{t:"Anderson M, Green WT, Messner MB. Growth and predictions of growth in the lower extremities. J Bone Joint Surg Am 1963;45-A:1-14",u:"https://pubmed.ncbi.nlm.nih.gov/14040773/"},
+  CN_MOSELEY:{t:"Moseley CF. A straight-line graph for leg-length discrepancies. J Bone Joint Surg Am 1977;59(2):174-9",u:"https://pubmed.ncbi.nlm.nih.gov/845200/"},
+  CN_PALEY:{t:"Paley D, Bhave A, Herzenberg JE, Bowen JR. Multiplier method for predicting limb-length discrepancy. J Bone Joint Surg Am 2000;82(10):1432-46",u:"https://doi.org/10.2106/00004623-200010000-00010"},
+  CN_MENELAUS:{t:"Menelaus MB. Correction of leg length discrepancy by epiphysial arrest. J Bone Joint Surg Br 1966;48(2):336-9",u:"https://pubmed.ncbi.nlm.nih.gov/5937598/"},
+  CN_WILKINS:{t:"Wilkins KE. Principles of fracture remodeling in children. Injury 2005;36(Suppl 1):A3-11",u:"https://doi.org/10.1016/j.injury.2004.12.007"},
+  CN_BIRNKRANT:{t:"Birnkrant DJ et al. Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management. Lancet Neurol 2018;17(3):251-67",u:"https://doi.org/10.1016/S1474-4422(18)30024-3"},
+  CN_JOIST:{t:"Joist A et al. Anterior interosseous nerve compression after supracondylar fracture of the humerus: a metaanalysis. J Neurosurg 1999;90(6):1053-6",u:"https://doi.org/10.3171/jns.1999.90.6.1053"},
+  GD_KEDEM:{t:"Kedem P, Scher DM. Evaluation and management of crouch gait. Curr Opin Pediatr 2016;28(1):55-9",u:"https://doi.org/10.1097/MOP.0000000000000316"},
+  GD_LINCOLN:{t:"Lincoln TL, Suen PW. Common rotational variations in children. J Am Acad Orthop Surg 2003;11(5):312-20",u:"https://doi.org/10.5435/00124635-200309000-00004"},
+  GD_SONG:{t:"Song KM, Halliday SE, Little DG. The effect of limb-length discrepancy on gait. J Bone Joint Surg Am 1997;79(11):1690-8",u:"https://doi.org/10.2106/00004623-199711000-00011"}
+
 };
 const Shell = {
   slug:"",muted:false,ctx:null,
@@ -220,24 +285,43 @@ const Shell = {
 };
 
 const GAITS={
- antalgic:{n:"Antalgic",c:"Pain in the limb (e.g. toddler’s fracture, septic arthritis)",d:"Hurried, short stance on the right; the child gets off the leg quickly.",x:"Antalgic gait: pain shortens stance on the affected leg. In children, trauma and infection are the commonest causes of a limp.",s:["GAITDIST","HERMAN15"]},
- trend:{n:"Trendelenburg",c:"Hip abductor (gluteus medius) dysfunction",d:"Front view: the left side of the pelvis drops while standing on the right, and the trunk leans right.",x:"Trendelenburg gait: the contralateral pelvis drops during stance on the affected side; an ipsilateral trunk lean compensates.",s:["TRENDEL","GAITDIST","KRAUT"]},
- steppage:{n:"High-stepping (steppage)",c:"Ankle dorsiflexor weakness, e.g. common peroneal nerve palsy",d:"Right hip and knee lift high in swing; the foot hangs and lands toe-first.",x:"Steppage gait: no heel strike because the foot drops, so the hip and knee flex more to clear it. Common peroneal neuropathy at the fibular neck is the most frequent cause.",s:["GAITDIST","STEWART"]},
- circ:{n:"Circumduction",c:"Spastic hemiparesis, e.g. hemiplegic cerebral palsy",d:"Right knee stays stiff in swing; front view shows the leg arcing outwards.",x:"Hemiparetic gait: the stiff, paretic leg moves in a lateral arc (circumduction) to clear the ground.",s:["GAITDIST"]},
- toe:{n:"Toe-walking",c:"Equinus: most often idiopathic, after excluding neuromuscular causes",d:"Both heels stay off the ground throughout stance.",x:"Persistent toe-walking: most cases are idiopathic, but anatomic and neuromuscular causes must be excluded first.",s:["RUZ"]}};
+ antalgic:{n:"Antalgic",c:"Pain in the limb (e.g. toddler’s fracture, septic arthritis)",d:"Hurried, short stance on the right; the child gets off the leg quickly.",x:"Antalgic gait: pain shortens stance on the affected leg. In children, trauma and infection are the commonest causes of a limp.",s:["GAITDIST","HERMAN15"],
+  k:"Pain, e.g. a toddler’s fracture or infection",distr:["Growing pains","Physiological bow legs (genu varum)","Flexible flat feet"]},
+ trend:{n:"Trendelenburg",c:"Hip abductor (gluteus medius) dysfunction",d:"Front view: the left side of the pelvis drops while standing on the right, and the trunk leans right.",x:"Trendelenburg gait: the contralateral pelvis drops during stance on the affected side; an ipsilateral trunk lean compensates.",s:["TRENDEL","GAITDIST","KRAUT"],
+  distr:["Hip adductor spasticity","Quadriceps weakness","Ankle plantarflexor weakness"]},
+ steppage:{n:"High-stepping (steppage)",c:"Ankle dorsiflexor weakness, e.g. common peroneal nerve palsy",d:"Right hip and knee lift high in swing; the foot hangs and lands toe-first.",x:"Steppage gait: no heel strike because the foot drops, so the hip and knee flex more to clear it. Common peroneal neuropathy at the fibular neck is the most frequent cause.",s:["GAITDIST","STEWART"],
+  k:"Common peroneal nerve palsy (foot drop)",distr:["Femoral nerve palsy (quadriceps weakness)","Tibial nerve palsy (calf weakness)","Superior gluteal nerve palsy"]},
+ circ:{n:"Circumduction",c:"Spastic hemiparesis, e.g. hemiplegic cerebral palsy",d:"Right knee stays stiff in swing; front view shows the leg arcing outwards.",x:"Hemiparetic gait: the stiff, paretic leg moves in a lateral arc (circumduction) to clear the ground.",s:["GAITDIST"],
+  k:"Spastic hemiplegic cerebral palsy",distr:["Transient synovitis of the hip","Duchenne muscular dystrophy","Slipped capital femoral epiphysis"]},
+ toe:{n:"Toe-walking",bi:true,c:"Equinus: most often idiopathic, after excluding neuromuscular causes",d:"Both heels stay off the ground throughout stance.",x:"Persistent toe-walking: most cases are idiopathic, but anatomic and neuromuscular causes must be excluded first.",s:["RUZ"],
+  k:"Idiopathic equinus (neuromuscular causes excluded)",distr:["Common peroneal nerve palsy","Flexible flat feet","Metatarsus adductus"]},
+ waddle:{n:"Waddling",bi:true,c:"Weak or failing hip abductors on both sides, e.g. Duchenne muscular dystrophy or bilateral hip dislocation",d:"Front view: on every step the pelvis drops towards the swinging leg, on both sides in turn, and the trunk sways from side to side over each standing leg.",x:"Waddling gait is a bilateral Trendelenburg pattern: the pelvis sags to the unsupported side, alternating with each step. Think of a myopathy such as Duchenne muscular dystrophy (look for proximal weakness and a Gowers’ sign), or of bilateral hip disease such as bilateral DDH.",s:["TRENDEL","CN_BIRNKRANT"],
+  k:"Bilateral hip abductor weakness, e.g. Duchenne",distr:["Bilateral common peroneal nerve palsy","Idiopathic toe-walking","Internal tibial torsion"]},
+ crouch:{n:"Crouch",bi:true,c:"Spastic diplegic cerebral palsy",d:"Both hips and knees stay bent throughout stance and the ankles stay dorsiflexed, so the child walks low.",x:"Crouch gait is excessive ankle dorsiflexion with hip and knee flexion in stance. It is common in ambulant children with spastic diplegic or quadriplegic cerebral palsy, often worsening around the pubertal growth spurt; its causes are multifactorial.",s:["GD_KEDEM"],
+  distr:["Idiopathic toe-walking","Duchenne muscular dystrophy","Bilateral common peroneal nerve palsy"]},
+ intoe:{n:"In-toeing",bi:true,c:"Rotational variation: metatarsus adductus, internal tibial torsion or femoral anteversion",d:"Front view and footprints: both feet point inwards as they swing and land. The side view looks almost normal.",x:"In-toeing is usually due to metatarsus adductus in infants, internal tibial torsion in toddlers and femoral anteversion in older children. Most are variations of normal development that resolve without treatment; assess the rotational profile to pick out the few true structural problems.",s:["GD_LINCOLN","CN_STAHELI"],
+  k:"Internal tibial torsion or femoral anteversion",distr:["Slipped capital femoral epiphysis","External tibial torsion","Hip abductor (gluteus medius) weakness"]},
+ short:{n:"Short-leg",c:"Leg-length discrepancy, e.g. growth arrest after a physeal injury, or a congenital limb deficiency",d:"The right leg is shorter: the body dips and the pelvis drops on the right each time the right foot is down, and the right heel stays up.",x:"Short-leg gait: the body bobs down on to the shorter leg in stance. Small discrepancies may show no compensation; larger ones are often compensated by toe-walking on the short side.",s:["GD_SONG"],
+  k:"Leg-length discrepancy",distr:["Idiopathic toe-walking","Common peroneal nerve palsy","Physiological bow legs (genu varum)"]}};
 const KEYS=Object.keys(GAITS),L1=62,L2=58,R=Math.PI/180;
 const g=(p,c,w)=>{let d=Math.abs(p-c);d=Math.min(d,1-d);return Math.exp(-(d*d)/(2*w*w))};
 function angles(p,type,right){ // p in [0,1): 0 = initial contact
-  let hip=12+22*Math.cos(2*Math.PI*(p-.04)),knee=3+15*g(p,.15,.07)+60*g(p,.72,.11),ank=8*g(p,.45,.12)-18*g(p,.63,.06),abd=0;
+  let hip=12+22*Math.cos(2*Math.PI*(p-.04)),knee=3+15*g(p,.15,.07)+60*g(p,.72,.11),ank=8*g(p,.45,.12)-18*g(p,.63,.06),abd=0,sc=1,fpa=10;
+  // bilateral gaits: both legs alike, so the walker looks the same whichever side is picked
   if(type==="toe"){ank-=24;knee+=6}
+  if(type==="crouch"){const st=p<.62?1:.45;hip+=24;knee+=34*st+8;ank+=16*st-4}
+  if(type==="intoe")fpa=-24;
   if(right){
     if(type==="antalgic"){hip*=.75;knee=3+8*g(p,.15,.07)+50*g(p,.72,.11)}
     if(type==="steppage"){const sw=g(p,.82,.12);hip+=22*sw;knee+=32*g(p,.76,.1);ank=-26*Math.max(sw,g(p,.98,.06),g(p,.68,.07))}
-    if(type==="circ"){knee=4+14*g(p,.72,.12);abd=17*g(p,.8,.11);ank-=6*g(p,.8,.15)}}
-  return{hip,knee,ank,abd}}
-function leg(H,a){const s=(a.hip-a.knee)*R,K={x:H.x+L1*Math.sin(a.hip*R),y:H.y+L1*Math.cos(a.hip*R)},A={x:K.x+L2*Math.sin(s),y:K.y+L2*Math.cos(s)},
+    if(type==="circ"){knee=4+14*g(p,.72,.12);abd=17*g(p,.8,.11);ank-=6*g(p,.8,.15)}
+    if(type==="short"){sc=.9;ank-=8+16*(.5+.5*Math.cos(2*Math.PI*(p-.3)));hip-=6*g(p,.05,.12)}} // short right leg: toe-walks on it, short step
+  if(!right&&type==="short"){hip+=14*g(p,.8,.14);knee+=30*g(p,.75,.13)+18*g(p,.55,.06)-4*g(p,0,.08);hip-=14*g(p,.02,.09)} // long left leg bends more at push-off and in swing
+  return{hip,knee,ank,abd,sc,fpa}}
+function leg(H,a){const s=(a.hip-a.knee)*R,l1=L1*(a.sc||1),l2=L2*(a.sc||1),K={x:H.x+l1*Math.sin(a.hip*R),y:H.y+l1*Math.cos(a.hip*R)},A={x:K.x+l2*Math.sin(s),y:K.y+l2*Math.cos(s)},
   f={x:Math.cos(s+a.ank*R),y:-Math.sin(s+a.ank*R)};return{K,A,heel:{x:A.x-6*f.x,y:A.y-6*f.y+3},toe:{x:A.x+20*f.x,y:A.y+20*f.y+3}}}
 let G={type:"antalgic",p:0,shift:0,side:"R"};
+/* Bonus: k is the short culprit label shown beside the distractors (c, the full culprit, is shown in feedback). */
 /* The affected leg is chosen at random each round. Descriptions are written for the right leg and mirrored here for the left. */
 function sided(t,side){return side==="L"?t.replace(/\b(right|left|Right|Left)\b/g,w=>({right:"left",left:"right",Right:"Left",Left:"Right"})[w]):t}
 function sideName(side){return side==="L"?"left":"right"}
@@ -251,8 +335,8 @@ function draw(){
   c.strokeStyle="#3d4a46";c.lineWidth=2;c.beginPath();c.moveTo(0,ground);c.lineTo(480,ground);c.stroke();
   for(let x=-G.shift;x<480;x+=40){c.beginPath();c.moveTo(x,ground+6);c.lineTo(x+16,ground+6);c.stroke()}
   const H0={x:240,y:0},lr=leg(H0,ar),ll=leg(H0,al);const low=Math.max(lr.heel.y,lr.toe.y,ll.heel.y,ll.toe.y);const H={x:240,y:ground-low};
-  const LR=leg(H,ar),LL=leg(H,al),lean=(G.type==="trend"?0:0);
-  const sh={x:H.x+4,y:H.y-72};
+  const LR=leg(H,ar),LL=leg(H,al),lean=(G.type==="crouch"?14:G.type==="waddle"?-7:0)*R; // crouch leans forwards; waddling leans back (lumbar lordosis)
+  const sh={x:H.x+4+72*Math.sin(lean),y:H.y-72*Math.cos(lean)};
   const seg=(pts,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap="round";c.lineJoin="round";c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.stroke()};
   seg([H,LL.K,LL.A,LL.heel,LL.toe,LL.A],"#6f7f7a",6);
   const armL=-18*Math.cos(2*Math.PI*pl)*R,armR=-18*Math.cos(2*Math.PI*pr)*R;
@@ -267,8 +351,11 @@ function draw(){
   let tilt=0,trunk=0,hike=0;
   if(G.type==="trend"){tilt=-10*stancePhase(pr);trunk=7*stancePhase(pr)} // left (image right) side drops; trunk leans to right side
   if(G.type==="circ"){hike=5*g(pr,.8,.12)}
+  let sway=0;
+  if(G.type==="waddle"){tilt=-15*stancePhase(pr)+15*stancePhase(pl);trunk=10*stancePhase(pr)-10*stancePhase(pl);sway=-8*stancePhase(pr)+8*stancePhase(pl)} // pelvis drops to the swing side on both sides in turn; trunk sways over the stance leg
+  if(G.type==="short"){tilt=7*stancePhase(pr)} // pelvis drops on the short (right) side in its stance
   // image: child's right leg on image left
-  const cx=160,hw=20,t=(tilt-hike)*R;
+  const cx=160+sway,hw=20,t=(tilt-hike)*R;
   const hr={x:cx-hw*Math.cos(t),y:0+hw*Math.sin(t)},hl={x:cx+hw*Math.cos(t),y:0-hw*Math.sin(t)};
   const footR={x:hr.x-vr*Math.sin(ar.abd*R),y:hr.y+vr},footL={x:hl.x,y:hl.y+vl};
   const off=ground-Math.max(footR.y,footL.y);[hr,hl,footR,footL].forEach(q=>q.y+=off);
@@ -276,8 +363,13 @@ function draw(){
   c.lineCap="round";c.strokeStyle="#e8eeeb";c.lineWidth=7;c.beginPath();c.moveTo(pc.x,pc.y);c.lineTo(top.x,top.y);c.stroke();
   c.fillStyle="#e8eeeb";c.beginPath();c.arc(top.x+14*Math.sin(tt),top.y-16,13,0,7);c.fill();
   c.strokeStyle="#7fd1ff";c.lineWidth=4;c.beginPath();c.moveTo(hr.x-8,hr.y+(hr.y-hl.y)*.2);c.lineTo(hl.x+8,hl.y-(hr.y-hl.y)*.2);c.stroke();
-  c.strokeStyle="#ffcf5a";c.lineWidth=7;c.beginPath();c.moveTo(hr.x,hr.y);c.lineTo(footR.x,footR.y);c.lineTo(footR.x-12,footR.y);c.stroke();
-  c.strokeStyle="#6f7f7a";c.beginPath();c.moveTo(hl.x,hl.y);c.lineTo(footL.x,footL.y);c.lineTo(footL.x+12,footL.y);c.stroke();
+  // foot stub: points outwards for a normal slight out-toe, inwards for in-toeing
+  const stub=a=>a.fpa<0?-12:12;
+  c.strokeStyle="#ffcf5a";c.lineWidth=7;c.beginPath();c.moveTo(hr.x,hr.y);c.lineTo(footR.x,footR.y);c.lineTo(footR.x-stub(ar),footR.y);c.stroke();
+  c.strokeStyle="#6f7f7a";c.beginPath();c.moveTo(hl.x,hl.y);c.lineTo(footL.x,footL.y);c.lineTo(footL.x+stub(al),footL.y);c.stroke();
+  // footprints seen from above (foot progression angle): toes towards you, filled while that foot is on the ground
+  const print=(x,a,lat,col,down)=>{c.save();c.translate(x,281);c.rotate(lat*a.fpa*R);c.beginPath();c.ellipse(0,0,4.5,10,0,0,7);c.lineWidth=2;c.strokeStyle=col;if(down){c.fillStyle=col;c.fill()}c.stroke();c.beginPath();c.arc(0,8,2,0,7);c.fillStyle=col;c.fill();c.restore()};
+  print(cx-hw,ar,1,"#ffcf5a",pr<.6);print(cx+hw,al,-1,"#9aa8a3",pl<.6);
   c.fillStyle="#9fb3ad";c.font="11px monospace";if(mir){c.setTransform(1,0,0,1,0,0);c.fillText("L",320-hr.x+16,hr.y+4);c.textAlign="right";c.fillText("pelvis",320-hl.x-14,hl.y+4);c.textAlign="left"}else{c.fillText("R",hr.x-24,hr.y+4);c.fillText("pelvis",hl.x+14,hl.y+4)}c.setTransform(1,0,0,1,0,0)}
 let S;const ROUND_T=10;
 const MODES=[{id:"practice",label:"Practice"},{id:"std",label:"Standard"},{id:"hard",label:"Hard"}],
@@ -294,11 +386,11 @@ function settle(secs){S.stage="wait";opts.innerHTML="";
   if(pr()){nextb.textContent=S.i+1>=S.order.length?"See results (Enter)":"Next walker (Enter)";nextw.hidden=false;nextb.focus({preventScroll:true})}else S.wait=secs}
 function pickGait(k){if(!S||S.stage!=="gait"||S.paused)return;const t=G.type,gt=GAITS[t];
   if(k===t){const pts=pr()?10:10+Math.ceil(S.left)*2-(S.hinted?5:0);S.score+=pts;S.streak++;S.gOk++;S.log.push("🟩");fb.className="fb good";fb.textContent="✓ "+gt.n+" (+"+pts+"). Bonus: what is the likely culprit?";Shell.beep("good");Shell.say("Correct: "+gt.n+". Bonus: what is the likely culprit?");
-    S.stage="cause";hintb.style.display="none";const cs=shuffle([t].concat(shuffle(KEYS.filter(x=>x!==t)).slice(0,3)));setOpts(cs.map(x=>[GAITS[x].c,x]),pickCause);const f=opts.querySelector("button");if(f&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#opts,#nextw"))f.focus({preventScroll:true})}
+    S.stage="cause";hintb.style.display="none";const cs=shuffle([[gt.k||gt.c,true]].concat(shuffle(gt.distr.slice()).slice(0,3).map(d=>[d,false])));setOpts(cs,pickCause);const f=opts.querySelector("button");if(f&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#opts,#nextw"))f.focus({preventScroll:true})}
   else{S.streak=0;S.log.push("🟥");S.miss.push(t);S.mside[t]=G.side;fb.className="fb bad";fb.innerHTML="✗ That was "+gt.n+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. That was "+gt.n+". "+gt.x);settle(2.6)}
   hud()}
-function pickCause(k){if(!S||S.stage!=="cause"||S.paused)return;const t=G.type,gt=GAITS[t];
-  if(k===t){S.score+=15;S.cOk++;fb.className="fb good";fb.innerHTML="✓ Culprit correct (+15). "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("good");Shell.say("Correct culprit. "+gt.x)}
+function pickCause(ok){if(!S||S.stage!=="cause"||S.paused)return;const t=G.type,gt=GAITS[t];
+  if(ok===true){S.score+=15;S.cOk++;fb.className="fb good";fb.innerHTML="✓ Culprit correct (+15). "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("good");Shell.say("Correct culprit. "+gt.x)}
   else{S.miss.push(t);S.mside[t]=G.side;fb.className="fb bad";fb.innerHTML="✗ Culprit: "+gt.c+". "+gt.x+" "+gt.s.map(Shell.cite).join(" ");Shell.beep("bad");Shell.say("Incorrect. Culprit: "+gt.c+". "+gt.x)}
   hud();settle(2.2)}
 function adv(){if(!S||!S.on||S.stage!=="wait")return;S.i++;if(S.i>=S.order.length)return over();newRound();
@@ -314,7 +406,7 @@ Shell.pauseOnHide(()=>setPause(true));
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||!S||!S.on)return;
   if(e.key==="p"||e.key==="P"||e.key==="Escape"){if(!pr()){e.preventDefault();setPause(!S.paused)}return}
   if(S.paused)return;
-  if(/^[1-5]$/.test(e.key)){const b=opts.querySelectorAll("button")[+e.key-1];if(b){e.preventDefault();b.click()}}
+  if(/^[1-9]$/.test(e.key)){const b=opts.querySelectorAll("button")[+e.key-1];if(b){e.preventDefault();b.click()}}
   else if(e.key==="h"||e.key==="H")hintb.click();
   else if(e.key==="Enter"&&S.stage==="wait"&&pr()&&!(e.target.closest&&e.target.closest("button,a,summary"))){e.preventDefault();adv()}});
 let last=0;function loop(now){let dt=Math.min(.05,(now-(last||now))/1000);last=now;if(S&&S.paused)dt=0;step(dt);draw();
@@ -342,6 +434,6 @@ function modeInfo(){modeinfo.textContent=MODE_INFO[Shell.mode("level","std")]}
 go.onclick=()=>begin();
 Shell.init("gait-detective","Gait Detective");
 modebox.innerHTML=Shell.modes("level",MODES,"std",modeInfo);modeInfo();
-Shell.sources(["GAITDIST","HERMAN15","TRENDEL","KRAUT","STEWART","RUZ"],"Walkers are simplified joint-angle models for pattern recognition, not gait-laboratory data.");
+Shell.sources(["GAITDIST","HERMAN15","TRENDEL","KRAUT","STEWART","RUZ","CN_BIRNKRANT","GD_KEDEM","GD_LINCOLN","CN_STAHELI","GD_SONG"],"Walkers are simplified joint-angle models for pattern recognition, not gait-laboratory data.");
 requestAnimationFrame(loop);
 </script></body></html>

@@ -77,3 +77,22 @@ test("keeping progress is opt-in: nothing goes to localStorage until the learner
   assert.equal(L.getItem("orthosg-best-x"), "9", "best scores are untouched");
   assert.equal(S.getItem("orthosg-visit-played"), "3", "the current visit carries on in this tab");
 });
+
+test("Ortho Connections: every tile belongs to exactly one group and fits on a phone", () => {
+  const h = read("ortho-connections.html"), a = h.indexOf("const POOL=["), b = h.indexOf("\n];\n", a);
+  const POOL = vm.runInNewContext(h.slice(a + "const POOL=".length, b + 3));
+  const srcKeys = new Set([...block(read("index.html"), "SRC").matchAll(/^ {2}([A-Z0-9_]+):\{/gm)].map((m) => m[1]));
+  assert.ok(POOL.length >= 40, "pool has " + POOL.length + " groups");
+  const seen = new Map();
+  for (const g of POOL) {
+    assert.equal(g.w.length, 4, g.n + ": needs four tiles");
+    assert.ok(g.x && g.s.length, g.n + ": needs an explanation and a source");
+    for (const k of g.s) assert.ok(srcKeys.has(k), g.n + ": unknown source " + k);
+    for (const w of g.w) {
+      const key = w.toLowerCase().replace(/[^a-z0-9]/g, "");
+      assert.ok(!seen.has(key), "tile “" + w + "” is in both " + seen.get(key) + " and " + g.n);
+      seen.set(key, g.n);
+      assert.ok(w.replace(/[\u00AD\u200B]/g, "").length <= 23, "tile too long for a phone: " + w);
+    }
+  }
+});
