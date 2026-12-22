@@ -15,7 +15,7 @@ about.css/.js    About page styles and behaviour
 site.js          Shared behaviour: compact menu, local search (Ctrl+K, Cmd+K or /), film controls, sharing
 site-data.js     GENERATED runtime data for the Daily Round, journeys, previews and search. Do not edit
 content/site/registry.json     Single source of truth: resources, visitor pathways, topic journeys, Daily Round viva topics, feedback form
-content/about/changelog.json   Change log (homepage shows 3, About shows 3 with earlier entries on request); each entry has a type
+content/about/changelog.json   Change log: only the three most recent changes, shown on the homepage and About; older ones stay in Git history; each entry has a type
 tools/site/build.mjs           Builds site-data.js and the generated blocks of index.html and about.html; --check in CI
 tools/site/atlas-pages.mjs     Atlas page breadcrumb, review line, contents and previous/next, from each page's own headings and approval line
 atlas/atlas-index.js, atlas/atlas-page.js  Atlas region filter, opt-in "opened" marks (this device only), current-section highlight
