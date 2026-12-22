@@ -139,7 +139,7 @@
 
 
 /* v3: cover artwork, bottom-anchored wordmark, resource index (Polpharma-style ledger) */
-.ab .ab-open{overflow:hidden;isolation:isolate;min-height:min(820px,100svh)}
+.ab .ab-open{overflow:hidden;isolation:isolate}
 .ab .ab-cover{position:absolute;inset:0;z-index:-1}
 .ab .ab-cover img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
 .ab .ab-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--midnight) 0%,#0b1628e6 32%,#0b162833 62%,#0b162800 100%),linear-gradient(0deg,var(--midnight) 0%,transparent 30%)}
@@ -300,3 +300,12 @@
 .ab .ab-status.enh article{display:block;max-width:52em}
 .ab .ab-status.enh .ab-state{margin-bottom:10px}
 .ab .foot-state{display:none}
+
+/* Dec 2026, third pass: a shorter opening, so the title, the facts and the chapter list share the first screen on a laptop */
+@media(min-width:701px){
+  .ab .ab-open-text{max-width:880px}
+  .ab .ab-open h1{font-size:clamp(44px,5.6vw,80px);max-width:none}
+  .ab .ab-lede{max-width:36em}
+  .ab .ab-index{margin-top:clamp(28px,3.5vw,44px)}
+}
+.ab .ab-mark-word{-webkit-text-stroke-color:#ffffff14}
