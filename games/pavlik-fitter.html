@@ -292,18 +292,26 @@ const Shell = {
   cite(k){return '<a href="'+SRC[k].u+'" target="_blank" rel="noopener">['+k+']</a>'}
 };
 
+/* Game-specific evidence; kept outside the build-inlined shared shell. */
+Object.assign(SRC,{
+  CN_KELLEY:{t:"Kelley SP et al. Expert-Based Consensus on the Principles of Pavlik Harness Management of Developmental Dysplasia of the Hip. JB JS Open Access 2019;4(4):e0054",u:"https://doi.org/10.2106/JBJS.OA.18.00054"},
+  CN_GHANEM:{t:"Ghanem I et al. Femoral nerve palsy during Pavlik harness treatment for developmental dysplasia of the hip is not an indication for harness abandonment. J Child Orthop 2023;17(3):205-211",u:"https://pubmed.ncbi.nlm.nih.gov/37288053/"},
+  CN_SCHAEFFER:{t:"Schaeffer EK et al. Femoral nerve palsy in brace treatment for developmental dysplasia of the hip: incidence and outcomes in a prospective international cohort. Bone Joint J 2026;108-B(6):840-846",u:"https://pubmed.ncbi.nlm.nih.gov/42219184/"},
+  CN_FNP2026:{t:"Femoral Nerve Palsy as a Complication of Pavlik Harness Treatment for Developmental Dysplasia of the Hip: Ten-Year Prospective Study (2026)",u:"https://pubmed.ncbi.nlm.nih.gov/42841711/"},
+});
+
 Shell.init("pavlik-fitter","Pavlik Fitter");
 /* 3-week review: scripted, untimed decisions after the fitting game. Works without WebGL (plain DOM). */
 const US_CASES=[
  {t:"A baby with a dislocatable (Barlow-positive) hip has worn a correctly fitted harness full time for 3 weeks. Today’s ultrasound shows the femoral head reduced and stable, and the acetabulum is improving.",
   o:[["Continue the harness full time, with regular clinical and ultrasound checks",1],["Stop the harness now that the hip is reduced",0],["Tighten the posterior straps to hold more than 60° of abduction",0]],
-  e:"A hip that has reduced in the harness stays in it full time until the ultrasound is normal; the usual consensus is a minimum of about 6 weeks in total, with the exact length set locally. Forcing abduction beyond the safe zone risks avascular necrosis.",s:["MERCHANT"]},
+  e:"For this initially dislocatable hip, the 2019 expert consensus recommends at least 8 weeks of harness treatment and ultrasound normalisation before ending treatment. Six weeks applies to stable dysplasia in that consensus. Follow the local specialist protocol; forced abduction risks avascular necrosis.",s:["CN_KELLEY","MERCHANT"]},
  {t:"A dislocated hip has been in a correctly fitted harness for 3 weeks, worn as instructed. Today’s ultrasound still shows the femoral head dislocated.",
   o:[["Continue the harness and repeat the scan in a few weeks",0],["Stop the harness and plan the next step: an abduction brace, or closed reduction and spica, per local practice",1],["Tighten the anterior straps into more flexion",0]],
   e:"A harness that has not reduced the hip should be stopped promptly. Holding a dislocated hip in flexion and abduction can wear away the posterolateral acetabulum and make a later reduction harder; a review cited by Merchant et al. advises stopping if the hip has not reduced within 4 weeks.",s:["CN_JONES92","MERCHANT","MUBARAK81"]},
  {t:"At review the baby kicks the left leg but no longer straightens the right knee: there is no active knee extension on the right. The anterior straps had been pulling that hip into marked flexion. The ultrasound shows the hip reduced.",
-  o:[["Carry on unchanged; it will settle with time",0],["Relieve the hyperflexion (loosen the anterior straps, or take the harness off for a time) and review closely until the quadriceps recovers",1],["Tighten the posterior straps so the leg cannot kick",0]],
-  e:"Loss of active knee extension in the harness suggests a femoral nerve palsy, linked to excessive hip flexion. Recognise it and act early: a palsy that does not recover quickly is strongly associated with failure of harness treatment.",s:["CN_MURNAGHAN","MERCHANT"]}];
+  o:[["Carry on unchanged; it will settle with time",0],["Suspect femoral nerve palsy and arrange prompt specialist assessment of nerve function, hip reduction and harness fit",1],["Tighten the posterior straps so the leg cannot kick",0]],
+  e:"Loss of active knee extension suggests femoral nerve palsy. Assess promptly with the treating team. The 2019 consensus advises temporarily interrupting harness use until nerve recovery, then restarting; later cohorts support individualised management. Studies disagree on its value as a predictor of failure; more severe DDH increases risk. Follow specialist guidance, not automatic abandonment.",s:["CN_KELLEY","CN_MURNAGHAN","CN_GHANEM","CN_SCHAEFFER","CN_FNP2026"]}];
 function usReview(host){const n=US_CASES.length;let i=0,ok=0,answered=false;const go=document.getElementById("usgo");if(go)go.remove();
   let box=document.getElementById("us");if(box)box.remove();box=document.createElement("div");box.className="panel";box.id="us";host.appendChild(box);
   const show=()=>{const c=US_CASES[i],o=c.o.map((x,j)=>[x[0],x[1],j]);for(let k=o.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[o[k],o[r]]=[o[r],o[k]]}answered=false;
@@ -317,13 +325,13 @@ function usReview(host){const n=US_CASES.length;let i=0,ok=0,answered=false;cons
     fb.innerHTML=(good?"✓ ":"✗ Better: "+best+". ")+c.e+" "+c.s.map(Shell.cite).join(" ");Shell.beep(good?"good":"bad");Shell.say((good?"Correct. ":"Not the best answer. Better: "+best+". ")+c.e);
     const last=i+1>=n;box.querySelector("#usnext").innerHTML='<button type="button" class="btn" id="usn">'+(last?"See summary":"Next case")+'</button>';
     const nb=document.getElementById("usn");nb.onclick=()=>{i++;if(i<n)show();else done()};nb.focus({preventScroll:true})};
-  const done=()=>{box.innerHTML='<h2>3-week review: '+ok+' of '+n+'</h2><p class="muted">Reduced and stable: carry on in the harness. Still dislocated: stop and move to the next step. Femoral nerve palsy: take the flexion off and watch the quadriceps. Local protocols set the detail.</p><button type="button" class="btn alt" onclick="location.reload()">Fit again</button>';
+  const done=()=>{box.innerHTML='<h2>3-week review: '+ok+' of '+n+'</h2><p class="muted">Reduced and stable: carry on in the harness. Still dislocated: stop and move to the next step. Suspected femoral nerve palsy: prompt specialist assessment and individualised management. Local protocols set the detail.</p><button type="button" class="btn alt" onclick="location.reload()">Fit again</button>';
     Shell.focus(box);Shell.say("3-week review finished: "+ok+" of "+n+" best answers.")};
   document.addEventListener("keydown",e=>{if(!box.isConnected||answered||e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest("input,textarea,select")))return;
     const bs=box.querySelectorAll(".usopts .btn");if(/^[1-9]$/.test(e.key)&&bs[+e.key-1]){e.preventDefault();bs[+e.key-1].click()}});
   show()}
 window.usReview=usReview;
-Shell.sources(["MERCHANT","ATALAR","MUBARAK81","MULPURI","CN_JONES92","CN_MURNAGHAN"],"The infant is a stylised manikin and the hip mechanics are a teaching simplification. The 90–110° flexion band centres on the 100° safe-zone figure and is a game band.");
+Shell.sources(["MERCHANT","ATALAR","MUBARAK81","MULPURI","CN_JONES92","CN_MURNAGHAN","CN_KELLEY","CN_GHANEM","CN_SCHAEFFER","CN_FNP2026"],"The infant is a stylised manikin and the hip mechanics are a teaching simplification. The 90–110° flexion band centres on the 100° safe-zone figure and is a game band.");
 </script>
 <script type="module">
 import {stage,skin,webglOK} from "/games/assets/vendor/stage3d.js";

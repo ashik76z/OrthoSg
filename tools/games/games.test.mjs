@@ -78,10 +78,35 @@ test("keeping progress is opt-in: nothing goes to localStorage until the learner
   assert.equal(S.getItem("orthosg-visit-played"), "3", "the current visit carries on in this tab");
 });
 
+// The shared list is still identical across pages; a game may extend it with
+// its own clinical references, without overriding an existing source.
+function pageSources(h) {
+  const shared = vm.runInNewContext(block(h, "SRC") + "\n}; SRC;");
+  for (const m of h.matchAll(/Object\.assign\(SRC,\{([\s\S]*?)\}\);/g)) {
+    const local = vm.runInNewContext("({" + m[1] + "})");
+    for (const [k, v] of Object.entries(local)) {
+      assert.ok(!Object.hasOwn(shared, k), "source override: " + k);
+      assert.ok(v.t && /^https:\/\//.test(v.u), "invalid game-specific source: " + k);
+      shared[k] = v;
+    }
+  }
+  return shared;
+}
+
+test("game-specific references resolve without changing shared citations", () => {
+  for (const f of pages) {
+    const h = read(f), sources = pageSources(h);
+    for (const m of h.matchAll(/Shell\.sources\(\[([^\]]*)\]/g)) {
+      const keys = vm.runInNewContext("[" + m[1] + "]");
+      for (const k of keys) assert.ok(Object.hasOwn(sources, k), f + ": unknown source " + k);
+    }
+  }
+});
+
 test("Ortho Connections: every tile belongs to exactly one group and fits on a phone", () => {
   const h = read("ortho-connections.html"), a = h.indexOf("const POOL=["), b = h.indexOf("\n];\n", a);
   const POOL = vm.runInNewContext(h.slice(a + "const POOL=".length, b + 3));
-  const srcKeys = new Set([...block(read("index.html"), "SRC").matchAll(/^ {2}([A-Z0-9_]+):\{/gm)].map((m) => m[1]));
+  const srcKeys = new Set(Object.keys(pageSources(h)));
   assert.ok(POOL.length >= 40, "pool has " + POOL.length + " groups");
   const seen = new Map();
   for (const g of POOL) {
