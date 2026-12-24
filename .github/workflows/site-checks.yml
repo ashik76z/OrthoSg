@@ -27,7 +27,7 @@ jobs:
         run: node tools/viva/build.mjs --check
       - name: Weekly viva rotation and checks
         run: node --test tools/viva/viva.test.mjs
-      - name: "Fellowship page is listed: indexable, linked from Home, in sitemap, banner, own fonts, never cached"
+      - name: "Fellowship page stays unlisted: noindex, no public links, excluded from search and sitemap, never cached"
         run: node tools/fellowship/check.mjs
       - name: "Feedback digest: reads the form's columns, safety reports first"
         run: node --test tools/feedback/digest.test.mjs

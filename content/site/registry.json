@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is listed as a resource; it keeps its own header and is never cached offline.",
+  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is deliberately unlisted (direct link only); never include it in public navigation, search or sitemap, and never cache it offline.",
   "nav": [
     { "label": "Atlas", "href": "/atlas" },
     { "label": "Finals", "href": "/finals" },
@@ -208,7 +208,7 @@
       "audience": "Orthopaedic doctors",
       "time": "About 10 minutes to read",
       "review": "ok",
-      "visible": true,
+      "visible": false,
       "links": [
         { "label": "Tracks", "href": "/fellowship#tracks" },
         { "label": "Month-by-month pathway", "href": "/fellowship#pathway" },
