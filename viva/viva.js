@@ -178,7 +178,10 @@
     const ul = $("v-list"), today = new Date().toISOString().slice(0, 10);
     ul.replaceChildren();
     let due = 0;
-    V.cards.forEach((c) => {
+    const query = ($("v-search")?.value || "").trim().toLowerCase();
+    const cards = V.cards.filter(c => c.approved && (!query || (c.title+" "+c.slug+" "+c.exam_angle).toLowerCase().includes(query)));
+    $("v-filter-count").textContent = cards.length + " reviewed topics";
+    cards.forEach((c) => {
       const li = el("li"), a = el("a", `Week ${c.week}: ${c.title}`); a.href = `?card=${encodeURIComponent(c.slug)}`;
       if (c === card) a.setAttribute("aria-current", "page");
       li.append(a, el("span", c.approved ? "approved" : "draft", "v-tag"));
@@ -186,9 +189,10 @@
       if (k) { const isDue = k.due <= today; if (isDue) due++; li.append(el("span", isDue ? "due now" : `next ${fmt(new Date(k.due))}`, "v-tag" + (isDue ? " due" : ""))); }
       ul.append(li);
     });
-    $("v-due").textContent = kept ? (due ? `${due} card${due > 1 ? "s" : ""} due for another attempt.` : "Nothing due yet.") : "";
+    $("v-due").textContent = kept ? (due ? `${due} card${due > 1 ? "s" : ""} due for another attempt in this list.` : "Nothing due yet.") : "";
   }
   list();
+  $("v-search").addEventListener("input", () => { $("v-index-list").open = true; list(); });
 
   // timer: 60 s a question or a 5-minute station
   let total = 60, left = 60, tick = null;

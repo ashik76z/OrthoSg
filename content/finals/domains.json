@@ -58,12 +58,7 @@
       ],
       "games": [
         "fracture-or-physis",
-        "c-arm-sniper",
-        "gait-detective",
-        "axis-hunter",
-        "cobb-angle-sniper",
-        "ponseti-sculptor",
-        "pavlik-fitter"
+        "gait-detective"
       ]
     },
     {
@@ -125,10 +120,7 @@
         "minimally invasive fracture surgery"
       ],
       "atlas": [],
-      "games": [
-        "cast-patrol",
-        "night-float"
-      ]
+      "games": []
     },
     {
       "id": "knee",
