@@ -47,6 +47,10 @@ Counts in summaries ("Six so far", "Eleven prompts", "Ten short games") are writ
 
 New Atlas pages and games need no registry change: link the page from `atlas/index.html` (a card with a `data-region` and a 640 × 400 `img/atlas-<slug>.webp`) or add it to the Arcade list, then rebuild. An Atlas page needs `<h1><span class="h1-t">` + its title, the `site:crumbs`, `site:trust`, `site:toc` and `site:pn` markers, and `/atlas/atlas-page.js`. The literature workflows run the site build after each issue.
 
+## Fellowship privacy boundary
+
+The fellowship page is unlisted and accessible by direct URL only. Keep the fellowship resource invisible in the registry, omit links from all public pages and site search, exclude it from the sitemap, preserve the noindex meta tag, and never cache it offline. This is not authentication; the page and public repository must contain no confidential data. The fellowship CI check protects this boundary against accidental relisting.
+
 ## Local preview
 
 Serve this directory with any static HTTP server. Opening files directly is insufficient for route and missing-asset checks.
