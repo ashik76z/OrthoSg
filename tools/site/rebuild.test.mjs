@@ -44,7 +44,7 @@ test("one header, footer, error link and responsibility link on every public pag
 });
 
 test("site-wide search data covers vivas, calculators and drills by the names people type", () => {
-  const O = OSG(), text = JSON.stringify([O.vivaCards, O.tools, O.drills]).toLowerCase();
+  const O = OSG(), text = JSON.stringify([O.vivaCards, O.tools, O.drills, O.resources]).toLowerCase();
   for (const q of ["ddh", "scfe", "sufe", "ctev", "lld", "kocher", "mangled", "pinning"]) assert.ok(text.includes(q), q);
   assert.match(rd("search.js"), /\/Mangled\/\.test\(t\.title\) \? 'MESS'/);
   assert.equal(O.tools.find((t) => /Mangled/.test(t.title)).withheld, true);

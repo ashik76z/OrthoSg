@@ -411,3 +411,6 @@ table.reg th[scope=row] a{color:var(--teal-ink);font-weight:700}table.reg small{
 .research-principles{padding:18px 0 35px;border-top:1px solid var(--line)}
 .research-principles summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
 .research-principles p{max-width:66ch;font-size:15px}
+
+.rs-home{display:inline-flex;align-items:center;min-height:44px}
+.rs-end{color:var(--muted);font-size:15px;padding-block:0 28px}

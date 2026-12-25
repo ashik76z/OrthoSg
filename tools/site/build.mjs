@@ -180,8 +180,7 @@ const data = {
   vivaCycle: vivaData.cycle,
   vivaCards: vivaData.cards.map(({ slug, title, week, aliases }) => ({ slug, title, week, aliases })),
   tools: calcs.map((c) => ({ title: c.record.title, href: `/tools#${c.id}`, withheld: c.record.status === "withheld" })),
-  drills: [...rd("lab/draw-the-line/index.html").matchAll(/data-drill="([a-z]+)"[^>]*>([^<]+)</g)].map((m) => ({ title: `Draw the line: ${dec(m[2])}`, href: `/lab/draw-the-line/#${m[1]}` }))
-    .concat({ title: "SCFE pinning in situ", href: "/lab/scfe-pinning/" }, { title: "My weak spots", href: "/lab/weak-spots/" }),
+  drills: [...rd("lab/draw-the-line/index.html").matchAll(/data-drill="([a-z]+)"[^>]*>([^<]+)</g)].map((m) => ({ title: `Draw the line: ${dec(m[2])}`, href: `/lab/draw-the-line/#${m[1]}` })),
   research: [
     { label: "Build a research question", href: "/research#qbuilder" }, { label: "Choose a study design", href: "/research#navigator" },
     { label: "Research prompt library", href: "/research#prompts" }, { label: "Plan the months ahead", href: "/research#planner" },

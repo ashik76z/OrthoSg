@@ -65,7 +65,8 @@
 
 .v-card{min-height:100vh}
 .v-feedback{margin:0 0 18px;font:600 15px/1.5 var(--sans);color:var(--teal-ink)}
-.v-reflect label{width:auto;padding:0 14px}
+.v-reflect span{width:auto;padding:0 14px;font-size:15px;border-radius:var(--osg-r)}
+.v-reflect input{width:100%;height:100%}
 #v-list li[hidden]{display:none}
 /* the station leads; topics sit beside it on wide screens and after it on a phone */
 .v-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px 48px;align-items:start;margin-top:20px;margin-bottom:32px}
@@ -80,3 +81,11 @@
 .v-jump{display:none;margin:6px 0 0}
 @media(min-width:861px){#v-index-list summary{display:none}#v-list{max-height:none}}
 @media(max-width:860px){.v-layout{grid-template-columns:minmax(0,1fr)}.v-jump{display:block}.v-jump a{display:inline-flex;align-items:center;min-height:44px}.v-card{padding:20px 18px}}
+/* until the card is filled its frame holds the space and its empty parts stay unseen */
+.v-card[data-loading]>*{visibility:hidden}
+/* the case comes first: nothing about the expected answer shows before an attempt */
+.v-card h2{margin:2px 0 14px}
+.v-card .v-stem{margin:0 0 16px}
+.v-card .v-status{margin:0 0 8px}
+.v-feedback{font-weight:400;color:var(--osg-slate)}
+@media(max-width:860px){main .intro:has(+.v-layout){padding-block:22px 0}.v-layout{margin-top:10px}.intro .v-jump{margin:0}}

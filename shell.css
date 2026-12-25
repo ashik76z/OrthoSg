@@ -37,6 +37,9 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
   .osg-shell.osg-js .osg-nav a[aria-current=page]{box-shadow:inset 3px 0 0 var(--osg-teal);padding-left:14px}
 }
 
+/* with scripting on, the phone menu starts closed so nothing jumps while the page loads */
+@media(max-width:860px) and (scripting:enabled){.osg-shell:not(.osg-js) .osg-nav{display:none}.osg-shell:not(.osg-js) .osg-toggle{display:inline-grid}}
+
 /* the review line on calculators, drills and games: status comes from content/site/approvals.json */
 .osg-review{margin:16px 0;padding:0 0 0 12px;border-left:3px solid var(--osg-copper);font:400 14px/1.5 var(--osg-sans);color:var(--osg-slate)}
 

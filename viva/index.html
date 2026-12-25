@@ -37,17 +37,16 @@
 <main id="main">
 <section class="wrap intro" aria-labelledby="title">
   <h1 id="title">Paediatric viva practice</h1>
-  <p class="lede">Fictional stations for the FRCS (Tr &amp; Orth). Answer aloud, then check yourself against the evidence. A new featured viva appears each Monday at 08:00 Singapore time.</p>
+  <p class="lede">Fictional FRCS (Tr &amp; Orth) stations. Answer aloud, then check the evidence.</p>
   <p class="v-jump"><a href="#v-all-h">Find another topic</a></p>
 </section>
 <div class="wrap v-layout">
 <noscript><p>This page needs JavaScript to open a card. The topics are listed below.</p></noscript>
-<article class="v-card" id="v-card" aria-labelledby="v-title">
+<article class="v-card" id="v-card" data-loading aria-labelledby="v-title">
   <p class="v-kicker" id="v-week">Weekly viva card</p>
-  <p class="v-status" id="v-status"></p>
   <h2 id="v-title"></h2>
-  <p class="v-angle"><span class="v-label">Exam angle</span> <span id="v-angle"></span></p>
   <div class="v-stem"><span class="v-label">Case</span><p id="v-stem"></p></div>
+  <p class="v-status" id="v-status"></p>
   <p class="v-feedback" id="v-feedback"></p>
   <details class="v-scale" id="v-scale-box">
     <summary>The 4 to 8 scale used with marking guides</summary>
@@ -77,7 +76,8 @@
     <button type="button" class="v-btn alt" id="v-forget" hidden>Forget my review</button>
   </section>
   <details class="v-drawer" id="v-evidence">
-    <summary>Safety trap and verified references</summary>
+    <summary>After you answer: exam angle, safety trap and references</summary>
+    <p class="v-angle"><span class="v-label">Exam angle</span> <span id="v-angle"></span></p>
     <p><span class="v-label">Common unsafe answer</span> <span id="v-trap"></span></p>
     <p class="v-src">Each reference was opened and checked against the question it supports. &ldquo;Partial&rdquo; means it supports part of the question only. Summaries are ours, not the authors&rsquo;.</p>
     <ol id="v-refs" class="v-refs"></ol>
@@ -129,6 +129,7 @@
 </section>
 </div>
 <section class="wrap limits" aria-label="Limits">
+  <p>A new featured viva appears each Monday at 08:00 Singapore time.</p>
   <p>A formative study aid, not a validated assessment. OrthoSG has no separate MRCS viva bank; these cards are written for FRCS-level discussion of children&rsquo;s orthopaedics. Every case is fictional. Never paste a patient&rsquo;s name, NRIC, case number, date of birth or images into any AI assistant.</p>
 </section>
 <p class="wrap v-src"><a href="/atlas#pathways">Linked topic pathways</a> · <a href="/finals">General AI practice prompts</a> are unreviewed assistant output, not FRCS cards.</p>

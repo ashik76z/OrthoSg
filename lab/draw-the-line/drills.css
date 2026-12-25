@@ -6,7 +6,7 @@
 .dl-btn.alt[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
 .dl-btn:disabled{opacity:.55;cursor:default}
 .dl-prompt{max-width:48em;margin:6px 0 12px}
-.dl-stage{position:relative;background:#0b0e14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
+.dl-stage{position:relative;aspect-ratio:1;background:#0b0e14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
 .dl-svg{display:block;width:100%;height:auto;user-select:none}
 .dl-bone{fill:#c9d1d6;fill-opacity:.22;stroke:#d9e1e6;stroke-width:2}
 .dl-epi{fill-opacity:.32}

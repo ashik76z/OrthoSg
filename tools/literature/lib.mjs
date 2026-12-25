@@ -179,7 +179,7 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 .triage{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
 .triage button{border:0;border-left:1px solid var(--line);background:none;padding:6px 14px;font-size:14px}.triage button:first-child{border-left:0}
 .triage button[aria-pressed=true]{background:var(--accent);color:#fff}
-.link{font-size:14px;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 /* my list dock */
 .dock{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--deep);color:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px rgba(17,61,53,.25);display:flex;align-items:center;gap:12px;font-size:14px;transform:translateY(140%);transition:transform .3s;visibility:hidden}
 .dock .keep{display:inline-flex;align-items:center;gap:6px;min-height:44px}.dock button{min-height:44px}.dock.on{transform:none;visibility:visible}.dock button{border:1px solid #ffffff55;background:none;color:#fff;border-radius:6px;padding:6px 12px;font-size:14px}

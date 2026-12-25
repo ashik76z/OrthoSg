@@ -228,3 +228,4 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 .topic-pathway li span{font:600 12px/1.6 var(--sans);color:var(--muted)}
 .topic-pathway li a{min-height:44px;display:flex;align-items:center;color:var(--teal-ink);text-underline-offset:3px;overflow-wrap:anywhere}
 @media(max-width:640px){.pathways>summary span{display:block;margin:0}.topic-pathway li{grid-template-columns:1fr;gap:.1rem;padding:.6rem 0}}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:28px}
