@@ -27,3 +27,15 @@ test("Reviewed viva bank stays separate from planned curriculum",()=>{
  const h=rd("viva/index.html");assert.match(h,/id="v-search"/);assert.match(h,/Not yet clinician-reviewed/);
  assert.equal((h.match(/class="v-planned">[\s\S]*?<\/ul>/)||[""])[0].match(/<li>/g).length,6);
 });
+test("Shorter reading: Atlas references, optional pyramid and one research selector",()=>{
+ for(const slug of ["ddh","elbow-ossification","gartland","perthes","salter-harris","scfe"]){
+  const h=rd("atlas/"+slug+"/index.html");
+  assert.match(h,/<details class="atlas-reading"><summary><h2 id="refs">References<\/h2><\/summary>[\s\S]*?<ol class="refs">/);
+ }
+ const lit=rd("literature/index.html");
+ assert.match(lit,/<details class="w pyramid-disclosure">/);
+ assert.match(lit,/<details class="method-disclosure">/);
+ assert.doesNotMatch(lit,/requestAnimationFrame\(tick\)/);
+ assert.doesNotMatch(rd("research/index.html"),/On behalf of the Paediatric Orthopaedics research team/);
+ assert.match(rd("research/js/app.js"),/<select id="hub-type" name="hubtype" aria-describedby="hub-type-description">/);
+});

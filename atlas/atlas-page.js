@@ -9,6 +9,11 @@
     if (Array.isArray(s) && slug && !s.includes(slug)) localStorage.setItem(KEY, JSON.stringify([...s, slug]));
   } catch { /* storage off: nothing to mark */ }
 
+  // A source link or deep link opens the corresponding reference disclosure.
+  const revealReference = () => { if (location.hash === '#refs') { const d = document.getElementById('refs')?.closest('details'); if (d) d.open = true; } };
+  revealReference();
+  window.addEventListener('hashchange', revealReference);
+  document.querySelectorAll('a[href="#refs"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('refs')?.closest('details'); if (d) d.open = true; }));
   const links = [...document.querySelectorAll('.toc a[href^="#"]')];
   if (!links.length || !('IntersectionObserver' in window)) return;
   const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
