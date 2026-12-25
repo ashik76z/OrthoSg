@@ -44,4 +44,4 @@ export const shellHeader = (current) => `<header class="osg-shell">
 export const homeNavLinks = (current) => NAV.map((n) => `      <a href="${esc(n.href)}"${n.href === "/about.html" ? ' class="nav-about"' : ""}${n.href === current ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("\n");
 
 // assets every shell page loads, once each
-export const SHELL_ASSETS = ['<link rel="stylesheet" href="/shell.css">', '<link rel="stylesheet" href="/search.css">', '<script src="/shell.js" defer></script>', '<script src="/search.js" defer></script>'];
+export const SHELL_ASSETS = ['<link rel="stylesheet" href="/shell.css">', '<link rel="stylesheet" href="/search.css">', '<link rel="stylesheet" href="/ui.css">', '<script src="/shell.js" defer></script>', '<script src="/search.js" defer></script>'];
