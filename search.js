@@ -31,7 +31,7 @@
   const index = (OSG) => {
     if (items.length) return;
     const add = (group, t, h, s = '', m = '', extra = '') => items.push({ group, t, h, s, m, key: fold(`${t} ${s} ${m} ${extra}`), tk: fold(t) });
-    OSG.topics.forEach((t) => add('Topics', t.title, t.steps[0].href, t.steps.map((s) => s.label).join(' · '), `${t.steps.length} linked pages`, t.steps.map((s) => s.kind).join(' ')));
+    OSG.topics.forEach((t) => add('Topics', t.title, t.href, t.steps.map((s) => s.label).join(' · '), `${t.steps.length} linked pages`, t.steps.map((s) => s.kind).join(' ')));
     OSG.resources.forEach((r) => add('Resources', r.title, r.href, r.summary, OSG.labels[r.review], `${r.intent} ${r.audience}`));
     OSG.atlas.forEach((a) => {
       add('Atlas', a.title, a.href, a.desc, 'Atlas', 'radiograph film x-ray');

@@ -37,7 +37,7 @@ const FORM = reg.feedback.form;
 
 // ---------- read the owning files ----------
 // Atlas: order from the Atlas index, details from each page
-const atlasOrder = [...rd("atlas/index.html").matchAll(/href="\/atlas\/([a-z0-9-]+)"/g)].map((m) => m[1]).filter((v, i, a) => a.indexOf(v) === i);
+const atlasOrder = [...rd("atlas/index.html").matchAll(/<li data-region="[a-z-]+"><a href="\/atlas\/([a-z0-9-]+)">/g)].map((m) => m[1]).filter((v, i, a) => a.indexOf(v) === i);
 const atlasDirs = readdirSync(join(ROOT, "atlas")).filter((d) => existsSync(join(ROOT, "atlas", d, "index.html")));
 for (const d of atlasDirs) if (!atlasOrder.includes(d)) fail(`atlas/${d} is not linked from atlas/index.html`);
 const atlas = atlasOrder.map((slug) => {
@@ -120,18 +120,19 @@ const approvedVivaSlugs = new Set(vivaData.cards.filter(c => c.approved).map(c =
 const topics = reg.topics.map((t) => {
   const steps = [];
   for (const s of t.atlas ?? []) { const a = atlasBy[s] ?? fail(`topic ${t.id}: no atlas page ${s}`); steps.push({ kind: "Atlas", label: a.title, href: a.href }); }
-  if (t.finals_topic) steps.push({ kind: "Finals", label: "Practise a spoken viva on this topic", href: vivaHref(t.finals_topic) });
+  if (t.viva_card && !approvedVivaSlugs.has(t.viva_card)) fail(`topic ${t.id}: no reviewed viva ${t.viva_card}`);
+  if (t.viva_card) steps.push({ kind: "Reviewed FRCS viva", label: vivaData.cards.find(c=>c.slug===t.viva_card).title, href: `/viva?card=${encodeURIComponent(t.viva_card)}` });
+  if (t.finals_topic) steps.push({ kind: "Finals · AI practice", label: "Practise a spoken viva (unreviewed AI prompt)", href: vivaHref(t.finals_topic) });
   if (t.papers) {
     const re = new RegExp(t.papers, "i");
     papers.filter((p) => re.test(p.full) || re.test(p.title)).slice(0, 2)
       .forEach((p) => steps.push({ kind: `Literature · Level ${p.level}`, label: p.title, href: p.href }));
   }
   for (const s of t.games ?? []) { const g = gameBy[s] ?? fail(`topic ${t.id}: no game ${s}`); steps.push({ kind: "Practice lab", label: g.name, href: `/games/${g.slug}.html` }); }
-  if (t.viva_card && !approvedVivaSlugs.has(t.viva_card)) fail(`topic ${t.id}: no reviewed viva ${t.viva_card}`);
-  if (t.viva_card) steps.push({ kind: "FRCS viva", label: "Open reviewed viva", href: `/viva?card=${encodeURIComponent(t.viva_card)}` });
+  if (t.viva_card) steps.push({ kind: "Review · optional", label: "Add to My weak spots", href: `/lab/weak-spots/?w=${encodeURIComponent("viva:"+t.viva_card)}` });
   if (t.lab) steps.push({ kind: "Practice lab", label: "Practise image measurement", href: t.lab });
   if (steps.length < 2) fail(`topic ${t.id}: fewer than two destinations`);
-  return { id: t.id, title: t.title, steps };
+  return { id: t.id, title: t.title, href: `/atlas#pathway-${t.id}`, steps };
 });
 const heroTopic = topics.find((t) => t.id === reg.hero_topic) ?? fail("hero_topic not found");
 const film = atlas.filter((a) => !reg.daily.film_exclude.includes(a.slug));
@@ -300,6 +301,14 @@ const learners = { "@type": "Audience", audienceType: "Medical students and orth
 { // the Atlas cards' facts line, after the index's own search metadata
   const pages = Object.fromEntries(atlas.map((a) => [a.slug, { html: out.get(`atlas/${a.slug}/index.html`), approved: a.approved }]));
   out.set("atlas/index.html", atlasCards(out.get("atlas/index.html") ?? rd("atlas/index.html"), pages, fail));
+  const pathways = topics.map(t => `    <details class="topic-pathway" id="pathway-${esc(t.id)}" name="topic-pathways">
+      <summary>${esc(t.title)} <span>${t.steps.length} links</span></summary>
+      <ol>
+${t.steps.map(step=>`        <li><span>${esc(step.kind)}</span><a href="${esc(step.href)}">${esc(step.label)}</a></li>`).join("\n")}
+      </ol>
+    </details>`).join("\n");
+  out.set("atlas/index.html", splice(out.get("atlas/index.html"),"pathways",pathways,"atlas/index.html"));
+
 }
 {
   const f = "games/index.html", h = rd(f), desc = metaOf(h, /<meta name="description" content="([^"]+)"/);

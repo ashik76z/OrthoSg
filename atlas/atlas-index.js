@@ -4,6 +4,19 @@
 // Nothing is sent anywhere. Without JavaScript every card shows and the controls stay hidden.
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // Open the exact topic when linked from search, without recording learner progress.
+  const openPathway = () => {
+    const slug = location.hash.slice(1);
+    if (slug !== "pathways" && !slug.startsWith("pathway-")) return;
+    const section = document.getElementById("pathways");
+    const target = document.getElementById(slug);
+    if (!section || !target || !section.contains(target)) return;
+    section.open = true;
+    if (target !== section) target.open = true;
+    target.scrollIntoView({block:"start",behavior:"auto"});
+  };
+  openPathway();
+  addEventListener("hashchange",openPathway);
   const cards = $$('.cards > li');
   const bar = document.querySelector('.filt');
   const st = bar && bar.querySelector('.filt-st');
