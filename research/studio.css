@@ -406,3 +406,13 @@ table.reg th[scope=row] a{color:var(--teal-ink);font-weight:700}table.reg small{
   .pr-act{flex-direction:column;align-items:flex-end;justify-content:flex-start}
   .hsteps h3{font-size:20px}
 }
+
+/* Compact study selector; no change to planner or prompt data. */
+.typepick-compact{display:block;max-width:520px}
+.type-select-label{display:block;font-size:14px;font-weight:700;margin:0 0 5px}
+.typepick-compact select{width:100%;min-height:48px;padding:10px 14px;font:inherit;background:#fff;color:var(--ink);border:1px solid var(--line-2);border-radius:8px}
+.typepick-compact select:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+#hub-type-description{margin:8px 0 0}
+.research-principles{padding:18px 0 35px;border-top:1px solid var(--line)}
+.research-principles summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
+.research-principles p{max-width:66ch;font-size:15px}

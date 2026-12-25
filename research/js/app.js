@@ -414,13 +414,14 @@ function hubSteps(p) {
   });
 }
 function renderHub() {
-  $('#typePick').innerHTML = PATHWAYS.map((p) => `<label class="tp"><input type="radio" name="hubtype" value="${p.id}"${p.id === HUB.type ? ' checked' : ''}><span><b>${esc(p.name)}</b><i>${esc(p.student)}</i></span></label>`).join('');
-  $('#typePick').onchange = (e) => { if (e.target.name === 'hubtype') { HUB.type = e.target.value; drawHub(); if (location.hash !== `#pathway/${HUB.type}`) history.replaceState(null, '', `#pathway/${HUB.type}`); } };
+  $('#typePick').innerHTML = `<label class="type-select-label" for="hub-type">Study type</label><select id="hub-type" name="hubtype" aria-describedby="hub-type-description">${PATHWAYS.map((p) => `<option value="${esc(p.id)}"${p.id === HUB.type ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select><p id="hub-type-description" class="fine"></p>`;
+  $('#typePick').onchange = (e) => { if (e.target.name === 'hubtype' && PW[e.target.value]) { HUB.type = e.target.value; drawHub(); document.title = `${PW[HUB.type].name} · OrthoSG Research`; if (location.hash !== `#pathway/${HUB.type}`) history.replaceState(null, '', `#pathway/${HUB.type}`); } };
   $$('input[name=hubai]').forEach((r) => { r.onchange = () => { HUB.ai = r.value; ST.platform = r.value; toast(`Prompts will be formatted for ${r.value === 'universal' ? 'any AI' : PLATFORMS[r.value]}`); }; });
   drawHub();
 }
 function drawHub() {
   const p = PW[HUB.type]; const box = $('#hubPanel'); const steps = hubSteps(p);
+  $('#hub-type-description').textContent = p.student;
   const row = (id) => `<li class="pr"><div><b>${esc(P[id].title)}</b><span>${esc(P[id].purpose)}</span></div><div class="pr-act"><button type="button" class="btn sm" data-cp="${id}">Copy</button><a class="linkbtn" href="#prompt/${id}">Fill in first</a></div></li>`;
   box.innerHTML = `<h2 class="hub-h"><span class="hn">2</span> Plan your time</h2>
    <div class="dash">
@@ -518,7 +519,7 @@ function route() {
   if (LEGACY_VIEW[h]) { [h, drawer] = LEGACY_VIEW[h]; }
   if (/^prompt\/[A-W]\d$/.test(h) && P[h.split('/')[1]]) { view = 'prompts'; arg = h.split('/')[1]; }
   else if (/^prompts\/stage\/[1-8]$/.test(h)) { view = 'prompts'; }
-  else if (/^pathway\/[a-z]+$/.test(h) && PW[h.split('/')[1]]) { view = 'home'; if (HUB.type !== h.split('/')[1]) { HUB.type = h.split('/')[1]; const r = $(`input[name=hubtype][value="${HUB.type}"]`); if (r) r.checked = true; drawHub(); } if (!first) { $('#hubPanel').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } first = false; $$('.view').forEach((v) => v.classList.toggle('on', v.id === 'home')); document.title = `${PW[HUB.type].name} · OrthoSG Research`; return; }
+  else if (/^pathway\/[a-z]+$/.test(h) && PW[h.split('/')[1]]) { view = 'home'; if (HUB.type !== h.split('/')[1]) { HUB.type = h.split('/')[1]; const r = $('#hub-type'); if (r) r.value = HUB.type; drawHub(); } $$('.view').forEach((v) => v.classList.toggle('on', v.id === 'home')); if (!first) { $('#hubPanel').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } first = false; document.title = `${PW[HUB.type].name} · OrthoSG Research`; return; }
   else if (h === 'pathways') { view = 'home'; }
   else if (/^ex-[a-z]+$/.test(h)) { view = 'toolkit'; drawer = 'k-examples'; arg = h; }
   else if (document.getElementById(h)?.classList.contains('view')) view = h;
