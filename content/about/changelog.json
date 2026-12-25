@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-25",
+      "type": "improvement",
+      "title": "Lab figures drawn from real bones",
+      "body": "The six line drills and the hip pinning views now use real adult bone shapes instead of line drawings, and the reference lines are measured from the same bones. Each line drill can be turned in 3D and has a simulated film look. Growth plates, fractures and slips are still placed by hand."
+    },
+    {
+      "date": "2026-12-25",
       "type": "new",
       "title": "3D anatomy in the Atlas",
       "body": "The elbow ossification page now opens on a 3D elbow made from real bone shapes. A new page covers the skeleton, spine and limbs: turn a region, tap a part to name it, and switch bones, muscles and arteries on or off. It is adult reference anatomy, built from the BodyParts3D open dataset."
@@ -12,12 +18,6 @@
       "type": "improvement",
       "title": "Arcade games sharpened",
       "body": "Night Float bleeps now arrive without a priority label in Standard and Hard, so learners triage for themselves. Gait Detective picks the left or right leg at random each round. On phones, film captions sit clear of the images and Cobb Angle Sniper is larger and easier to tap."
-    },
-    {
-      "date": "2026-12-21",
-      "type": "improvement",
-      "title": "Viva sources and saved progress",
-      "body": "Every viva prompt now has at least one PubMed source. The calculators, drills, SCFE pinning and the Arcade offer an optional \"Keep my progress on this device\" box, off by default."
     }
   ]
 }

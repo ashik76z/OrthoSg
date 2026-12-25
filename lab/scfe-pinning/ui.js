@@ -1,5 +1,6 @@
 'use strict';
-// OrthoSG SCFE pinning simulator page. Draws two schematic fluoroscopy views and a rotating screening view.
+// OrthoSG SCFE pinning simulator page. Draws two simulated fluoroscopy views of real bone shapes and a rotating screening view
+// (film.js works out the pictures; pinning.js holds the geometry that is scored). If the bones cannot load, a line drawing is used.
 // Two modes: Learn (views follow the wire, with a step guide) and Test (views show only the last image taken; images,
 // wire passes and time are counted). Inputs are integer sliders only. Nothing is stored or sent. DRAFT FOR CLINICIAN REVIEW.
 (function () {
@@ -67,6 +68,20 @@
     const p = (d) => { const t = (d * Math.PI) / 180; return `${fix(r * Math.cos(t))},${fix(-r * Math.sin(t))}`; };
     return `M${p(from)} A${r},${r} 0 ${to - from > 180 ? 1 : 0} 0 ${p(to)}`;
   }
+  // simulated views of real bone, worked out once for each slip and beam angle and kept
+  let bones = null; const films = new Map();
+  function film(view) {
+    const beam = view === 'ap' ? 0 : view === 'lat' ? -90 : view, key = `${S.cas.slip}|${view}`; // the lateral is shown with the front of the hip uppermost
+    if (films.has(key)) return films.get(key);
+    const v = window.OSG_PINFILM.view(bones, { neckAxis: P.neckAxis, slip: S.cas.slip, beam, socket: view === 'ap' });
+    const c = document.createElement('canvas'); c.width = v.W; c.height = v.H;
+    const x = c.getContext('2d'), d = x.createImageData(v.W, v.H);
+    for (let i = 0; i < v.alpha.length; i++) { d.data[i * 4] = 222; d.data[i * 4 + 1] = 227; d.data[i * 4 + 2] = 232; d.data[i * 4 + 3] = Math.round(255 * v.alpha[i]); }
+    x.putImageData(d, 0, 0);
+    if (films.size > 120) films.clear();
+    const url = c.toDataURL(); films.set(key, url); return url;
+  }
+
   /** the schematic femur (neck, shaft, trochanters) as one silhouette with a cortical rim: shapes drawn once with a
    *  bright stroke and again on top without, so only the outer edge of the union keeps its rim */
   function femur(g, view) {
@@ -95,8 +110,8 @@
     }
     const g = fovFrame(svg);
     const anat = el('g', { filter: 'url(#pn-soft)' }, g);
-    femur(anat, view);
-    el('circle', { cx: 0, cy: 0, r: P.R, class: 'pn-head' }, anat);
+    if (bones) { el('image', { x: -48, y: -56, width: 116, height: 112, href: film(view) }, anat); el('circle', { cx: 0, cy: 0, r: P.R, class: 'pn-joint' }, g); }
+    else { femur(anat, view); el('circle', { cx: 0, cy: 0, r: P.R, class: 'pn-head' }, anat); }
     el('polyline', { points: P.physisRim(S.cas.slip).concat([P.physisRim(S.cas.slip)[0]]).map((q) => pt(q, view)).join(' '), class: 'pn-physis' }, g);
     el('rect', { x: -48, y: -56, width: 116, height: 112, class: 'pn-grain', filter: 'url(#pn-grain)' }, g);
     if (ideal) {
@@ -115,7 +130,7 @@
     fovRing(svg);
     const t = el('text', { x: -46, y: -50, class: 'pn-label' }, svg); t.textContent = label;
     const m = el('text', { x: 64, y: -50, class: 'pn-label', 'text-anchor': 'end' }, svg); m.textContent = view === 'lat' ? 'anterior ↑' : 'lateral →';
-    const sch = el('text', { x: -46, y: 53, class: 'pn-tag' }, svg); sch.textContent = 'schematic';
+    const sch = el('text', { x: -46, y: 53, class: 'pn-tag' }, svg); sch.textContent = bones ? 'simulated' : 'schematic';
   }
 
   const describe = (set, view) => P.describeImage(P.wire(set), set.depth, view);
@@ -128,7 +143,7 @@
 
   function render() {
     for (const k of SLIDERS) { $('pn-' + k + '-v').textContent = S[k]; $('pn-' + k).setAttribute('aria-valuetext', P.sayNumber(S[k], UNITS[k])); }
-    const caseTxt = `Slip angle ${S.cas.slip}° (${S.cas.grade}, schematic case ${S.seed})`;
+    const caseTxt = `Slip angle ${S.cas.slip}° (${S.cas.grade}, case ${S.seed})`;
     if ($('pn-case').textContent !== caseTxt) $('pn-case').textContent = caseTxt;   // live region: announce only a new case
     const live = settings(S), test = S.mode === 'test';
     const sc = P.score(P.wire(S), S.depth, S.cas.slip);
@@ -136,10 +151,10 @@
     if (test && !T.done) { apSet = T.snap.ap; latSet = T.snap.lat; arcSet = T.snap.arc; arcRot = T.snap.arc ? T.snap.arc.rot : S.rot; ideal = false; }
     else if (test) { ideal = true; sfx = ' (after check)'; }   // the reveal: final placement with the centre-centre wire
     draw($('pn-ap'), 'ap', 'AP' + sfx, apSet, ideal);
-    draw($('pn-lat'), 'lat', 'Frog lateral' + sfx, latSet, ideal);
+    draw($('pn-lat'), 'lat', 'Lateral' + sfx, latSet, ideal);
     draw($('pn-arc'), arcRot, `Beam ${arcRot}°`, arcSet, false);
     $('pn-ap').setAttribute('aria-label', apSet ? describe(apSet, 'ap') : 'AP view: no image yet.');
-    $('pn-lat').setAttribute('aria-label', latSet ? describe(latSet, 'lat') : 'Frog-lateral view: no image yet.');
+    $('pn-lat').setAttribute('aria-label', latSet ? describe(latSet, 'lat') : 'Lateral view: no image yet.');
     $('pn-arc').setAttribute('aria-label', arcSet ? describe(arcSet, arcRot) : 'Screening view: no image yet.');
     $('pn-arc-read').textContent = arcRead(arcSet, arcRot);
     if (test) renderTest(); else { renderGuide(sc); if (S.checked) report(sc); else $('pn-out').textContent = ''; }
@@ -176,7 +191,7 @@
     line(ul, sc.apCentre, `AP: wire passes ${sc.apOff} mm from the head centre (centre zone ${fix(P.TOL.centre)} mm).`);
     line(ul, sc.latCentre, `Lateral: wire passes ${sc.latOff} mm from the head centre (centre zone ${fix(P.TOL.centre)} mm).`);
     if (sc.penetrated) line(ul, false, `Tip is ${fix(-sc.gap)} mm through the articular surface.` + (sc.hiddenOnStandardViews ? ` It looks inside the head on both AP and lateral; it is seen outside only with the beam at ${sc.revealedAt[0]}° to ${sc.revealedAt[sc.revealedAt.length - 1]}°.` : ''));
-    else if (!sc.crossesPhysis) line(ul, false, sc.neckBreach ? 'Tip has left the femoral neck.' : 'Tip has not crossed the physis yet.');
+    else if (!sc.crossesPhysis) line(ul, false, 'Tip has not crossed the physis yet.');
     else line(ul, sc.tipOk, `Tip is ${sc.gap} mm short of the articular surface (pass ${P.TOL.tipMin} to ${P.TOL.tipMax} mm; the technique paper describes about 3 mm, this page asks for at least 5).`);
     const p = document.createElement('p'); p.className = 'pn-angle';
     p.textContent = `Angle between the wire and the perpendicular to the physis: ${sc.angleToPhysisNormal}°. Shown for discussion, not scored.`;
@@ -314,9 +329,10 @@
     $('pn-shot-ap').addEventListener('click', () => shoot('ap'));
     $('pn-shot-lat').addEventListener('click', () => shoot('lat'));
     $('pn-shot-arc').addEventListener('click', () => shoot('arc'));
-    $('pn-3d').addEventListener('click', (e) => { e.currentTarget.disabled = true; import('/lab/scfe-pinning/view3d.js').then((m) => m.mount($('pn-3d-host'), P)).catch(() => { $('pn-3d-host').hidden = false; $('pn-3d-host').classList.add('pn-3d-msg'); $('pn-3d-host').textContent = 'The 3D view could not load on this device. The two flat views show everything you need.'; }); });
+    $('pn-3d').addEventListener('click', (e) => { e.currentTarget.disabled = true; import('/lab/scfe-pinning/view3d.js').then((m) => m.mount($('pn-3d-host'), P, bones)).catch(() => { $('pn-3d-host').hidden = false; $('pn-3d-host').classList.add('pn-3d-msg'); $('pn-3d-host').textContent = 'The 3D view could not load on this device. The two flat views show everything you need.'; }); });
     $('pn-mode-help').textContent = HELP.learn;
     sources(); render();
+    if (window.OSG_PINFILM) window.OSG_PINFILM.load().then((b) => { bones = b; render(); }).catch(() => {}); // the line drawing stays
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

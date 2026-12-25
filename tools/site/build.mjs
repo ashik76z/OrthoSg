@@ -128,7 +128,7 @@ const approvedVivaSlugs = new Set(vivaData.cards.filter(c => c.approved).map(c =
 const topics = reg.topics.map((t) => {
   const steps = [];
   for (const s of t.atlas ?? []) { const a = atlasBy[s] ?? fail(`topic ${t.id}: no atlas page ${s}`); steps.push({ kind: "Atlas", label: a.title, href: a.href }); }
-  if (t.lab) steps.push({ kind: "Practice lab", label: t.lab.startsWith("/lab/draw-the-line/") ? "Draw the line on a schematic film" : "Rehearse pinning in situ", href: t.lab });
+  if (t.lab) steps.push({ kind: "Practice lab", label: t.lab.startsWith("/lab/draw-the-line/") ? "Draw the line on real bone shapes" : "Rehearse pinning in situ", href: t.lab });
   if (t.viva_card && !approvedVivaSlugs.has(t.viva_card)) fail(`topic ${t.id}: no reviewed viva ${t.viva_card}`);
   if (t.viva_card) steps.push({ kind: "Reviewed FRCS viva", label: vivaData.cards.find(c=>c.slug===t.viva_card).title, href: `/viva?card=${encodeURIComponent(t.viva_card)}` });
   if (t.finals_topic) steps.push({ kind: "Finals · AI practice", label: "Practise a spoken viva (unreviewed AI prompt)", href: vivaHref(t.finals_topic) });

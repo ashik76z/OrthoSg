@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SCFE pinning in situ · OrthoSG</title>
-<meta name="description" content="Place a guidewire for in situ fixation of a slipped capital femoral epiphysis on two schematic fluoroscopy views, then screen the hip through an arc.">
+<meta name="description" content="Place a guidewire for in situ fixation of a slipped capital femoral epiphysis on two simulated fluoroscopy views, then screen the hip through an arc.">
 <meta name="theme-color" content="#0b0e14">
 <link rel="canonical" href="https://www.orthosg.org/lab/scfe-pinning/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,6 +21,7 @@
 <script src="/search.js" defer></script>
 <script src="/keep.js" defer></script>
 <script src="/lab/scfe-pinning/pinning.js" defer></script>
+<script src="/lab/scfe-pinning/film.js" defer></script>
 <script src="/lab/scfe-pinning/ui.js" defer></script>
 <link rel="stylesheet" href="/ui.css">
 </head>
@@ -71,7 +72,7 @@
     <progress id="pn-guide-bar" max="5" value="0" aria-labelledby="pn-guide-prog"></progress>
     <ol class="pn-steps" id="pn-steps">
       <li><span class="pn-tick" aria-hidden="true"></span><span>On the AP view, set the height and tilt so the wire aims at the centre of the epiphysis.</span> <span class="pn-vh pn-state"></span></li>
-      <li><span class="pn-tick" aria-hidden="true"></span><span>On the frog-lateral view, set the anterior offset and tilt so the wire aims at the centre of the epiphysis.</span> <span class="pn-vh pn-state"></span></li>
+      <li><span class="pn-tick" aria-hidden="true"></span><span>On the lateral view, set the anterior offset and tilt so the wire aims at the centre of the epiphysis.</span> <span class="pn-vh pn-state"></span></li>
       <li><span class="pn-tick" aria-hidden="true"></span><span>Advance the wire until the tip is 5 to 8 mm short of the joint.</span> <span class="pn-vh pn-state"></span></li>
       <li><span class="pn-tick" aria-hidden="true"></span><span>Screen through the arc: turn the beam from 0° to 175° and check the tip looks inside the head at every angle.</span> <span class="pn-vh pn-state"></span></li>
       <li><span class="pn-tick" aria-hidden="true"></span><span>Check placement.</span> <span class="pn-vh pn-state"></span></li>
@@ -97,10 +98,10 @@
     </defs>
   </svg>
   <div class="pn-views">
-    <figure id="pn-ap-fig"><svg id="pn-ap" viewBox="-48 -56 116 112" role="img" aria-label="AP view of the schematic hip with the guidewire"></svg></figure>
-    <figure id="pn-lat-fig"><svg id="pn-lat" viewBox="-48 -56 116 112" role="img" aria-label="Frog-lateral view of the schematic hip with the guidewire"></svg></figure>
+    <figure id="pn-ap-fig"><svg id="pn-ap" viewBox="-48 -56 116 112" role="img" aria-label="AP view of the hip with the guidewire"></svg></figure>
+    <figure id="pn-lat-fig"><svg id="pn-lat" viewBox="-48 -56 116 112" role="img" aria-label="Lateral view of the hip with the guidewire"></svg></figure>
   </div>
-  <p class="pn-note pn-schem">Schematic, not an anatomical model. The views are drawn to look like an image intensifier; the femur outline, trochanters and acetabular roof are decoration only and nothing is measured from them.</p>
+  <p class="pn-note pn-schem">Simulated views of real adult bone shapes, not radiographs. The thin circle is the joint surface and the dashed line is the rim of the growth plate; both are what is scored. The lateral looks along the leg, square to the AP, so the shaft is seen almost end-on and not to the side as on a frog lateral. The socket is shown on the AP only.</p>
   <div class="pn-bar pn-shots pn-test-only">
     <button type="button" class="dl-btn" id="pn-shot-ap">Take AP image</button>
     <button type="button" class="dl-btn" id="pn-shot-lat">Take lateral image</button>
@@ -110,7 +111,7 @@
     <label class="pn-sl"><span>Height at the neck base <output id="pn-apY-v"></output> mm</span><input type="range" id="pn-apY" min="-60" max="20" step="1" value="-15"></label>
     <label class="pn-sl"><span>Tilt <output id="pn-apDeg-v"></output>°</span><input type="range" id="pn-apDeg" min="-10" max="60" step="1" value="0"></label>
     </fieldset>
-    <fieldset><legend>Frog-lateral view</legend>
+    <fieldset><legend>Lateral view</legend>
     <label class="pn-sl"><span>Anterior offset at the neck base <output id="pn-latZ-v"></output> mm</span><input type="range" id="pn-latZ" min="-20" max="90" step="1" value="20"></label>
     <label class="pn-sl"><span>Tilt <output id="pn-latDeg-v"></output>°</span><input type="range" id="pn-latDeg" min="-60" max="20" step="1" value="0"></label>
     </fieldset>
@@ -161,10 +162,11 @@
   <ol class="dl-src" id="pn-src"></ol>
 </section>
 <section class="wrap limits" aria-label="Limits">
-  <p>The femur is a schematic: a sphere for the epiphysis, a flat physis and a straight neck, with the slip modelled as the neck swinging forward on the head. It is not an anatomical model, not a radiograph and not a patient image. The wire settings are read where the wire crosses the base of the neck. Nothing you set is stored or sent.</p>
+  <p>The bones are real adult shapes with a slip made by hand, because no open child model was found: the head is cut along a flat growth plate, then slides back and tilts on the neck. Adult proportions differ from a child&rsquo;s, and a real slip also remodels the neck, which is not shown. Scoring uses a perfect sphere for the joint surface and a flat growth plate, set to the size and place of the bone; the real head bulges up to 1 mm outside that sphere. This is not a radiograph and not a patient image. The wire settings are read where the wire crosses a plane level with the base of the neck. Nothing you set is stored or sent.</p>
+  <p>BodyParts3D, &copy; The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC Attribution 4.0 International</a>. Posed, divided and scaled by OrthoSG.</p>
 </section>
 <!-- site:review:start -->
-<p class="osg-review wrap">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 0d6e314.</p>
+<p class="osg-review wrap">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision bdd4f49.</p>
 <!-- site:review:end -->
 </main>
 <footer class="osg-foot" id="site-foot">
