@@ -15,6 +15,7 @@
 .ed-plate img{display:block;max-height:320px;width:100%;object-fit:contain;background:#152825}
 .ed-plate figcaption{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px;font-size:13px}
 .ed-plate figcaption span{font-size:11px;letter-spacing:.1em;font-weight:700}
+.ed-image-credit{display:block;flex-basis:100%;font-size:11px;line-height:1.45;color:#405b52;border-top:1px solid #d0d9d0;padding-top:8px}
 .ed-plate a{color:#215541;font-weight:600;text-decoration-thickness:1px}
 .ed-paths{border-top:1px solid #bfcac0;padding:30px 0 20px}
 .ed-paths h2,.ed-about h2{font-size:clamp(27px,3.2vw,38px);line-height:1.16}
