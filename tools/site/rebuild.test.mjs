@@ -45,9 +45,8 @@ test("one header, footer, error link and responsibility link on every public pag
 
 test("site-wide search data covers vivas, calculators and drills by the names people type", () => {
   const O = OSG(), text = JSON.stringify([O.vivaCards, O.tools, O.drills, O.resources]).toLowerCase();
-  for (const q of ["ddh", "scfe", "sufe", "ctev", "lld", "kocher", "mangled", "pinning"]) assert.ok(text.includes(q), q);
-  assert.match(rd("search.js"), /\/Mangled\/\.test\(t\.title\) \? 'MESS'/);
-  assert.equal(O.tools.find((t) => /Mangled/.test(t.title)).withheld, true);
+  for (const q of ["ddh", "scfe", "sufe", "ctev", "lld", "kocher", "pinning"]) assert.ok(text.includes(q), q);
+  assert.ok(!O.tools.some((t) => t.withheld));
   assert.doesNotMatch(rd("site-data.js"), /fellowship/i);
 });
 
@@ -93,11 +92,10 @@ test("Finals prompts give no rating without an answer and claim no official mark
   assert.match(part("p-imaging"), /do not claim to be showing or interpreting an image/);
 });
 
-test("Research: exposure comes before outcome, and approval sits before data collection", () => {
+test("Research: exposure comes before outcome, and the page states that approval or a waiver is assumed", () => {
   assert.match(rd("research/js/data/pathways.js"), /grouped by an exposure or treatment already recorded, then compared on a later outcome/);
-  const a = rd("research/js/app.js");
-  assert.ok(a.indexOf("Confirm approval before any data") < a.indexOf("Collect or find the data"));
-  assert.doesNotMatch(rd("research/index.html") + a, /assum(es|ing) (your IRB )?approval/i);
+  assert.match(rd("research/index.html"), /assumes your IRB approval or waiver is already in place\. Never paste patient details/);
+  assert.match(rd("research/js/app.js"), /assuming approval or waiver is in place/);
 });
 
 test("the elbow lesson shows the same four steps on each page that carries it", () => {

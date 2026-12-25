@@ -56,43 +56,10 @@ test("Ottawa knee: negative with none, positive with each single finding", () =>
   assert.equal(C.ottawaKnee({ age55: T, fibularHead: T, isolatedPatella: T, cannotFlex90: T, unableToBearWeight: T }).found.length, 5);
 });
 
-const M = (o) => C.mess({ energy: "low", ischaemia: "perfused", shock: "sbpAbove90", age: "under30", ischaemiaHours: 0, ...o });
-test("MESS: incomplete input gives no score, including a missing or impossible duration", () => {
-  assert.deepEqual(C.mess({}), { complete: false, score: null });
-  assert.equal(M({ age: undefined }).complete, false);
-  assert.equal(M({ energy: "extreme" }).complete, false);
-  for (const ischaemiaHours of [undefined, null, "7", -1, 6.5, 25]) assert.equal(M({ ischaemiaHours }).complete, false, String(ischaemiaHours));
-});
-
-test("MESS: ischaemia points double only after more than six hours, and nothing else changes", () => {
-  const w = (ischaemiaHours) => M({ energy: "high", ischaemia: "pulseAbsent", ischaemiaHours });
-  for (const h of [0, 1, 5, 6]) { assert.equal(w(h).score, 5, `${h} h`); assert.equal(w(h).doubled, F); }
-  for (const h of [7, 24]) { assert.equal(w(h).score, 7, `${h} h`); assert.equal(w(h).doubled, T); }
-  assert.equal(w(6).atOrAboveJohansenThreshold, F); assert.equal(w(7).atOrAboveJohansenThreshold, T);
-  for (const energy of Object.keys(C.MESS.energy)) for (const ischaemia of Object.keys(C.MESS.ischaemia)) for (const shock of Object.keys(C.MESS.shock)) for (const age of Object.keys(C.MESS.age)) {
-    const early = C.mess({ energy, ischaemia, shock, age, ischaemiaHours: 6 }), late = C.mess({ energy, ischaemia, shock, age, ischaemiaHours: 7 });
-    assert.equal(late.score - early.score, C.MESS.ischaemia[ischaemia]);
-    for (const k of ["energy", "shock", "age"]) assert.equal(late.parts[k], early.parts[k]);
-  }
-});
-
-test("MESS: minimum 2, maximum 14, threshold flips between 6 and 7", () => {
-  assert.equal(M().score, 2);
-  const most = { energy: "veryHigh", ischaemia: "coolParalysedInsensate", shock: "persistent", age: "over50" };
-  assert.equal(M(most).score, 11); assert.equal(M({ ...most, ischaemiaHours: 7 }).score, 14);
-  const six = M({ energy: "high", ischaemia: "pulseAbsent", shock: "transient" }), seven = M({ energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "from30to50" });
-  assert.equal(six.score, 6); assert.equal(six.atOrAboveJohansenThreshold, F);
-  assert.equal(seven.score, 7); assert.equal(seven.atOrAboveJohansenThreshold, T);
-});
-
-test("MESS stays withheld until its record is approved: no live form, score or practice on the page", () => {
-  const status = JSON.parse(readFileSync(join(ROOT, "content/site/approvals.json"), "utf8")).items.find((i) => i.id === "calc-mess").status;
-  const section = page.slice(page.indexOf('id="mess"'), page.indexOf("</section>", page.indexOf('id="mess"')));
-  assert.ok(section.startsWith(`id="mess" data-review="${status}"`));
-  const live = section.replace(/<template[\s\S]*?<\/template>/, "");
-  assert.doesNotMatch(live, /<form|<input|c-out/);
-  if (status === "withheld") assert.match(live, /Withheld pending clinical review/);
-  assert.match(live, /Scores should never be the sole basis for amputation/);
+test("MESS is not on the site: no section, rule, practice case or search entry", () => {
+  for (const f of ["calc/index.html", "calc/rules.js", "calc/calc.js", "site-data.js", "lab/weak-spots/catalogue.js"])
+    assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /\bMESS\b|\bmess\b|Mangled Extremity/, f);
+  assert.equal(C.practiceCase("mess", 1), null);
 });
 
 test("the count in the description and introduction matches the calculators that are not withheld", () => {
@@ -262,7 +229,6 @@ const EXPECT = {
     return r.ankleSeries && r.footSeries ? "Ankle and foot series" : r.ankleSeries ? "Ankle series only" : r.footSeries ? "Foot series only" : "Neither series";
   },
   ottawaKnee: (c) => (C.ottawaKnee(c.inputs).radiography ? "Yes: the rule is positive" : "No: the rule is negative"),
-  mess: (c) => String(C.mess(c.inputs).score),
   scfe: (c) => {
     const i = c.inputs;
     const g = C.southwick({ affected: i.affected, reference: i.reference, bilateral: i.bilateral }).grade;
@@ -357,13 +323,13 @@ test("Practice: Ottawa ankle drivers are the reasons the rule gives; Kocher driv
 
 test("URL hash: encode and parse round-trip; junk parses safely", () => {
   assert.equal(C.encodeHash("kocher", [["fever", "1"], ["esr40", "1"]]), "#kocher?fever=1&esr40=1");
-  assert.equal(C.encodeHash("mess", []), "#mess");
+  assert.equal(C.encodeHash("pirani", []), "#pirani");
   assert.deepEqual(C.parseHash("#kocher?fever=1&esr40=1"), { id: "kocher", params: [["fever", "1"], ["esr40", "1"]] });
   assert.deepEqual(C.parseHash("#ottawa-ankle"), { id: "ottawa-ankle", params: [] });
   const h = C.encodeHash("paley", [["sex", "girls"], ["ageYears", "3"], ["ageMonths", "1"]]);
   assert.deepEqual(C.parseHash(h), { id: "paley", params: [["sex", "girls"], ["ageYears", "3"], ["ageMonths", "1"]] });
   for (const bad of ["", "#", "#<img>", "#1abc", "#a b", null, undefined]) assert.equal(C.parseHash(bad), null, String(bad));
-  assert.deepEqual(C.parseHash("#mess?energy=%3Cscript%3E").params, [["energy", "<script>"]]); // returned as data; the page only matches it against its own option values
+  assert.deepEqual(C.parseHash("#paley?sex=%3Cscript%3E").params, [["sex", "<script>"]]); // returned as data; the page only matches it against its own option values
 });
 
 // ---- Round 2: option explanations, epiphysiodesis timing, edge cases ----
@@ -417,14 +383,6 @@ test("Explanations: Ottawa knee lists the findings present", () => {
   assert.match(ex[1], /any one finding makes the rule positive\. Present: tenderness at the head of the fibula\./);
 });
 
-test("Explanations: MESS shows each component's points and the threshold side", () => {
-  const c = { calc: "mess", inputs: { energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "under30", ischaemiaHours: 2 }, options: ["5", "6", "7", "8"], answerIndex: 1 };
-  const ex = C.explainOptions(c);
-  assert.equal(ex[1], "6: correct. Energy 3 (high) + ischaemia 2 (pulse absent, 2 h) + shock 1 (transient hypotension) + age 0 (under 30) = 6, below the threshold of 7 used in Johansen’s series.");
-  assert.equal(ex[0], "5: energy 3 + ischaemia 2 + shock 1 + age 0 = 6, not 5.");
-  assert.match(ex[2], /7 would be at or above the threshold of 7, and this case is below it\.$/);
-});
-
 test("Explanations: SCFE shows the computed difference and the band edges", () => {
   const c = { calc: "scfe", inputs: { affected: 40, reference: 10, bilateral: F, canBearWeight: "yes" }, options: ["Mild, stable", "Moderate, stable", "Moderate, unstable", "Severe, stable"], answerIndex: 1 };
   const ex = C.explainOptions(c);
@@ -464,7 +422,6 @@ test("Edge cases: about one in four, each on a rule edge, still answered by the 
       || ((i.fifthMetatarsalBase || i.navicular) && !i.midfootPain)
       || (i.malleolarPain && !i.lateralMalleolus && !i.medialMalleolus && !i.unableToBearWeight && (i.fifthMetatarsalBase || i.navicular)),
     ottawaKnee: (i) => Object.values(i).filter((v) => v === T).length === 1,
-    mess: (i) => [6, 7].includes(C.mess(i).score),
     scfe: (i) => [30, 50].includes(C.southwick(i).difference),
     pirani: (i) => [0.5, 5.5].includes(C.pirani(i).total),
     paley: (i) => i.ageYears * 12 + i.ageMonths === C.PALEY_MONTHS[i.sex].length - 1,

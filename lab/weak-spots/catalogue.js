@@ -7,7 +7,7 @@
   // viva:generated:end
   const items = [];
   for (const {id,label} of viva) items.push({ kind: 'viva', id, label, href: '/viva?card=' + encodeURIComponent(id), draft: false });
-  [['kocher', 'Kocher criteria'], ['ottawa-ankle', 'Ottawa ankle rules'], ['ottawa-knee', 'Ottawa knee rule'], ['mess', 'Mangled Extremity Severity Score'],
+  [['kocher', 'Kocher criteria'], ['ottawa-ankle', 'Ottawa ankle rules'], ['ottawa-knee', 'Ottawa knee rule'],
     ['scfe', 'SCFE slip angle and stability'], ['pirani', 'Pirani clubfoot score'], ['paley', 'Paley multiplier']]
     .forEach(([id, label]) => items.push({ kind: 'tool', id, label, href: '/tools#' + id, draft: false }));
   [['klein', "Klein's line"], ['ahl', 'Anterior humeral line'], ['cobb', 'Cobb angle'], ['baumann', "Baumann's angle"], ['shenton', "Shenton's line"], ['critoe', 'CRITOE order']]

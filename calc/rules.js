@@ -17,11 +17,6 @@
     stiell1995: { cite: 'Stiell IG, Greenberg GH, Wells GA, et al. Derivation of a decision rule for the use of radiography in acute knee injuries. Ann Emerg Med 1995;26(4):405-13.', pmid: '7574120', doi: '10.1016/s0196-0644(95)70106-0' },
     stiell1996: { cite: 'Stiell IG, Greenberg GH, Wells GA, et al. Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA 1996;275(8):611-5.', pmid: '8594242', doi: null },
     bulloch2003: { cite: 'Bulloch B, Neto G, Plint A, et al. Validation of the Ottawa Knee Rule in children: a multicenter study. Ann Emerg Med 2003;42(1):48-55.', pmid: '12827123', doi: '10.1067/mem.2003.196' },
-    johansen1990: { cite: 'Johansen K, Daines M, Howey T, Helfet D, Hansen ST. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma 1990;30(5):568-72.', pmid: '2342140', doi: '10.1097/00005373-199005000-00007' },
-    fodor2012: { cite: 'Fodor L, Sobec R, Sita-Alb L, Fodor M, Ciuce C. Mangled lower extremity: can we trust the amputation scores? Int J Burns Trauma 2012;2(1):51-8.', pmid: '22928167', doi: null },
-    schiro2015: { cite: 'Schir\u00f2 GR, Sessa S, Piccioli A, Maccauro G. Primary amputation vs limb salvage in mangled extremity: a systematic review of the current scoring system. BMC Musculoskelet Disord 2015;16:372.', pmid: '26796522', doi: '10.1186/s12891-015-0832-7' },
-    bosse2001: { cite: 'Bosse MJ, MacKenzie EJ, Kellam JF, et al. A prospective evaluation of the clinical utility of the lower-extremity injury-severity scores. J Bone Joint Surg Am 2001;83(1):3-14.', pmid: '11205855', doi: '10.2106/00004623-200101000-00002' },
-    fagelman2002: { cite: 'Fagelman MF, Epps HR, Rang M. Mangled extremity severity score in children. J Pediatr Orthop 2002;22(2):182-4.', pmid: '11856926', doi: null },
     loder1993: { cite: 'Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40.', pmid: '8354671', doi: '10.2106/00004623-199308000-00002' },
     lim2023: { cite: 'Lim JH, Song H, Kang GR, Kim S, Jung ST. Relationship between slip severity and BMI in patients with slipped capital femoral epiphysis treated with in situ screw fixation. J Pers Med 2023;13(4):604.', pmid: '37108990', doi: '10.3390/jpm13040604' },
     enweluzo2024: { cite: 'Enweluzo GO, Ohadugha AG, Ezenwa-Ahanene IC, Udechukwu OI, Edem UI. Management outcome of congenital talipes equinovarus (clubfoot) using Ponseti protocol at Lagos University Teaching Hospital. J West Afr Coll Surg 2024;14(3):270-4.', pmid: '38988436', doi: '10.4103/jwas.jwas_106_23' },
@@ -77,32 +72,6 @@
   }
   /* /review:calc-ottawa-knee */
 
-  /* review:calc-mess */
-  // MESS: points as tabulated by Schiro 2015 (Table 2); threshold from Johansen 1990 (7 or more).
-  // Ischaemia points double when ischaemia has lasted more than six hours (Fodor 2012, table of the MESS).
-  // Schiro 2015 leaves the doubling out, and Johansen's full text has not been read, so this rule needs sign-off.
-  const MESS = {
-    energy: { low: 1, medium: 2, high: 3, veryHigh: 4 },
-    ischaemia: { perfused: 1, pulseAbsent: 2, coolParalysedInsensate: 3 },
-    shock: { sbpAbove90: 0, transient: 1, persistent: 2 },
-    age: { under30: 0, from30to50: 1, over50: 2 },
-  };
-  const MESS_DOUBLE_AFTER_HOURS = 6;
-  const MESS_MAX_HOURS = 24;
-  function mess(i) {
-    const parts = {};
-    for (const k of Object.keys(MESS)) {
-      if (!(i[k] in MESS[k])) return { complete: false, score: null };
-      parts[k] = MESS[k][i[k]];
-    }
-    const hours = i.ischaemiaHours;
-    if (!Number.isInteger(hours) || hours < 0 || hours > MESS_MAX_HOURS) return { complete: false, score: null };
-    const doubled = hours > MESS_DOUBLE_AFTER_HOURS;
-    if (doubled) parts.ischaemia *= 2;
-    const score = parts.energy + parts.ischaemia + parts.shock + parts.age;
-    return { complete: true, score, parts, doubled, atOrAboveJohansenThreshold: score >= 7 };
-  }
-  /* /review:calc-mess */
 
   /* review:calc-scfe */
   // Southwick slip angle (Lim 2023): head-shaft angle on the frog-leg lateral, minus the opposite normal hip,
@@ -315,19 +284,6 @@
       return { inputs, trap, question: 'Does the rule call for radiography?', options: KNEE_OPTIONS.slice(), answerIndex: ottawaKnee(inputs).radiography ? 0 : 1, drivers };
     },
     /* /review:calc-ottawa-knee */
-    /* review:calc-mess */
-    mess(r) {
-      // edge: a score of 6 or 7, either side of the threshold of 7 used in Johansen's series
-      const trap = coin(r, TRAP_RATE);
-      const inputs = {};
-      do {
-        for (const k of Object.keys(MESS)) inputs[k] = pick(r, Object.keys(MESS[k]));
-        inputs.ischaemiaHours = pick(r, [1, 3, 5, 6, 7, 9]);
-      } while (trap && ![6, 7].includes(mess(inputs).score));
-      const o = nearest(r, range(2, 14), mess(inputs).score, 4);
-      return { inputs, trap, question: 'What is the MESS?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: [...Object.keys(MESS), 'ischaemiaHours'] };
-    },
-    /* /review:calc-mess */
     /* review:calc-scfe */
     scfe(r) {
       // edge: a slip angle of exactly 30 or exactly 50 degrees, the edges of the moderate band
@@ -404,12 +360,6 @@
     ankle: { name: 'ankle series', zone: 'malleolarPain', finds: ['lateralMalleolus', 'medialMalleolus', 'unableToBearWeight'], needs: 'malleolar zone pain plus lateral or medial malleolus tenderness, or inability to bear weight' },
     foot: { name: 'foot series', zone: 'midfootPain', finds: ['fifthMetatarsalBase', 'navicular', 'unableToBearWeight'], needs: 'midfoot zone pain plus tenderness at the fifth metatarsal base or navicular, or inability to bear weight' },
   };
-  const MESS_LABEL = {
-    energy: { low: 'low', medium: 'medium', high: 'high', veryHigh: 'very high' },
-    ischaemia: { perfused: 'perfused', pulseAbsent: 'pulse absent', coolParalysedInsensate: 'cool, paralysed, insensate' },
-    shock: { sbpAbove90: 'systolic above 90 mmHg', transient: 'transient hypotension', persistent: 'persistent hypotension' },
-    age: { under30: 'under 30', from30to50: '30 to 50', over50: 'over 50' },
-  };
   const PIRANI_LABEL = { posteriorCrease: 'posterior crease', emptyHeel: 'empty heel', rigidEquinus: 'rigid equinus', lateralBorder: 'lateral border', medialCrease: 'medial crease', talarHead: 'talar head' };
   const GRADE_BAND = { mild: 'under 30\u00b0', moderate: '30\u00b0 to 50\u00b0', severe: 'over 50\u00b0' };
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -481,22 +431,6 @@
       });
     },
     /* /review:calc-ottawa-knee */
-    /* review:calc-mess */
-    mess(c) {
-      const r = mess(c.inputs);
-      const keys = Object.keys(MESS);
-      const label = (k) => `${MESS_LABEL[k][c.inputs[k]]}${k === 'ischaemia' ? `, ${c.inputs.ischaemiaHours} h${r.doubled ? ', points doubled' : ''}` : ''}`;
-      const full = keys.map((k) => `${k} ${r.parts[k]} (${label(k)})`).join(' + ');
-      const short = keys.map((k) => `${k} ${r.parts[k]}`).join(' + ');
-      const side = (n) => (n >= 7 ? 'at or above' : 'below');
-      return lines(c, (o, k, right) => {
-        if (right) return `${full[0].toUpperCase()}${full.slice(1)} = ${r.score}, ${side(r.score)} the threshold of 7 used in Johansen\u2019s series.`;
-        const n = Number(o);
-        const crosses = side(n) !== side(r.score) ? `; ${o} would be ${side(n)} the threshold of 7, and this case is ${side(r.score)} it` : '';
-        return `${short} = ${r.score}, not ${o}${crosses}.`;
-      });
-    },
-    /* /review:calc-mess */
     /* review:calc-scfe */
     scfe(c) {
       const i = c.inputs;
@@ -610,7 +544,7 @@
     return { id: m[1], params: [...new URLSearchParams(m[2] || '')] };
   }
 
-  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, MESS, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, mess, southwick, loder, pirani, PALEY_MONTHS, PALEY_UNUSABLE, paleyCongenital, ottawaAnkleReasons, PRACTICE_IDS, practiceCase, explainOptions, EPI_KAPPA, EPI_RANGE, EPI_PRESETS, epiphysiodesisTiming, encodeHash, parseHash };
+  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, southwick, loder, pirani, PALEY_MONTHS, PALEY_UNUSABLE, paleyCongenital, ottawaAnkleReasons, PRACTICE_IDS, practiceCase, explainOptions, EPI_KAPPA, EPI_RANGE, EPI_PRESETS, epiphysiodesisTiming, encodeHash, parseHash };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_CALC = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

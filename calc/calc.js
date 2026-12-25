@@ -86,18 +86,6 @@
       put(out, el('p', r.radiography ? `The rule is positive: ${r.found.join('; ')}.` : 'The rule is negative: none of the five findings is present.', 'c-big'));
     },
     /* /review:calc-ottawa-knee */
-    /* review:calc-mess */
-    mess(v, out) {
-      document.getElementById('v-hours').textContent = v.ischaemiaHours;
-      const r = C.mess(v);
-      if (!r.complete) { put(out, el('p', 'Choose one option in each of the four components to see the score.')); return; }
-      put(out,
-        el('p', `MESS ${r.score} (energy ${r.parts.energy}, ischaemia ${r.parts.ischaemia}${r.doubled ? ' (doubled, over six hours)' : ''}, shock ${r.parts.shock}, age ${r.parts.age}).`, 'c-big'),
-        el('p', r.atOrAboveJohansenThreshold
-          ? 'This is at or above the threshold of 7 used in Johansen\u2019s series. Read the LEAP finding below before drawing anything from it.'
-          : 'This is below the threshold of 7 used in Johansen\u2019s series.'));
-    },
-    /* /review:calc-mess */
     /* review:calc-scfe */
     scfe(v, out) {
       const r = C.southwick({ affected: v.affected, reference: v.reference, bilateral: v.bilateral });

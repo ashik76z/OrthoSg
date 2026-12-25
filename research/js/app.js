@@ -391,19 +391,17 @@ function renderDetail(focus = true) {
 
 /* ---------- Pathways ---------- */
 /* ---------- Hub: one page, study type → time sliders → prompts ---------- */
-// Planning can start at once; data access waits for approval. The approvals step is a checkpoint, with a wait the
-// student sets (audit item 07, 25 Dec 2026; it replaces the 16 Dec wording that assumed approval was in place).
-const HUB = { type: 'scoping', ai: 'chatgpt', months: 6, hours: 6, wait: 0, start: nextMonday() };
+// Assumes IRB approval or waiver is in place (owner decision 16 Dec 2026, confirmed 25 Dec 2026), so no approval-wait phase.
+const HUB = { type: 'scoping', ai: 'chatgpt', months: 6, hours: 6, start: nextMonday() };
 const HUB_STEPS = [
   ['Find a gap and sharpen your question', 'ABCDE', ['E5', 'D3', 'C1', 'C2']],
-  ['Plan the study', 'HK', ['H1', 'K1']],
-  ['Confirm approval before any data', 'I', ['I1']],
+  ['Plan the study', 'HIK', ['H1', 'K1']],
   ['Collect or find the data', 'EFGJ', ['J1']],
   ['Analyse', 'LMO', ['L1', 'M1']],
   ['Write it up', 'NPW', ['N1', 'N2', 'P1']],
   ['Submit and present', 'QRST', ['Q1', 'R1', 'T1']]
 ];
-const SKIP = new Set(['A3', 'U3']); // role and authorship talks are not part of the quick path
+const SKIP = new Set(['I1', 'A3', 'U3']); // approvals and authorship talks are not part of the quick path
 function hubSteps(p) {
   const used = new Set();
   return HUB_STEPS.map(([name, cats, dflt], i) => {
@@ -430,13 +428,12 @@ function drawHub() {
      <div class="sliders">
        <label class="sl"><span>Months available <output id="o-m">${HUB.months}</output></span><input type="range" id="s-m" min="3" max="12" step="1" value="${HUB.months}"></label>
        <label class="sl"><span>Hours a week <output id="o-h">${HUB.hours}</output></span><input type="range" id="s-h" min="2" max="20" step="1" value="${HUB.hours}"></label>
-       <label class="sl"><span>Approval wait, weeks <output id="o-w">${HUB.wait}</output></span><input type="range" id="s-w" min="0" max="26" step="1" value="${HUB.wait}"></label>
        <label class="sl"><span>Start date</span><input type="date" id="s-d" value="${HUB.start}"></label>
      </div>
      <div class="kpis"><div><small>Finish around</small><strong id="k-end"></strong></div><div><small>Work needed</small><strong id="k-wk"></strong></div><div><small>Time you have</small><strong id="k-av"></strong></div></div>
      <p class="verdict" id="k-v"></p>
      <div class="tl" id="k-tl"></div>
-     <p class="fine">Rough estimates for a ${esc(p.name.toLowerCase())}, not a promise of approval. Ask your supervisor what approval or waiver you need and how long it takes. Do not open, collect or extract data until it is confirmed in writing.</p>
+     <p class="fine">Rough estimates for a ${esc(p.name.toLowerCase())}, assuming approval or waiver is in place. Agree real dates with your supervisor.</p>
    </div>
    <h2 class="hub-h"><span class="hn">3</span> Copy your prompts</h2>
    <p class="fine">Copy pastes a ready prompt for ${'<span id="aiName"></span>'}; fill in the [TO FILL] parts in the chat. Or press “Fill in first” to type your details here.</p>
@@ -448,18 +445,18 @@ function drawHub() {
      <h4 class="sub">Reporting guideline</h4><p>${p.guidelines.map((g) => `<a href="${esc(G[g].link)}" rel="noopener" target="_blank">${esc(G[g].acr)}</a>`).join(' · ') || 'Ask your supervisor.'}</p></details>`;
   $('#aiName').textContent = HUB.ai === 'universal' ? 'any AI' : PLATFORMS[HUB.ai];
   const upd = () => {
-    HUB.months = +$('#s-m').value; HUB.hours = +$('#s-h').value; HUB.start = $('#s-d').value || HUB.start; HUB.wait = +$('#s-w').value; $('#o-w').textContent = HUB.wait;
+    HUB.months = +$('#s-m').value; HUB.hours = +$('#s-h').value; HUB.start = $('#s-d').value || HUB.start;
     $('#o-m').textContent = HUB.months; $('#o-h').textContent = HUB.hours;
-    const r = T.plan({ path: p.id, months: HUB.months, hours: HUB.hours, start: new Date(`${HUB.start}T00:00:00Z`), wait: HUB.wait });
+    const r = T.plan({ path: p.id, months: HUB.months, hours: HUB.hours, start: new Date(`${HUB.start}T00:00:00Z`), wait: 0 });
     const ph = Object.fromEntries(r.phases.map((x) => [x.k, x]));
-    const seq = [ph.q, ph.p, ph.w, ph.d, ph.a, ph.x];
+    const seq = [ph.q, ph.p, ph.d, ph.a, ph.x];
     const total = Math.max(r.totalWeeks, r.availableWeeks) || 1;
     $('#k-end').textContent = ph.x.end; $('#k-wk').textContent = `${Math.round(r.totalWeeks)} weeks`; $('#k-av').textContent = `${Math.round(r.availableWeeks)} weeks`;
     $('#k-v').className = `verdict ${r.verdict}`;
     $('#k-v').textContent = { fits: 'This fits your time, with some room for delays.', tight: 'This is tight. Add a few hours a week or narrow the question.', exceeds: 'This will not fit. Add hours, add months, or narrow the question.' }[r.verdict];
     $('#k-tl').innerHTML = seq.map((x, i) => `<div class="tlr"><span class="tll">${esc(HUB_STEPS[i][0].split(' ').slice(0, 3).join(' '))}</span><span class="tlt"><span class="tlb s${i}" style="left:${(x.startW / total) * 100}%;width:${Math.max(1, (x.weeks / total) * 100)}%"></span></span><span class="tld">${esc(x.start)} – ${esc(x.end)}</span></div>`).join('')
       + `<div class="tlr tla" aria-hidden="true"><span></span><span class="tlt"><span class="tle" style="left:${(r.availableWeeks / total) * 100}%">your time ends</span></span><span></span></div>`;
-    $$('.sdate', box).forEach((el, i) => { el.textContent = i === 2 && !HUB.wait ? 'set your approval wait above' : i < 6 ? `${seq[i].start} – ${seq[i].end}` : `after ${ph.x.end}`; });
+    $$('.sdate', box).forEach((el, i) => { el.textContent = i < 5 ? `${seq[i].start} – ${seq[i].end}` : `after ${ph.x.end}`; });
   };
   box.querySelector('.dash').oninput = upd; upd();
   box.onclick = (e) => {

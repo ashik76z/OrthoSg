@@ -59,15 +59,15 @@
 <div class="wrap c-layout">
 <nav class="c-tabs" aria-label="Calculators">
   <!-- site:calc-nav:start -->
-  <ul><li><a href="#kocher">Kocher criteria</a></li><li><a href="#ottawa-ankle">Ottawa ankle rules</a></li><li><a href="#ottawa-knee">Ottawa knee rule</a></li><li><a href="#mess">Mangled Extremity Severity Score <small>withheld</small></a></li><li><a href="#scfe">SCFE slip angle and stability</a></li><li><a href="#pirani">Pirani clubfoot score</a></li><li><a href="#paley">Paley multiplier</a></li><li><a href="#epi">Epiphysiodesis timing walk-through</a></li></ul>
+  <ul><li><a href="#kocher">Kocher criteria</a></li><li><a href="#ottawa-ankle">Ottawa ankle rules</a></li><li><a href="#ottawa-knee">Ottawa knee rule</a></li><li><a href="#scfe">SCFE slip angle and stability</a></li><li><a href="#pirani">Pirani clubfoot score</a></li><li><a href="#paley">Paley multiplier</a></li><li><a href="#epi">Epiphysiodesis timing walk-through</a></li></ul>
 <!-- site:calc-nav:end -->
 </nav>
 <div class="c-panels">
 
-<section class="wrap c-calc" id="kocher" data-review="pending" aria-labelledby="h-kocher">
+<section class="wrap c-calc" id="kocher" data-review="approved" aria-labelledby="h-kocher">
   <h2 id="h-kocher">Kocher criteria: septic arthritis or transient synovitis of the hip</h2>
   <!-- site:review-kocher:start -->
-  <p class="osg-review"><strong>Clinical review pending: this revision is not yet approved.</strong> No recorded approval found. Revision 14ab46e.</p>
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 14ab46e.</p>
 <!-- site:review-kocher:end -->
   <p class="c-what">Four findings at presentation in a child with an irritable hip. Kocher&rsquo;s 1999 study gave a predicted probability of septic arthritis for each number of findings present.</p>
   <form class="c-form" data-calc="kocher" aria-describedby="out-kocher">
@@ -88,10 +88,10 @@
   <ol class="c-src" data-src="kocher1999 kocher2004 luhmann2004 caird2006"></ol>
 </section>
 
-<section class="wrap c-calc" id="ottawa-ankle" data-review="pending" aria-labelledby="h-ankle">
+<section class="wrap c-calc" id="ottawa-ankle" data-review="approved" aria-labelledby="h-ankle">
   <h2 id="h-ankle">Ottawa ankle rules</h2>
   <!-- site:review-ottawa-ankle:start -->
-  <p class="osg-review"><strong>Clinical review pending: this revision is not yet approved.</strong> No recorded approval found. Revision 35c5c22.</p>
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 35c5c22.</p>
 <!-- site:review-ottawa-ankle:end -->
   <p class="c-what">Which acute ankle injuries need an ankle or a foot series. The rules were built to be highly sensitive, so a negative result is the useful one.</p>
   <div class="c-split">
@@ -128,10 +128,10 @@
   <ol class="c-src" data-src="stiell1992 stiell1993 tiemstra2012 bachmann2003 dowling2009"></ol>
 </section>
 
-<section class="wrap c-calc" id="ottawa-knee" data-review="pending" aria-labelledby="h-knee">
+<section class="wrap c-calc" id="ottawa-knee" data-review="approved" aria-labelledby="h-knee">
   <h2 id="h-knee">Ottawa knee rule</h2>
   <!-- site:review-ottawa-knee:start -->
-  <p class="osg-review"><strong>Clinical review pending: this revision is not yet approved.</strong> No recorded approval found. Revision 3b698c2.</p>
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 3b698c2.</p>
 <!-- site:review-ottawa-knee:end -->
   <p class="c-what">Which acute knee injuries need a radiograph. Any one of five findings is enough.</p>
   <form class="c-form" data-calc="ottawaKnee" aria-describedby="out-knee">
@@ -149,48 +149,10 @@
   <ol class="c-src" data-src="stiell1995 stiell1996 bulloch2003"></ol>
 </section>
 
-<section class="wrap c-calc" id="mess" data-review="withheld" aria-labelledby="h-mess">
-  <h2 id="h-mess">Mangled Extremity Severity Score (MESS)</h2>
-  <!-- site:review-mess:start -->
-  <p class="osg-review"><strong>Withheld pending clinical review.</strong> The earlier version left out the doubling of ischaemia points after six hours, so it could give too low a score. The corrected scoring is built and tested but stays off until its source and worked examples are signed. Revision 9a73747.</p>
-<!-- site:review-mess:end -->
-  <p class="c-what">Four components scored at presentation after severe lower limb trauma. Learn how the score is built, and why a number alone cannot decide salvage or amputation.</p>
-  <template data-withheld="calc-mess">
-  <form class="c-form" data-calc="mess" aria-describedby="out-mess">
-    <fieldset><legend>Skeletal and soft-tissue injury (energy)</legend>
-      <label><input type="radio" name="energy" value="low"> Low (1)</label>
-      <label><input type="radio" name="energy" value="medium"> Medium (2)</label>
-      <label><input type="radio" name="energy" value="high"> High (3)</label>
-      <label><input type="radio" name="energy" value="veryHigh"> Very high (4)</label>
-    </fieldset>
-    <fieldset><legend>Limb ischaemia</legend>
-      <label><input type="radio" name="ischaemia" value="perfused"> Perfused (1)</label>
-      <label><input type="radio" name="ischaemia" value="pulseAbsent"> Pulse absent (2)</label>
-      <label><input type="radio" name="ischaemia" value="coolParalysedInsensate"> Cool, paralysed, insensate (3)</label>
-      <label class="c-range">Hours of ischaemia: <output id="v-hours">0</output><input type="range" name="ischaemiaHours" min="0" max="24" step="1" value="0"></label>
-      <p class="c-note">The ischaemia points double after more than six hours.</p>
-    </fieldset>
-    <fieldset><legend>Shock</legend>
-      <label><input type="radio" name="shock" value="sbpAbove90"> Systolic pressure above 90 mmHg (0)</label>
-      <label><input type="radio" name="shock" value="transient"> Transient hypotension (1)</label>
-      <label><input type="radio" name="shock" value="persistent"> Persistent hypotension (2)</label>
-    </fieldset>
-    <fieldset><legend>Age</legend>
-      <label><input type="radio" name="age" value="under30"> Under 30 years (0)</label>
-      <label><input type="radio" name="age" value="from30to50"> 30 to 50 years (1)</label>
-      <label><input type="radio" name="age" value="over50"> Over 50 years (2)</label>
-    </fieldset>
-  </form>
-  <div class="c-out" id="out-mess" aria-live="polite"></div>
-  <div class="c-formula"><span class="c-label">How it works</span><p>Add the four components, doubling the ischaemia points when ischaemia has lasted more than six hours. The total runs from 2 to 14. In Johansen&rsquo;s retrospective and prospective series, a score of 7 or more predicted amputation in every case. Component points as tabulated by Schir&ograve; and colleagues (2015), whose table leaves the doubling out; the doubling as tabulated by Fodor and colleagues (2012).</p></div>
-  </template>
-  <div class="c-caveat c-strong"><span class="c-label">Where it fails</span><p>The prospective LEAP evaluation of 556 high-energy injuries did not validate the MESS or four other scores as predictors of amputation: low scores pointed towards salvage, but scores at or above the threshold had low sensitivity. Scores should never be the sole basis for amputation. Evidence in children is limited: in one retrospective series of 36 children, the score matched the treating surgeon&rsquo;s decision in 93% of the 28 salvaged limbs but only 63% of the 8 amputated ones.</p></div>
-  <ol class="c-src" data-src="johansen1990 fodor2012 schiro2015 bosse2001 fagelman2002"></ol>
-</section>
-<section class="wrap c-calc" id="scfe" data-review="pending" aria-labelledby="h-scfe">
+<section class="wrap c-calc" id="scfe" data-review="approved" aria-labelledby="h-scfe">
   <h2 id="h-scfe">SCFE: Southwick slip angle and Loder stability</h2>
   <!-- site:review-scfe:start -->
-  <p class="osg-review"><strong>Clinical review pending: this revision is not yet approved.</strong> No recorded approval found. Revision eb58aa2.</p>
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision eb58aa2.</p>
 <!-- site:review-scfe:end -->
   <p class="c-what">Two separate questions about a slipped capital femoral epiphysis. How far has it slipped, measured on the frog-leg lateral? And is it stable, judged by whether the child can bear weight?</p>
   <div class="c-split">
@@ -221,10 +183,10 @@
   <ol class="c-src" data-src="lim2023 loder1993"></ol>
 </section>
 
-<section class="wrap c-calc" id="pirani" data-review="pending" aria-labelledby="h-pirani">
+<section class="wrap c-calc" id="pirani" data-review="approved" aria-labelledby="h-pirani">
   <h2 id="h-pirani">Pirani clubfoot score</h2>
   <!-- site:review-pirani:start -->
-  <p class="osg-review"><strong>Clinical review pending: this revision is not yet approved.</strong> No recorded approval found. Revision eda5543.</p>
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision eda5543.</p>
 <!-- site:review-pirani:end -->
   <p class="c-what">Six clinical signs of contracture in an idiopathic clubfoot, three in the hindfoot and three in the midfoot. Each scores 0 (normal), 0.5 (moderately abnormal) or 1 (severely abnormal).</p>
   <form class="c-form c-pirani" data-calc="pirani" aria-describedby="out-pirani">
@@ -242,10 +204,10 @@
   <div class="c-caveat"><span class="c-label">Where it fails</span><p>The score describes severity at one visit; it is not a treatment rule. In one audit of 80 clubfeet, the median total at presentation was 5.0 in feet that later relapsed and 3.5 in those that did not. In another series, relapse was 2% in feet whose families kept to the foot-abduction brace and 69% in those who did not.</p></div>
   <ol class="c-src" data-src="enweluzo2024 goriainov2010"></ol>
 </section>
-<section class="wrap c-calc" id="paley" data-review="pending" aria-labelledby="h-paley">
+<section class="wrap c-calc" id="paley" data-review="approved" aria-labelledby="h-paley">
   <h2 id="h-paley">Paley multiplier: congenital limb-length discrepancy at maturity</h2>
   <!-- site:review-paley:start -->
-  <p class="osg-review"><strong>Clinical review pending: this revision is not yet approved.</strong> The approval on record covers the multiplier values, not the page as a whole. Multiplier values approved 20 Dec 2026. Revision b91ff15.</p>
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision b91ff15.</p>
 <!-- site:review-paley:end -->
   <p class="c-what">In a congenital discrepancy the short limb grows in proportion to the long one, so the discrepancy at skeletal maturity is the current discrepancy times a multiplier for age and sex.</p>
   <p class="c-note">Values approved by the site owner on 20 Dec 2026. Source: checked month by month against Mills and Nelson&rsquo;s Table 1 (2016), which reproduces the Multiplier app; rounded checkpoints in Kelly and Dim&eacute;glio&rsquo;s 2008 review agree. Paley&rsquo;s own 2000 table could not be opened.</p>
@@ -265,10 +227,10 @@
   <div class="c-caveat"><span class="c-label">Where it fails</span><p>The multiplier uses chronological age. Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. It does not time an epiphysiodesis; the <a href="#epi">worked walk-through</a> shows that arithmetic on fictional examples.</p></div>
   <ol class="c-src" data-src="paley2000 mills2016 kelly2008"></ol>
 </section>
-<section class="wrap c-calc" id="epi" data-review="pending" aria-labelledby="h-epi">
+<section class="wrap c-calc" id="epi" data-review="approved" aria-labelledby="h-epi">
   <h2 id="h-epi">Epiphysiodesis timing: a worked walk-through</h2>
   <!-- site:review-epi:start -->
-  <p class="osg-review"><strong>Clinical review pending: this revision is not yet approved.</strong> Fictional examples only until its intended use is signed. Revision 899aa23.</p>
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 899aa23.</p>
 <!-- site:review-epi:end -->
   <p class="c-what">Three fictional examples of the timing arithmetic in Mills and Nelson&rsquo;s 2016 appendix, worked step by step. It takes no measurements of your own and is not a plan for any child.</p>
   <fieldset class="c-presets" id="epi-presets"><legend>Choose a fictional example</legend></fieldset>

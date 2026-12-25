@@ -39,7 +39,7 @@
     });
     OSG.formats.forEach((f) => add('Finals practice', f.name, f.href, f.for, 'Finals', 'prompt practice exam'));
     (OSG.vivaCards || []).forEach((v) => add('Viva cards', v.title, `/viva?card=${v.slug}`, 'Reviewed fictional viva station', 'FRCS viva', `viva oral station ${v.aliases.join(' ')}`));
-    (OSG.tools || []).forEach((t) => add('Calculators', t.title, t.href, t.withheld ? 'Withheld until its scoring is clinically checked' : 'Teaching calculator', t.withheld ? 'Withheld' : 'Calculator', `calculator score rule tool ${/Mangled/.test(t.title) ? 'MESS' : ''}`));
+    (OSG.tools || []).forEach((t) => add('Calculators', t.title, t.href, t.withheld ? 'Withheld until its scoring is clinically checked' : 'Teaching calculator', t.withheld ? 'Withheld' : 'Calculator', `calculator score rule tool`));
     (OSG.drills || []).forEach((d) => add('Drills', d.title, d.href, '', 'Drill', `practice lab drill ${/pinning/i.test(d.title) ? 'pin fixation screw slipped epiphysis' : ''}`));
     OSG.viva.forEach((v) => add('Finals practice', `Spoken viva: ${v.topic}`, v.href, 'A five-minute viva prompt on this topic', 'Finals', 'viva oral'));
     OSG.games.forEach((g) => add('Practice Lab', g.name, `/games/${g.slug}.html`, g.desc, 'Game', 'game play arcade'));
