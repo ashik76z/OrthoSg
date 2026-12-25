@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/games/**", "tools/atlas3d/**", "keep.js"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/games/**", "tools/atlas3d/**", "keep.js"]
 permissions:
   contents: read
 jobs:
@@ -61,6 +61,8 @@ jobs:
         run: node tools/site/approvals.mjs --check && node --test tools/site/approvals.test.mjs
       - name: "Design tokens, search names, storage, redirects and headers"
         run: node --test tools/site/rebuild.test.mjs
+      - name: "Search and AI discovery: canonicals, structured data, robots, sitemap, unlisted pages"
+        run: node --test tools/site/discovery.test.mjs
       - name: Scripts parse
         run: for f in week.js search.js shell.js  site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/scfe-pinning/pinning.js lab/scfe-pinning/film.js lab/scfe-pinning/view3d.js lab/scfe-pinning/ui.js lab/draw-the-line/landmarks.js lab/draw-the-line/view3d.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js atlas/atlas-index.js atlas/atlas-page.js atlas/anatomy/anatomy3d.js atlas/anatomy/model.js atlas/elbow-ossification/elbow3d.js; do node --check "$f"; done
 

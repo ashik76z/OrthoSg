@@ -16,10 +16,10 @@ test("No game promotes a score to a professional grade",()=>{
  for(const f of readdirSync("games").filter(f=>f.endsWith(".html")))assert.doesNotMatch(rd("games/"+f),/const R=\["Medical student","House officer"/);
 });
 test("Independent identity and privacy boundary",()=>{
- assert.match(rd("index.html"),/Maintained by Ashik/);
+ assert.match(rd("index.html"),/Edited by A\/Prof Ashik/);
  assert.match(rd("about.html"),/not affiliated with, sponsored by or endorsed by any/);
  assert.doesNotMatch(rd("index.html")+rd("about.html"),/href="\/fellowship/);
- assert.match(rd("fellowship/index.html"),/<meta name="robots" content="noindex">/);
+ assert.match(rd("fellowship/index.html"),/<meta name="robots" content="noindex, nofollow">/);
 });
 test("Reviewed viva bank includes the six approved additions; drafts stay excluded",()=>{
  const d=JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/,""));

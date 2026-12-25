@@ -63,7 +63,7 @@ export const shellFooter = (() => {
     </div>
     <div class="osg-foot-base">
       <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
-      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+      <p>&copy; 2026 OrthoSG. Edited by ${esc(reg.entity.editor.name)}. Not affiliated with or endorsed by any institution.</p>
     </div>
   </div>
 </footer>`;

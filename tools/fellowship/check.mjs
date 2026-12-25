@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const page = readFileSync('fellowship/index.html', 'utf8');
 let n = 0; const ok = (name, fn) => { fn(); n++; console.log('ok', name); };
 ok('noindex, with its own canonical', () => {
-  assert.match(page, /<meta name="robots" content="noindex">/);
+  assert.match(page, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(page, /<link rel="canonical" href="https:\/\/www\.orthosg\.org\/fellowship">/);
 });
 ok('programme banner present, with the no-patient-details line', () => assert.ok(page.includes('Programme information for prospective Clinical Fellows, not an offer of a place. Do not include patient details in your enquiry.')));

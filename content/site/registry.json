@@ -1,5 +1,17 @@
 {
   "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is deliberately unlisted (direct link only); never include it in public navigation, search or sitemap, and never cache it offline.",
+  "entity": {
+    "_note": "How OrthoSG describes itself, word for word, in the visible text, search description, sharing card and structured data of Home and About (tools/site/entity.mjs). Change it here only.",
+    "name": "OrthoSG",
+    "url": "https://www.orthosg.org/",
+    "language": "en-SG",
+    "sentence": "OrthoSG (orthosg.org) is a free, independent paediatric orthopaedic learning hub for medical students and trainees in Singapore, edited by A/Prof Ashik.",
+    "editor": {
+      "name": "A/Prof Ashik",
+      "full_name": "A/Prof Mohd Ashik",
+      "job_title": "Orthopaedic Surgeon and Clinical Educator"
+    }
+  },
   "nav": [
     {
       "label": "Atlas",
