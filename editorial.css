@@ -15,7 +15,7 @@ h1,h2,h3{font-family:var(--osg-serif);font-weight:400;margin:0;letter-spacing:-.
 .ed-owner{margin:16px 0 0;font-size:15px;color:var(--osg-slate)}
 .ed-owner a{color:var(--osg-teal-ink)}
 .ed-plate{margin:0;background:var(--osg-dark);color:var(--osg-on-dark);border-radius:var(--osg-r);overflow:hidden}
-.ed-film{position:relative;background:#000}
+.ed-film{position:relative;background:var(--osg-dark)}
 .ed-film img,.ed-film svg{display:block;width:auto;height:min(440px,56vh);max-width:100%;aspect-ratio:500/616;margin:0 auto}
 .ed-film svg{position:absolute;inset:0;width:100%}
 .ed-film path{stroke:var(--osg-copper-light);stroke-width:5;fill:none}
