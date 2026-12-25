@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Draw the line · OrthoSG</title>
-<meta name="description" content="Sixty-second drawing drills on schematic figures: Klein&rsquo;s line, the anterior humeral line, the Cobb angle, Baumann&rsquo;s angle, Shenton&rsquo;s line and elbow ossification order.">
+<meta name="description" content="Sixty-second drawing drills on real bone shapes: Klein&rsquo;s line, the anterior humeral line, the Cobb angle, Baumann&rsquo;s angle, Shenton&rsquo;s line and elbow ossification order.">
 <meta name="theme-color" content="#0b0e14">
 <link rel="canonical" href="https://www.orthosg.org/lab/draw-the-line/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -19,6 +19,8 @@
 <script src="/shell.js" defer></script>
 <script src="/search.js" defer></script>
 <script src="/keep.js" defer></script>
+<script type="importmap">{"imports":{"three":"/atlas/anatomy/three/three.module.js"}}</script>
+<script src="/lab/draw-the-line/landmarks.js" defer></script>
 <script src="/lab/draw-the-line/drills.js" defer></script>
 <script src="/lab/draw-the-line/ui.js" defer></script>
 <link rel="stylesheet" href="/ui.css">
@@ -52,7 +54,10 @@
     <button type="button" class="dl-btn alt" id="critoe" data-drill="critoe" aria-pressed="false">CRITOE order</button>
   </div>
   <div class="dl-work">
-    <div class="dl-stage" id="dl-stage"><div class="dl-loupe" id="dl-loupe" hidden></div></div>
+    <div class="dl-left">
+      <div class="dl-stage" id="dl-stage"><div class="dl-loupe" id="dl-loupe" hidden></div><div class="dl-3d" id="dl-3d-box" hidden></div></div>
+      <div class="dl-turn"><button type="button" class="dl-btn alt" id="dl-3d" aria-pressed="false">Turn in 3D</button><p class="dl-note" id="dl-3d-say" role="status"></p></div>
+    </div>
     <div class="dl-side">
       <p class="dl-prompt" id="dl-prompt"></p>
   <div class="dl-bar">
@@ -73,14 +78,19 @@
   </div>
   <div class="dl-level dl-look" role="group" aria-label="Figure look">
     <span class="dl-level-l" aria-hidden="true">Look</span>
-    <button type="button" class="dl-btn alt" data-look="film" aria-pressed="true">Film look</button>
-    <button type="button" class="dl-btn alt" data-look="line" aria-pressed="false">Line drawing</button>
+    <button type="button" class="dl-btn alt" data-look="bone" aria-pressed="true">Bone</button>
+    <button type="button" class="dl-btn alt" data-look="film" aria-pressed="false">Simulated film</button>
   </div>
       <p class="dl-note" id="dl-note"></p>
       </details>
     </div>
   </div>
-  <p class="dl-note">Every figure is an original schematic with exact geometry, not a radiograph or a patient image. Nothing you draw is sent.</p>
+  <details class="dl-options dl-about"><summary>How these figures are made</summary>
+    <p class="dl-note">The bones are real adult shapes, shown in one fixed standard view. The reference lines are measured from the same shapes. No open child model was found, so the growth plates, ossification centres and fractures are placed by hand on normal adult bones, and each case moves whole pieces of bone within the plane of the view. Adult proportions differ from a child&rsquo;s. Discs, ribs and soft tissue are left out. In the hip figures the femur is drawn in front of the socket so that the whole head shows.</p>
+    <p class="dl-note">The simulated film is worked out from the same bones. It is not a radiograph or a patient image.</p>
+    <p class="dl-note">BodyParts3D, &copy; The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC Attribution 4.0 International</a>. Posed, divided and annotated by OrthoSG.</p>
+  </details>
+  <p class="dl-note">Nothing you draw is sent.</p>
 </section>
 
 <section class="wrap dl-tallys" aria-labelledby="h-tally">

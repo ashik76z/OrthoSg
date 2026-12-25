@@ -1,9 +1,12 @@
 'use strict';
 // OrthoSG Draw-the-Line drills: geometry, scenarios and scoring. Pure functions, no page, no storage, no network.
-// Every figure is an original SCHEMATIC with exact ground truth, not a radiograph. Definitions follow the
+// Every figure is drawn from real adult bone shapes (BodyParts3D) in one fixed standard view, and its landmarks are measured from the
+// same shapes (landmarks.js, written by tools/atlas3d/lab.build.mjs), so picture and score cannot drift apart. The growth plates, the
+// fracture and each displacement are illustration: they are placed by hand on normal adult bones. Not a radiograph. Definitions follow the
 // OrthoSG Atlas pages approved on 16 Dec 2026 or the PubMed records in SOURCES, opened on 19 Dec 2026.
 // DRAFT FOR CLINICIAN REVIEW.
 (function (root) {
+  const FIG = typeof module === 'object' && module.exports ? require('./landmarks.js') : root.OSG_FIGURES;
   const SOURCES = {
     green2009: { cite: 'Green DW, Mogekwu N, Scher DM, et al. A modification of Klein\u2019s Line to improve sensitivity of the anterior-posterior radiograph in slipped capital femoral epiphysis. J Pediatr Orthop 2009;29(5):449-53.', pmid: '19568015', doi: '10.1097/BPO.0b013e3181aa20cd', via: 'OrthoSG Atlas: SCFE (approved 16 Dec 2026)' },
     herman2009: { cite: 'Herman MJ, Boardman MJ, Hoover JR, Chafetz RS. Relationship of the anterior humeral line to the capitellar ossific nucleus: variability with age. J Bone Joint Surg Am 2009;91(9):2188-93.', pmid: '19723996', doi: '10.2106/JBJS.H.01316', via: 'OrthoSG Atlas: Gartland (approved 16 Dec 2026)' },
@@ -64,32 +67,45 @@
     return { valid: true, angleError: round1(angleError), offset: round1(offset), pass: angleError <= tol.angle && offset <= tol.offset };
   }
 
+  // ---------- moving a piece of the figure ----------
+  // Every case is made by turning and sliding whole pieces of bone within the plane of the film, so angles on the picture stay true.
+  // A move is an SVG matrix [a b c d e f]; a scenario's `pose` lists the pieces in drawing order with their moves.
+  const STAY = Object.freeze([1, 0, 0, 1, 0, 0]);
+  /** turn by d degrees (clockwise on screen) about c, then slide by (tx, ty) */
+  function move(d, c = { x: 0, y: 0 }, tx = 0, ty = 0) { const C = Math.cos(rad(d)), S = Math.sin(rad(d)); return [C, S, -S, C, c.x - C * c.x + S * c.y + tx, c.y - S * c.x - C * c.y + ty]; }
+  /** first b, then a */
+  const chain = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+  const mpt = (m, p) => ({ x: m[0] * p.x + m[2] * p.y + m[4], y: m[1] * p.x + m[3] * p.y + m[5] });
+
   // ---------- drills ----------
   // Klein's line: along the superior border of the femoral neck on the AP; classically abnormal if it misses the epiphysis.
+  // The reference is a line fitted to the upper border of the neck. The epiphysis slides down and in along the growth plate.
   function klein(seed) {
-    const r = rng(seed);
-    const tilt = between(r, 18, 32); // neck slopes down and out
-    const a = { x: 150, y: 170 }, b = { x: a.x + 170 * Math.cos(rad(tilt)), y: a.y + 170 * Math.sin(rad(tilt)) };
-    const radius = 52;
-    const slip = r() < 0.5 ? between(r, 8, 40) : between(r, 58, 80); // how far the epiphysis centre sits below the line
-    // centre placed medial to the neck, offset perpendicular (downwards) from the line by `slip`
-    const u = { x: Math.cos(rad(tilt)), y: Math.sin(rad(tilt)) }, n = { x: -u.y, y: u.x };
-    const c = { x: a.x - 40 * u.x + slip * n.x, y: a.y - 40 * u.y + slip * n.y };
-    const intersects = perpDist(c, a, b) < radius;
-    return { id: 'klein', seed, ref: [a, b], epiphysis: { c, r: radius }, answer: intersects ? 'intersects' : 'misses', tilt };
+    const r = rng(seed), H = FIG.hip, tilt = between(r, -6, 6); // the whole femur, turned about the centre of the head
+    const slip = r() < 0.5 ? between(r, 0, KLEIN_SLIP.meets) : between(r, KLEIN_SLIP.misses, KLEIN_SLIP.most);
+    const femur = move(tilt, H.head), epi = chain(femur, move(0, undefined, slip * H.down.x, slip * H.down.y));
+    const ref = H.neckTop.map((p) => mpt(femur, p)), ring = H.epiphysis.map((p) => mpt(epi, p));
+    const sc = { id: 'klein', seed, ref, epiphysis: { c: mpt(epi, H.head), ring }, slip, tilt, pose: [['pelvis', STAY], ['neck', femur], ['epi', epi]] };
+    return { ...sc, answer: kleinReading(sc) };
+  }
+  const KLEIN_SLIP = { meets: 9, misses: 19, most: 38 }; // stage units; 2.45 units are 1 mm of adult bone
+  /** how far the epiphysis reaches beyond the line on the trochanteric side, in units; negative when it falls short */
+  function kleinOverlap(sc) {
+    const [a, b] = sc.ref, side = Math.sign(signedDist(sc.epiphysis.c, a, b)) || 1;
+    return Math.max(...sc.epiphysis.ring.map((p) => -side * signedDist(p, a, b)));
   }
 
   // Anterior humeral line on a true lateral: where does it cross the capitellum?
+  // The reference is a line fitted to the anterior cortex. The distal fragment turns and slides at a supracondylar fracture.
   function ahl(seed) {
-    const r = rng(seed);
-    const tilt = between(r, 84, 96);
-    const a = { x: 170, y: 40 }, b = { x: a.x + 190 * Math.cos(rad(tilt)), y: a.y + 190 * Math.sin(rad(tilt)) };
-    const radius = 36;
-    const u = { x: Math.cos(rad(tilt)), y: Math.sin(rad(tilt)) }, n = { x: -u.y, y: u.x }; // n points anterior (to the right when the line runs down)
-    const off = between(r, -1.3, 1.3) * radius; // signed: + capitellar centre anterior of the line
-    const c = { x: b.x + 45 * u.x - off * n.x, y: b.y + 45 * u.y - off * n.y };
-    const d = signedDist(c, a, b);
-    return { id: 'ahl', seed, ref: [a, b], capitellum: { c, r: radius }, answer: ahlThird(d, radius) };
+    const r = rng(seed), E = FIG.ahl, R = E.capitellum.r, whole = move(between(r, -6, 6), { x: 170, y: 200 });
+    let k = between(r, -1.3, 1.3); // where the capitellar centre should sit, in radii: + in front of the line
+    for (const edge of [-1, -1 / 3, 1 / 3, 1]) if (Math.abs(k - edge) < 0.07) k = edge + (k < edge ? -0.07 : 0.07); // no hair's-breadth answers
+    const need = k * R - signedDist(E.capitellum.c, ...E.cortex), turn = Math.max(-24, Math.min(24, -0.7 * need));
+    const bent = move(turn, E.fracture), v = sub(E.cortex[1], E.cortex[0]), L = len(v), n = { x: v.y / L, y: -v.x / L }; // n points forwards
+    const slide = k * R - signedDist(mpt(bent, E.capitellum.c), ...E.cortex), distal = chain(whole, move(turn, E.fracture, slide * n.x, slide * n.y));
+    const ref = E.cortex.map((p) => mpt(whole, p)), c = mpt(distal, E.capitellum.c);
+    return { id: 'ahl', seed, ref, capitellum: { c, r: R }, answer: ahlThird(signedDist(c, ...ref), R), pose: [['ulna', distal], ['distal', distal], ['shaft', whole], ['radius', distal]] };
   }
   /** Which third of the capitellum the line crosses. d is the signed distance of the capitellar centre from the line,
    *  positive when the centre lies anterior to the line (the line then crosses the posterior part). */
@@ -100,15 +116,16 @@
   }
 
   // Cobb angle: angle between the superior endplate of the upper end vertebra and the inferior endplate of the lower end vertebra.
-  // The end vertebrae are the most tilted at each end of the curve. The schematic adds vertebrae above and below the curve whose
+  // The end vertebrae are the most tilted at each end of the curve. The figure adds vertebrae above and below the curve whose
   // tilt tapers back towards 0, so choosing the end vertebrae is part of the drill.
-  const VB_HALF_WIDTH = 28;
+  // Each vertebra has its own two endplates, measured on its own body: v places them (x, y, tilt, k units per mm, flip when mirrored).
   /** endplate segment of a vertebra: 'sup' (upper) or 'inf' (lower) */
   function endplate(v, edge) {
-    const dy = edge === 'sup' ? -v.hh : v.hh, u = { x: Math.cos(rad(v.tilt)), y: Math.sin(rad(v.tilt)) };
-    const cx = v.x - dy * u.y, cy = v.y + dy * u.x;
-    return [{ x: cx - v.hw * u.x, y: cy - v.hw * u.y }, { x: cx + v.hw * u.x, y: cy + v.hw * u.y }];
+    const C = Math.cos(rad(v.tilt)) * v.k, S = Math.sin(rad(v.tilt)) * v.k;
+    const e = BODY[v.name][edge].map((p) => { const x = v.flip ? -p.x : p.x; return { x: v.x + C * x - S * p.y, y: v.y + S * x + C * p.y }; });
+    return v.flip ? [e[1], e[0]] : e;
   }
+  const BODY = Object.fromEntries(FIG.cobb.vertebrae.map((b) => [b.name, b]));
   /** the four corners of a vertebral body, for outlines and highlights */
   function vertebraCorners(v) { const s = endplate(v, 'sup'), i = endplate(v, 'inf'); return [s[0], s[1], i[1], i[0]]; }
   /** indices of the end vertebrae: most tilted one way (upper end) and most tilted the other way (lower end) */
@@ -134,15 +151,18 @@
       else t = top + (-bottom - top) * ((i - upper) / span);
       tilts.push(sign * t);
     }
-    // place each body by integrating the tilt (the axis runs roughly perpendicular to the endplates), sideways shift
-    // exaggerated threefold so the curve reads on a small schematic
-    const gap = 340 / (n - 1), xs = [0];
-    for (let i = 1; i < n; i++) xs.push(xs[i - 1] - 3 * gap * Math.tan(rad((tilts[i - 1] + tilts[i]) / 2)));
-    const shift = 200 - (Math.min(...xs) + Math.max(...xs)) / 2;
-    const hh = gap * 0.36;
-    const vb = tilts.map((tilt, i) => ({ x: xs[i] + shift, y: 40 + i * gap, tilt, hw: VB_HALF_WIDTH, hh }));
+    // stack the bodies from the top with the real disc height between them, each disc space halfway between its neighbours in tilt
+    const names = FIG.cobb.vertebrae.slice(-n).map((b) => b.name), vb = [];
+    names.forEach((name, i) => {
+      const v = { name, x: 0, y: 0, tilt: tilts[i], k: 1 };
+      if (i) { const p = mid(...endplate(vb[i - 1], 'inf')), q = mid(...endplate(v, 'sup')), t = rad((tilts[i - 1] + tilts[i]) / 2), g = BODY[name].gap; v.x = p.x - g * Math.sin(t) - q.x; v.y = p.y + g * Math.cos(t) - q.y; }
+      vb.push(v);
+    });
+    const all = vb.flatMap(vertebraCorners), box = (a) => [Math.min(...all.map((p) => p[a])), Math.max(...all.map((p) => p[a]))], [x0, x1] = box('x'), [y0, y1] = box('y');
+    const k = 334 / (y1 - y0); for (const v of vb) { v.x = 205 + k * (v.x - (x0 + x1) / 2); v.y = 40 + k * (v.y - y0); v.k = k; }
     const refTop = endplate(vb[upper], 'sup'), refBottom = endplate(vb[lower], 'inf');
-    return { id: 'cobb', seed, vertebrae: vb, upper, lower, refTop, refBottom, cobb: round1(angleBetween(refTop, refBottom)) };
+    const place = vb.map((v) => [v.name, chain([k, 0, 0, k, v.x, v.y], move(v.tilt))]);
+    return { id: 'cobb', seed, vertebrae: vb, upper, lower, refTop, refBottom, cobb: round1(angleBetween(refTop, refBottom)), pose: [...place, ...place.map(([id, m]) => [`${id}f`, m])] };
   }
   /** shortest distance from point c to the segment pq */
   function segDist(c, p, q) {
@@ -191,28 +211,23 @@
 
   // Baumann (humerocapitellar) angle on the AP: humeral shaft axis against the lateral condylar physis.
   const BAUMANN_NORMAL = { mean: 72, sd: 4, low: 64, high: 81 }; // Williamson 1992 abstract, 114 children aged 2 to 13
+  // The growth plate is drawn on the adult bone at 72\u00b0 to the shaft; everything below the fracture then turns to the angle wanted.
   function baumann(seed) {
-    const r = rng(seed);
-    const shaftTilt = between(r, 84, 96), angle = Math.round(between(r, 58, 88));
-    const s1 = { x: 200, y: 30 }, s2 = { x: s1.x + 220 * Math.cos(rad(shaftTilt)), y: s1.y + 220 * Math.sin(rad(shaftTilt)) };
-    const physTilt = shaftTilt - angle; // physis line rotated from the shaft axis towards the lateral side
-    const pc = { x: s2.x + 40, y: s2.y + 30 }, u = { x: Math.cos(rad(physTilt)), y: Math.sin(rad(physTilt)) };
-    const physis = [{ x: pc.x - 50 * u.x, y: pc.y - 50 * u.y }, { x: pc.x + 50 * u.x, y: pc.y + 50 * u.y }];
-    return { id: 'baumann', seed, shaft: [s1, s2], physis, baumann: round1(angleBetween([s1, s2], physis)), within95: angle >= BAUMANN_NORMAL.low && angle <= BAUMANN_NORMAL.high };
+    const r = rng(seed), B = FIG.baumann, whole = move(between(r, -6, 6), { x: 200, y: 200 }), angle = Math.round(between(r, 58, 88));
+    const rest = angleBetween(B.shaft, B.physis), distal = chain(whole, move(angle - rest, B.fracture)); // clockwise lays the plate flatter: a larger angle, varus
+    const shaft = B.shaft.map((p) => mpt(whole, p)), physis = B.physis.map((p) => mpt(distal, p));
+    const pose = ['ulna', 'radius', 'cart', 'cap', 'meta'].map((id) => [id, distal]).concat([['shaft', whole]]);
+    return { id: 'baumann', seed, shaft, physis, baumann: round1(angleBetween(shaft, physis)), within95: angle >= BAUMANN_NORMAL.low && angle <= BAUMANN_NORMAL.high, pose };
   }
 
   // Shenton's line: the arc along the top of the obturator foramen should continue smoothly into the inferior femoral neck.
-  // Fixed schematic geometry; the femur moves up and out by `shift` units when the line is broken.
-  const SHENTON = {
-    foramen: { cx: 150, cy: 260, rx: 46, ry: 34 },
-    medial: [{ x: 120, y: 228 }, { x: 160, y: 214 }, { x: 196, y: 226 }], // smooth arc, quadratic: start, control, end
-    lateral: [{ x: 196, y: 226 }, { x: 232, y: 240 }, { x: 262, y: 290 }],
-    neckBorder: [{ x: 262, y: 290 }, { x: 230, y: 250 }, { x: 206, y: 226 }], // inferior femoral neck of the unshifted femur
-  };
+  // Both borders are measured from the outlines of the bones; the femur moves up and out by `shift` units when the line is broken.
+  const SHENTON = FIG.hip.shenton; // smooth arc as two quadratics (start, control, end), and the inferior neck of the unshifted femur
   function shenton(seed) {
     const r = rng(seed);
     const shift = round1(r() < 0.5 ? between(r, 0, 3) : between(r, 12, 30)); // femur displaced upwards and outwards
-    return { id: 'shenton', seed, shift, dx: round1(shift * 0.6), dy: -shift, answer: shift > 6 ? 'broken' : 'intact' };
+    const dx = round1(shift * 0.6), femur = move(0, undefined, dx, -shift);
+    return { id: 'shenton', seed, shift, dx, dy: -shift, answer: shift > 6 ? 'broken' : 'intact', pose: [['pelvis', STAY], ['neck', femur], ['epi', femur]] };
   }
   /** point at t on the quadratic p0, c, p2 */
   const quadPoint = (p0, c, p2, t) => ({ x: (1 - t) * (1 - t) * p0.x + 2 * (1 - t) * t * c.x + t * t * p2.x, y: (1 - t) * (1 - t) * p0.y + 2 * (1 - t) * t * c.y + t * t * p2.y });
@@ -245,10 +260,13 @@
     return { valid: true, pass: firstThree && toOk && last, medialBeforeTrochlea };
   }
 
-  /** outline of the humeral shaft drawn around its axis, 48 units wide */
+  /** the six centres on the AP elbow, as ellipses on the stage; the trochlea has two parts */
+  const critoe = () => ({ id: 'critoe', centres: FIG.critoe.centres, pose: FIG.critoe.parts.map((p) => [p.id, STAY]) });
+
+  /** outline of the humeral shaft drawn around its axis, 46 units wide */
   function baumannBand(sc) {
     const [s1, s2] = sc.shaft, v = sub(s2, s1), L = len(v), n = { x: -v.y / L, y: v.x / L };
-    return [{ x: s1.x + 24 * n.x, y: s1.y + 24 * n.y }, { x: s2.x + 24 * n.x, y: s2.y + 24 * n.y }, { x: s2.x - 24 * n.x, y: s2.y - 24 * n.y }, { x: s1.x - 24 * n.x, y: s1.y - 24 * n.y }];
+    return [{ x: s1.x + 23 * n.x, y: s1.y + 23 * n.y }, { x: s2.x + 23 * n.x, y: s2.y + 23 * n.y }, { x: s2.x - 23 * n.x, y: s2.y - 23 * n.y }, { x: s1.x - 23 * n.x, y: s1.y - 23 * n.y }];
   }
   /** the centre(s) that come next in the usual order, given those already tapped */
   function critoeNext(tapped = []) {
@@ -267,14 +285,14 @@
     critoe: 'CRITOE: capitellum, radial head, internal (medial) epicondyle, trochlea, olecranon, external (lateral) epicondyle. Trochlea and olecranon may come in either order.',
   };
   const hintText = (drill) => HINTS[drill] || '';
-  /** shapes to highlight for the second hint: the structure to draw along. Shapes: line, poly, circle, ellipseTop, quad, centre */
+  /** shapes to highlight for the second hint: the structure to draw along. Shapes: line, poly, circle, quad, centre */
   function baseHintGlow(sc, tapped = []) {
     switch (sc.id) {
       case 'klein': return [{ type: 'line', p: sc.ref[0], q: sc.ref[1] }];
       case 'ahl': return [{ type: 'line', p: sc.ref[0], q: sc.ref[1] }];
       case 'cobb': return [sc.upper, sc.lower].map((i) => ({ type: 'poly', pts: vertebraCorners(sc.vertebrae[i]) }));
       case 'baumann': return [{ type: 'poly', pts: baumannBand(sc) }, { type: 'line', p: sc.physis[0], q: sc.physis[1] }];
-      case 'shenton': return [{ type: 'ellipseTop', ...SHENTON.foramen }, { type: 'quad', pts: SHENTON.neckBorder.map((p) => ({ x: p.x + sc.dx, y: p.y + sc.dy })) }];
+      case 'shenton': return [{ type: 'quad', pts: SHENTON.medial }, { type: 'quad', pts: SHENTON.neckBorder.map((p) => ({ x: p.x + sc.dx, y: p.y + sc.dy })) }];
       case 'critoe': return critoeNext(tapped).map((key) => ({ type: 'centre', key }));
       default: return [];
     }
@@ -286,7 +304,7 @@
       case 'klein': return [
         { caption: 'Find the superior border of the femoral neck.', glow: [L(...sc.ref)] },
         { caption: 'Draw Klein\u2019s line along it.', draw: [L(...sc.ref)] },
-        { caption: 'Then see whether the line meets the epiphysis.', glow: [{ type: 'circle', c: sc.epiphysis.c, r: sc.epiphysis.r }] }];
+        { caption: 'Then see whether the line meets the epiphysis.', glow: [{ type: 'poly', pts: sc.epiphysis.ring }] }];
       case 'ahl': return [
         { caption: 'Find the anterior cortex of the humerus.', glow: [L(...sc.ref)] },
         { caption: 'Draw the anterior humeral line along it.', draw: [L(...sc.ref)] },
@@ -346,7 +364,6 @@
       case 'line': return { ...s, p: P(s.p), q: P(s.q) };
       case 'poly': case 'quad': return { ...s, pts: s.pts.map(P) };
       case 'circle': return { ...s, c: P(s.c), r: s.r * k };
-      case 'ellipseTop': { const c = P({ x: s.cx, y: s.cy }); return { ...s, cx: c.x, cy: c.y, rx: s.rx * k, ry: s.ry * k }; }
       default: return { ...s };
     }
   }
@@ -355,10 +372,10 @@
     const P = (p) => vpt(p, v), L = (l) => l.map(P), k = isIdentity(v) ? 1 : v.scale;
     const out = { ...sc, variant: { mirror: !!(v && v.mirror), scale: k }, base: sc };
     switch (sc.id) {
-      case 'klein': out.ref = L(sc.ref); out.epiphysis = { c: P(sc.epiphysis.c), r: sc.epiphysis.r * k }; break;
+      case 'klein': out.ref = L(sc.ref); out.epiphysis = { c: P(sc.epiphysis.c), ring: L(sc.epiphysis.ring) }; break;
       case 'ahl': out.ref = L(sc.ref); out.capitellum = { c: P(sc.capitellum.c), r: sc.capitellum.r * k }; break;
       case 'cobb':
-        out.vertebrae = sc.vertebrae.map((b) => ({ ...P(b), tilt: v && v.mirror ? -b.tilt : b.tilt, hw: b.hw * k, hh: b.hh * k }));
+        out.vertebrae = sc.vertebrae.map((b) => ({ ...b, ...P(b), tilt: v && v.mirror ? -b.tilt : b.tilt, k: b.k * k, flip: !!(v && v.mirror) }));
         out.refTop = L(sc.refTop); out.refBottom = L(sc.refBottom); break;
       case 'baumann': out.shaft = L(sc.shaft); out.physis = L(sc.physis); break;
       default: break;
@@ -366,7 +383,7 @@
     return out;
   }
   /** Klein's reading from the drawn geometry: a similarity transform keeps it */
-  const kleinReading = (sc) => (perpDist(sc.epiphysis.c, ...sc.ref) < sc.epiphysis.r ? 'intersects' : 'misses');
+  const kleinReading = (sc) => (kleinOverlap(sc) > 0 ? 'intersects' : 'misses');
   /** AHL reading from the drawn geometry. Mirroring swaps which side is anterior, so the signed distance flips with it */
   const ahlReading = (sc) => ahlThird((sc.variant && sc.variant.mirror ? -1 : 1) * signedDist(sc.capitellum.c, ...sc.ref), sc.capitellum.r);
   /** Shenton overlays under the variant: the smooth arc as two quadratics and the inferior neck of this figure */
@@ -376,12 +393,12 @@
   }
   // Orientation labels and the side marker. On an AP displayed in the usual way (patient facing the viewer), a limb whose
   // medial side is on the viewer's left is the patient's LEFT limb, so the unmirrored AP figures are labelled left (marker L).
-  // The lateral elbow and the PA spine keep R: their side cannot be read from the layout. Left-side labelling approved by the site owner on 20 Dec 2026.
+  // The spine is seen from the front in the same way, so the marker on the viewer's right is L. The lateral elbow is a right elbow.
   // A mirrored figure swaps right and left and reverses the direction label.
   const FIGURE_LABELS = {
     klein: { view: (w) => `AP, ${w} hip`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
     ahl: { view: (w) => `True lateral, ${w} elbow at 90\u00b0`, axis: ['POSTERIOR', 'ANTERIOR'], side: 'R' },
-    cobb: { view: () => 'Standing PA, schematic spine', axis: null, side: 'R' },
+    cobb: { view: () => 'AP spine, seen from the front', axis: null, side: 'L' },
     baumann: { view: (w) => `AP, ${w} elbow`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
     shenton: { view: (w) => `AP, ${w} hip`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
     critoe: { view: (w) => `AP, ${w} elbow. All six centres drawn`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
@@ -452,7 +469,7 @@
   }
 
   const api = { SOURCES, TOL, BAUMANN_NORMAL, CRITOE, lineAngle, angleDiff, signedDist, perpDist, angleBetween, rng, scoreLine,
-    klein, ahl, ahlThird, cobb, scoreCobb, baumann, shenton, scoreCritoe,
+    klein, kleinOverlap, move, chain, mpt, critoe, ahl, ahlThird, cobb, scoreCobb, baumann, shenton, scoreCritoe,
     LEVELS, tolFor, tolNote, endplate, vertebraCorners, endVertebrae, segDist, nearestVertebra, ordinal, cobbFeedback,
     SHENTON, quadPoint, sampleQuad, controlThrough, polyDist, shentonRef, scoreArc, baumannBand, critoeNext,
     hintText, hintGlow, demoSteps, errorArc, newTally, recordAttempt, tallyRow,
