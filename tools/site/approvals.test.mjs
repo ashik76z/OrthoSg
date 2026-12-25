@@ -49,6 +49,8 @@ test("no page claims a review its record does not hold", () => {
 test("the unconditional SCFE positioning and age-only DDH instructions are gone from every copy", () => {
   for (const f of ["atlas/scfe/index.html", "calc/index.html", "calc/calc.js", "calc/rules.js", "lab/scfe-pinning/index.html", "site-data.js", "viva/cards.js", "games/ortho-connections.html"])
     assert.doesNotMatch(rd(f), /(always )?get a frog/i, f);
+  // owner's choice of 25 Dec 2026: no lateral-view advice in the games either
+  for (const f of ["games/ortho-connections.html", "games/night-float.html"]) assert.doesNotMatch(rd(f), /frog-leg (lateral )?(for a stable|if stable)|cross-table lateral for an unstable/i, f);
   for (const f of ["atlas/ddh/index.html", "site-data.js"]) assert.doesNotMatch(rd(f), /ultrasound comes first|under six months, ultrasound/i, f);
 });
 

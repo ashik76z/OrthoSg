@@ -5,8 +5,8 @@
   "title": "Leg length discrepancy",
   "approval": {
     "status": "approved",
-    "statement": "Approved for publication by A/Prof Mohd Ashik, 21 Dec 2026",
-    "content_hash": "sha256:0f5e4666467e6bfddaba375824c459c902367d9629ea9fd0469037cfa70be96b"
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:7576f1fa8f1c4fc865efa42c8221332da72deec8c44eccb618404891e717ab52"
   },
   "exam_angle": "True versus functional discrepancy and the block test, excluding active pathology, bone age and growth prediction methods, timing of epiphysiodesis, treatment by predicted discrepancy, and the basic science of distraction osteogenesis and growth around the knee.",
   "stem": "An 11-year-old boy has a limp and a right-sided pelvic tilt three years after a Salter-Harris Type IV distal femoral fracture. The right leg looks short, and his right shoe wears out faster at the toe.",
@@ -29,7 +29,7 @@
     {
       "id": "q4",
       "type": "clinical",
-      "prompt": "Outline treatment for predicted discrepancies under 2 cm, 2 to 5 cm and over 5 cm. When would you do a contralateral epiphysiodesis for a predicted 3.6 cm discrepancy in a boy, and what are the complications of epiphysiodesis and lengthening?"
+      "prompt": "Outline treatment for predicted discrepancies under 2 cm, 2 to 5 cm and over 5 cm. When would you do a contralateral epiphysiodesis for a predicted 3.5 cm discrepancy in a boy, and what are the complications of epiphysiodesis and lengthening?"
     },
     {
       "id": "q5",
