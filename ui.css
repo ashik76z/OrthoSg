@@ -1,0 +1,100 @@
+/* OrthoSG interface layer (Dec 2026 design direction): one header, one footer, one set of controls on every public page.
+   Loaded last on each page so it can align the section styles. Chrome and controls only: it changes no wording,
+   no clinical figure, film or diagram colour, and no game board. Motion is limited to colour and is off with reduced motion. */
+:root{
+  --u-bg:#f7f7f2;--u-paper:#fff;--u-ink:#13201c;--u-muted:#4a5a55;--u-line:#d6ddd7;--u-line-2:#bfcac2;
+  --u-accent:#1f5a46;--u-accent-ink:#174636;--u-accent-soft:#e4efea;--u-copper:#9a5530;--u-night:#0e1a24;--u-night-2:#16242f;
+  --u-focus:#2457d6;--u-radius:10px;--u-pill:999px;
+  --u-serif:"Newsreader",Georgia,serif;--u-sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --u-shadow:0 1px 2px rgba(19,32,28,.06),0 8px 24px -12px rgba(19,32,28,.18)}
+::selection{background:#cfe3da;color:#13201c}
+
+/* ---------- safety banner (text unchanged) ---------- */
+.osg-shell .osg-banner,.site .banner{background:var(--u-night);color:#eef3f0;font:500 12.5px/1.45 var(--u-sans);letter-spacing:.01em;padding:7px 18px}
+
+/* ---------- header: one bar for Home, About and every section ---------- */
+.osg-shell,.site,.editorial .site{background:rgba(247,247,242,.9);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--u-line)}
+.osg-shell .osg-bar,.site .bar{min-height:68px;gap:22px}
+.site .bar{height:68px}
+.osg-shell .osg-brand,.site .brand{font:600 25px/1 var(--u-serif);letter-spacing:-.025em;color:var(--u-ink)}
+.osg-shell .osg-brand span,.site .brand span{color:var(--u-accent)}
+.osg-shell .osg-nav,.site nav{gap:4px;font:600 14.5px/1.2 var(--u-sans)}
+.osg-shell .osg-nav a,.site nav a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--u-pill);color:var(--u-muted);text-decoration:none;transition:color .2s,background-color .2s}
+.osg-shell .osg-nav a:hover,.site nav a:hover{color:var(--u-ink);background:rgba(31,90,70,.07)}
+.osg-shell .osg-nav a[aria-current=page],.site nav a[aria-current=page]{color:var(--u-accent-ink);background:var(--u-accent-soft);box-shadow:none}
+.osg-shell .osg-find,.site .find{min-height:40px;padding:0 10px 0 13px;border:1px solid var(--u-line-2);border-radius:var(--u-pill);background:var(--u-paper);color:var(--u-muted);font:600 14px/1 var(--u-sans);transition:border-color .2s,color .2s}
+.osg-shell .osg-find:hover,.site .find:hover{border-color:var(--u-accent);color:var(--u-ink)}
+.osg-shell .find-k,.site .find-k{background:var(--u-bg);color:var(--u-muted);border:1px solid var(--u-line)}
+@media(max-width:1100px){.osg-shell .osg-nav a,.site nav a{padding:0 9px}}
+@media(max-width:700px){
+  .osg-shell .osg-bar,.site .bar{min-height:58px;height:auto}
+  .site .bar{height:58px}
+  .osg-shell .osg-brand,.site .brand{font-size:23px}
+  .osg-shell.osg-js .osg-nav{gap:0;padding:4px 0 14px}
+  .osg-shell.osg-js .osg-nav a,.js .site nav a{min-height:52px;padding:0 4px;border-radius:0;background:none;border-top:1px solid var(--u-line);font:400 21px/1.2 var(--u-serif);letter-spacing:-.01em;color:var(--u-ink)}
+  .osg-shell.osg-js .osg-nav a[aria-current=page],.js .site nav a[aria-current=page]{color:var(--u-accent);background:none;box-shadow:inset 3px 0 0 var(--u-accent);padding-left:14px}
+  .js .site nav{background:var(--u-bg)}
+  .osg-shell.open,.site.open{background:var(--u-bg)}
+}
+.osg-shell a:focus-visible,.osg-shell button:focus-visible,.site a:focus-visible,.site button:focus-visible{outline:3px solid var(--u-focus);outline-offset:2px;border-radius:8px}
+
+/* ---------- page openings: one eyebrow, one display heading ----------
+   Scoped to the reading pages (main#main and the Practice Lab index); the game boards keep their own look. */
+:where(#main,.ed-lab) :is(.kicker,.v-kicker,.ed-eyebrow,.eyebrow){font:700 12px/1.3 var(--u-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--u-copper)}
+:where(#main) :is(.intro h1,.hub-intro h1),main#main.wrap>div>div>h1,.ed-lab h1#lab-title{font-family:var(--u-serif);font-weight:400;font-size:clamp(40px,5.4vw,68px);line-height:1.02;letter-spacing:-.03em;color:var(--u-ink);text-wrap:balance}
+.ed-hero h1{text-wrap:balance}
+:where(#main,.ed-lab) :is(h2,h3){text-wrap:balance}
+:where(#main,.ed-lab) p{text-wrap:pretty}
+
+/* ---------- links and controls ---------- */
+:where(#main) a:not([class]){text-decoration-thickness:1px;text-underline-offset:.2em}
+:where(#main) a:not([class]):hover{text-decoration-thickness:2px}
+:where(#main) :focus-visible{outline:3px solid var(--u-focus);outline-offset:2px}
+:where(#main) :is(input[type=search],input[type=text],input[type=number],select,textarea){border:1px solid var(--u-line-2);border-radius:8px;background-color:var(--u-paper);color:var(--u-ink);transition:border-color .2s,box-shadow .2s}
+:where(#main) :is(input[type=search],input[type=text],input[type=number],select,textarea):focus{border-color:var(--u-accent);box-shadow:0 0 0 3px rgba(31,90,70,.16);outline:none}
+:where(#main) :is(input[type=search],input[type=text],input[type=number],select,textarea):focus-visible{outline:3px solid var(--u-focus);outline-offset:1px}
+:where(#main) :is(input[type=checkbox],input[type=radio]){accent-color:var(--u-accent)}
+:where(#main) details>summary{cursor:pointer}
+
+/* primary actions */
+:where(#main) :is(.ed-primary,a.button){background:var(--u-accent);border-color:var(--u-accent);color:#fff;border-radius:var(--u-pill);transition:background-color .2s,border-color .2s}
+:where(#main) :is(.ed-primary,a.button):hover{background:var(--u-accent-ink);border-color:var(--u-accent-ink);color:#fff}
+:where(#main) .ed-primary{padding:8px 22px}
+
+/* filter chips (Atlas regions) */
+:where(#main) .filt button{min-height:44px;border-radius:var(--u-pill);border:1px solid var(--u-line-2);background:var(--u-paper);color:var(--u-ink);font-weight:600;transition:border-color .2s,background-color .2s,color .2s}
+:where(#main) .filt button:hover{border-color:var(--u-accent)}
+:where(#main) .filt button[aria-pressed=true]{background:var(--u-accent);border-color:var(--u-accent);color:#fff}
+:where(#main) .filt button[aria-pressed=true] .n{color:#d6ebe2}
+
+/* resource cards: one card pattern, lift by shadow only */
+:where(#main) .cards>li>a{border-radius:var(--u-radius);border-color:var(--u-line);transition:box-shadow .25s,border-color .25s}
+:where(#main) .cards>li>a:hover{box-shadow:var(--u-shadow);border-color:var(--u-line-2)}
+
+/* home: numbered paths read as one list of choices */
+.ed-paths li{transition:background-color .2s}
+.ed-paths li:hover{background:rgba(31,90,70,.04)}
+.ed-paths li>a{border-radius:50%;transition:background-color .2s,color .2s}
+.ed-paths li>a:hover{background:var(--u-accent);color:#fff}
+.ed-paths h3 a:hover{color:var(--u-accent)}
+.ed-secondary a{border:1px solid var(--u-line-2);border-radius:var(--u-pill);padding:0 16px;text-decoration:none;background:var(--u-paper);transition:border-color .2s,background-color .2s}
+.ed-secondary a:hover{border-color:var(--u-accent);background:var(--u-accent-soft)}
+.ed-plate{border-radius:var(--u-radius);overflow:hidden;box-shadow:var(--u-shadow)}
+
+/* ---------- one footer: midnight, quiet, the same on every page that has one ---------- */
+footer.foot,footer.rs-foot{background:var(--u-night);color:#b9c6c0;border-top:0;margin-top:clamp(48px,6vw,88px)}
+footer.foot a,footer.rs-foot a{color:#eef3f0;text-underline-offset:4px}
+footer.foot a:hover,footer.rs-foot a:hover{color:#9fd3c0}
+footer.foot .safety,footer.rs-foot .safety{color:#eef3f0}
+footer.foot .brand,footer.foot .brand:hover{color:#fff}
+footer.foot .brand span{color:#9fd3c0}
+footer.foot .copy{color:#8a9893}
+footer.foot :focus-visible,footer.rs-foot :focus-visible{outline:3px solid #9ec1ff;outline-offset:3px}
+footer.foot:not(#site-foot) .wrap>p{color:#b9c6c0}
+footer.rs-foot{padding:32px 0}
+footer.rs-foot .wrap{color:#b9c6c0}
+
+@media(prefers-reduced-motion:reduce){
+  .osg-shell *,.site *,.ed-paths li,.ed-paths li>a,.ed-secondary a,#main .filt button,#main .cards>li>a,#main a.button,#main .ed-primary,#main :is(input,select,textarea){transition:none!important}
+}
+@media print{footer.foot,footer.rs-foot{background:#fff;color:#000}footer.foot a,footer.rs-foot a{color:#000}}
