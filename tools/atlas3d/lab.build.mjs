@@ -110,7 +110,7 @@ if (want("ahl")) {
   console.log("forearm bent by", r1(flex));
   const fore = (m) => map(map(m, (p) => B(T(p))), V), frac = V([0, -62, 1065]);
   figure("ahl", [{ id: "ulna", m: fore(UL), mm: MM, colour: [214, 206, 188] }, { id: "distal", m: distal, mm: MM, colour: [240, 214, 170] }, { id: "shaft", m: shaft, mm: MM }, { id: "radius", m: fore(RA), mm: MM }],
-    { cortex: [at(L, -75), at(L, 75)], capitellum: { c: { x: 150, y: 285 }, r: r1(9.25 * MM) }, fracture: { x: r1(frac[0]), y: r1(frac[1]) } });
+    { cortex: [at(L, -60), at(L, 75)], capitellum: { c: { x: 150, y: 285 }, r: r1(9.25 * MM) }, fracture: { x: r1(frac[0]), y: r1(frac[1]) } });
 }
 
 // ---------- elbow, left (the right mirrored), AP, with a growth plate drawn across the lateral condyle at the normal mean angle ----------
@@ -125,7 +125,7 @@ if (want("baumann")) {
   const C0 = T([-230.5, -72.5, 1041]), cap = surface(F, (s, x, y, z) => smax(smax(s + 0.9, 1.4 - phys(x, y, z), 2), (Math.hypot((x - C0[0]) / 9.5, (y - C0[1]) / 9.5, (z - C0[2]) / 8.5) - 1) * 8.5, 2));
   const pa = V([-236, 0, 1046.5 + m * 24]), pb = V([-213, 0, 1046.5 + m * 1]), fr = V([-207, 0, 1069]);
   const list = [{ id: "ulna", m: map(map(UL, T), V), colour: [214, 206, 188] }, { id: "radius", m: map(map(RA, T), V) }, { id: "shaft", m: map(shaft, V) }, { id: "meta", m: map(meta, V) }, { id: "cart", m: map(cart, V), kind: "cartilage", colour: [169, 207, 216] }, { id: "cap", m: map(cap, V), kind: "centre", colour: [250, 178, 60] }];
-  figure("baumann", list.map((p) => ({ ...p, flip: true, mm: MM })), { shaft: [at(S, -70), at(S, 70)], physis: [{ x: r1(pb[0]), y: r1(pb[1]) }, { x: r1(pa[0]), y: r1(pa[1]) }], fracture: { x: r1(fr[0]), y: r1(fr[1]) } });
+  figure("baumann", list.map((p) => ({ ...p, flip: true, mm: MM })), { shaft: [at(S, -45), at(S, 70)], physis: [{ x: r1(pb[0]), y: r1(pb[1]) }, { x: r1(pa[0]), y: r1(pa[1]) }], fracture: { x: r1(fr[0]), y: r1(fr[1]) } });
 }
 
 // ---------- the six centres: the same pieces as the elbow ossification page ----------

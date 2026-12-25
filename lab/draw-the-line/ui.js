@@ -138,7 +138,7 @@
       const p = F.parts.find((q) => q.id === id), [u0, v0, u1, v1] = p.box, w = u1 - u0, h = v1 - v0;
       const g = svgEl('g', { transform: `matrix(${m.map((n) => +n.toFixed(4)).join(' ')})`, class: `dl-piece${p.kind ? ` dl-${p.kind}` : ''}` }, bones);
       const s = svgEl('svg', { x: u0, y: v0, width: w, height: h, viewBox: `${p.at[0]} ${p.at[1]} ${w * F.k} ${h * F.k}`, preserveAspectRatio: 'none' }, g);
-      svgEl('image', { width: W, height: H, href }, s);
+      svgEl('image', { width: W, height: H, href }, s).addEventListener('error', () => { $('dl-out').textContent = 'The bone picture did not load, so this drill cannot be used yet. Check the connection and reload the page.'; }, { once: true });
     }
   }
   const fig = {
@@ -158,7 +158,7 @@
         for (const e of es) svgEl('ellipse', { class: `dl-spot${k === 'olecranon' ? ' dl-behind' : ''}`, cx: e.x, cy: e.y, rx: Math.max(14, e.rx + 2), ry: Math.max(11, e.ry + 2) }, g);
         const e = k === 'trochlea' ? es[1] : es[0], at = D.vpt(e, sc.variant), z = sc.variant.scale; // numbers sit in the unmirrored label layer, over the transformed centre
         const t = svgEl('text', { class: 'dl-num', x: f1(at.x), y: f1(at.y + 5) }, labels);
-        centreEls[k] = { g, t, spots: es.map((q) => { const c = D.vpt(q, sc.variant); return { cx: c.x, cy: c.y, rx: (q.rx + 4) * z, ry: (q.ry + 4) * z }; }) };
+        centreEls[k] = { g, t, pick: () => pick(), spots: es.map((q) => { const c = D.vpt(q, sc.variant); return { cx: c.x, cy: c.y, rx: (q.rx + 4) * z, ry: (q.ry + 4) * z }; }) };
         const pick = () => { if (state !== 'draw' || tapOrder.includes(k)) return; tapOrder.push(k); t.textContent = String(tapOrder.length); g.classList.add('on'); if (hintTier >= 2) glow(D.hintGlow(sc, tapOrder)); if (tapOrder.length === 6) check(); };
         g.addEventListener('click', pick); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       }
@@ -175,6 +175,16 @@
     svgEl('rect', { x: 352, y: 10, width: 36, height: 32, rx: 3 }, m);
     svgEl('text', { x: 370, y: 33 }, m).textContent = lab.side;
   }
+  // small centres: a tap just outside one still counts for the nearest, so a fingertip need not hit the bone exactly
+  host.addEventListener('click', (e) => {
+    if (drill !== 'critoe' || state !== 'draw' || e.target.closest('.dl-tap')) return;
+    const p = toSvg(e); let best = null, gap = 18;
+    for (const c of Object.values(centreEls)) for (const q of c.spots) {
+      const dx = p.x - q.cx, dy = p.y - q.cy, l = Math.hypot(dx, dy), d = l - 1 / Math.hypot(dx / l / q.rx, dy / l / q.ry); // distance to the edge of the ellipse
+      if (d < gap) { gap = d; best = c; }
+    }
+    if (best) best.pick();
+  });
   const CNAMES = { capitellum: 'Capitellum', radialHead: 'Radial head', medialEpicondyle: 'Medial (internal) epicondyle', trochlea: 'Trochlea', olecranon: 'Olecranon', lateralEpicondyle: 'Lateral (external) epicondyle' };
 
   // ---------- drawing helpers for overlays ----------

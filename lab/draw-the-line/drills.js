@@ -393,8 +393,9 @@
   }
   // Orientation labels and the side marker. On an AP displayed in the usual way (patient facing the viewer), a limb whose
   // medial side is on the viewer's left is the patient's LEFT limb, so the unmirrored AP figures are labelled left (marker L).
-  // The spine is seen from the front in the same way, so the marker on the viewer's right is L. The lateral elbow is a right elbow.
-  // A mirrored figure swaps right and left and reverses the direction label.
+  // The spine is seen from the front in the same way, so the marker on the viewer's right is always L: mirroring
+  // turns the curve to the other side of the same patient-facing view. The lateral elbow is a right elbow.
+  // A mirrored limb swaps right and left and reverses the direction label.
   const FIGURE_LABELS = {
     klein: { view: (w) => `AP, ${w} hip`, axis: ['MEDIAL', 'LATERAL'], side: 'L' },
     ahl: { view: (w) => `True lateral, ${w} elbow at 90\u00b0`, axis: ['POSTERIOR', 'ANTERIOR'], side: 'R' },
@@ -406,7 +407,7 @@
   /** view line, direction line, marker letter and a plain sentence for screen readers */
   function figureLabel(id, mirror = false) {
     const f = FIGURE_LABELS[id]; if (!f) return null;
-    const side = mirror ? (f.side === 'R' ? 'L' : 'R') : f.side, word = side === 'R' ? 'right' : 'left';
+    const side = mirror && id !== 'cobb' ? (f.side === 'R' ? 'L' : 'R') : f.side, word = side === 'R' ? 'right' : 'left';
     const ax = f.axis ? (mirror ? [f.axis[1], f.axis[0]] : f.axis) : null;
     const view = f.view(word);
     return { view, axis: ax ? `${ax[0]} \u2190  \u2192 ${ax[1]}` : '', side,

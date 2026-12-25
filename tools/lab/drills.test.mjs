@@ -54,7 +54,9 @@ test("scenarios are reproducible and their answers follow their own geometry", (
   for (const s of SEEDS) {
     assert.deepEqual(D.klein(s), D.klein(s));
     const k = D.klein(s);
-    assert.equal(k.answer, D.perpDist(k.epiphysis.c, ...k.ref) < k.epiphysis.r ? "intersects" : "misses");
+    // the line meets the epiphysis when part of the drawn epiphysis lies on the far side of it from the centre; never a hair's breadth either way
+    const side = Math.sign(D.signedDist(k.epiphysis.c, ...k.ref)), over = Math.max(...k.epiphysis.ring.map((q) => -side * D.signedDist(q, ...k.ref)));
+    assert.equal(k.answer, over > 0 ? "intersects" : "misses"); assert.ok(Math.abs(over) > 4, `klein seed ${s}: ${over}`);
     const a = D.ahl(s);
     assert.equal(a.answer, D.ahlThird(D.signedDist(a.capitellum.c, ...a.ref), a.capitellum.r));
     const c = D.cobb(s);
@@ -179,17 +181,18 @@ test("levels: Standard keeps 5 degrees / 10 units, Exam is 3 degrees / 6 units, 
 
 test("Shenton arc: the smooth reference passes, a short or displaced arc does not", () => {
   const ref = D.shentonRef();
-  assert.equal(ref[0].x, 120); assert.equal(ref.at(-1).x, 262);
+  const [from, , ] = D.SHENTON.medial, to = D.SHENTON.lateral[2];
+  assert.ok(samePt(ref[0], from) && samePt(ref.at(-1), to));
   // through-point control: the curve passes the middle handle at t = 0.5
   const a = p(0, 0), m = p(50, -20), b = p(100, 0);
   const at = D.quadPoint(a, D.controlThrough(a, m, b), b, 0.5);
   assert.ok(Math.abs(at.x - 50) < 1e-9 && Math.abs(at.y + 20) < 1e-9);
-  const good = D.scoreArc([p(120, 228), D.quadPoint(...D.SHENTON.lateral, 0), p(262, 290)], ref);
+  const good = D.scoreArc([from, D.quadPoint(...D.SHENTON.lateral, 0), to], ref);
   assert.equal(good.valid, true); assert.ok(good.meanDist < 6, `mean ${good.meanDist}`); assert.equal(good.pass, true);
-  const short = D.scoreArc([p(120, 228), p(140, 222), p(160, 220)], ref); // right place, a third of the arc
+  const short = D.scoreArc([ref[0], ref[Math.round(ref.length / 6)], ref[Math.round(ref.length / 3)]], ref); // right place, a third of the arc
   assert.equal(short.pass, false);
   const mm = D.quadPoint(...D.SHENTON.lateral, 0);
-  const low = D.scoreArc([p(120, 258), p(mm.x, mm.y + 30), p(262, 320)], ref); // whole arc 30 units too low
+  const low = D.scoreArc([p(from.x, from.y + 30), p(mm.x, mm.y + 30), p(to.x, to.y + 30)], ref); // whole arc 30 units too low
   assert.equal(low.pass, false);
   assert.equal(D.scoreArc([p(0, 0), p(5, 5), p(10, 0)], ref).valid, false);
   assert.ok(D.polyDist(p(0, 5), [p(0, 0), p(10, 0)]) === 5);
@@ -292,10 +295,12 @@ test("every source has a PMID, a DOI or an approved Atlas page", () => {
   for (const k of keys) { const s = D.SOURCES[k]; assert.ok(s, k); assert.ok(s.pmid || s.doi || s.href, k); if (s.pmid) assert.match(s.pmid, /^\d+$/); }
 });
 
-test("page: banner, indexable, schematic notice, no storage or network, no institutional names", () => {
+test("page: banner, indexable, says how the figures are made, no storage or network, no institutional names", () => {
   assert.ok(page.includes("Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data."));
   assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
-  assert.match(page, /original schematic/i);
+  assert.match(page, /The bones are real adult shapes/); assert.match(page, /growth plates, ossification centres and fractures are placed by hand/);
+  assert.match(page, /It is not a radiograph or a patient image\./);
+  assert.ok(page.includes("BodyParts3D, &copy; The Database Center for Life Science licensed under") && page.includes("https://creativecommons.org/licenses/by/4.0/"), "credit line is a licence condition");
   assert.ok(!/<input|<textarea|<select/.test(page));
   assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|innerHTML/.test(js));
   assert.ok(!/\b(KKH|SingHealth|Duke-NUS|NUS|NUH|YLLSoM|NTU|Panopto|Elentra)\b/.test(page + js));
@@ -400,12 +405,12 @@ test("Varied: hints and Show me follow the figure", () => {
     assert.equal(steps.at(-1).caption, D.demoSteps(D.cobb(s)).at(-1).caption);
     const k = D.applyVariant(D.klein(s), v);
     assert.ok(sameSeg([D.hintGlow(k)[0].p, D.hintGlow(k)[0].q], k.ref));
-    const circ = D.demoSteps(k)[2].glow[0]; assert.ok(samePt(circ.c, k.epiphysis.c) && near(circ.r, k.epiphysis.r));
+    assert.ok(sameSet(D.demoSteps(k)[2].glow[0].pts, k.epiphysis.ring));
     const b = D.applyVariant(D.baumann(s), v), bd = D.demoSteps(b);
     assert.ok(sameSeg([bd[0].draw[0].p, bd[0].draw[0].q], b.shaft) && sameSeg([bd[1].draw[0].p, bd[1].draw[0].q], b.physis));
     const sh = D.applyVariant(D.shenton(s), v), g = D.hintGlow(sh), ov = D.shentonOverlay(sh);
     assert.ok(sameSet(g[1].pts, ov.neck));
-    assert.ok(near(g[0].rx, D.SHENTON.foramen.rx * v.scale));
+    assert.ok(sameSet(g[0].pts ?? [g[0].a, g[0].c, g[0].b], ov.medial));
   }
   const cr = D.applyVariant({ id: "critoe" }, { mirror: true, scale: 1.1 });
   assert.deepEqual(D.hintGlow(cr, ["capitellum"]), [{ type: "centre", key: "radialHead" }]);
@@ -421,9 +426,10 @@ test("figure labels: a mirrored figure swaps right and left, the marker and the 
   assert.equal(m.view, "AP, right hip"); assert.equal(m.side, "R"); assert.equal(m.axis, "LATERAL \u2190  \u2192 MEDIAL");
   assert.equal(D.figureLabel("ahl", true).axis, "ANTERIOR \u2190  \u2192 POSTERIOR");
   assert.equal(D.figureLabel("ahl", false).axis, "POSTERIOR \u2190  \u2192 ANTERIOR");
-  assert.equal(D.figureLabel("cobb", true).side, "L"); assert.equal(D.figureLabel("cobb", true).axis, "");
+  // a spine seen from the front always has the patient's left on the viewer's right, whichever way the curve goes
+  assert.equal(D.figureLabel("cobb", false).side, "L"); assert.equal(D.figureLabel("cobb", true).side, "L"); assert.equal(D.figureLabel("cobb", true).axis, "");
   for (const id of ["klein", "ahl", "cobb", "baumann", "shenton", "critoe"]) {
-    assert.notEqual(D.figureLabel(id, false).side, D.figureLabel(id, true).side, id);
+    if (id !== "cobb") assert.notEqual(D.figureLabel(id, false).side, D.figureLabel(id, true).side, id);
     assert.ok(!/!/.test(JSON.stringify(D.figureLabel(id, true))));
   }
   assert.equal(D.figureLabel("nope"), null);
@@ -448,12 +454,43 @@ test("explain the miss: angle error versus parallel shift, with the numbers", ()
   for (const r of [a, b, both, mostlyAngle]) assert.ok(!r.text.includes("!"));
 });
 
-test("page: Varied level and the film look switch are wired; film look is drawn from code, not images", () => {
+test("page: Varied level and the film look switch are wired; the only pictures are the ones built from the bones", () => {
   assert.match(page, /data-level="varied" aria-pressed="false"/);
-  assert.match(page, /data-look="film" aria-pressed="true"/);
-  assert.match(page, /data-look="line" aria-pressed="false"/);
+  assert.match(page, /data-look="bone" aria-pressed="true"/);
+  assert.match(page, /data-look="film" aria-pressed="false"/);
   for (const k of ["feTurbulence", "feColorMatrix", "feGaussianBlur", "radialGradient", "dl-f-film", "dl-f-haze", "dl-marker"]) assert.ok(js.includes(k), k);
-  assert.ok(!/<image|\.png|\.jpe?g|\.webp/.test(js + page), "no raster images");
+  assert.ok(!/\.png|\.jpe?g/.test(js + page)); assert.ok((js + page).split("\n").filter((l) => l.includes(".webp")).every((l) => l.includes("`/lab/draw-the-line/bones/")), "only the bone pictures");
   assert.ok(!/<animate|animation/.test(js.match(/feTurbulence[\s\S]{0,400}/)[0]), "texture is never animated");
   assert.match(js, /explainMiss/);
+});
+
+test("bone pictures: every piece a figure uses has a picture, a place on the sheet and a 3D shape, and the files stay small", () => {
+  const FIG = createRequire(import.meta.url)(join(ROOT, "lab/draw-the-line/landmarks.js")), dir = join(ROOT, "lab/draw-the-line/bones/");
+  const shapes = new Set(JSON.parse(readFileSync(dir + "bones.json", "utf8")).parts.map((q) => q.n));
+  const sizeOf = (b) => { // width and height from a WebP header
+    const kind = b.toString("latin1", 12, 16);
+    if (kind === "VP8X") return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    if (kind === "VP8L") { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >>> 14) & 0x3fff) + 1]; }
+    return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  };
+  let total = 0;
+  for (const [id, F] of Object.entries(FIG)) {
+    for (const look of ["bone", "film"]) { const b = readFileSync(dir + `${id}-${look}.webp`); total += b.length; assert.deepEqual(sizeOf(b), F.sheet, `${id} ${look}`); }
+    for (const q of F.parts) assert.ok(q.at[0] >= 0 && q.at[1] >= 0 && q.at[0] < F.sheet[0] && q.at[1] < F.sheet[1], `${id} ${q.id}`);
+  }
+  assert.ok(total < 900e3, `pictures ${total}`); assert.ok(shapes.size > 20);
+  const of = { klein: "hip", shenton: "hip", ahl: "ahl", baumann: "baumann", critoe: "critoe", cobb: "cobb" };
+  for (const [id, fig] of Object.entries(of)) {
+    const known = new Set(FIG[fig].parts.map((q) => q.id));
+    for (const [part, m] of (id === "critoe" ? D.critoe() : D[id](7)).pose) { assert.ok(known.has(part), `${id} ${part}`); assert.ok(m.length === 6 && m.every(Number.isFinite)); }
+  }
+});
+
+test("picture and score cannot drift apart: a piece and its landmark move by the same matrix", () => {
+  const FIG = createRequire(import.meta.url)(join(ROOT, "lab/draw-the-line/landmarks.js")), by = (sc) => Object.fromEntries(sc.pose);
+  for (const s of SEEDS) {
+    const k = D.klein(s), kp = by(k); assert.ok(sameSeg(k.ref, FIG.hip.neckTop.map((q) => D.mpt(kp.neck, q)))); assert.ok(sameSet(k.epiphysis.ring, FIG.hip.epiphysis.map((q) => D.mpt(kp.epi, q))));
+    const a = D.ahl(s), ap = by(a); assert.ok(sameSeg(a.ref, FIG.ahl.cortex.map((q) => D.mpt(ap.shaft, q)))); assert.ok(samePt(a.capitellum.c, D.mpt(ap.distal, FIG.ahl.capitellum.c)));
+    const b = D.baumann(s), bp = by(b); assert.ok(sameSeg(b.shaft, FIG.baumann.shaft.map((q) => D.mpt(bp.shaft, q)))); assert.ok(sameSeg(b.physis, FIG.baumann.physis.map((q) => D.mpt(bp.cap, q))));
+  }
 });

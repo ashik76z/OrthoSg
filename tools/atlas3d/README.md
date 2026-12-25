@@ -47,3 +47,16 @@ node --test tools/atlas3d/anatomy.test.mjs
 
 It is one adult male. It has no growth plates, menisci, cruciate ligaments, nerves, deep femoral artery, medial circumflex femoral artery or T12/L1 disc.
 Changing a part name or a model changes the revision, so the page goes back to clinical review.
+
+## Lab figures (/lab/draw-the-line and /lab/scfe-pinning)
+
+`lab.build.mjs` poses the BodyParts3D bones in one standard view for each drill, measures the reference landmarks from the same bones and
+writes `lab/draw-the-line/landmarks.js`, `lab/draw-the-line/bones/bones.{bin,json}` and `lab/scfe-pinning/bones.{bin,json}`. It also writes
+the bone and simulated-film pictures as PNG into the folder given last; save each as WebP under the same name in `lab/draw-the-line/bones/`.
+Growth plates, ossification centres, fractures and displacements are placed by hand: the donor is an adult. `sdf.mjs` cuts the shapes and
+`raster.mjs` draws the pictures. `lab/scfe-pinning/film.js` works out the pinning views in the browser and has no part in the scoring.
+
+```sh
+node tools/atlas3d/lab.build.mjs <bodyparts3d folder> <three package folder> <picture folder>
+node --test tools/lab/drills.test.mjs tools/lab/pinning.test.mjs && node tools/lab/films.test.mjs
+```
