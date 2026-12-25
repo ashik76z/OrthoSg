@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { pack, parseObj, reorder } from "./pack.mjs";
 
 const [DATA, PKG] = process.argv.slice(2);
 if (!DATA || !PKG) { console.error("usage: anatomy.build.mjs <data dir> <three package dir>"); process.exit(1); }
@@ -79,14 +80,7 @@ for (const l of readFileSync(join(DATA, "isa_element_parts.txt"), "utf8").trim()
   const [id, n, f] = l.split("\t"); if (!table.has(n)) table.set(n, { id, files: [] }); table.get(n).files.push(f);
 }
 const missing = [];
-const raw = (file) => {
-  const pos = [], idx = [], map = new Map(), vs = [];
-  for (const l of readFileSync(join(DATA, "obj", `${file}.obj`), "utf8").split("\n")) {
-    if (l.startsWith("v ")) { const p = l.trim().split(/\s+/).slice(1, 4).map(Number); const k = p.map((x) => x.toFixed(3)).join(); if (!map.has(k)) { map.set(k, pos.length / 3); pos.push(...p); } vs.push(map.get(k)); }
-    else if (l.startsWith("f ")) { const f = l.trim().split(/\s+/).slice(1).map((t) => vs[parseInt(t) - 1]); for (let i = 2; i < f.length; i++) if (f[0] !== f[i - 1] && f[i] !== f[i - 1] && f[0] !== f[i]) idx.push(f[0], f[i - 1], f[i]); }
-  }
-  return { pos, idx };
-};
+const raw = (file) => parseObj(readFileSync(join(DATA, "obj", `${file}.obj`), "utf8"));
 const simplify = ({ pos, idx }, cap) => {
   if (idx.length / 3 <= cap) return { pos, idx };
   const [out] = MeshoptSimplifier.simplify(new Uint32Array(idx), new Float32Array(pos), 3, cap * 3, 1);
@@ -98,14 +92,9 @@ const mesh = (name, cap) => {
   const t = table.get(name); if (!t) { missing.push(name); return null; }
   const pos = [], idx = [];
   for (const f of t.files) { const m = simplify(raw(f), cap), o = pos.length / 3; for (const p of m.pos) pos.push(p); for (const i of m.idx) idx.push(i + o); }
-  // vertices in the order the triangles use them, so the numbers compress well
-  const order = new Map(), p2 = [], i2 = idx.map((i) => { if (!order.has(i)) { order.set(i, order.size); p2.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); } return order.get(i); });
-  const m = { id: t.id, pos: p2, idx: i2 }; cache.set(k, m); return m;
+  const m = { id: t.id, ...reorder(pos, idx) }; cache.set(k, m); return m;
 };
 
-// ---------- pack: 14-bit positions and indices, zigzag deltas, low bytes then high bytes, gzip ----------
-const zz = (d) => (d << 1) ^ (d >> 31);
-const planes = (a) => { const b = Buffer.alloc(a.length * 2); a.forEach((v, i) => { if (v < 0 || v > 65535) throw new Error("delta overflow"); b[i] = v & 255; b[a.length + i] = v >> 8; }); return b; };
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 const manifest = { source: "BodyParts3D 4.0, © The Database Center for Life Science licensed under CC Attribution 4.0 International", regions: {} };
 let total = 0, worst = 0;
@@ -116,13 +105,7 @@ for (const [region, def] of Object.entries(REGIONS)) {
     const chunks = [], parts = []; let off = 0;
     for (const name of def[layer]) {
       const m = mesh(name, def.cap); if (!m) continue;
-      const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
-      m.pos.forEach((v, i) => { lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v); });
-      const size = Math.max(...hi.map((h, i) => h - lo[i])), step = size / 16383; worst = Math.max(worst, step / 2);
-      const last = [0, 0, 0], pd = [[], [], []];
-      m.pos.forEach((v, i) => { const a = i % 3, q = Math.round((v - lo[a]) / step); pd[a].push(zz(q - last[a])); last[a] = q; });
-      let top = 0; const id = m.idx.map((i) => { const d = top - i; if (i === top) top++; return d; });
-      const b = Buffer.concat([planes(pd.flat()), planes(id)]);
+      const { bytes: b, lo, hi, step } = pack(m); worst = Math.max(worst, step / 2);
       chunks.push(b); boxes[name] = { lo, hi };
       parts.push({ n: label(name, region), f: m.id, v: m.pos.length / 3, i: m.idx.length, o: off, lo: lo.map((x) => +x.toFixed(3)), s: +step.toPrecision(7) });
       off += b.length;

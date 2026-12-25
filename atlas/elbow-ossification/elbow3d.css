@@ -1,0 +1,22 @@
+/* 3D elbow. With .is-3d the model shows; without it (no WebGL, or no script) the flat drawing does. */
+.figure:has(#e3d){flex-direction:column;justify-content:flex-start;gap:12px;padding:20px 24px 20px 0}
+#e3d{position:relative;width:100%;height:clamp(420px,60vh,600px);border:1px solid var(--osg-dark-line);border-radius:var(--osg-r);overflow:hidden}
+#e3d canvas{display:block;width:100%;height:100%;cursor:grab}
+#e3d canvas:focus-visible{outline-color:var(--osg-focus-dark);outline-offset:-3px}
+#e3d.is-loading::after{content:"Loading the model";position:absolute;inset:0;display:grid;place-items:center;color:var(--osg-on-dark-muted);font-size:14px}
+#e3d:not(.is-3d),#e3d:not(.is-3d)~.e3d-ctl,#e3d:not(.is-3d)~.e3d-cap,#e3d.is-3d~#elbow,#e3d.is-3d~.e3d-flat{display:none}
+.figure:has(#e3d) #e3d-lines{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+#e3d-lines line{stroke:#6d8490;stroke-width:1}
+#e3d-lines line[data-on=true]{stroke:var(--osg-amber)}
+.e3d-tag{position:absolute;left:0;top:0;font:600 14px/24px var(--sans);color:var(--osg-on-dark-muted);white-space:nowrap;pointer-events:none;background:rgb(8 25 35/.72);border-radius:4px}
+.e3d-tag[data-on=true]{color:#fff}
+#e3d.nolabels .e3d-tag,#e3d.nolabels #e3d-lines{display:none}
+.e3d-edge{position:absolute;bottom:12px;font:600 13px/1 var(--sans);color:var(--osg-on-dark-muted);pointer-events:none}
+#e3d-l{left:12px}#e3d-r{right:12px}
+.e3d-ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;align-self:stretch}
+.e3d-ctl .toggle{min-height:44px}.e3d-ctl .seg button{min-height:44px;padding:8px 14px}
+.figure:has(#e3d) .figcap{position:static;text-align:left;font-size:13px;line-height:1.5}
+.e3d-cap a{color:var(--osg-on-dark)}
+@media (max-width:900px){.figure:has(#e3d){padding:14px 0 0}#e3d{height:min(46vh,440px)}}
+@media (max-width:520px){.e3d-tag{font-size:13px;line-height:16px;white-space:normal;max-width:80px}}
+@media print{#e3d,.e3d-ctl,.e3d-cap{display:none!important}#e3d~#elbow,#e3d~.e3d-flat{display:block!important}}

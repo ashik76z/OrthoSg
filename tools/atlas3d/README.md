@@ -18,6 +18,18 @@ NODE_PATH=/tmp/threepkg/node_modules /tmp/threepkg/node_modules/.bin/esbuild too
 
 The geometry is schematic (primitive shapes), not an anatomical model. Clinical review is required before publishing changes.
 
+## 3D elbow (/atlas/elbow-ossification)
+
+`elbow.build.mjs` divides the real right humerus, radius and ulna (BodyParts3D, credit as below) along growth plates and adds six ossification
+centres. The outer bone shapes are real; the growth plates and the centres are illustrations placed by hand, and the page says so.
+`atlas/elbow-ossification/elbow3d.js` is the source and is loaded as written. Ages come from the page script, not the model.
+Without WebGL the page shows the earlier flat drawing, driven by the same slider.
+
+```sh
+node tools/atlas3d/elbow.build.mjs <bodyparts3d folder> <three package folder>
+node --test tools/atlas3d/elbow.test.mjs
+```
+
 ## 3D anatomy (/atlas/anatomy)
 
 Nothing is bundled. `atlas/anatomy/anatomy3d.js` is the source and is loaded as written; an import map points it at three.js 0.187.0,
