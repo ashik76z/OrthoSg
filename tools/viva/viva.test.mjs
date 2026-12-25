@@ -17,15 +17,15 @@ test("every card is valid and every week of the cycle has one", () => {
   for (let w = 1; w <= CYCLE; w++) assert.ok(cards.some((c) => c.week === w), `week ${w}`);
 });
 
-test("the week changes at Monday 00:00 Singapore time, not before", () => {
-  const sun = DATE("2026-12-20T23:59:59+08:00"), mon = DATE("2026-12-21T00:00:00+08:00"), sunNext = DATE("2026-12-27T23:59:59+08:00");
-  assert.equal(sgtWeek(mon), sgtWeek(sun) + 1);
-  assert.equal(sgtWeek(sunNext), sgtWeek(mon));
+test("the week changes at Monday 08:00 Singapore time, not before", () => {
+  const before = DATE("2026-12-21T07:59:59+08:00"), mon = DATE("2026-12-21T08:00:00+08:00"), next = DATE("2026-12-28T07:59:59+08:00");
+  assert.equal(sgtWeek(mon), sgtWeek(before) + 1);
+  assert.equal(sgtWeek(next), sgtWeek(mon));
   assert.equal(mondayOf(sgtWeek(DATE("2026-12-24T15:00:00+08:00"))).getTime(), mon);
 });
 
 test("13 consecutive weeks show weeks 1 to 13 once each", () => {
-  const bw = byWeek(cards), start = sgtWeek(DATE("2026-12-21T00:00:00+08:00"));
+  const bw = byWeek(cards), start = sgtWeek(DATE("2026-12-21T08:00:00+08:00"));
   const seen = Array.from({ length: CYCLE }, (_, i) => pick(bw, start + i).week).sort((a, b) => a - b);
   assert.deepEqual(seen, Array.from({ length: CYCLE }, (_, i) => i + 1));
 });
@@ -143,4 +143,21 @@ test("URL-based guides require a reference mapped to the exact question; drafts 
   const approved = cards.filter(c => isApproved(c) && (!guides[c.slug] || isApproved(guides[c.slug])));
   assert.deepEqual(generated.cards.map(c=>c.slug),approved.map(c=>c.slug));
   for (const c of cards.filter(c=>!approved.includes(c))) assert.ok(!generated.cards.some(g=>g.slug===c.slug));
+});
+
+test("numeric marks appear only where an approved guide exists; other prompts get a source-based reflection", () => {
+  const js = rd("viva/viva.js");
+  assert.match(js, /if \(!hasGuide\(TARGETS\[i\]\)\) return reflectRow/);
+  assert.doesNotMatch(js, /A 7 or 8 answer uses points like these/);
+  assert.match(js, /do not give a mark, a score or a prediction/);
+  assert.doesNotMatch(rd("viva/index.html"), /counts as 4/, "the safety flag is separate from the official scale");
+});
+
+test("every approved topic is listed in the page before JavaScript runs, and common short names find it", () => {
+  const data = JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/, ""));
+  const page = rd("viva/index.html");
+  for (const c of data.cards) assert.ok(page.includes(`data-slug="${c.slug}"`), c.slug);
+  const find = (q) => data.cards.filter((c) => c.aliases.some((a) => a.toLowerCase() === q)).map((c) => c.slug);
+  for (const [q, slug] of [["ddh", "developmental-dysplasia-of-the-hip"], ["scfe", "slipped-capital-femoral-epiphysis"], ["sufe", "slipped-capital-femoral-epiphysis"], ["ctev", "clubfoot"], ["lld", "leg-length-discrepancy"], ["nai", "non-accidental-injury"], ["oi", "osteogenesis-imperfecta"], ["cp", "cerebral-palsy-assessment"], ["acl", "paediatric-acl-injury"], ["aars", "torticollis"]])
+    assert.ok(find(q).includes(slug), q);
 });

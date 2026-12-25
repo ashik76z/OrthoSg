@@ -391,7 +391,7 @@ function renderDetail(focus = true) {
 
 /* ---------- Pathways ---------- */
 /* ---------- Hub: one page, study type → time sliders → prompts ---------- */
-// Assumes IRB approval or waiver is in place (owner decision 16 Dec 2026), so no approval-wait phase.
+// Assumes IRB approval or waiver is in place (owner decision 16 Dec 2026, confirmed 25 Dec 2026), so no approval-wait phase.
 const HUB = { type: 'scoping', ai: 'chatgpt', months: 6, hours: 6, start: nextMonday() };
 const HUB_STEPS = [
   ['Find a gap and sharpen your question', 'ABCDE', ['E5', 'D3', 'C1', 'C2']],

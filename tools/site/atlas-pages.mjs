@@ -2,6 +2,7 @@
 //   site:crumbs  breadcrumb Atlas > region > page (region from the data-region of the card on /atlas)
 //   site:trust   approval and reference count in the page's own fact list (from its approval line and reference list)
 //   site:toc     "On this page" contents (from the page's own h2 headings, which get stable ids)
+//   site:approval the approval sentence, from content/site/approvals.json
 //   site:pn      previous and next page, in /atlas order
 // Adds no clinical content. Used by tools/site/build.mjs; --check fails if a page drifts from this.
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -35,7 +36,7 @@ export const regionsFromIndex = (indexHtml, fail) => {
   return out;
 };
 
-export const atlasPage = ({ html, file, slug, title, approved, prev, next, region, splice, fail }) => {
+export const atlasPage = ({ html, file, slug, title, approved, approval = "", prev, next, region, splice, fail }) => {
   let h = html;
   if (!region) fail(`${file}: its card on /atlas has no data-region`);
   if (!new RegExp(`<h1><span class="h1-t">${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</span> `).test(h))
@@ -55,12 +56,13 @@ export const atlasPage = ({ html, file, slug, title, approved, prev, next, regio
     { "@type": "ListItem", position: 3, name: dec(title), item: `https://www.orthosg.org/atlas/${slug}` }] };
   const crumbs = `      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/atlas">Atlas</a></li><li><a href="/atlas#${region}">${esc(REGIONS[region])}</a></li><li><span aria-current="page">${esc(dec(title))}</span></li></ol></nav>
       <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
-  const trust = `      <dt>Review</dt><dd>Approved by A/Prof Mohd Ashik on ${esc(approved)} · <a href="/about.html#ch6">how pages are checked</a></dd>
+  const trust = `      <dt>Review</dt><dd>${approved ? `Approved by A/Prof Mohd Ashik on ${esc(approved)}` : "Clinical review pending for this revision"} · <a href="/about.html#ch6">how pages are checked</a></dd>
       <dt>References</dt><dd><a href="#refs">${nrefs} ${nrefs === 1 ? "source" : "sources"}, listed below</a></dd>`;
   const toc = `    <nav class="toc" aria-label="On this page"><h3>On this page</h3><ol>${heads.map((x) => `<li><a href="#${x.id}">${x.t}</a></li>`).join("")}</ol></nav>`;
   const pn = `  <nav class="pn" aria-label="More Atlas pages">${prev ? `<a class="pn-p" href="/atlas/${prev.slug}" rel="prev"><span>Previous</span>${esc(dec(prev.title))}</a>` : "<span></span>"}${next ? `<a class="pn-n" href="/atlas/${next.slug}" rel="next"><span>Next</span>${esc(dec(next.title))}</a>` : `<a class="pn-n" href="/atlas"><span>Back to</span>All Atlas pages</a>`}</nav>`;
   h = splice(h, "crumbs", crumbs, file);
   h = splice(h, "trust", trust, file);
+  h = splice(h, "approval", `    <p class="osg-review">${approval}</p>`, file);
   h = splice(h, "toc", toc, file);
   h = splice(h, "pn", pn, file);
   return h;
@@ -71,6 +73,6 @@ export const atlasCards = (indexHtml, pages, fail) => indexHtml.replace(/(<li da
   const p = pages[slug] ?? fail(`atlas/index.html: card for ${slug} has no page`);
   const mins = (p.html.match(/<dt>Reading time<\/dt><dd>(\d+) minutes?<\/dd>/) ?? fail(`atlas/${slug}: no "Reading time" fact`))[1];
   const check = /<h2 id="check">/.test(p.html);
-  const bits = [`<span>${mins} min</span>`, "<span>Interactive</span>", check ? '<span class="chk">Check yourself</span>' : "", `<span>Approved ${esc(p.approved)}</span>`, '<span class="seen" hidden>Opened</span>'].filter(Boolean);
+  const bits = [`<span>${mins} min</span>`, "<span>Interactive</span>", check ? '<span class="chk">Check yourself</span>' : "", `<span>${p.approved ? `Approved ${esc(p.approved)}` : "Review pending"}</span>`, '<span class="seen" hidden>Opened</span>'].filter(Boolean);
   return `${head}<span class="card-m">${bits.join("")}</span></div></a></li>`;
 });

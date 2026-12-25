@@ -54,6 +54,7 @@
   const named = (form, name) => inputsOf(form).find((i) => i.name === name);
 
   const show = {
+    /* review:calc-kocher */
     kocher(v, out) {
       const r = C.kocher(v);
       const lines = [el('p', `${r.count} of 4 Kocher predictors present. Predicted probability of septic arthritis in Kocher\u2019s 1999 cohort: ${r.probability}.`, 'c-big')];
@@ -62,6 +63,8 @@
         : `With C-reactive protein counted, ${r.cairdCount} of Caird\u2019s 5 factors. Caird\u2019s abstract gives no figure below three.`));
       put(out, ...lines);
     },
+    /* /review:calc-kocher */
+    /* review:calc-ottawa-ankle */
     ottawaAnkle(v, out, form) {
       const r = C.ottawaAnkle(v), why = C.ottawaAnkleReasons(v);
       const reason = (keys) => {
@@ -76,19 +79,14 @@
         g.classList.toggle('on', !!box?.checked);
       });
     },
+    /* /review:calc-ottawa-ankle */
+    /* review:calc-ottawa-knee */
     ottawaKnee(v, out) {
       const r = C.ottawaKnee(v);
       put(out, el('p', r.radiography ? `The rule is positive: ${r.found.join('; ')}.` : 'The rule is negative: none of the five findings is present.', 'c-big'));
     },
-    mess(v, out) {
-      const r = C.mess(v);
-      if (!r.complete) { put(out, el('p', 'Choose one option in each of the four components to see the score.')); return; }
-      put(out,
-        el('p', `MESS ${r.score} (energy ${r.parts.energy}, ischaemia ${r.parts.ischaemia}, shock ${r.parts.shock}, age ${r.parts.age}).`, 'c-big'),
-        el('p', r.atOrAboveJohansenThreshold
-          ? 'This is at or above the threshold of 7 used in Johansen\u2019s series. Read the LEAP finding below before drawing anything from it.'
-          : 'This is below the threshold of 7 used in Johansen\u2019s series.'));
-    },
+    /* /review:calc-ottawa-knee */
+    /* review:calc-scfe */
     scfe(v, out) {
       const r = C.southwick({ affected: v.affected, reference: v.reference, bilateral: v.bilateral });
       const l = C.loder({ canBearWeight: v.canBearWeight === 'yes' ? true : v.canBearWeight === 'no' ? false : undefined });
@@ -106,15 +104,19 @@
         : 'Choose a weight-bearing option to see Loder\u2019s stability.'));
       put(out, ...lines);
     },
+    /* /review:calc-scfe */
+    /* review:calc-paley */
     paley(v, out) {
       showPaley(v, out);
-      showEpi(v, document.getElementById('out-epi'));
     },
+    /* /review:calc-paley */
+    /* review:calc-pirani */
     pirani(v, out) {
       const r = C.pirani(v);
       if (!r.complete) { put(out, el('p', 'Score all six signs to see the total.')); return; }
       put(out, el('p', `Pirani total ${r.total} of 6 (hindfoot ${r.hindfoot} of 3, midfoot ${r.midfoot} of 3).`, 'c-big'));
     },
+    /* /review:calc-pirani */
   };
 
   const SEX = { boys: 'boy', girls: 'girl' };
@@ -138,17 +140,9 @@
       el('p', 'Multiplier not yet checked against Paley\u2019s 2000 table.'));
   }
 
-  // second part of the Paley section: Mills and Nelson's timing arithmetic, shown step by step
+  /* review:calc-epi */
+  // Mills and Nelson's timing arithmetic, shown step by step for a fictional example
   function showEpi(v, out) {
-    if (!out) return;
-    const f = document.getElementById('v-femur'), t = document.getElementById('v-tibia');
-    if (f) f.textContent = v.femurMm;
-    if (t) t.textContent = v.tibiaMm;
-    const fIn = document.querySelector('input[name="femurMm"]'), tIn = document.querySelector('input[name="tibiaMm"]');
-    if (fIn) fIn.disabled = v.physis === 'tibia';
-    if (tIn) tIn.disabled = v.physis === 'femur';
-    if (!v.sex) { put(out, el('p', 'Choose boy or girl above to see the timing.')); return; }
-    if (!v.physis) { put(out, el('p', 'Choose the physis to be arrested to see the timing.')); return; }
     const r = C.epiphysiodesisTiming(v);
     if (!r.valid) { put(out, el('p', 'Set the age, discrepancy and lengths to see the timing.')); return; }
     if (r.status === 'noMultiplier') { put(out, el('p', noMultiplierText(v, r.reason), 'c-big')); return; }
@@ -187,6 +181,8 @@
     steps.forEach((s) => list.append(el('li', s)));
     put(out, el('p', head, 'c-big'), list, el('p', 'Multiplier not yet checked against Paley\u2019s 2000 table. Teaching arithmetic only.'));
   }
+
+  /* /review:calc-epi */
 
   // ---- set-up in the URL hash: only names and values of the page's own controls are read back ----
   const pairsOf = (form) => inputsOf(form).flatMap((i) => {
@@ -266,6 +262,38 @@
     return ok;
   }
 
+  // A withheld calculator keeps its controls in a <template>, which the browser never renders.
+  // Once the approval register releases it, the build changes data-review and the controls appear.
+  document.querySelectorAll('template[data-withheld]').forEach((t) => {
+    if (t.closest('.c-calc').dataset.review !== 'withheld') t.replaceWith(t.content);
+  });
+
+  // fictional examples for the timing walk-through: no free entry
+  const presets = document.getElementById('epi-presets');
+  if (presets) {
+    C.EPI_PRESETS.forEach((p, n) => {
+      const v = p.values, label = el('label'), box = el('input');
+      box.type = 'radio'; box.name = 'epi-preset'; box.value = p.id; box.checked = n === 0;
+      const bones = { femur: `distal femur, femur ${v.femurMm} mm`, tibia: `proximal tibia, tibia ${v.tibiaMm} mm`, both: `both physes, femur ${v.femurMm} mm and tibia ${v.tibiaMm} mm` }[v.physis];
+      label.append(box, el('span', `${p.name}: ${SEX[v.sex]}, ${v.ageYears} years, ${v.lldMm} mm discrepancy, ${bones}`));
+      box.addEventListener('change', () => showEpi(v, document.getElementById('out-epi')));
+      presets.append(label);
+    });
+    showEpi(C.EPI_PRESETS[0].values, document.getElementById('out-epi'));
+  }
+
+  // one calculator open at a time; the address decides which, so links and Back keep working
+  const sections = [...document.querySelectorAll('.c-calc')];
+  const tabs = [...document.querySelectorAll('.c-tabs a')];
+  function select() {
+    const h = C.parseHash(location.hash);
+    const id = h && sections.some((s) => s.id === h.id) ? h.id : sections[0].id;
+    sections.forEach((s) => { s.hidden = s.id !== id; });
+    tabs.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }
+  select();
+  window.addEventListener('hashchange', () => { select(); });
+
   const calcs = new Map();
   document.querySelectorAll('.c-form').forEach((form) => {
     const section = form.closest('.c-calc');
@@ -308,11 +336,8 @@
     const bEnd = btn('End practice', 'c-btn');
     acts.append(bNext, bEnd);
     panel.append(head, edge, tally, vig, q, hint, opts, explain, fb, acts);
-    const part = section.querySelector('.c-part'); // the Paley section's second part shares the form's controls
-    const partOut = part && part.querySelector('.c-out');
     const setPractising = (on) => {
       form.inert = on; section.classList.toggle('c-practising', on);
-      if (part) part.inert = on;
     };
     (form.closest('.c-split') || form).before(tools, panel);
 
@@ -327,7 +352,6 @@
       form.reset(); run();
       out.hidden = true;
       setPractising(true);
-      if (partOut) partOut.hidden = true;
       edge.hidden = !c.trap;
       explain.replaceChildren(); explain.hidden = true;
       panel.hidden = false; bCopy.disabled = true; bNext.hidden = true; hint.hidden = false;
@@ -365,7 +389,7 @@
       explain.hidden = false;
       applyPairs(form, caseToPairs(c.inputs));
       setPractising(false);
-      out.hidden = false; if (partOut) partOut.hidden = false; run();
+      out.hidden = false; run();
       markDrivers(form, c.drivers);
       hint.hidden = true;
       fb.textContent = `${right ? 'Correct.' : 'Not this time.'} The rule gives: ${c.options[c.answerIndex]}. Why each option is right or wrong is listed under the options. The case is now filled in below${c.drivers.length ? ', with the findings that decided it marked' : ''}.`;
@@ -376,7 +400,7 @@
     function endPractice(focusBack) {
       ctx.current = null; ctx.answered = false;
       panel.hidden = true; setPractising(false);
-      out.hidden = false; if (partOut) partOut.hidden = false; bCopy.disabled = false;
+      out.hidden = false; bCopy.disabled = false;
       clearMarks(section); run();
       if (focusBack) bPractise.focus();
     }
@@ -393,7 +417,6 @@
     bCopy.addEventListener('click', async () => {
       const text = (box) => [...box.querySelectorAll('p, li')].map((p) => tidy(p.textContent));
       const lines = [title, ...text(out)];
-      if (partOut && !partOut.hidden) lines.push(tidy(part.querySelector('h3').textContent), ...text(partOut));
       lines.push('Teaching use only');
       if (await copyText(lines.join('\n'))) { say('Copied'); return; }
       const sel = window.getSelection(), range = document.createRange();
@@ -401,15 +424,12 @@
       say('Could not copy automatically. The result is selected: copy it with your keyboard.');
     });
 
-    // controls placed outside the form with form="..." do not bubble to it, so the second part listens too
-    for (const box of [form, part].filter(Boolean)) {
-      box.addEventListener('input', run);
-      box.addEventListener('change', () => {
-        run();
-        if (ctx.current && ctx.answered) clearMarks(section);
-        if (!ctx.current) setHash(C.encodeHash(id, pairsOf(form)));
-      });
-    }
+    form.addEventListener('input', run);
+    form.addEventListener('change', () => {
+      run();
+      if (ctx.current && ctx.answered) clearMarks(section);
+      if (!ctx.current) setHash(C.encodeHash(id, pairsOf(form)));
+    });
     form.addEventListener('submit', (e) => e.preventDefault());
     ctx.showTally = showTally;
     showTally();
@@ -423,7 +443,6 @@
     if (!ctx || !h.params.length || ctx.current) return;
     applyPairs(ctx.form, h.params);
     ctx.run();
-    ctx.section.scrollIntoView({ block: 'start' });
   }
   restore();
   window.addEventListener('hashchange', restore);

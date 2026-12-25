@@ -56,19 +56,16 @@ test("Ottawa knee: negative with none, positive with each single finding", () =>
   assert.equal(C.ottawaKnee({ age55: T, fibularHead: T, isolatedPatella: T, cannotFlex90: T, unableToBearWeight: T }).found.length, 5);
 });
 
-test("MESS: incomplete input gives no score", () => {
-  assert.deepEqual(C.mess({}), { complete: false, score: null });
-  assert.equal(C.mess({ energy: "low", ischaemia: "perfused", shock: "sbpAbove90" }).complete, false);
-  assert.equal(C.mess({ energy: "extreme", ischaemia: "perfused", shock: "sbpAbove90", age: "under30" }).complete, false);
+test("MESS is not on the site: no section, rule, practice case or search entry", () => {
+  for (const f of ["calc/index.html", "calc/rules.js", "calc/calc.js", "site-data.js", "lab/weak-spots/catalogue.js"])
+    assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /\bMESS\b|\bmess\b|Mangled Extremity/, f);
+  assert.equal(C.practiceCase("mess", 1), null);
 });
 
-test("MESS: minimum 2, maximum 11, threshold flips between 6 and 7", () => {
-  assert.equal(C.mess({ energy: "low", ischaemia: "perfused", shock: "sbpAbove90", age: "under30" }).score, 2);
-  assert.equal(C.mess({ energy: "veryHigh", ischaemia: "coolParalysedInsensate", shock: "persistent", age: "over50" }).score, 11);
-  const six = C.mess({ energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "under30" });
-  const seven = C.mess({ energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "from30to50" });
-  assert.equal(six.score, 6); assert.equal(six.atOrAboveJohansenThreshold, F);
-  assert.equal(seven.score, 7); assert.equal(seven.atOrAboveJohansenThreshold, T);
+test("the count in the description and introduction matches the calculators that are not withheld", () => {
+  const live = [...page.matchAll(/<section class="wrap c-calc" id="[a-z-]+" data-review="([a-z]+)"/g)].filter((m) => m[1] !== "withheld").length;
+  const word = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][live];
+  assert.ok(page.includes(`<p class="lede">${word} rules`)); assert.ok(page.includes(`content="${word} teaching explorers`));
 });
 
 test("every source cited on the page exists, with a PMID or, where the PMID is not confirmed, a DOI", () => {
@@ -232,7 +229,6 @@ const EXPECT = {
     return r.ankleSeries && r.footSeries ? "Ankle and foot series" : r.ankleSeries ? "Ankle series only" : r.footSeries ? "Foot series only" : "Neither series";
   },
   ottawaKnee: (c) => (C.ottawaKnee(c.inputs).radiography ? "Yes: the rule is positive" : "No: the rule is negative"),
-  mess: (c) => String(C.mess(c.inputs).score),
   scfe: (c) => {
     const i = c.inputs;
     const g = C.southwick({ affected: i.affected, reference: i.reference, bilateral: i.bilateral }).grade;
@@ -327,13 +323,13 @@ test("Practice: Ottawa ankle drivers are the reasons the rule gives; Kocher driv
 
 test("URL hash: encode and parse round-trip; junk parses safely", () => {
   assert.equal(C.encodeHash("kocher", [["fever", "1"], ["esr40", "1"]]), "#kocher?fever=1&esr40=1");
-  assert.equal(C.encodeHash("mess", []), "#mess");
+  assert.equal(C.encodeHash("pirani", []), "#pirani");
   assert.deepEqual(C.parseHash("#kocher?fever=1&esr40=1"), { id: "kocher", params: [["fever", "1"], ["esr40", "1"]] });
   assert.deepEqual(C.parseHash("#ottawa-ankle"), { id: "ottawa-ankle", params: [] });
   const h = C.encodeHash("paley", [["sex", "girls"], ["ageYears", "3"], ["ageMonths", "1"]]);
   assert.deepEqual(C.parseHash(h), { id: "paley", params: [["sex", "girls"], ["ageYears", "3"], ["ageMonths", "1"]] });
   for (const bad of ["", "#", "#<img>", "#1abc", "#a b", null, undefined]) assert.equal(C.parseHash(bad), null, String(bad));
-  assert.deepEqual(C.parseHash("#mess?energy=%3Cscript%3E").params, [["energy", "<script>"]]); // returned as data; the page only matches it against its own option values
+  assert.deepEqual(C.parseHash("#paley?sex=%3Cscript%3E").params, [["sex", "<script>"]]); // returned as data; the page only matches it against its own option values
 });
 
 // ---- Round 2: option explanations, epiphysiodesis timing, edge cases ----
@@ -387,14 +383,6 @@ test("Explanations: Ottawa knee lists the findings present", () => {
   assert.match(ex[1], /any one finding makes the rule positive\. Present: tenderness at the head of the fibula\./);
 });
 
-test("Explanations: MESS shows each component's points and the threshold side", () => {
-  const c = { calc: "mess", inputs: { energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "under30" }, options: ["5", "6", "7", "8"], answerIndex: 1 };
-  const ex = C.explainOptions(c);
-  assert.equal(ex[1], "6: correct. Energy 3 (high) + ischaemia 2 (pulse absent) + shock 1 (transient hypotension) + age 0 (under 30) = 6, below the threshold of 7 used in Johansen’s series.");
-  assert.equal(ex[0], "5: energy 3 + ischaemia 2 + shock 1 + age 0 = 6, not 5.");
-  assert.match(ex[2], /7 would be at or above the threshold of 7, and this case is below it\.$/);
-});
-
 test("Explanations: SCFE shows the computed difference and the band edges", () => {
   const c = { calc: "scfe", inputs: { affected: 40, reference: 10, bilateral: F, canBearWeight: "yes" }, options: ["Mild, stable", "Moderate, stable", "Moderate, unstable", "Severe, stable"], answerIndex: 1 };
   const ex = C.explainOptions(c);
@@ -434,7 +422,6 @@ test("Edge cases: about one in four, each on a rule edge, still answered by the 
       || ((i.fifthMetatarsalBase || i.navicular) && !i.midfootPain)
       || (i.malleolarPain && !i.lateralMalleolus && !i.medialMalleolus && !i.unableToBearWeight && (i.fifthMetatarsalBase || i.navicular)),
     ottawaKnee: (i) => Object.values(i).filter((v) => v === T).length === 1,
-    mess: (i) => [6, 7].includes(C.mess(i).score),
     scfe: (i) => [30, 50].includes(C.southwick(i).difference),
     pirani: (i) => [0.5, 5.5].includes(C.pirani(i).total),
     paley: (i) => i.ageYears * 12 + i.ageMonths === C.PALEY_MONTHS[i.sex].length - 1,
@@ -516,17 +503,14 @@ test("Epiphysiodesis: no multiplier, no discrepancy, no solution and invalid inp
   assert.deepEqual(C.EPI_KAPPA, { femur: 0.71, tibia: 0.57, both: 0.67 });
 });
 
-test("Epiphysiodesis: page part is a teaching walk-through with no draft flag, keeps the two caveats, sliders in range", () => {
+test("Epiphysiodesis: the page offers fictional presets only, with no free entry, and keeps the two caveats", () => {
   const part = page.slice(page.indexOf('id="epi"'), page.indexOf("</section>", page.indexOf('id="epi"')));
-  assert.ok(part.length > 0);
-  assert.doesNotMatch(part, /Draft for clinician review/);
-  assert.match(part, /A teaching walk-through of the timing arithmetic/);
-  assert.doesNotMatch(part, /Unverified values/);
+  assert.match(part, /Three fictional examples/);
   assert.match(part, /Mills and Nelson suggest using skeletal age after 10 years\./);
   assert.match(part, /Mills and Nelson note that clinical judgement must still decide which epiphysiodesis, if any, is appropriate\./);
-  assert.match(part, /<input type="range" name="femurMm" min="150" max="500" step="1"[^>]*form="f-paley"/);
-  assert.match(part, /<input type="range" name="tibiaMm" min="120" max="420" step="1"[^>]*form="f-paley"/);
-  for (const v of ["femur", "tibia", "both"]) assert.match(part, new RegExp(`name="physis" value="${v}" form="f-paley"`));
+  assert.doesNotMatch(part, /<input|<form/);
+  assert.doesNotMatch(page, /name="(femurMm|tibiaMm|physis)"/);
   assert.match(part, /aria-live="polite"/);
-  assert.ok(!/This explorer does not time an epiphysiodesis/.test(page));
+  assert.equal(C.EPI_PRESETS.length, 3);
+  for (const p of C.EPI_PRESETS) assert.equal(C.epiphysiodesisTiming(p.values).valid, T, p.id);
 });

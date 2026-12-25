@@ -1,0 +1,125 @@
+{
+ "slipped-capital-femoral-epiphysis": [
+  "SCFE",
+  "SUFE",
+  "slipped upper femoral epiphysis"
+ ],
+ "developmental-dysplasia-of-the-hip": [
+  "DDH",
+  "CDH",
+  "hip dysplasia"
+ ],
+ "perthes-disease": [
+  "Legg-Calvé-Perthes",
+  "LCPD"
+ ],
+ "clubfoot": [
+  "CTEV",
+  "club foot",
+  "Ponseti"
+ ],
+ "leg-length-discrepancy": [
+  "LLD",
+  "limb length"
+ ],
+ "non-accidental-injury": [
+  "NAI",
+  "child abuse",
+  "safeguarding"
+ ],
+ "osteogenesis-imperfecta": [
+  "OI",
+  "brittle bone"
+ ],
+ "cerebral-palsy-assessment": [
+  "CP"
+ ],
+ "cerebral-palsy-lower-limb": [
+  "CP"
+ ],
+ "cerebral-palsy-orthoses-rehabilitation": [
+  "CP",
+  "AFO"
+ ],
+ "paediatric-acl-injury": [
+  "ACL",
+  "anterior cruciate ligament"
+ ],
+ "torticollis": [
+  "AARS",
+  "AARF",
+  "CMT"
+ ],
+ "brachial-plexus-birth-palsy": [
+  "BPBP",
+  "OBPP",
+  "Erb"
+ ],
+ "scoliosis": [
+  "AIS"
+ ],
+ "paediatric-elbow-fractures": [
+  "supracondylar",
+  "SCH",
+  "Gartland",
+  "lateral condyle"
+ ],
+ "paediatric-forearm-fractures": [
+  "Monteggia",
+  "Galeazzi",
+  "both bone"
+ ],
+ "bone-and-joint-infection": [
+  "septic arthritis",
+  "osteomyelitis"
+ ],
+ "patellofemoral-instability": [
+  "PFI",
+  "patellar dislocation"
+ ],
+ "physiological-variants-flexible-flatfoot": [
+  "pes planus",
+  "in-toeing"
+ ],
+ "rotational-profile-and-derotation": [
+  "in-toeing",
+  "femoral anteversion"
+ ],
+ "rickets-and-blount-disease": [
+  "bow legs",
+  "genu varum"
+ ],
+ "multiply-injured-child": [
+  "polytrauma",
+  "major trauma"
+ ],
+ "paediatric-tibial-shaft-fractures": [
+  "toddler fracture"
+ ],
+ "paediatric-ankle-and-foot-fractures": [
+  "Tillaux",
+  "triplane"
+ ],
+ "congenital-hand-differences": [
+  "radial club hand"
+ ],
+ "osteochondroses-and-apophysitis": [
+  "Osgood-Schlatter",
+  "Sever"
+ ],
+ "paediatric-fracture-principles": [
+  "Salter-Harris",
+  "growth plate"
+ ],
+ "skeletal-dysplasias": [
+  "achondroplasia"
+ ],
+ "fractures-around-growing-knee": [
+  "tibial spine",
+  "tibial tubercle"
+ ],
+ "paediatric-bone-tumours": [
+  "osteosarcoma",
+  "Ewing"
+ ]
+}

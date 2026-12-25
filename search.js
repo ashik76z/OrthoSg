@@ -38,8 +38,11 @@
       (a.sections || []).forEach((x) => { add('In Atlas pages', x.t, `${a.href}#${x.id}`, a.title, 'Section'); items[items.length - 1].parent = a.href; });
     });
     OSG.formats.forEach((f) => add('Finals practice', f.name, f.href, f.for, 'Finals', 'prompt practice exam'));
+    (OSG.vivaCards || []).forEach((v) => add('Viva cards', v.title, `/viva?card=${v.slug}`, 'Reviewed fictional viva station', 'FRCS viva', `viva oral station ${v.aliases.join(' ')}`));
+    (OSG.tools || []).forEach((t) => add('Calculators', t.title, t.href, t.withheld ? 'Withheld until its scoring is clinically checked' : 'Teaching calculator', t.withheld ? 'Withheld' : 'Calculator', `calculator score rule tool`));
+    (OSG.drills || []).forEach((d) => add('Drills', d.title, d.href, '', 'Drill', `practice lab drill ${/pinning/i.test(d.title) ? 'pin fixation screw slipped epiphysis' : ''}`));
     OSG.viva.forEach((v) => add('Finals practice', `Spoken viva: ${v.topic}`, v.href, 'A five-minute viva prompt on this topic', 'Finals', 'viva oral'));
-    OSG.games.forEach((g) => add('Arcade', g.name, `/games/${g.slug}.html`, g.desc, 'Game', 'game play arcade'));
+    OSG.games.forEach((g) => add('Practice Lab', g.name, `/games/${g.slug}.html`, g.desc, 'Game', 'game play arcade'));
     OSG.papers.forEach((p) => add('Literature', p.title, p.href, `${p.design} · level of evidence ${p.level}`, `Level ${p.level}`, `paper evidence ${p.issue}`));
     OSG.research.forEach((r) => add('Research Studio', r.label, r.href, '', 'Research', 'research project study'));
     OSG.about.forEach((r) => add('About OrthoSG', r.label, r.href, '', 'About', 'about editor review checked feedback error'));
@@ -55,6 +58,8 @@
     supracondylar: ['gartland', 'scf', 'humeral line'],
     scoliosis: ['ais', 'cobb'],
     ossification: ['critoe', 'crmtole', 'ossification centre', 'ossification center'],
+    'leg length': ['lld', 'limb length'],
+    'non-accidental injury': ['nai', 'safeguarding'],
     limp: ['limping', 'antalgic'],
     'genu varum': ['bow legs', 'bowlegs', 'bowed legs'],
     viva: ['oral', 'spoken'],
@@ -85,11 +90,11 @@
     flush();
     return span;
   };
-  const ORDER = ['Topics', 'Resources', 'Atlas', 'In Atlas pages', 'Finals practice', 'Literature', 'Arcade', 'Research Studio', 'About OrthoSG'];
+  const ORDER = ['Topics', 'Resources', 'Atlas', 'In Atlas pages', 'Viva cards', 'Calculators', 'Drills', 'Finals practice', 'Literature', 'Practice Lab', 'Research Studio', 'About OrthoSG'];
 
   const lens = el('span', { 'aria-hidden': 'true' });
   lens.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-  const input = el('input', { type: 'text', enterkeyhint: 'go', id: 'srch-q', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'srch-list', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false', placeholder: 'Search topics, pages, games and papers', 'aria-label': 'Search OrthoSG' });
+  const input = el('input', { type: 'text', enterkeyhint: 'go', id: 'srch-q', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'srch-list', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false', placeholder: 'Search topics, vivas, tools and papers', 'aria-label': 'Search OrthoSG' });
   const close = el('button', { type: 'button', class: 'srch-x', text: 'Close' });
   const out = el('div', { class: 'srch-out', id: 'srch-list', role: 'listbox', 'aria-label': 'Results' });
   const live = el('p', { class: 'srch-vh', role: 'status', 'aria-live': 'polite' });
@@ -133,7 +138,7 @@
       const pageHits = new Map(hits.filter((x) => x.group === 'Atlas').map((x) => [x.h, x]));
       hits = hits.filter((x) => { const p = x.parent && pageHits.get(x.parent); if (!p) return true; (p.kids = p.kids || []).push(x); return false; });
     }
-    if (!hits.length) { out.append(el('p', { class: 'srch-none', text: 'Nothing matches yet. Try a region (elbow, hip), a condition (DDH, Perthes) or a format (viva, SBA).' })); live.textContent = 'No results'; setActive(-1); return; }
+    if (!hits.length) { const none = el('p', { class: 'srch-none', text: 'Nothing matches. Try a region (elbow, hip) or a condition (DDH, Perthes), or browse: ' }); [['Atlas', '/atlas'], ['Topics', '/atlas#pathways'], ['Vivas', '/viva'], ['Calculators', '/tools']].forEach(([t, h], i) => { if (i) none.append(' · '); none.append(el('a', { href: h, text: t })); }); out.append(none); live.textContent = 'No results'; setActive(-1); return; }
     const extra = terms.flatMap((t) => alts(t).filter((a) => a !== t));
     if (extra.length && hits.some((h) => !terms.every((t) => h.key.includes(t)))) out.append(el('p', { class: 'srch-also', text: `Also matching other names: ${[...new Set(extra)].slice(0, 4).join(', ')}` }));
     const byG = ORDER.map((g) => [g, hits.filter((h) => h.group === g)]).filter(([, v]) => v.length);

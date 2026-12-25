@@ -29,10 +29,13 @@ const { guides, problems: p2 } = loadGuides(ROOT, cards);
 const problems = [...p1, ...p2];
 if (problems.length) fail(`${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
 
+// other names people type for a topic (terminology only; not part of the approved card wording)
+const aliases = JSON.parse(rd("content/site/viva-aliases.json"));
+for (const s of Object.keys(aliases)) if (!cards.some((c) => c.slug === s)) fail(`viva-aliases.json: no card called ${s}`);
 const data = {
   cycle: CYCLE,
   cards: cards.filter(c => isApproved(c) && (!guides[c.slug] || isApproved(guides[c.slug]))).map((c) => ({
-    week: c.week, order: c.order, slug: c.slug, title: c.title,
+    week: c.week, order: c.order, slug: c.slug, title: c.title, aliases: aliases[c.slug] ?? [],
     approved: isApproved(c) && (!guides[c.slug] || isApproved(guides[c.slug])),
     approved_on: isApproved(c) && (!guides[c.slug] || isApproved(guides[c.slug])) ? STATEMENT_RE.exec(c.approval.statement)[0].replace(/^.*, /, "") : null,
     exam_angle: c.exam_angle, stem: c.stem, questions: c.questions.map(({ type, prompt }) => ({ type, prompt })),
@@ -50,11 +53,18 @@ const scan = JSON.stringify({ ...data, cards: data.cards.map((c) => ({ ...c, app
 for (const why of leaks(scan)) fail(`viva/cards.js would contain: ${why}`);
 
 // the page itself: indexable, banner, shared header, no leaks
-const page = rd("viva/index.html");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const LIST = /<!-- viva:list:start -->[\s\S]*?<!-- viva:list:end -->/;
+const live = rd("viva/index.html");
+if (!LIST.test(live)) fail("viva/index.html: missing viva:list markers");
+// every approved topic is in the page itself, so it can be browsed before or without JavaScript
+const page = live.replace(LIST, () => `<!-- viva:list:start -->\n${data.cards.map((c) => `      <li data-slug="${c.slug}"><a href="?card=${c.slug}">Week ${c.week}: ${esc(c.title)}</a></li>`).join("\n")}\n<!-- viva:list:end -->`);
 if (/<meta name="robots" content="noindex">/.test(page)) fail("viva/index.html is listed, so it must not carry noindex");
 if (!page.includes("Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.")) fail("viva/index.html: safety banner missing");
 if ((page.match(/<script src="\/viva\/cards\.js" defer><\/script>/g) ?? []).length !== 1) fail("viva/index.html must load /viva/cards.js once");
-for (const why of leaks(page.replace(/<header class="osg-shell">[\s\S]*?<\/header>/, ""))) fail(`viva/index.html contains: ${why}`);
+// the weekly change time is a site fact, not a teaching-session time, so that one exact phrase is allowed
+const ROLLOVER = "each Monday at 08:00 Singapore time";
+for (const why of leaks(page.replace(/<header class="osg-shell">[\s\S]*?<\/header>/, "").replace(ROLLOVER, ""))) fail(`viva/index.html contains: ${why}`);
 
 // listed: in navigation, sitemap, search data and Home; never blocked in robots
 const reg = JSON.parse(rd("content/site/registry.json"));
@@ -67,6 +77,8 @@ if (listed.test(rd("robots.txt"))) fail("robots.txt must not block /viva");
 const out = "viva/cards.js";
 if (CHECK) { if (!existsSync(join(ROOT, out)) || rd(out) !== js) fail(`${out} is out of date. Run node tools/viva/build.mjs and commit.`); }
 else writeFileSync(join(ROOT, out), js);
+if (CHECK) { if (page !== live) fail("viva/index.html topic list is out of date. Run node tools/viva/build.mjs"); }
+else if (page !== live) writeFileSync(join(ROOT, "viva/index.html"), page);
 // Keep the existing local weak-spot catalogue aligned automatically with approved cards only.
 const cat = "lab/weak-spots/catalogue.js";
 const current = rd(cat);

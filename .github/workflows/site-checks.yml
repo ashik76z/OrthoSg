@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/games/**", "keep.js"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/games/**", "keep.js"]
 permissions:
   contents: read
 jobs:
@@ -51,5 +51,24 @@ jobs:
         run: node --test tools/finals/finals.test.mjs
       - name: Editorial integrity, curated practice lab and reviewed viva separation
         run: node --test tools/site/editorial.test.mjs
+      - name: "Research Studio: identifier guard, planner, prompts and generated lists"
+        run: node --test tools/research/studio.test.mjs && node tools/research/build.mjs --check
+      - name: "Clinical approval register: every page's status matches its current wording"
+        run: node tools/site/approvals.mjs --check && node --test tools/site/approvals.test.mjs
+      - name: "Design tokens, search names, storage, redirects and headers"
+        run: node --test tools/site/rebuild.test.mjs
       - name: Scripts parse
-        run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/scfe-pinning/pinning.js lab/scfe-pinning/ui.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js atlas/atlas-index.js atlas/atlas-page.js; do node --check "$f"; done
+        run: for f in week.js search.js shell.js  site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/scfe-pinning/pinning.js lab/scfe-pinning/ui.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js atlas/atlas-index.js atlas/atlas-page.js; do node --check "$f"; done
+
+  # Separate on purpose: the site can be built and reviewed while clinical wording waits for approval,
+  # but this job stays red until every published clinical item is approved for its exact revision.
+  release:
+    name: Clinical release gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with: { node-version: "22" }
+      - name: Nothing clinical is awaiting approval
+        run: node tools/site/approvals.mjs --release

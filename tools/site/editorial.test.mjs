@@ -34,7 +34,7 @@ test("Shorter reading: Atlas references, optional pyramid and one research selec
   const h=rd("atlas/"+slug+"/index.html");
   assert.match(h,/<details class="atlas-reading"><summary><h2 id="refs">References<\/h2><\/summary>[\s\S]*?<ol class="refs">/);
  }
- const lit=rd("literature/index.html");
+ const lit=rd("literature/2026-12/index.html");
  assert.match(lit,/<details class="w pyramid-disclosure">/);
  assert.match(lit,/<details class="method-disclosure">/);
  assert.doesNotMatch(lit,/requestAnimationFrame\(tick\)/);

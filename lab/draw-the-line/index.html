@@ -9,8 +9,9 @@
 <link rel="canonical" href="https://www.orthosg.org/lab/draw-the-line/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <link rel="stylesheet" href="/finals/finals.css">
@@ -21,7 +22,6 @@
 <script src="/lab/draw-the-line/drills.js" defer></script>
 <script src="/lab/draw-the-line/ui.js" defer></script>
 <link rel="stylesheet" href="/ui.css">
-<script src="/ui.js" defer></script>
 </head>
 <body>
 <a class="osg-skip" href="#main">Skip to content</a>
@@ -38,22 +38,33 @@
 <main id="main">
 <section class="wrap intro" aria-labelledby="title">
   <h1 id="title">Draw the line</h1>
-  <p class="lede">Short drills on the lines and angles examiners ask you to draw. Drag the handles of each line into place, check it against the reference, then read the film. Stuck? Ask for a hint or watch a worked demonstration.</p>
-</section>
-<section class="wrap limits" aria-label="Limits">
-  <p>Every figure is an original schematic with exact geometry, not a radiograph and not a patient image. The film look is drawn in code to resemble a film; it is not taken from one. Nothing you draw is stored or sent.</p>
+  <p class="lede">Drag the line into place, check it, then read the film.</p>
 </section>
 <noscript><p class="wrap">These drills need JavaScript.</p></noscript>
 
 <section class="wrap dl" aria-label="Drill">
   <div class="dl-pick" role="group" aria-label="Choose a drill">
-    <button type="button" class="dl-btn alt" data-drill="klein" aria-pressed="true">Klein&rsquo;s line</button>
-    <button type="button" class="dl-btn alt" data-drill="ahl" aria-pressed="false">Anterior humeral line</button>
-    <button type="button" class="dl-btn alt" data-drill="cobb" aria-pressed="false">Cobb angle</button>
-    <button type="button" class="dl-btn alt" data-drill="baumann" aria-pressed="false">Baumann&rsquo;s angle</button>
-    <button type="button" class="dl-btn alt" data-drill="shenton" aria-pressed="false">Shenton&rsquo;s line</button>
-    <button type="button" class="dl-btn alt" data-drill="critoe" aria-pressed="false">CRITOE order</button>
+    <button type="button" class="dl-btn alt" id="klein" data-drill="klein" aria-pressed="true">Klein&rsquo;s line</button>
+    <button type="button" class="dl-btn alt" id="ahl" data-drill="ahl" aria-pressed="false">Anterior humeral line</button>
+    <button type="button" class="dl-btn alt" id="cobb" data-drill="cobb" aria-pressed="false">Cobb angle</button>
+    <button type="button" class="dl-btn alt" id="baumann" data-drill="baumann" aria-pressed="false">Baumann&rsquo;s angle</button>
+    <button type="button" class="dl-btn alt" id="shenton" data-drill="shenton" aria-pressed="false">Shenton&rsquo;s line</button>
+    <button type="button" class="dl-btn alt" id="critoe" data-drill="critoe" aria-pressed="false">CRITOE order</button>
   </div>
+  <div class="dl-work">
+    <div class="dl-stage" id="dl-stage"><div class="dl-loupe" id="dl-loupe" hidden></div></div>
+    <div class="dl-side">
+      <p class="dl-prompt" id="dl-prompt"></p>
+  <div class="dl-bar">
+    <button type="button" class="dl-btn" id="dl-check">Check my lines</button>
+    <button type="button" class="dl-btn alt" id="dl-hint">Hint</button>
+    <button type="button" class="dl-btn alt" id="dl-show">Show me</button>
+    <div class="dl-answers" id="dl-answers"></div>
+    <button type="button" class="dl-btn" id="dl-next" hidden>Next figure</button>
+  </div>
+      <div class="dl-out" id="dl-out" aria-live="polite"></div>
+      <p class="dl-score" id="dl-score"></p>
+      <details class="dl-options"><summary>Level and look</summary>
   <div class="dl-level" role="group" aria-label="Level">
     <span class="dl-level-l" aria-hidden="true">Level</span>
     <button type="button" class="dl-btn alt" data-level="standard" aria-pressed="true">Standard</button>
@@ -65,18 +76,11 @@
     <button type="button" class="dl-btn alt" data-look="film" aria-pressed="true">Film look</button>
     <button type="button" class="dl-btn alt" data-look="line" aria-pressed="false">Line drawing</button>
   </div>
-  <p class="dl-prompt" id="dl-prompt"></p>
-  <p class="dl-score" id="dl-score"></p>
-  <div class="dl-stage" id="dl-stage"><div class="dl-loupe" id="dl-loupe" hidden></div></div>
-  <div class="dl-bar">
-    <button type="button" class="dl-btn" id="dl-check">Check my lines</button>
-    <button type="button" class="dl-btn alt" id="dl-hint">Hint</button>
-    <button type="button" class="dl-btn alt" id="dl-show">Show me</button>
-    <div class="dl-answers" id="dl-answers"></div>
-    <button type="button" class="dl-btn" id="dl-next" hidden>Next figure</button>
+      <p class="dl-note" id="dl-note"></p>
+      </details>
+    </div>
   </div>
-  <div class="dl-out" id="dl-out" aria-live="polite"></div>
-  <p class="dl-note" id="dl-note"></p>
+  <p class="dl-note">Every figure is an original schematic with exact geometry, not a radiograph or a patient image. Nothing you draw is sent.</p>
 </section>
 
 <section class="wrap dl-tallys" aria-labelledby="h-tally">
@@ -94,6 +98,39 @@
   <h2 id="h-src">Sources</h2>
   <ol class="dl-src" data-src="green2009 herman2009 morrissy1990 williamson1992 cheng1998 atlasDdh"></ol>
 </section>
+<!-- site:review:start -->
+<p class="osg-review wrap">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision fb27ae2.</p>
+<!-- site:review:end -->
 </main>
+<nav class="osg-route" aria-labelledby="osg-route-h">
+  <div class="osg-route-in">
+    <h2 id="osg-route-h">The elbow lesson: one film, four steps</h2>
+    <p>Step 2 of 4. Next: viva.</p>
+    <ol><li><small>1 Film</small><a href="/atlas/gartland">Read the anterior humeral line</a></li><li aria-current="step"><small>2 Measure</small><b>Draw the line yourself</b></li><li class="next"><small>3 Viva</small><a href="/viva?card=paediatric-elbow-fractures">Answer the elbow fracture viva</a></li><li><small>4 Source</small><a href="/literature/2026-12#p-43024746">Weigh one recent paper</a></li></ol>
+  </div>
+</nav>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/atlas">Atlas</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/literature">Evidence</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/games">Practice Lab</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

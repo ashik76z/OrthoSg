@@ -1,0 +1,35 @@
+/* OrthoSG design tokens: the one source for colour, type and shape on every public page (approved palette, 18 Dec 2026).
+   Every section reads these values. tools/site/tokens.test.mjs fails if another stylesheet redefines them.
+   Warm Paper is the ground for reading. Darkroom is for films, drills, 3D and the banner only.
+   Copper is used sparingly; at 4.2:1 on paper it is for marks and large type, so small text uses --osg-copper-ink.
+   Fonts are self-hosted under the SIL Open Font License 1.1 (see /fonts). */
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{
+  --osg-paper:#f8f7f3;--osg-surface:#fff;--osg-ink:#102a36;--osg-slate:#526570;
+  --osg-teal:#007c78;--osg-teal-ink:#005f5c;--osg-teal-soft:#e1efec;--osg-teal-light:#7fd3cc;
+  --osg-copper:#b85c38;--osg-copper-ink:#94462a;--osg-copper-soft:#f7eae3;--osg-copper-light:#eab292;
+  --osg-dark:#081923;--osg-dark-2:#11262f;--osg-dark-line:#2b414c;--osg-on-dark:#e9eff1;--osg-on-dark-muted:#a8bac3;
+  --osg-line:#dcdbd2;--osg-line-2:#c3c6c0;--osg-control:#75868e;
+  --osg-focus:#1f5fd0;--osg-focus-dark:#9ec1ff;
+  --osg-ok:#1f7a45;--osg-bad:#a8352a;--osg-bad-soft:#f8e7e4;--osg-amber:#d99025;--osg-amber-ink:#805010;--osg-amber-soft:#fbf1e1;
+  --osg-serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --osg-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --osg-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --osg-r:6px;--osg-ease:cubic-bezier(.2,.7,.2,1);--osg-fast:180ms;
+}
+/* names the section stylesheets already use, pointed at the tokens above */
+:root{
+  --porcelain:var(--osg-paper);--bg:var(--osg-paper);--paper:var(--osg-surface);--ink:var(--osg-ink);--muted:var(--osg-slate);
+  --line:var(--osg-line);--line-2:var(--osg-line-2);--card:#efede4;
+  --midnight:var(--osg-dark);--midnight-2:var(--osg-dark-2);--rule-d:var(--osg-dark-line);
+  --teal:var(--osg-teal);--teal-ink:var(--osg-teal-ink);--teal-soft:var(--osg-teal-soft);--teal-lt:var(--osg-teal-light);
+  --green:var(--osg-teal-ink);--deep:var(--osg-dark);--accent:var(--osg-copper-ink);
+  --copper:var(--osg-copper);--copper-ink:var(--osg-copper-ink);--copper-lt:var(--osg-copper-light);
+  --coral:var(--osg-copper-ink);--coral-soft:var(--osg-copper-soft);
+  --amber:var(--osg-amber);--amber-ink:var(--osg-amber-ink);--amber-soft:var(--osg-amber-soft);--warn:var(--osg-amber-ink);--warnbg:var(--osg-amber-soft);
+  --red:var(--osg-bad);--red-soft:var(--osg-bad-soft);--bad:var(--osg-bad);--ok:var(--osg-ok);--cobalt:var(--osg-focus);
+  --serif:var(--osg-serif);--sans:var(--osg-sans);--mono:var(--osg-mono);--r:var(--osg-r);--ease:var(--osg-ease);
+}

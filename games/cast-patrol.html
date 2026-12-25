@@ -13,29 +13,32 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- site:seo:end -->
+<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
 <style>*{box-sizing:border-box}
-:root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
-.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px monospace;letter-spacing:1px;padding:6px 3%}
+
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--osg-sans);-webkit-tap-highlight-color:transparent}
+.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px var(--osg-mono);letter-spacing:1px;padding:6px 3%}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
-.bar a{color:var(--green);text-decoration:none;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
-.bar h1{font:normal clamp(22px,4vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+.bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-decoration:none;font:bold 13px var(--osg-mono);letter-spacing:1px;text-transform:uppercase}
+.bar h1{font:normal clamp(22px,4vw,32px)/1.1 var(--osg-serif);letter-spacing:-.03em;margin:0}
 .bar .tools{display:flex;gap:8px;align-items:center}
-.pill{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
+.pill{font:bold 12px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
 main{width:min(980px,94%);margin:auto;padding:16px 0 40px}
 .hud{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
-.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px monospace}
-.hud b{display:block;font:normal 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
-.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px Arial;cursor:pointer;touch-action:manipulation}
+.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px var(--osg-mono)}
+.hud b{display:block;font:normal 11px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px var(--osg-sans);cursor:pointer;touch-action:manipulation}
 .btn:hover{background:var(--deep)}.btn.alt{background:transparent;color:var(--green);border:1px solid #859d94}
 .btn:disabled{opacity:.45;cursor:default}
 .panel{background:var(--card);border-radius:10px;padding:18px 20px;margin:12px 0}
-.panel h2{font:normal 26px/1.1 Georgia,serif;margin:0 0 8px}
+.panel h2{font:normal 26px/1.1 var(--osg-serif);margin:0 0 8px}
 .muted{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%}
 .toast.on{opacity:1}
 details.src{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
-details.src summary{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+details.src summary{cursor:pointer;min-height:44px;padding:12px 0;font:bold 12px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;color:var(--green)}
 details.src li{margin:6px 0}details.src a{color:var(--green)}
 .disc{font-size:12px;color:var(--muted);margin-top:10px}
 .overlay{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
@@ -47,16 +50,16 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 
 .belt{position:relative;height:260px;background:repeating-linear-gradient(90deg,#d9e1da 0 28px,#cfd8d1 28px 56px);border-radius:10px;overflow:hidden;margin:6px 0 12px}
 .case{position:absolute;top:14px;width:min(360px,82%);background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 4px 14px #0002;border-left:6px solid var(--green)}
-.case h3{margin:0 0 6px;font:bold 15px Arial}.case ul{margin:0;padding-left:18px;font-size:14px}.case li{margin:3px 0}
-.case .tag{font:bold 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+.case h3{margin:0 0 6px;font:bold 15px var(--osg-sans)}.case ul{margin:0;padding-left:18px;font-size:14px}.case li{margin:3px 0}
+.case .tag{font:bold 11px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .choices .btn{min-width:0;overflow-wrap:anywhere;padding:10px 8px}
 .choices .btn{margin:0;min-height:64px;font-size:14px;line-height:1.2}
-.choices .b0{background:#2f6f5e}.choices .b1{background:#c98a00}.choices .b2{background:#b3261e}
+.choices .b0{background:#2f6f5e}.choices .b1{background:#8a5a00}.choices .b2{background:#b3261e}
 .hearts{letter-spacing:3px}
 .fb{min-height:48px;font-size:14px}
 .fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
-.choices .btn small{display:block;font:normal 11px monospace;opacity:.85;margin-top:4px}
+.choices .btn small{display:block;font:normal 11px var(--osg-mono);opacity:.85;margin-top:4px}
 .nextw .btn{margin:0 0 8px}
 #modebox .osg-modes button{min-height:44px}
 .keys{font-size:13px;color:var(--muted);margin:8px 0 0}
@@ -71,8 +74,8 @@ ul.rev li{margin:8px 0;font-size:14px}
 <script src="/search.js" defer></script>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/ui.css">
-<script src="/ui.js" defer></script>
 </head><body>
+<a class="osg-skip" href="#game">Skip to the exercise</a>
 <header class="osg-shell">
   <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
   <div class="osg-bar">
@@ -84,7 +87,7 @@ ul.rev li{margin:8px 0;font-size:14px}
 </header>
 <p style="max-width:62rem;margin:.75rem auto;padding:0 1rem;color:#405b52;font-size:.9rem">Legacy learning simulation: no longer featured in the Practice Lab. Scores are not measures of clinical competence. <a href="/games">Current practice drills</a>.</p>
 
-<main>
+<main id="game" tabindex="-1">
 <div class="panel" id="intro"><h2>Cast Patrol</h2><p class="muted">Plastered limbs roll down the belt. Route each child before the card leaves the belt. Send a brewing compartment syndrome home and the run ends at once. Over-calling costs time and a streak, and sending an established compartment syndrome back for another check costs a heart.</p><div id="modebox"></div><p class="muted" id="modeinfo"></p><button class="btn" id="go">Start shift</button><p class="keys">Keys: 1, 2 or 3 route the child, P or Esc pause, Enter next (practice).</p></div>
 <div class="hud"><div><b>Score</b><span id="score">0</span></div><div><b>Wave</b><span id="wave">1</span></div><div><b>Streak ×</b><span id="mult">1</span></div><div id="heartbox"><b>Safety</b><span class="hearts" id="hearts" aria-label="3 of 3 hearts">♥♥♥</span></div><div id="timebox"><b>Time</b><span id="time">90</span>s</div><div id="progbox" hidden><b>Case</b><span id="prog">0/12</span></div><button type="button" class="pill" id="pauseb" hidden aria-keyshortcuts="P">Pause (P)</button></div>
 <div class="belt" id="belt" role="region" aria-label="Conveyor belt: current case" aria-live="polite"></div>
@@ -93,6 +96,29 @@ ul.rev li{margin:8px 0;font-size:14px}
 <div class="nextw" id="nextw" hidden><button class="btn" id="nextb">Next case (Enter)</button></div>
 <div id="end"></div>
 </main>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/atlas">Atlas</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/literature">Evidence</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/games">Practice Lab</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
 const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
 const SRC = {
@@ -220,28 +246,28 @@ const Shell = {
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
     if(!document.getElementById("arcade-v2")){const css=document.createElement("style");css.id="arcade-v2";css.textContent=
       ".sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}"+
-      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:32px}"+
+      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:44px}"+
       ".btn:focus-visible,.pill:focus-visible,a:focus-visible,button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d35e37;outline-offset:2px}"+
       ".osg-next{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.osg-next a{color:var(--green);font-weight:bold}"+
-      ".osg-rank{display:inline-block;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
+      ".osg-rank{display:inline-block;font:bold 12px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
       ".osg-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.osg-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:osgfall 1.6s ease-in forwards}"+
       "@keyframes osgfall{to{transform:translate3d(var(--dx),105vh,0) rotate(540deg);opacity:.2}}"+
-      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px Arial;cursor:pointer;min-height:40px}"+
+      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px var(--osg-sans);cursor:pointer;min-height:40px}"+
       ".osg-modes button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}"+
       ".osg-paused{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:45;padding:16px}"+
       "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}";
       document.head.appendChild(css)}
     const top=document.createElement("section");top.setAttribute("aria-label","Game header");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
-      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+      '<div class="bar"><a href="/games">← Practice Lab</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
     const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);
     document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
     const t=document.createElement("div");t.className="toast";t.id="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);
     const sr=document.createElement("div");sr.className="sr-only";sr.id="osg-sr";sr.setAttribute("aria-live","assertive");sr.setAttribute("aria-atomic","true");document.body.appendChild(sr);
   },
-  best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
+  best(){const v=this.visit("best-"+this.slug)??null;return v===null?null:+v},
   record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
-    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
+    if(isNew){this.visit("best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
     this.visit("played",(+(this.visit("played")||0))+1);const done=(this.visit("games")||"").split(",").filter(Boolean);if(!done.includes(this.slug)){done.push(this.slug);this.visit("games",done.join(","))}
     return isNew},
   /* Screen-reader announcement; visible text stays where the game puts it. */
@@ -386,7 +412,7 @@ function over(reason){
   const rev=state.miss.slice(-8).map(m=>'<li><b>'+m.c.age+'-year-old · '+m.c.l.d+'</b><br><span class="muted">'+m.c.cues.join("; ")+'</span><br>Your call: '+(m.a===null?"no decision in time":LABEL[m.a])+' · Correct: <b>'+LABEL[m.c.t]+'</b>. '+WHY[m.c.t]+'</li>').join("");
   end.innerHTML='<div class="panel"><h2>'+(p?"Practice complete":won?"Shift survived":"Run over")+'</h2>'+Shell.rank(frac)+(reason?'<p><b>'+reason+'</b></p>':p?'':'<p class="muted">Bonus for hearts kept.</p>')+
    '<p class="muted">Score '+state.score+(pb?" · new personal best":"")+' · correct '+state.correct+'/'+n+(ranked?"":" · "+(p?"practice":"hard mode")+", no best recorded")+'</p><p style="font-size:20px" aria-hidden="true">'+state.log.join("")+'</p>'+
-   (rev?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul class="rev">'+rev+'</ul>':'<p>No misses this shift.</p>')+
+   (rev?'<h3 style="font:bold 13px var(--osg-mono);letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul class="rev">'+rev+'</ul>':'<p>No misses this shift.</p>')+
    Shell.shareButtons(text)+'<button class="btn alt" id="again">Play again</button>'+(state.miss.length?'<button class="btn alt" id="redo">Practise your misses ('+state.miss.length+')</button>':'')+'<button class="btn alt" id="chg">Change mode</button>'+Shell.endExtras()+'</div>';
   const miss=state.miss.map(m=>m.c);
   document.getElementById("again").onclick=()=>begin(state.mode);const rd=document.getElementById("redo");if(rd)rd.onclick=()=>begin("practice",miss);

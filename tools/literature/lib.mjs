@@ -1,7 +1,7 @@
 // OrthoSG literature digest: validation and page rendering. Zero dependencies (Node 20+).
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { shellHeader, SHELL_ASSETS } from "../site/shell.mjs";
+import { shellHeader, shellFooter, SHELL_ASSETS } from "../site/shell.mjs";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -116,9 +116,7 @@ const entry = (a) => `
 </article>`;
 
 const css = `
-:root{--bg:#f9f8f2;--paper:#fffefa;--ink:#142f2c;--muted:#4a5f5a;--green:#105647;--deep:#113d35;--accent:#c4552f;--line:#d3ddd6;--card:#e9efe8;--warn:#8a4a00;--warnbg:#fbf1e2;
---t0:#0d4a3e;--t1:#1d6b59;--t2:#4b8f7b;--t3:#8bb7a8;--t4:#c4d9d0;
---serif:Georgia,"Iowan Old Style","Times New Roman",serif;--sans:"Helvetica Neue",Arial,system-ui,sans-serif}
+:root{--t0:#0d4a3e;--t1:#1d6b59;--t2:#4b8f7b;--t3:#8bb7a8;--t4:#c4d9d0}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
 a{color:var(--green);text-underline-offset:3px}
@@ -181,10 +179,10 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 .triage{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
 .triage button{border:0;border-left:1px solid var(--line);background:none;padding:6px 14px;font-size:14px}.triage button:first-child{border-left:0}
 .triage button[aria-pressed=true]{background:var(--accent);color:#fff}
-.link{font-size:14px;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 /* my list dock */
 .dock{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--deep);color:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px rgba(17,61,53,.25);display:flex;align-items:center;gap:12px;font-size:14px;transform:translateY(140%);transition:transform .3s;visibility:hidden}
-.dock.on{transform:none;visibility:visible}.dock button{border:1px solid #ffffff55;background:none;color:#fff;border-radius:6px;padding:6px 12px;font-size:14px}
+.dock .keep{display:inline-flex;align-items:center;gap:6px;min-height:44px}.dock button{min-height:44px}.dock.on{transform:none;visibility:visible}.dock button{border:1px solid #ffffff55;background:none;color:#fff;border-radius:6px;padding:6px 12px;font-size:14px}
 .end{max-width:820px;padding:20px 0 90px;font-size:15px;color:var(--muted)}
 .end h2{color:var(--ink);font-size:22px;margin:26px 0 8px}.end ol{padding-left:20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -194,8 +192,7 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip{transition:none}.paper.hit .body{animation:none;outline:3px solid var(--accent)}.dock{transition:none}}
 @media print{.draft,.site,.tools,.stage,.stagecap,.dock,.triage,.copycite,.reveal{display:none}.hero{display:block}.paper{break-inside:avoid}.appraise{display:block}.hide-sum .finding{display:block}}
 /* Style B (Dec 2026): warm editorial theme, approved in Figma 17 Dec 2026 */
-:root{--bg:#f6f3ee;--paper:#fffdf9;--ink:#14233a;--muted:#555e6b;--green:#25615a;--deep:#14233a;--accent:#b24a28;--line:#ded8cc;--card:#efe9df;
---t0:#14233a;--t1:#25615a;--t2:#4f7f77;--t3:#b8cec8;--t4:#e4dccf;--serif:"Newsreader",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--t0:#14233a;--t1:#25615a;--t2:#4f7f77;--t3:#b8cec8;--t4:#e4dccf}
 .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;padding:64px 0 48px}
 .eyebrow{margin:0 0 14px;font:700 12.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1{font-weight:500;letter-spacing:-.025em}.issue{color:var(--accent);font-style:italic;font-weight:400}
@@ -241,8 +238,12 @@ const js = `
 (()=>{
 const papers=[...document.querySelectorAll(".paper")],rows=new Map([...document.querySelectorAll("[data-row]")].map(r=>[r.dataset.row,r]));
 const KEY="orthosg-lit-${cur.issue_month}";
-const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}};
-let picks=store.get();
+// the list stays in this tab unless the reader ticks "Keep on this device"
+let kept=null;try{kept=JSON.parse(localStorage.getItem(KEY))}catch{}
+const keep=document.getElementById("keeplist");keep.checked=!!kept;
+const store={set(v){try{if(keep.checked)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY)}catch{}}};
+let picks=kept||{};
+keep.addEventListener("change",()=>store.set(picks));
 const status=document.getElementById("status");const say=m=>{status.textContent="";setTimeout(()=>status.textContent=m,30)};
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -342,6 +343,12 @@ const m = cur.audit_metadata;
 const range = `${fmtDate(m.window_from)} and ${fmtDate(m.window_to)}`;
 const levelSummary = [0,1,2,3,4].map((i) => `Level ${TIERNAME[i]}: ${arts.filter((a) => TIER[a.level_of_evidence] === i).length}`).join(". ");
 
+// only what the issue file records: dates, sources and the review method; no reviewer is named for an automated issue
+const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: pageTitle, description: pageDesc, inLanguage: "en-GB", isAccessibleForFree: true,
+  isPartOf: { "@type": "CollectionPage", name: "OrthoSG literature digest", url: canonical.replace(/\/\d{4}-\d{2}$/, "") },
+  ...(cur.reviewed_at ? { datePublished: cur.reviewed_at.slice(0, 10) } : {}),
+  hasPart: arts.map((a) => ({ "@type": "ScholarlyArticle", name: a.title, sameAs: `https://doi.org/${a.doi}`, identifier: `PMID ${a.pmid}` })) };
+
 return (`<!doctype html>
 <html lang="en-GB">
 <head>
@@ -362,6 +369,7 @@ return (`<!doctype html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 ${sample ? '<meta name="robots" content="noindex,nofollow">\n' : ""}<style>${css}</style>
 ${SHELL_ASSETS.join("\n")}
 <script src="/_vercel/insights/script.js" defer></script>
@@ -409,10 +417,79 @@ ${shellHeader("/literature")}
   </section>
 </div>
 </main>
-<div class="dock" id="dock" role="region" aria-label="My list"><span id="dockn"></span><button type="button" id="export">Copy list</button></div>
+${shellFooter}
+<div class="dock" id="dock" role="region" aria-label="My list"><span id="dockn"></span><label class="keep"><input type="checkbox" id="keeplist"> Keep on this device</label><button type="button" id="export">Copy list</button></div>
 <p id="status" class="sr" role="status" aria-live="polite"></p>
 <script>${js}</script>
 </body>
 </html>
 `);
+}
+
+// /literature: a short index of dated issues. Each issue has one permanent page of its own, so nothing is published twice.
+// Every paper keeps its #p-<pmid> anchor here, and a link that arrives with one goes on to the paper in its issue.
+export function renderIndex(issues, { canonical }) {
+  const live = issues.filter((x) => x.status === "published");
+  const title = "Paediatric orthopaedic literature digest · OrthoSG";
+  const desc = "Monthly abstract-based digest of paediatric orthopaedic papers, with study design, level of evidence, sources and limitations.";
+  const js = `const go=()=>{const m=/^#p-\\d+$/.exec(location.hash),a=m&&document.querySelector("a[data-p='"+m[0].slice(3)+"']");if(a)location.replace(a.href)};go();addEventListener("hashchange",go);`;
+  const css = `*{box-sizing:border-box}body{margin:0;background:var(--osg-paper);color:var(--osg-ink);font:400 17px/1.6 var(--osg-sans)}
+.w{width:min(1180px,calc(100% - 64px));margin:0 auto}.intro{padding:clamp(28px,4vw,56px) 0 12px}.intro h1{margin:0}.lede{max-width:60ch;margin:14px 0 0;font-size:19px;color:var(--osg-slate)}
+.issue-block{border-top:1px solid var(--osg-line-2);padding:24px 0 36px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:12px 48px}
+h2{margin:0;font:400 30px/1.2 var(--osg-serif)}.issue-block p{margin:8px 0 0;font-size:15px;color:var(--osg-slate)}.issue-block .button{margin-top:16px}
+#main ol{list-style:none;margin:0;padding:0}#main li{border-bottom:1px solid var(--osg-line);scroll-margin-top:140px}#main li a{display:grid;grid-template-columns:44px 1fr;gap:0 12px;padding:12px 0;min-height:44px;color:inherit;text-decoration:none}
+#main li a:hover .t{color:var(--osg-teal-ink);text-decoration:underline;text-underline-offset:4px}.lv{font:600 13px/2 var(--osg-mono);color:var(--osg-teal-ink)}.t{font:400 19px/1.35 var(--osg-serif)}.m{grid-column:2;font-size:14px;color:var(--osg-slate)}
+@media(max-width:860px){.w{width:calc(100% - 36px)}.issue-block{grid-template-columns:1fr}}`;
+  const sha = (t) => `'sha256-${createHash("sha256").update(t).digest("base64")}'`;
+  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: "OrthoSG literature digest", description: desc, inLanguage: "en-GB", isAccessibleForFree: true,
+    hasPart: live.map((x) => ({ "@type": "CollectionPage", name: `Paediatric orthopaedic literature, ${fmtMonth(x.issue_month)}`, url: `${canonical}/${x.issue_month}` })) };
+  const block = (x) => {
+    const arts = [...x.articles].sort((a, b) => TIER[a.level_of_evidence] - TIER[b.level_of_evidence]);
+    return `<section class="w issue-block" aria-labelledby="i-${x.issue_month}">
+  <div><h2 id="i-${x.issue_month}">${esc(fmtMonth(x.issue_month))}</h2>
+    <p>${arts.length} papers from ${x.audit_metadata.candidates_fetched} added to PubMed. ${x.review_type === "clinician" ? `Reviewed by ${esc(x.reviewed_by)} on ${esc(fmtDate(x.reviewed_at.slice(0, 10)))}.` : `Published ${esc(fmtDate(x.reviewed_at.slice(0, 10)))}. Summaries use the abstract only, written with AI assistance and checked automatically; not individually reviewed by a clinician.`}</p>
+    <a class="button" href="/literature/${x.issue_month}">Read the ${esc(fmtMonth(x.issue_month))} issue</a></div>
+  <ol>${arts.map((a) => `<li id="p-${esc(a.pmid)}"><a data-p="${esc(a.pmid)}" href="/literature/${x.issue_month}#p-${esc(a.pmid)}"><span class="lv" title="Level of evidence ${esc(a.level_of_evidence)}">${esc(a.level_of_evidence)}</span><span class="t">${esc(a.home_title)}</span><span class="m">${esc(a.home_meta)}</span></a></li>`).join("\n")}</ol>
+</section>`;
+  };
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src ${sha(css)} 'self'; font-src 'self'; script-src ${sha(js)} 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OrthoSG">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="https://www.orthosg.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+<style>${css}</style>
+${SHELL_ASSETS.join("\n")}
+<script src="/_vercel/insights/script.js" defer></script>
+</head>
+<body>
+<a class="osg-skip" href="#main">Skip to content</a>
+${shellHeader("/literature")}
+<main id="main">
+<section class="w intro">
+  <h1>Literature digest</h1>
+  <p class="lede">A few new paediatric orthopaedic papers each month, chosen for study design and relevance to clinic. Read the full paper before changing practice.</p>
+</section>
+${live.map(block).join("\n")}
+</main>
+${shellFooter}
+<script>${js}</script>
+</body>
+</html>
+`;
 }

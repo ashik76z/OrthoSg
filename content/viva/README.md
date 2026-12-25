@@ -1,6 +1,6 @@
 # Weekly viva cards
 
-One JSON file per card, named `wNN-O-slug.json` (week 1 to 13, order within the week). `/viva` shows one card a week, changing at Monday 00:00 Singapore time; when a week has several cards, they take turns in later 13-week rounds. The page is listed in navigation, sitemap and search.
+One JSON file per card, named `wNN-O-slug.json` (week 1 to 13, order within the week). `/viva` shows one card a week, changing at Monday 08:00 Singapore time; when a week has several cards, they take turns in later 13-week rounds. The page is listed in navigation, sitemap and search.
 
 Draft cards and guides stay out of the generated browser bank entirely. Never push unreviewed teaching content to a public repository. To approve a card, after reading its exact wording:
 

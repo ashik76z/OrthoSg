@@ -1,6 +1,5 @@
 /* OrthoSG /finals. Header comes from /shell.css; tokens match home.css. */
-:root{--porcelain:#f7f8f6;--paper:#fff;--ink:#101820;--muted:#4c5966;--line:#d9dfe0;--midnight:#0b1628;--midnight-2:#13223a;--teal:#087f78;--teal-ink:#06615c;--teal-soft:#e3f1ef;--amber:#d99025;--cobalt:#2457d6;
-  --serif:"Newsreader",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--porcelain);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}

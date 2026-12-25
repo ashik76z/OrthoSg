@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'sha256-S5mny2vrrv7u23c21ijxjdlXioKPbLcVu4kLbbB+zRk=' 'self'; font-src 'self'; script-src 'sha256-QIQh/baYiGNJa0DEqNamhpNG+i9z1gRRgiIWKtwvZlE=' 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; connect-src 'self'; style-src 'sha256-wGwdBPtyIY8Qkwov6cKs7mh8H0nYcjG6/dBcHoOriKI=' 'self'; font-src 'self'; script-src 'sha256-q+Vv2g3DqU/dBTJBPOp0WT+IRB4mRXBGxh7TyYCt3BQ=' 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Paediatric orthopaedic literature, December 2026 · OrthoSG</title>
 <meta name="description" content="Paediatric orthopaedic papers for December 2026: study design, level of evidence, PICO and limitations. AI-assisted abstract summaries, not individually clinician reviewed.">
@@ -18,10 +18,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.orthosg.org/literature/2026-12","name":"Paediatric orthopaedic literature, December 2026 · OrthoSG","description":"Paediatric orthopaedic papers for December 2026: study design, level of evidence, PICO and limitations. AI-assisted abstract summaries, not individually clinician reviewed.","inLanguage":"en-GB","isAccessibleForFree":true,"isPartOf":{"@type":"CollectionPage","name":"OrthoSG literature digest","url":"https://www.orthosg.org/literature"},"datePublished":"2026-12-15","hasPart":[{"@type":"ScholarlyArticle","name":"Medial Open Reduction for Developmental Dysplasia of the Hip Compared to Delayed Anterior Approach: Is there a Difference at Skeletal Maturity?","sameAs":"https://doi.org/10.1097/BPO.0000000000003303","identifier":"PMID 43159339"},{"@type":"ScholarlyArticle","name":"Safety and Clinical Impact of Emergency Department Closed Reduction for Gartland Type III Supracondylar Humerus Fractures.","sameAs":"https://doi.org/10.1097/BPO.0000000000003525","identifier":"PMID 43024746"},{"@type":"ScholarlyArticle","name":"3D Ultrasound Measurements Better Predict Residual Acetabular Dysplasia Following Successful Pavlik Treatment of DDH Compared With 2D Metrics Alone.","sameAs":"https://doi.org/10.1097/BPO.0000000000003534","identifier":"PMID 43037963"},{"@type":"ScholarlyArticle","name":"Improving Surveillance Duration for Developmental Dysplasia of the Hip: A Single-Center Retrospective Quality Improvement Initiative.","sameAs":"https://doi.org/10.1097/BPO.0000000000003535","identifier":"PMID 43012677"},{"@type":"ScholarlyArticle","name":"Reliability of Ultrasound-Based Metrics for Patellofemoral Instability: A Systematic Review.","sameAs":"https://doi.org/10.1097/BPO.0000000000003538","identifier":"PMID 43059626"}]}</script>
 <style>
-:root{--bg:#f9f8f2;--paper:#fffefa;--ink:#142f2c;--muted:#4a5f5a;--green:#105647;--deep:#113d35;--accent:#c4552f;--line:#d3ddd6;--card:#e9efe8;--warn:#8a4a00;--warnbg:#fbf1e2;
---t0:#0d4a3e;--t1:#1d6b59;--t2:#4b8f7b;--t3:#8bb7a8;--t4:#c4d9d0;
---serif:Georgia,"Iowan Old Style","Times New Roman",serif;--sans:"Helvetica Neue",Arial,system-ui,sans-serif}
+:root{--t0:#0d4a3e;--t1:#1d6b59;--t2:#4b8f7b;--t3:#8bb7a8;--t4:#c4d9d0}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
 a{color:var(--green);text-underline-offset:3px}
@@ -84,10 +83,10 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 .triage{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
 .triage button{border:0;border-left:1px solid var(--line);background:none;padding:6px 14px;font-size:14px}.triage button:first-child{border-left:0}
 .triage button[aria-pressed=true]{background:var(--accent);color:#fff}
-.link{font-size:14px;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 /* my list dock */
 .dock{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--deep);color:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px rgba(17,61,53,.25);display:flex;align-items:center;gap:12px;font-size:14px;transform:translateY(140%);transition:transform .3s;visibility:hidden}
-.dock.on{transform:none;visibility:visible}.dock button{border:1px solid #ffffff55;background:none;color:#fff;border-radius:6px;padding:6px 12px;font-size:14px}
+.dock .keep{display:inline-flex;align-items:center;gap:6px;min-height:44px}.dock button{min-height:44px}.dock.on{transform:none;visibility:visible}.dock button{border:1px solid #ffffff55;background:none;color:#fff;border-radius:6px;padding:6px 12px;font-size:14px}
 .end{max-width:820px;padding:20px 0 90px;font-size:15px;color:var(--muted)}
 .end h2{color:var(--ink);font-size:22px;margin:26px 0 8px}.end ol{padding-left:20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -97,8 +96,7 @@ h2{font:400 26px/1.2 var(--serif);margin:0;letter-spacing:-.01em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip{transition:none}.paper.hit .body{animation:none;outline:3px solid var(--accent)}.dock{transition:none}}
 @media print{.draft,.site,.tools,.stage,.stagecap,.dock,.triage,.copycite,.reveal{display:none}.hero{display:block}.paper{break-inside:avoid}.appraise{display:block}.hide-sum .finding{display:block}}
 /* Style B (Dec 2026): warm editorial theme, approved in Figma 17 Dec 2026 */
-:root{--bg:#f6f3ee;--paper:#fffdf9;--ink:#14233a;--muted:#555e6b;--green:#25615a;--deep:#14233a;--accent:#b24a28;--line:#ded8cc;--card:#efe9df;
---t0:#14233a;--t1:#25615a;--t2:#4f7f77;--t3:#b8cec8;--t4:#e4dccf;--serif:"Newsreader",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--t0:#14233a;--t1:#25615a;--t2:#4f7f77;--t3:#b8cec8;--t4:#e4dccf}
 .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;padding:64px 0 48px}
 .eyebrow{margin:0 0 14px;font:700 12.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1{font-weight:500;letter-spacing:-.025em}.issue{color:var(--accent);font-style:italic;font-weight:400}
@@ -139,12 +137,12 @@ h1{font-weight:500;letter-spacing:-.025em}.issue{color:var(--accent);font-style:
 @media(max-width:880px){.hero{grid-template-columns:1fr;gap:24px;padding:32px 0 16px}.art{order:-1;aspect-ratio:16/10}.pyr{grid-template-columns:1fr;padding:20px}.paper{grid-template-columns:1fr;padding:24px 20px}.glance,.steps,.pico{grid-template-columns:1fr}}
 @media print{.art,.pyr{display:none}.paper{border:0;padding:20px 0}}
 </style>
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <link rel="stylesheet" href="/ui.css">
 <script src="/shell.js" defer></script>
 <script src="/search.js" defer></script>
-<script src="/ui.js" defer></script>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
@@ -428,14 +426,41 @@ h1{font-weight:500;letter-spacing:-.025em}.issue{color:var(--accent);font-style:
   </section>
 </div>
 </main>
-<div class="dock" id="dock" role="region" aria-label="My list"><span id="dockn"></span><button type="button" id="export">Copy list</button></div>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/atlas">Atlas</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/literature">Evidence</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/games">Practice Lab</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>
+<div class="dock" id="dock" role="region" aria-label="My list"><span id="dockn"></span><label class="keep"><input type="checkbox" id="keeplist"> Keep on this device</label><button type="button" id="export">Copy list</button></div>
 <p id="status" class="sr" role="status" aria-live="polite"></p>
 <script>
 (()=>{
 const papers=[...document.querySelectorAll(".paper")],rows=new Map([...document.querySelectorAll("[data-row]")].map(r=>[r.dataset.row,r]));
 const KEY="orthosg-lit-2026-12";
-const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}};
-let picks=store.get();
+// the list stays in this tab unless the reader ticks "Keep on this device"
+let kept=null;try{kept=JSON.parse(localStorage.getItem(KEY))}catch{}
+const keep=document.getElementById("keeplist");keep.checked=!!kept;
+const store={set(v){try{if(keep.checked)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY)}catch{}}};
+let picks=kept||{};
+keep.addEventListener("change",()=>store.set(picks));
 const status=document.getElementById("status");const say=m=>{status.textContent="";setTimeout(()=>status.textContent=m,30)};
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;

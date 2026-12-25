@@ -7,7 +7,11 @@
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   let ls = null; try { ls = window.localStorage; } catch (e) { ls = null; }
   const st = W.store(ls || { getItem: () => null, setItem() { throw new Error('off'); }, removeItem() {} });
-  let state = st.load(), showAll = false, query = '';
+  // a calculator that has left the site drops out of saved lists, backups and shared links
+  const live = (r) => r.kind !== 'tool' || !!C.get(r);
+  const listed = (x) => ({ ...x, items: x.items.filter(live) });
+  const load = () => listed(st.load());
+  let state = load(), showAll = false, query = '';
   const day = () => W.today();
   const label = (r) => (C.get(r) || {}).label || r.id;
   const KIND = { viva: 'Viva card', tool: 'Calculator', drill: 'Line drill', sim: 'Simulator', finals: 'Finals topic' };
@@ -171,7 +175,7 @@
   function render() {
     const on = st.optedIn();
     $('ws-off').hidden = on; $('ws-on').hidden = !on;
-    const shared = W.fromParam(new URLSearchParams(location.search).get('w') || '');
+    const shared = W.fromParam(new URLSearchParams(location.search).get('w') || '').filter(live);
     // once every shared topic is already in the list, the shared-link card has nothing left to offer
     $('ws-shared').hidden = shared.length === 0 || (st.optedIn() && shared.every((r) => state.items.some((e) => e.kind === r.kind && e.id === r.id)));
     if (shared.length) { $('ws-shared-n').textContent = String(shared.length); $('ws-shared-list').replaceChildren(...shared.map((r) => row(r, []))); }
@@ -201,20 +205,20 @@
     file.text().then((t) => {
       const b = W.fromBackup(t);
       if (!b) { say('That file is not a weak spots backup, so nothing changed.'); return; }
-      const before = state.items.length; state = W.merge(state, b); commit();
+      const before = state.items.length; state = listed(W.merge(state, b)); commit();
       const added = state.items.length - before;
       say(`Backup restored: ${added} new ${added === 1 ? 'topic' : 'topics'} from ${b.items.length} in the file. Where a topic was in both, the more recent review was kept.`);
     }, () => say('That file could not be read.'));
   }
 
   function init() {
-    $('ws-optin').addEventListener('click', () => { st.optIn(); if (!st.optedIn()) { say('This browser is blocking storage, so weak spots cannot be kept here.'); return; } state = st.load(); render(); say('Weak spots are on for this browser only.'); });
+    $('ws-optin').addEventListener('click', () => { st.optIn(); if (!st.optedIn()) { say('This browser is blocking storage, so weak spots cannot be kept here.'); return; } state = load(); render(); say('Weak spots are on for this browser only.'); });
     $('ws-add-shared').addEventListener('click', () => {
       if (!st.optedIn()) st.optIn();
       if (!st.optedIn()) { say('This browser is blocking storage, so the shared topics cannot be kept.'); return; }
-      state = st.load();
+      state = load();
       const d = day(); let n = 0;
-      W.fromParam(new URLSearchParams(location.search).get('w') || '').forEach((r) => { if (!state.items.some((e) => e.kind === r.kind && e.id === r.id)) { state.items = W.flag(state.items, r, d); n++; } });
+      W.fromParam(new URLSearchParams(location.search).get('w') || '').filter(live).forEach((r) => { if (!state.items.some((e) => e.kind === r.kind && e.id === r.id)) { state.items = W.flag(state.items, r, d); n++; } });
       commit(); say(`${n} shared ${n === 1 ? 'topic' : 'topics'} added. Topics you already had kept their progress.`);
     });
     $('ws-more').addEventListener('click', () => { showAll = !showAll; render(); });

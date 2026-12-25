@@ -16,7 +16,8 @@
 <meta property="og:image" content="https://www.orthosg.org/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <link rel="stylesheet" href="/research/studio.css">
@@ -26,7 +27,6 @@
 <script src="/search.js" defer></script>
 <script type="module" src="/research/js/app.js"></script>
 <link rel="stylesheet" href="/ui.css">
-<script src="/ui.js" defer></script>
 </head>
 <body>
 <a class="osg-skip" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@
     <div id="typePick" class="typepick typepick-compact"></div>
     <p class="fine">Not sure which? <a href="#idea">Turn an idea into a question →</a></p>
     <div id="hubPanel" aria-live="polite"></div>
-    <div class="static-list" data-build="pathways"><!-- build:pathways --><h3>All pathways</h3><ol><li><b>Scoping review</b> (Evidence synthesis method). A systematic mapping of the extent, range and nature of evidence on a broad topic, without pooling effects.</li><li><b>AI and LLM evaluation</b> (Research domain). A research domain evaluating AI outputs (answers, citations, summaries). Usually a cross-sectional evaluation against a reference standard, rated by humans.</li><li><b>Patient education material evaluation</b> (Research domain). Evaluates the quality, accuracy, understandability and readability of patient or family information, including AI-generated materials.</li><li><b>Online health information quality</b> (Research domain). Assesses the quality of information families find online (websites, videos) using reproducible sampling.</li><li><b>Systematic review (narrow question)</b> (Evidence synthesis method). A pre-planned, reproducible search, selection, appraisal and synthesis of all studies answering a focused question. Meta-analysis is an optional statistical step, used only when studies are comparable.</li><li><b>Reliability and agreement study</b> (Study design). Measures how consistently raters or repeated measurements produce the same result.</li><li><b>Retrospective cohort</b> (Study design). A cohort identified from existing records and followed back in time from exposure to outcome.</li><li><b>Cross-sectional study</b> (Study design). Measurement of exposures and outcomes at one point in time in a defined population.</li><li><b>Case report and case series</b> (Reporting format). Descriptive reports of one or several patients with an unusual presentation, outcome or management. A case series is not a cohort study: there is usually no comparison group.</li><li><b>Surgical technique and technical note</b> (Reporting format). A detailed, reproducible description of a surgical technique or modification, with its rationale and limits.</li><li><b>Clinical audit</b> (Service evaluation method). Measures practice against an explicit standard, then acts and re-measures. It asks "are we doing what we should?", not "what should we do?".</li><li><b>Quality improvement</b> (Service evaluation method). Iterative testing of changes to improve a process or outcome, usually with PDSA cycles and time-series measurement.</li><li><b>Survey and questionnaire research</b> (Data-collection method). Collects self-reported information from a defined sample using a questionnaire. Surveys are a data-collection method, usually within a cross-sectional design.</li><li><b>Medical education research</b> (Research domain). A research domain studying teaching, learning and assessment. It uses designs such as pre–post studies, trials, surveys and qualitative methods.</li></ol><!-- /build:pathways --></div>
+    <div class="static-list" data-build="pathways"><!-- build:pathways --><h3>All pathways</h3><ol><li><b>Scoping review</b> (Evidence synthesis method). A systematic mapping of the extent, range and nature of evidence on a broad topic, without pooling effects.</li><li><b>AI and LLM evaluation</b> (Research domain). A research domain evaluating AI outputs (answers, citations, summaries). Usually a cross-sectional evaluation against a reference standard, rated by humans.</li><li><b>Patient education material evaluation</b> (Research domain). Evaluates the quality, accuracy, understandability and readability of patient or family information, including AI-generated materials.</li><li><b>Online health information quality</b> (Research domain). Assesses the quality of information families find online (websites, videos) using reproducible sampling.</li><li><b>Systematic review (narrow question)</b> (Evidence synthesis method). A pre-planned, reproducible search, selection, appraisal and synthesis of all studies answering a focused question. Meta-analysis is an optional statistical step, used only when studies are comparable.</li><li><b>Reliability and agreement study</b> (Study design). Measures how consistently raters or repeated measurements produce the same result.</li><li><b>Retrospective cohort</b> (Study design). A study of existing records in which people are grouped by an exposure or treatment already recorded, then compared on a later outcome that has also already been recorded.</li><li><b>Cross-sectional study</b> (Study design). Measurement of exposures and outcomes at one point in time in a defined population.</li><li><b>Case report and case series</b> (Reporting format). Descriptive reports of one or several patients with an unusual presentation, outcome or management. A case series is not a cohort study: there is usually no comparison group.</li><li><b>Surgical technique and technical note</b> (Reporting format). A detailed, reproducible description of a surgical technique or modification, with its rationale and limits.</li><li><b>Clinical audit</b> (Service evaluation method). Measures practice against an explicit standard, then acts and re-measures. It asks "are we doing what we should?", not "what should we do?".</li><li><b>Quality improvement</b> (Service evaluation method). Iterative testing of changes to improve a process or outcome, usually with PDSA cycles and time-series measurement.</li><li><b>Survey and questionnaire research</b> (Data-collection method). Collects self-reported information from a defined sample using a questionnaire. Surveys are a data-collection method, usually within a cross-sectional design.</li><li><b>Medical education research</b> (Research domain). A research domain studying teaching, learning and assessment. It uses designs such as pre–post studies, trials, surveys and qualitative methods.</li></ol><!-- /build:pathways --></div>
   </div>
   <section class="wrap research-principles" aria-label="Research principles">
     <details><summary>Before starting a project</summary><p>Start with an answerable question and a feasible design. Use AI for structure and wording, not research judgement. Read and verify the evidence, agree the plan with your supervisor and obtain the necessary approvals before using data.</p><p>Maintained by Ashik. Independent educational resource; no institutional affiliation.</p></details>
@@ -135,7 +135,31 @@
     <div id="faqs" class="faqs"></div>
   </div>
 </section>
+<p class="wrap rs-end">Your institution’s policy always overrides this guide. Nothing you type here is stored or sent.</p>
 </main>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/atlas">Atlas</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/literature">Evidence</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/games">Practice Lab</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>
 
 <div class="legacy-note" id="legacyNote" hidden role="region" aria-label="Data from the previous version"></div>
 <div class="guard-dialog" id="guardDialog" role="alertdialog" aria-modal="true" aria-labelledby="gdH" hidden>
@@ -149,6 +173,5 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>(function(){var h=location.hash.slice(1).split('/')[0],m={safety:'integrity',prompt:'prompts',pathway:'home',pathways:'home',start:'idea',design:'idea',plan:'toolkit',evidence:'toolkit',analyse:'toolkit',write:'toolkit',submit:'toolkit',examples:'toolkit',standards:'toolkit'};h=m[h]||h;var v=document.getElementById(h);if(!v||!v.classList.contains('view')){v=/^ex-/.test(h)?document.getElementById('toolkit'):document.getElementById('home')}if(/^p-\d-\d$/.test(h))v=document.getElementById('prompts');v.classList.add('on')})()</script>
-<footer class="rs-foot"><div class="wrap"><span>OrthoSG Research Studio · v3.0 · December 2026. Your institution’s policy always overrides this guide. Nothing you type here is stored or sent.</span><a href="/">← orthosg.org</a></div></footer>
 </body>
 </html>

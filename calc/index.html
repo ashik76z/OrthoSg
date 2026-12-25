@@ -4,13 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teaching calculators · OrthoSG</title>
-<meta name="description" content="Teaching explorers for six orthopaedic decision rules and scores: the Kocher criteria, the Ottawa ankle and knee rules, the Mangled Extremity Severity Score, SCFE slip angle and stability, the Pirani clubfoot score and the Paley multiplier.">
+<!-- site:seo:start -->
+<meta name="description" content="Seven teaching explorers for orthopaedic rules and scores: Kocher criteria, Ottawa ankle rules, Ottawa knee rule, SCFE slip angle and stability, Pirani clubfoot score, Paley multiplier and Epiphysiodesis timing walk-through. How each works and where it fails.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OrthoSG">
+<meta property="og:title" content="Teaching calculators · OrthoSG">
+<meta property="og:description" content="Seven teaching explorers for orthopaedic rules and scores: Kocher criteria, Ottawa ankle rules, Ottawa knee rule, SCFE slip angle and stability, Pirani clubfoot score, Paley multiplier and Epiphysiodesis timing walk-through. How each works and where it fails.">
+<meta property="og:url" content="https://www.orthosg.org/tools">
+<meta property="og:image" content="https://www.orthosg.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.orthosg.org/tools","name":"OrthoSG teaching calculators","description":"Seven teaching explorers for orthopaedic rules and scores: Kocher criteria, Ottawa ankle rules, Ottawa knee rule, SCFE slip angle and stability, Pirani clubfoot score, Paley multiplier and Epiphysiodesis timing walk-through. How each works and where it fails.","inLanguage":"en-GB","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Medical students and orthopaedic trainees"},"isPartOf":{"@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/"},"hasPart":[{"@type":"LearningResource","name":"Kocher criteria","url":"https://www.orthosg.org/tools#kocher"},{"@type":"LearningResource","name":"Ottawa ankle rules","url":"https://www.orthosg.org/tools#ottawa-ankle"},{"@type":"LearningResource","name":"Ottawa knee rule","url":"https://www.orthosg.org/tools#ottawa-knee"},{"@type":"LearningResource","name":"SCFE slip angle and stability","url":"https://www.orthosg.org/tools#scfe"},{"@type":"LearningResource","name":"Pirani clubfoot score","url":"https://www.orthosg.org/tools#pirani"},{"@type":"LearningResource","name":"Paley multiplier","url":"https://www.orthosg.org/tools#paley"},{"@type":"LearningResource","name":"Epiphysiodesis timing walk-through","url":"https://www.orthosg.org/tools#epi"}]}</script>
+<!-- site:seo:end -->
 <meta name="theme-color" content="#f7f8f6">
 <link rel="canonical" href="https://www.orthosg.org/tools">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <link rel="stylesheet" href="/finals/finals.css">
@@ -21,7 +34,6 @@
 <script src="/calc/rules.js" defer></script>
 <script src="/calc/calc.js" defer></script>
 <link rel="stylesheet" href="/ui.css">
-<script src="/ui.js" defer></script>
 </head>
 <body>
 <a class="osg-skip" href="#main">Skip to content</a>
@@ -36,21 +48,27 @@
 </header>
 
 <main id="main">
-<section class="wrap intro" aria-labelledby="title">
+<section class="wrap intro c-intro" aria-labelledby="title">
   <h1 id="title">Teaching calculators</h1>
-  <p class="lede">Seven decision rules and scores from orthopaedic exams, laid out so you can see how each one works: what goes in, what comes out, where the numbers come from and where they fail. Each one can also set you a random practice case.</p>
+  <!-- site:calc-lede:start -->
+  <p class="lede">Seven rules and scores from orthopaedic exams: what goes in, what comes out, and where each one fails. Try one, then practise a case.</p>
+<!-- site:calc-lede:end -->
 </section>
-<section class="wrap limits c-limits" aria-label="Limits">
-  <p>These explorers teach how published rules are built. They do not make clinical decisions, nothing you tick is stored or sent, and every figure shown belongs to the study it came from, not to the child or adult in front of you.</p>
-</section>
-<noscript><p class="wrap">This page needs JavaScript to work the calculators. The rules and their sources are listed under each heading.</p></noscript>
+<noscript><p class="wrap">The calculators need JavaScript. Each rule, its limits and its sources are written out below.</p></noscript>
 
-<nav class="wrap c-tabs" aria-label="Calculators">
-  <a href="#kocher">Kocher criteria</a><a href="#ottawa-ankle">Ottawa ankle rules</a><a href="#ottawa-knee">Ottawa knee rule</a><a href="#mess">MESS</a><a href="#scfe">SCFE slip angle and stability</a><a href="#pirani">Pirani score</a><a href="#paley">Paley multiplier</a><a href="#epi">Epiphysiodesis timing</a>
+<div class="wrap c-layout">
+<nav class="c-tabs" aria-label="Calculators">
+  <!-- site:calc-nav:start -->
+  <ul><li><a href="#kocher">Kocher criteria</a></li><li><a href="#ottawa-ankle">Ottawa ankle rules</a></li><li><a href="#ottawa-knee">Ottawa knee rule</a></li><li><a href="#scfe">SCFE slip angle and stability</a></li><li><a href="#pirani">Pirani clubfoot score</a></li><li><a href="#paley">Paley multiplier</a></li><li><a href="#epi">Epiphysiodesis timing walk-through</a></li></ul>
+<!-- site:calc-nav:end -->
 </nav>
+<div class="c-panels">
 
-<section class="wrap c-calc" id="kocher" aria-labelledby="h-kocher">
+<section class="wrap c-calc" id="kocher" data-review="approved" aria-labelledby="h-kocher">
   <h2 id="h-kocher">Kocher criteria: septic arthritis or transient synovitis of the hip</h2>
+  <!-- site:review-kocher:start -->
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 14ab46e.</p>
+<!-- site:review-kocher:end -->
   <p class="c-what">Four findings at presentation in a child with an irritable hip. Kocher&rsquo;s 1999 study gave a predicted probability of septic arthritis for each number of findings present.</p>
   <form class="c-form" data-calc="kocher" aria-describedby="out-kocher">
     <fieldset><legend>Kocher&rsquo;s four predictors</legend>
@@ -70,8 +88,11 @@
   <ol class="c-src" data-src="kocher1999 kocher2004 luhmann2004 caird2006"></ol>
 </section>
 
-<section class="wrap c-calc" id="ottawa-ankle" aria-labelledby="h-ankle">
+<section class="wrap c-calc" id="ottawa-ankle" data-review="approved" aria-labelledby="h-ankle">
   <h2 id="h-ankle">Ottawa ankle rules</h2>
+  <!-- site:review-ottawa-ankle:start -->
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 35c5c22.</p>
+<!-- site:review-ottawa-ankle:end -->
   <p class="c-what">Which acute ankle injuries need an ankle or a foot series. The rules were built to be highly sensitive, so a negative result is the useful one.</p>
   <div class="c-split">
     <form class="c-form" data-calc="ottawaAnkle" aria-describedby="out-ankle">
@@ -107,8 +128,11 @@
   <ol class="c-src" data-src="stiell1992 stiell1993 tiemstra2012 bachmann2003 dowling2009"></ol>
 </section>
 
-<section class="wrap c-calc" id="ottawa-knee" aria-labelledby="h-knee">
+<section class="wrap c-calc" id="ottawa-knee" data-review="approved" aria-labelledby="h-knee">
   <h2 id="h-knee">Ottawa knee rule</h2>
+  <!-- site:review-ottawa-knee:start -->
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 3b698c2.</p>
+<!-- site:review-ottawa-knee:end -->
   <p class="c-what">Which acute knee injuries need a radiograph. Any one of five findings is enough.</p>
   <form class="c-form" data-calc="ottawaKnee" aria-describedby="out-knee">
     <fieldset><legend>Findings</legend>
@@ -125,39 +149,11 @@
   <ol class="c-src" data-src="stiell1995 stiell1996 bulloch2003"></ol>
 </section>
 
-<section class="wrap c-calc" id="mess" aria-labelledby="h-mess">
-  <h2 id="h-mess">Mangled Extremity Severity Score (MESS)</h2>
-  <p class="c-what">Four components scored at presentation after severe lower limb trauma. Learn how the score is built, and why a number alone cannot decide salvage or amputation.</p>
-  <form class="c-form" data-calc="mess" aria-describedby="out-mess">
-    <fieldset><legend>Skeletal and soft-tissue injury (energy)</legend>
-      <label><input type="radio" name="energy" value="low"> Low (1)</label>
-      <label><input type="radio" name="energy" value="medium"> Medium (2)</label>
-      <label><input type="radio" name="energy" value="high"> High (3)</label>
-      <label><input type="radio" name="energy" value="veryHigh"> Very high (4)</label>
-    </fieldset>
-    <fieldset><legend>Limb ischaemia</legend>
-      <label><input type="radio" name="ischaemia" value="perfused"> Perfused (1)</label>
-      <label><input type="radio" name="ischaemia" value="pulseAbsent"> Pulse absent (2)</label>
-      <label><input type="radio" name="ischaemia" value="coolParalysedInsensate"> Cool, paralysed, insensate (3)</label>
-    </fieldset>
-    <fieldset><legend>Shock</legend>
-      <label><input type="radio" name="shock" value="sbpAbove90"> Systolic pressure above 90 mmHg (0)</label>
-      <label><input type="radio" name="shock" value="transient"> Transient hypotension (1)</label>
-      <label><input type="radio" name="shock" value="persistent"> Persistent hypotension (2)</label>
-    </fieldset>
-    <fieldset><legend>Age</legend>
-      <label><input type="radio" name="age" value="under30"> Under 30 years (0)</label>
-      <label><input type="radio" name="age" value="from30to50"> 30 to 50 years (1)</label>
-      <label><input type="radio" name="age" value="over50"> Over 50 years (2)</label>
-    </fieldset>
-  </form>
-  <div class="c-out" id="out-mess" aria-live="polite"></div>
-  <div class="c-formula"><span class="c-label">How it works</span><p>Add the four components. In Johansen&rsquo;s retrospective and prospective series, a score of 7 or more predicted amputation in every case. Points as tabulated by Schir&ograve; and colleagues (2015).</p></div>
-  <div class="c-caveat c-strong"><span class="c-label">Where it fails</span><p>The prospective LEAP evaluation of 556 high-energy injuries did not validate the MESS or four other scores as predictors of amputation: low scores pointed towards salvage, but scores at or above the threshold had low sensitivity. Scores should never be the sole basis for amputation. Evidence in children is limited: in one series of 36 children, the MESS agreed with the treating surgeon in 63% of amputations.</p></div>
-  <ol class="c-src" data-src="johansen1990 schiro2015 bosse2001 fagelman2002"></ol>
-</section>
-<section class="wrap c-calc" id="scfe" aria-labelledby="h-scfe">
+<section class="wrap c-calc" id="scfe" data-review="approved" aria-labelledby="h-scfe">
   <h2 id="h-scfe">SCFE: Southwick slip angle and Loder stability</h2>
+  <!-- site:review-scfe:start -->
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision eb58aa2.</p>
+<!-- site:review-scfe:end -->
   <p class="c-what">Two separate questions about a slipped capital femoral epiphysis. How far has it slipped, measured on the frog-leg lateral? And is it stable, judged by whether the child can bear weight?</p>
   <div class="c-split">
     <form class="c-form" data-calc="scfe" aria-describedby="out-scfe">
@@ -187,8 +183,11 @@
   <ol class="c-src" data-src="lim2023 loder1993"></ol>
 </section>
 
-<section class="wrap c-calc" id="pirani" aria-labelledby="h-pirani">
+<section class="wrap c-calc" id="pirani" data-review="approved" aria-labelledby="h-pirani">
   <h2 id="h-pirani">Pirani clubfoot score</h2>
+  <!-- site:review-pirani:start -->
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision eda5543.</p>
+<!-- site:review-pirani:end -->
   <p class="c-what">Six clinical signs of contracture in an idiopathic clubfoot, three in the hindfoot and three in the midfoot. Each scores 0 (normal), 0.5 (moderately abnormal) or 1 (severely abnormal).</p>
   <form class="c-form c-pirani" data-calc="pirani" aria-describedby="out-pirani">
     <p class="c-group">Hindfoot contracture score</p>
@@ -201,12 +200,15 @@
     <fieldset><legend>Position of the lateral part of the head of the talus</legend><label><input type="radio" name="talarHead" value="0"> 0</label><label><input type="radio" name="talarHead" value="0.5"> 0.5</label><label><input type="radio" name="talarHead" value="1"> 1</label></fieldset>
   </form>
   <div class="c-out" id="out-pirani" aria-live="polite"></div>
-  <div class="c-formula"><span class="c-label">How it works</span><p>Hindfoot score (0 to 3) plus midfoot score (0 to 3) gives the total (0 to 6). A normal foot scores 0.</p></div>
+  <div class="c-formula"><span class="c-label">How it works</span><p>Hindfoot score (0 to 3) plus midfoot score (0 to 3) gives the total (0 to 6). A normal foot scores 0. The signs are set out here as Enweluzo and colleagues (2024) describe them, a secondary source; Pirani&rsquo;s original description has not been read for this page.</p></div>
   <div class="c-caveat"><span class="c-label">Where it fails</span><p>The score describes severity at one visit; it is not a treatment rule. In one audit of 80 clubfeet, the median total at presentation was 5.0 in feet that later relapsed and 3.5 in those that did not. In another series, relapse was 2% in feet whose families kept to the foot-abduction brace and 69% in those who did not.</p></div>
   <ol class="c-src" data-src="enweluzo2024 goriainov2010"></ol>
 </section>
-<section class="wrap c-calc" id="paley" aria-labelledby="h-paley">
+<section class="wrap c-calc" id="paley" data-review="approved" aria-labelledby="h-paley">
   <h2 id="h-paley">Paley multiplier: congenital limb-length discrepancy at maturity</h2>
+  <!-- site:review-paley:start -->
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision b91ff15.</p>
+<!-- site:review-paley:end -->
   <p class="c-what">In a congenital discrepancy the short limb grows in proportion to the long one, so the discrepancy at skeletal maturity is the current discrepancy times a multiplier for age and sex.</p>
   <p class="c-note">Values approved by the site owner on 20 Dec 2026. Source: checked month by month against Mills and Nelson&rsquo;s Table 1 (2016), which reproduces the Multiplier app; rounded checkpoints in Kelly and Dim&eacute;glio&rsquo;s 2008 review agree. Paley&rsquo;s own 2000 table could not be opened.</p>
   <form class="c-form" data-calc="paley" id="f-paley" aria-describedby="out-paley">
@@ -222,29 +224,51 @@
   </form>
   <div class="c-out" id="out-paley" aria-live="polite"></div>
   <div class="c-formula"><span class="c-label">How it works</span><p>Discrepancy at maturity = current discrepancy &times; multiplier for age and sex. This applies to congenital discrepancies, where the proportion of growth stays constant. Developmental discrepancies, such as after a growth arrest, use a different formula with growth inhibition and are not built here.</p></div>
-  <div class="c-caveat"><span class="c-label">Where it fails</span><p>The multiplier uses chronological age. Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. This first part does not time an epiphysiodesis; the second part below works through the timing arithmetic as a teaching walk-through.</p></div>
-
-  <div class="c-part" id="epi" role="group" aria-labelledby="h-epi">
-    <h3 id="h-epi" class="c-h3">Second part: epiphysiodesis timing explorer (teaching)</h3>
-    <p class="c-flag">A teaching walk-through of the timing arithmetic in Mills and Nelson&rsquo;s 2016 appendix, not a plan for any child. It uses the same monthly multipliers as the first part.</p>
-    <p class="c-what">It uses the boy or girl, the age and the current discrepancy set above. Choose the physis to be arrested in the long limb and set the current length of the long-side bone or bones.</p>
-    <div class="c-xform">
-      <fieldset><legend>Physis to be arrested (long limb)</legend>
-        <label><input type="radio" name="physis" value="femur" form="f-paley"> Distal femur (&kappa; 0.71)</label>
-        <label><input type="radio" name="physis" value="tibia" form="f-paley"> Proximal tibia (&kappa; 0.57)</label>
-        <label><input type="radio" name="physis" value="both" form="f-paley"> Both together (&kappa; 0.67)</label>
-      </fieldset>
-      <fieldset><legend>Current length in the long limb (schematic ranges)</legend>
-        <label class="c-range">Femur: <output id="v-femur">400</output>&nbsp;mm<input type="range" name="femurMm" min="150" max="500" step="1" value="400" form="f-paley"></label>
-        <label class="c-range">Tibia: <output id="v-tibia">320</output>&nbsp;mm<input type="range" name="tibiaMm" min="120" max="420" step="1" value="320" form="f-paley"></label>
-      </fieldset>
-    </div>
-    <div class="c-out" id="out-epi" aria-live="polite"></div>
-    <div class="c-formula"><span class="c-label">How it works</span><p>Congenital discrepancy at maturity: &Delta;m = &Delta; &times; M. Timing of epiphysiodesis: M&epsilon; = (L &times; M) / (L &times; M &minus; &Delta;m / &kappa;), where L is the current length of the bone or bones to be arrested in the long limb, M the current multiplier, &Delta;m the discrepancy at maturity, and &kappa; the growth constant: 0.71 distal femur, 0.57 proximal tibia, 0.67 both together. Mills and Nelson state these are the constants used by the Multiplier and Paley Growth apps. The explorer then finds the first month in the table, for the same sex, whose multiplier is M&epsilon; or less; months with no usable value are skipped.</p></div>
-    <div class="c-caveat"><span class="c-label">Where it fails</span><p>Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. Mills and Nelson note that clinical judgement must still decide which epiphysiodesis, if any, is appropriate.</p></div>
-  </div>
+  <div class="c-caveat"><span class="c-label">Where it fails</span><p>The multiplier uses chronological age. Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. It does not time an epiphysiodesis; the <a href="#epi">worked walk-through</a> shows that arithmetic on fictional examples.</p></div>
   <ol class="c-src" data-src="paley2000 mills2016 kelly2008"></ol>
 </section>
+<section class="wrap c-calc" id="epi" data-review="approved" aria-labelledby="h-epi">
+  <h2 id="h-epi">Epiphysiodesis timing: a worked walk-through</h2>
+  <!-- site:review-epi:start -->
+  <p class="osg-review">Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026. Revision 899aa23.</p>
+<!-- site:review-epi:end -->
+  <p class="c-what">Three fictional examples of the timing arithmetic in Mills and Nelson&rsquo;s 2016 appendix, worked step by step. It takes no measurements of your own and is not a plan for any child.</p>
+  <fieldset class="c-presets" id="epi-presets"><legend>Choose a fictional example</legend></fieldset>
+  <div class="c-out" id="out-epi" aria-live="polite"></div>
+  <div class="c-formula"><span class="c-label">How it works</span><p>Congenital discrepancy at maturity: &Delta;m = &Delta; &times; M. Timing of epiphysiodesis: M&epsilon; = (L &times; M) / (L &times; M &minus; &Delta;m / &kappa;), where L is the current length of the bone or bones to be arrested in the long limb, M the current multiplier, &Delta;m the discrepancy at maturity, and &kappa; the growth constant: 0.71 distal femur, 0.57 proximal tibia, 0.67 both together. Mills and Nelson state these are the constants used by the Multiplier and Paley Growth apps. The explorer then finds the first month in the table, for the same sex, whose multiplier is M&epsilon; or less; months with no usable value are skipped.</p></div>
+  <div class="c-caveat"><span class="c-label">Where it fails</span><p>Once the adolescent growth spurt has started, skeletal age predicts better, and Mills and Nelson suggest using skeletal age after 10 years. Mills and Nelson note that clinical judgement must still decide which epiphysiodesis, if any, is appropriate.</p></div>
+  <ol class="c-src" data-src="mills2016 paley2000"></ol>
+</section>
+</div>
+<script>/* open one calculator before the first paint, so nothing jumps; /calc/calc.js takes over */(()=>{const a=[...document.querySelectorAll(".c-panels>section[id]")],w=location.hash.slice(1),t=a.find(x=>x.id===w)||a[0];a.forEach(x=>{x.hidden=x!==t})})()</script>
+</div>
+
+<section class="wrap limits c-limits" aria-label="Limits">
+  <p>These explorers teach how published rules are built. They make no clinical decisions, and every figure belongs to the study it came from, not to the person in front of you. Nothing you tick is sent, and nothing is kept unless you tick the box below.</p>
+</section>
 </main>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/atlas">Atlas</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/literature">Evidence</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/games">Practice Lab</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,7 +1,8 @@
 'use strict';
 // OrthoSG teaching calculators (Batch A and B). Pure functions only: no page, no storage, no network.
 // Every threshold and figure here is quoted from a source opened on 19 Dec 2026 (see SOURCES).
-// DRAFT FOR CLINICIAN REVIEW. Not for clinical decisions.
+// Approval status of each rule: content/site/approvals.json. Regions between review: markers are what a reviewer signs.
+// Not for clinical decisions.
 (function (root) {
   const SOURCES = {
     kocher1999: { cite: 'Kocher MS, Zurakowski D, Kasser JR. Differentiating between septic arthritis and transient synovitis of the hip in children: an evidence-based clinical prediction algorithm. J Bone Joint Surg Am 1999;81(12):1662-70.', pmid: '10608376', doi: '10.2106/00004623-199912000-00002' },
@@ -16,10 +17,6 @@
     stiell1995: { cite: 'Stiell IG, Greenberg GH, Wells GA, et al. Derivation of a decision rule for the use of radiography in acute knee injuries. Ann Emerg Med 1995;26(4):405-13.', pmid: '7574120', doi: '10.1016/s0196-0644(95)70106-0' },
     stiell1996: { cite: 'Stiell IG, Greenberg GH, Wells GA, et al. Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA 1996;275(8):611-5.', pmid: '8594242', doi: null },
     bulloch2003: { cite: 'Bulloch B, Neto G, Plint A, et al. Validation of the Ottawa Knee Rule in children: a multicenter study. Ann Emerg Med 2003;42(1):48-55.', pmid: '12827123', doi: '10.1067/mem.2003.196' },
-    johansen1990: { cite: 'Johansen K, Daines M, Howey T, Helfet D, Hansen ST. Objective criteria accurately predict amputation following lower extremity trauma. J Trauma 1990;30(5):568-72.', pmid: '2342140', doi: '10.1097/00005373-199005000-00007' },
-    schiro2015: { cite: 'Schir\u00f2 GR, Sessa S, Piccioli A, Maccauro G. Primary amputation vs limb salvage in mangled extremity: a systematic review of the current scoring system. BMC Musculoskelet Disord 2015;16:372.', pmid: '26796522', doi: '10.1186/s12891-015-0832-7' },
-    bosse2001: { cite: 'Bosse MJ, MacKenzie EJ, Kellam JF, et al. A prospective evaluation of the clinical utility of the lower-extremity injury-severity scores. J Bone Joint Surg Am 2001;83(1):3-14.', pmid: '11205855', doi: '10.2106/00004623-200101000-00002' },
-    fagelman2002: { cite: 'Fagelman MF, Epps HR, Rang M. Mangled extremity severity score in children. J Pediatr Orthop 2002;22(2):182-4.', pmid: '11856926', doi: null },
     loder1993: { cite: 'Loder RT, Richards BS, Shapiro PS, Reznick LR, Aronson DD. Acute slipped capital femoral epiphysis: the importance of physeal stability. J Bone Joint Surg Am 1993;75(8):1134-40.', pmid: '8354671', doi: '10.2106/00004623-199308000-00002' },
     lim2023: { cite: 'Lim JH, Song H, Kang GR, Kim S, Jung ST. Relationship between slip severity and BMI in patients with slipped capital femoral epiphysis treated with in situ screw fixation. J Pers Med 2023;13(4):604.', pmid: '37108990', doi: '10.3390/jpm13040604' },
     enweluzo2024: { cite: 'Enweluzo GO, Ohadugha AG, Ezenwa-Ahanene IC, Udechukwu OI, Edem UI. Management outcome of congenital talipes equinovarus (clubfoot) using Ponseti protocol at Lagos University Teaching Hospital. J West Afr Coll Surg 2024;14(3):270-4.', pmid: '38988436', doi: '10.4103/jwas.jwas_106_23' },
@@ -33,6 +30,7 @@
 
   const bool = (v) => v === true;
 
+  /* review:calc-kocher */
   // Kocher 1999: predicted probability of septic arthritis by number of the four predictors present
   const KOCHER_PROB = ['less than 0.2%', '3.0%', '40.0%', '93.1%', '99.6%'];
   // Caird 2006 abstract gives figures for three, four and five factors only
@@ -48,7 +46,9 @@
     }
     return out;
   }
+  /* /review:calc-kocher */
 
+  /* review:calc-ottawa-ankle */
   // Ottawa ankle rules as refined (Stiell 1993), in the wording of Tiemstra 2012
   function ottawaAnkle(i) {
     const unable = bool(i.unableToBearWeight);
@@ -56,7 +56,9 @@
     const foot = bool(i.midfootPain) && (bool(i.fifthMetatarsalBase) || bool(i.navicular) || unable);
     return { ankleSeries: ankle, footSeries: foot };
   }
+  /* /review:calc-ottawa-ankle */
 
+  /* review:calc-ottawa-knee */
   // Ottawa knee rule (Stiell 1995): any one finding
   function ottawaKnee(i) {
     const found = [
@@ -68,24 +70,10 @@
     ].filter(Boolean);
     return { radiography: found.length > 0, found };
   }
+  /* /review:calc-ottawa-knee */
 
-  // MESS: points as tabulated by Schiro 2015 (Table 2); threshold from Johansen 1990 (7 or more)
-  const MESS = {
-    energy: { low: 1, medium: 2, high: 3, veryHigh: 4 },
-    ischaemia: { perfused: 1, pulseAbsent: 2, coolParalysedInsensate: 3 },
-    shock: { sbpAbove90: 0, transient: 1, persistent: 2 },
-    age: { under30: 0, from30to50: 1, over50: 2 },
-  };
-  function mess(i) {
-    const parts = {};
-    for (const k of Object.keys(MESS)) {
-      if (!(i[k] in MESS[k])) return { complete: false, score: null };
-      parts[k] = MESS[k][i[k]];
-    }
-    const score = parts.energy + parts.ischaemia + parts.shock + parts.age;
-    return { complete: true, score, parts, atOrAboveJohansenThreshold: score >= 7 };
-  }
 
+  /* review:calc-scfe */
   // Southwick slip angle (Lim 2023): head-shaft angle on the frog-leg lateral, minus the opposite normal hip,
   // or minus a 12 degree control angle when both hips have slipped. Mild <30, moderate 30 to 50, severe >50.
   const SOUTHWICK_CONTROL = 12;
@@ -106,7 +94,9 @@
       ? { stability: 'stable', osteonecrosis: '0 of 25 stable hips (0%)' }
       : { stability: 'unstable', osteonecrosis: '14 of 30 unstable hips (47%)' };
   }
+  /* /review:calc-scfe */
 
+  /* review:calc-pirani */
   // Pirani (as described by Enweluzo 2024): six signs, each 0, 0.5 or 1; hindfoot and midfoot 0 to 3; total 0 to 6.
   // Scored in halves internally so totals never carry floating-point error.
   const PIRANI_HINDFOOT = ['posteriorCrease', 'emptyHeel', 'rigidEquinus'];
@@ -119,7 +109,9 @@
     const hindfoot = sum(PIRANI_HINDFOOT), midfoot = sum(PIRANI_MIDFOOT);
     return { complete: true, hindfoot, midfoot, total: hindfoot + midfoot };
   }
+  /* /review:calc-pirani */
 
+  /* review:calc-paley */
   // Paley multiplier, congenital LLD only: discrepancy at maturity = current discrepancy x multiplier (Paley 2000 abstract).
   // Monthly multipliers copied verbatim from Mills and Nelson 2016, Table 1 ("from the Multiplier app"), PMC4940249,
   // opened 20 Dec 2026. Index = age in whole months: boys 0 to 204 (17 y 0 m), girls 0 to 168 (14 y 0 m).
@@ -188,6 +180,7 @@
     if (m === null) return { valid: true, multiplier: null, reason: PALEY_NO_VALUE };
     return { valid: true, multiplier: m, predictedMm: paleyMm(lld, m) };
   }
+  /* /review:calc-paley */
 
   // Ottawa ankle: the ticked findings that made each series positive (empty when that series is negative)
   function ottawaAnkleReasons(i) {
@@ -240,6 +233,7 @@
   // and is still answered by the rule itself.
   const TRAP_RATE = 0.25;
   const CASES = {
+    /* review:calc-kocher */
     kocher(r) {
       // edge: only C-reactive protein, which is Caird's fifth factor and not one of Kocher's four
       const trap = coin(r, TRAP_RATE);
@@ -257,6 +251,8 @@
       const o = nearest(r, range(0, 4), res.count, 4);
       return { inputs, variant, trap, question: 'How many of Kocher\u2019s four predictors are present?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: KOCHER_KEYS.filter((k) => inputs[k]) };
     },
+    /* /review:calc-kocher */
+    /* review:calc-ottawa-ankle */
     ottawaAnkle(r) {
       const trap = coin(r, TRAP_RATE);
       const inputs = {};
@@ -276,6 +272,8 @@
       const answerIndex = (res.ankleSeries ? 1 : 0) + (res.footSeries ? 2 : 0);
       return { inputs, trap, question: 'Which series does the rule call for?', options: ANKLE_OPTIONS.slice(), answerIndex, drivers: uniq([...why.ankle, ...why.foot]) };
     },
+    /* /review:calc-ottawa-ankle */
+    /* review:calc-ottawa-knee */
     ottawaKnee(r) {
       // edge: exactly one finding, which is enough on its own
       const trap = coin(r, TRAP_RATE);
@@ -285,16 +283,8 @@
       const drivers = KNEE_KEYS.filter((k) => inputs[k]);
       return { inputs, trap, question: 'Does the rule call for radiography?', options: KNEE_OPTIONS.slice(), answerIndex: ottawaKnee(inputs).radiography ? 0 : 1, drivers };
     },
-    mess(r) {
-      // edge: a score of 6 or 7, either side of the threshold of 7 used in Johansen's series
-      const trap = coin(r, TRAP_RATE);
-      const inputs = {};
-      do {
-        for (const k of Object.keys(MESS)) inputs[k] = pick(r, Object.keys(MESS[k]));
-      } while (trap && ![6, 7].includes(mess(inputs).score));
-      const o = nearest(r, range(2, 11), mess(inputs).score, 4);
-      return { inputs, trap, question: 'What is the MESS?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: Object.keys(MESS) };
-    },
+    /* /review:calc-ottawa-knee */
+    /* review:calc-scfe */
     scfe(r) {
       // edge: a slip angle of exactly 30 or exactly 50 degrees, the edges of the moderate band
       const trap = coin(r, TRAP_RATE);
@@ -315,6 +305,8 @@
       const options = pairs.map(([a, b]) => scfeLabel(a, b));
       return { inputs, trap, question: 'What are the Southwick grade and the Loder stability?', options, answerIndex: options.indexOf(scfeLabel(grade, stab)), drivers: bilateral ? ['affected', 'bilateral', 'canBearWeight'] : ['affected', 'reference', 'canBearWeight'] };
     },
+    /* /review:calc-scfe */
+    /* review:calc-pirani */
     pirani(r) {
       // edge: a total of 0.5 or 5.5, one half-point from either end of the scale
       const trap = coin(r, TRAP_RATE);
@@ -328,6 +320,8 @@
       const o = nearest(r, halves(0, 6), pirani(inputs).total, 4);
       return { inputs, trap, question: 'What is the Pirani total?', options: o.options.map(String), answerIndex: o.answerIndex, drivers: [...PIRANI_HINDFOOT, ...PIRANI_MIDFOOT] };
     },
+    /* /review:calc-pirani */
+    /* review:calc-paley */
     paley(r) {
       // edge: the last month in the table, where the multiplier is 1.0
       const trap = coin(r, TRAP_RATE);
@@ -350,6 +344,7 @@
         return { inputs, trap, question: 'What is the predicted discrepancy at maturity, to the nearest millimetre?', options: nums.map((n) => `${n} mm`), answerIndex: nums.indexOf(answer), drivers: ['sex', 'ageYears', 'ageMonths', 'lldMm'] };
       }
     },
+    /* /review:calc-paley */
   };
   const PRACTICE_IDS = Object.keys(CASES);
   function practiceCase(calcId, seed) {
@@ -364,12 +359,6 @@
   const ANKLE_PARTS = {
     ankle: { name: 'ankle series', zone: 'malleolarPain', finds: ['lateralMalleolus', 'medialMalleolus', 'unableToBearWeight'], needs: 'malleolar zone pain plus lateral or medial malleolus tenderness, or inability to bear weight' },
     foot: { name: 'foot series', zone: 'midfootPain', finds: ['fifthMetatarsalBase', 'navicular', 'unableToBearWeight'], needs: 'midfoot zone pain plus tenderness at the fifth metatarsal base or navicular, or inability to bear weight' },
-  };
-  const MESS_LABEL = {
-    energy: { low: 'low', medium: 'medium', high: 'high', veryHigh: 'very high' },
-    ischaemia: { perfused: 'perfused', pulseAbsent: 'pulse absent', coolParalysedInsensate: 'cool, paralysed, insensate' },
-    shock: { sbpAbove90: 'systolic above 90 mmHg', transient: 'transient hypotension', persistent: 'persistent hypotension' },
-    age: { under30: 'under 30', from30to50: '30 to 50', over50: 'over 50' },
   };
   const PIRANI_LABEL = { posteriorCrease: 'posterior crease', emptyHeel: 'empty heel', rigidEquinus: 'rigid equinus', lateralBorder: 'lateral border', medialCrease: 'medial crease', talarHead: 'talar head' };
   const GRADE_BAND = { mild: 'under 30\u00b0', moderate: '30\u00b0 to 50\u00b0', severe: 'over 50\u00b0' };
@@ -390,6 +379,7 @@
   }
 
   const EXPLAIN = {
+    /* review:calc-kocher */
     kocher(c) {
       const r = kocher(c.inputs);
       const present = KOCHER_KEYS.filter((k) => bool(c.inputs[k])).map((k) => KOCHER_LABEL[k]);
@@ -411,6 +401,8 @@
         return `this case has ${r.count} of Kocher\u2019s four predictors.${extra}`;
       });
     },
+    /* /review:calc-kocher */
+    /* review:calc-ottawa-ankle */
     ottawaAnkle(c) {
       const res = ottawaAnkle(c.inputs);
       const on = { ankle: res.ankleSeries, foot: res.footSeries };
@@ -428,6 +420,8 @@
         return `${why.join('; ')}.`;
       });
     },
+    /* /review:calc-ottawa-ankle */
+    /* review:calc-ottawa-knee */
     ottawaKnee(c) {
       const found = ottawaKnee(c.inputs).found;
       return lines(c, (o, k, right) => {
@@ -436,19 +430,8 @@
         return right ? 'None of the five findings is present.' : `any one finding makes the rule positive. Present: ${found.join('; ')}.`;
       });
     },
-    mess(c) {
-      const r = mess(c.inputs);
-      const keys = Object.keys(MESS);
-      const full = keys.map((k) => `${k} ${r.parts[k]} (${MESS_LABEL[k][c.inputs[k]]})`).join(' + ');
-      const short = keys.map((k) => `${k} ${r.parts[k]}`).join(' + ');
-      const side = (n) => (n >= 7 ? 'at or above' : 'below');
-      return lines(c, (o, k, right) => {
-        if (right) return `${full[0].toUpperCase()}${full.slice(1)} = ${r.score}, ${side(r.score)} the threshold of 7 used in Johansen\u2019s series.`;
-        const n = Number(o);
-        const crosses = side(n) !== side(r.score) ? `; ${o} would be ${side(n)} the threshold of 7, and this case is ${side(r.score)} it` : '';
-        return `${short} = ${r.score}, not ${o}${crosses}.`;
-      });
-    },
+    /* /review:calc-ottawa-knee */
+    /* review:calc-scfe */
     scfe(c) {
       const i = c.inputs;
       const s = southwick({ affected: i.affected, reference: i.reference, bilateral: i.bilateral });
@@ -464,6 +447,8 @@
         return `${why.join('; ')}.`;
       });
     },
+    /* /review:calc-scfe */
+    /* review:calc-pirani */
     pirani(c) {
       const r = pirani(c.inputs);
       const each = (keys) => keys.map((k) => `${PIRANI_LABEL[k]} ${c.inputs[k]}`).join(', ');
@@ -474,6 +459,8 @@
         return `hindfoot ${r.hindfoot} + midfoot ${r.midfoot} = ${r.total}, not ${o}.${alone}`;
       });
     },
+    /* /review:calc-pirani */
+    /* review:calc-paley */
     paley(c) {
       const { sex, ageYears, ageMonths, lldMm } = c.inputs;
       const idx = ageYears * 12 + ageMonths;
@@ -489,6 +476,7 @@
         return `this ${child}\u2019s multiplier is ${m.toFixed(2)}, which gives ${mm} mm.`;
       });
     },
+    /* /review:calc-paley */
   };
   // one short line per option of a practice case; the line for the marked answer says "correct"
   function explainOptions(c) {
@@ -500,6 +488,7 @@
   // Delta_m = Delta x M; M_eps = (L x M) / (L x M - Delta_m / kappa); kappa as Mills and Nelson give it for the
   // Multiplier and Paley Growth apps. The timing is the first month in the same sex's table whose multiplier is
   // M_eps or less. Uses the same monthly multipliers.
+  /* review:calc-epi */
   const EPI_KAPPA = { femur: 0.71, tibia: 0.57, both: 0.67 };
   const EPI_RANGE = { femurMm: [150, 500], tibiaMm: [120, 420] };
   const TINY = 1e-9;
@@ -536,6 +525,13 @@
     }
     return { ...out, status: 'notInTable' };
   }
+  // Fictional examples for the walk-through. The page offers these and no free entry.
+  const EPI_PRESETS = [
+    { id: 'a', name: 'Example A', values: { sex: 'boys', ageYears: 8, ageMonths: 0, lldMm: 30, physis: 'femur', femurMm: 330, tibiaMm: 260 } },
+    { id: 'b', name: 'Example B', values: { sex: 'girls', ageYears: 9, ageMonths: 0, lldMm: 25, physis: 'both', femurMm: 350, tibiaMm: 280 } },
+    { id: 'c', name: 'Example C', values: { sex: 'boys', ageYears: 13, ageMonths: 0, lldMm: 40, physis: 'tibia', femurMm: 430, tibiaMm: 350 } },
+  ];
+  /* /review:calc-epi */
 
   // ---- Shareable set-up in the URL hash: #kocher?fever=1&esr40=1 (nothing is stored) ----
   function encodeHash(id, pairs) {
@@ -548,7 +544,7 @@
     return { id: m[1], params: [...new URLSearchParams(m[2] || '')] };
   }
 
-  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, MESS, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, mess, southwick, loder, pirani, PALEY_MONTHS, PALEY_UNUSABLE, paleyCongenital, ottawaAnkleReasons, PRACTICE_IDS, practiceCase, explainOptions, EPI_KAPPA, EPI_RANGE, epiphysiodesisTiming, encodeHash, parseHash };
+  const api = { SOURCES, KOCHER_PROB, CAIRD_PROB, SOUTHWICK_CONTROL, PIRANI_HINDFOOT, PIRANI_MIDFOOT, kocher, ottawaAnkle, ottawaKnee, southwick, loder, pirani, PALEY_MONTHS, PALEY_UNUSABLE, paleyCongenital, ottawaAnkleReasons, PRACTICE_IDS, practiceCase, explainOptions, EPI_KAPPA, EPI_RANGE, EPI_PRESETS, epiphysiodesisTiming, encodeHash, parseHash };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.OSG_CALC = Object.freeze(api);
 })(typeof window !== 'undefined' ? window : globalThis);

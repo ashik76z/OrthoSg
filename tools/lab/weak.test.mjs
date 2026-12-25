@@ -67,10 +67,10 @@ test('in the final 14 days before an exam reviews come closer together', () => {
 test('due lists weakest first: lowest recall, then new flags', () => {
   const l = [{ kind: 'viva', id: 'scoliosis', s: 2, d: 5, last: '2026-12-10', due: '2026-12-12', reps: 1, lapses: 0 },
     { kind: 'drill', id: 'cobb', s: 0, d: 0, last: '', due: D, reps: 0, lapses: 0 },
-    { kind: 'tool', id: 'mess', s: 20, d: 5, last: '2026-11-29', due: D, reps: 2, lapses: 0 },
+    { kind: 'tool', id: 'paley', s: 20, d: 5, last: '2026-11-29', due: D, reps: 2, lapses: 0 },
     { kind: 'tool', id: 'pirani', s: 5, d: 5, last: D, due: '2026-12-24', reps: 1, lapses: 0 }];
-  assert.deepEqual(W.due(l, D).map((e) => e.id), ['scoliosis', 'mess', 'cobb']);
-  assert.deepEqual(W.focus(l, D, 2).map((e) => e.id), ['scoliosis', 'mess']);
+  assert.deepEqual(W.due(l, D).map((e) => e.id), ['scoliosis', 'paley', 'cobb']);
+  assert.deepEqual(W.focus(l, D, 2).map((e) => e.id), ['scoliosis', 'paley']);
   assert.ok(!W.focus(l, D).some((e) => e.id === 'pirani'), 'a topic reviewed today is not a focus area');
   const f = W.forecast(l, D, 14); assert.equal(f[0].n, 3); assert.equal(f[5].n, 1); assert.equal(f.length, 14);
   const s = W.summary(l, D); assert.deepEqual(s.by, { new: 1, learning: 2, steady: 1, secure: 0 }); assert.equal(s.due, 3); assert.ok(s.recall > 0 && s.recall < 1);
@@ -117,7 +117,7 @@ test('backup file round-trips the whole schedule, rejects other files, and merge
   assert.equal(W.fromBackup('{"items":[]}'), null); assert.equal(W.fromBackup('not json'), null); assert.equal(W.fromBackup('x'.repeat(300000)), null);
   const evil = W.fromBackup(JSON.stringify({ app: 'orthosg-weak-spots', items: [{ kind: 'drill', id: 'cobb', reps: 0, lapses: 0, due: D, note: 'patient Jane' }], settings: { exam: 'soon', retention: 0.5 } }));
   assert.ok(!JSON.stringify(evil).includes('Jane')); assert.equal(evil.settings.exam, ''); assert.equal(evil.settings.retention, 0.9);
-  const older = W.cleanState({ items: W.flag([], ref('drill', 'cobb'), '2026-12-01').concat(W.flag([], ref('tool', 'mess'), D)) });
+  const older = W.cleanState({ items: W.flag([], ref('drill', 'cobb'), '2026-12-01').concat(W.flag([], ref('tool', 'paley'), D)) });
   const m = W.merge(a, older);
   assert.equal(m.items.length, 2); assert.equal(m.items.find((e) => e.id === 'cobb').reps, 1);
 });
@@ -153,7 +153,7 @@ test('weekly snapshot keeps one entry a week of typical hold and secure count; b
 });
 
 test('by type, weekly goal and backup reminder', () => {
-  const items = W.review(W.flag(W.flag([], ref('drill', 'cobb'), D), ref('tool', 'mess'), D), ref('drill', 'cobb'), 3, D, S());
+  const items = W.review(W.flag(W.flag([], ref('drill', 'cobb'), D), ref('tool', 'paley'), D), ref('drill', 'cobb'), 3, D, S());
   const k = W.byKind(items, D); assert.equal(k.drill.n, 1); assert.equal(k.drill.recall, 1); assert.equal(k.tool.recall, null);
   assert.deepEqual(W.week(['2026-12-12', '2026-12-14', D], D), { n: 2, goal: 5 });
   const many = Array.from({ length: 5 }, (_, i) => W.flag([], ref('viva', 'v' + i), D)[0]);
@@ -168,11 +168,11 @@ test('calendar reminder is a daily 8 pm event that carries only the page address
   assert.ok(!/ATTENDEE|ORGANIZER|cobb/i.test(ics));
 });
 
-test('catalogue: all approved viva cards, 7 calculators, 6 drills, 1 simulator, valid and unique', () => {
+test('catalogue: all approved viva cards, 6 calculators, 6 drills, 1 simulator, valid and unique', () => {
   const n = (k) => C.items.filter((i) => i.kind === k).length;
   const bank=JSON.parse(readFileSync('viva/cards.js','utf8').split('window.VIVA = ')[1].trim().replace(/;$/,''));
   assert.deepEqual(C.items.filter(i=>i.kind==='viva').map(i=>[i.id,i.href]),bank.cards.map(c=>[c.slug,'/viva?card='+encodeURIComponent(c.slug)]));
-  assert.deepEqual([n('viva'), n('tool'), n('drill'), n('sim')], [bank.cards.length, 7, 6, 1]);
+  assert.deepEqual([n('viva'), n('tool'), n('drill'), n('sim')], [bank.cards.length, 6, 6, 1]);
   assert.ok(C.items.every((i) => W.validRef(i) && i.href.startsWith('/') && !i.href.startsWith('/fellowship')));
   assert.equal(new Set(C.items.map((i) => i.kind + ':' + i.id)).size, C.items.length);
 });

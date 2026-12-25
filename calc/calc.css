@@ -1,13 +1,10 @@
 /* OrthoSG /tools teaching calculators. Tokens and base come from /finals/finals.css. */
 .c-limits{margin-bottom:8px}
-.c-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px auto 8px}
-.c-tabs a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-size:15px}
-.c-tabs a:hover{border-color:var(--teal)}
-.c-calc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px clamp(18px,3vw,36px);margin:20px auto;scroll-margin-top:calc(var(--osg-h,64px) + 16px)}
+.c-calc{background:var(--paper);border:1px solid var(--line);border-radius:var(--osg-r);padding:24px clamp(18px,3vw,32px);margin:0;width:100%;scroll-margin-top:calc(var(--osg-h,64px) + 16px)}
 .c-calc h2{font-size:clamp(26px,2.6vw,34px);line-height:1.15}
 .c-what{color:var(--muted);max-width:48em;margin:10px 0 18px}
 .c-form{display:grid;gap:14px}
-.c-form fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0}
+.c-form fieldset{border:1px solid var(--line);border-radius:var(--osg-r);padding:12px 16px 14px;margin:0}
 .c-form legend{font-weight:600;padding:0 6px}
 .c-form label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:44px;cursor:pointer}
 .c-form input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
@@ -17,8 +14,8 @@
 .c-big{font-weight:600;font-variant-numeric:tabular-nums}
 .c-formula,.c-caveat{margin:12px 0}
 .c-formula p,.c-caveat p{margin:4px 0 0;max-width:52em}
-.c-label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.c-strong{border:1px solid var(--amber);border-radius:12px;padding:12px 16px;background:#fdf6ea}
+.c-label{display:block;font-size:13px;font-weight:700;letter-spacing:0;color:var(--muted)}
+.c-strong{border:1px solid var(--amber);border-radius:var(--osg-r);padding:12px 16px;background:var(--osg-amber-soft)}
 .c-src{font-size:14px;color:var(--muted);padding-left:20px;margin:16px 0 0}
 .c-src li{margin:4px 0}
 .c-src a{color:var(--teal-ink)}
@@ -29,9 +26,9 @@
 .c-bone path{fill:#eef1ef;stroke:#9aa6ad;stroke-width:2}
 .c-pt circle{fill:#fff;stroke:var(--muted);stroke-width:2}
 .c-pt text{font:12px var(--sans);fill:var(--muted)}
-.c-pt.on circle{fill:var(--amber);stroke:#8a5a12}
+.c-pt.on circle{fill:var(--amber);stroke:var(--osg-amber-ink)}
 .c-pt.on text{fill:var(--ink);font-weight:700}
-@media (max-width:760px){.c-split{grid-template-columns:1fr}.c-calc{border-radius:14px}}
+@media (max-width:760px){.c-split{grid-template-columns:1fr}.c-calc{border-radius:var(--osg-r)}}
 @media (prefers-reduced-motion:no-preference){.c-pt circle{transition:fill .15s}}
 
 .c-range{flex-wrap:wrap;align-items:center}
@@ -45,15 +42,15 @@
 .c-epi path{fill:var(--teal-soft);stroke:var(--teal-ink);stroke-width:2}
 .c-ang{font:600 16px var(--sans);fill:var(--ink)}
 @media (prefers-reduced-motion:no-preference){#scfe-epi{transition:transform .12s}}
-.c-flag{border:1px solid var(--amber);background:#fdf6ea;border-radius:12px;padding:10px 14px;margin:0 0 16px;max-width:52em}
+.c-flag{border:1px solid var(--amber);background:var(--osg-amber-soft);border-radius:var(--osg-r);padding:10px 14px;margin:0 0 16px;max-width:52em}
 
 /* points beside each predictor */
-.c-pts{flex:none;margin-left:auto;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;line-height:22px;color:var(--teal-ink);background:var(--teal-soft)}
+.c-pts{flex:none;margin-left:auto;padding:0 8px;border:1px solid var(--line);border-radius:var(--osg-r);font-size:13px;font-weight:700;line-height:22px;color:var(--teal-ink);background:var(--teal-soft)}
 
 /* toolbar: practise, reset, copy */
 .c-calc [hidden]{display:none !important}
 .c-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
-.c-btn{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.c-btn{min-height:44px;padding:0 18px;border:1px solid var(--osg-control);border-radius:var(--osg-r);background:var(--paper);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
 .c-btn:hover{border-color:var(--teal)}
 .c-btn-main{background:var(--teal-ink);border-color:var(--teal-ink);color:#fff}
 .c-btn-main:hover{background:var(--teal)}
@@ -61,29 +58,29 @@
 .c-status{font-size:14px;color:var(--muted);min-height:1em}
 
 /* practice panel */
-.c-practice{border:2px solid var(--teal);border-radius:14px;padding:14px 16px;margin:0 0 18px;background:#fff}
+.c-practice{border:2px solid var(--teal);border-radius:var(--osg-r);padding:14px 16px;margin:0 0 18px;background:#fff}
 .c-ph{font-size:20px;margin:0}
 .c-ph:focus{outline:none}
 .c-ph:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
 .c-tally{font-size:14px;color:var(--muted);margin:2px 0 10px;font-variant-numeric:tabular-nums}
 .c-vig{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
 .c-vig li{padding:8px 12px;border-radius:10px;background:var(--porcelain);overflow-wrap:anywhere}
-.c-vl{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.c-vl{display:block;font-size:13px;font-weight:700;letter-spacing:0;color:var(--muted)}
 .c-question{font-weight:700;margin:12px 0 4px}
 .c-options{display:grid;gap:8px;margin:10px 0}
-.c-opt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:600 16px var(--sans);text-align:left;cursor:pointer}
+.c-opt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--osg-control);border-radius:var(--osg-r);background:var(--paper);color:var(--ink);font:600 16px var(--sans);text-align:left;cursor:pointer}
 .c-opt:hover:not(:disabled){border-color:var(--teal)}
 .c-opt:disabled{cursor:default;color:var(--ink)}
 .c-opt.is-answer{border:2px solid var(--teal-ink);background:var(--teal-soft)}
-.c-opt.is-wrong{border:2px solid var(--amber);background:#fdf6ea}
+.c-opt.is-wrong{border:2px solid var(--amber);background:var(--osg-amber-soft)}
 .c-tag{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}
 .c-feedback{font-weight:600;margin:6px 0 10px}
 .c-feedback:empty{display:none}
 .c-practising .c-form{opacity:.45}
 
 /* findings that decided a practice case */
-.c-form label.c-drove{background:#fdf6ea;box-shadow:inset 4px 0 0 var(--amber);border-radius:8px;padding-left:10px;padding-right:8px}
-.c-why{flex:none;margin-left:auto;font-size:12px;font-weight:700;color:#7a4d0c;text-transform:uppercase;letter-spacing:.04em}
+.c-form label.c-drove{background:var(--osg-amber-soft);box-shadow:inset 4px 0 0 var(--amber);border-radius:8px;padding-left:10px;padding-right:8px}
+.c-why{flex:none;margin-left:auto;font-size:12px;font-weight:700;color:var(--osg-amber-ink);letter-spacing:0}
 .c-range .c-why{flex:1 1 auto;text-align:right}
 
 /* copy fallback buffer, kept off screen */
@@ -96,17 +93,17 @@
 .c-explain{list-style:none;margin:4px 0 10px;padding:0;display:grid;gap:6px}
 .c-explain li{padding:6px 12px;border-left:4px solid var(--line);border-radius:0 8px 8px 0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .c-explain li.is-answer{border-left-color:var(--teal-ink);background:var(--teal-soft)}
-.c-explain li.is-wrong{border-left-color:var(--amber);background:#fdf6ea}
+.c-explain li.is-wrong{border-left-color:var(--amber);background:var(--osg-amber-soft)}
 
 /* edge-case label on a practice case */
 .c-edge{font-size:15px;margin:6px 0 4px;color:var(--ink)}
-.c-edge-tag{display:inline-block;margin-right:6px;padding:0 10px;border:1px solid var(--amber);border-radius:999px;background:#fdf6ea;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a4d0c}
+.c-edge-tag{display:inline-block;margin-right:6px;padding:0 10px;border:1px solid var(--amber);border-radius:var(--osg-r);background:var(--osg-amber-soft);font-size:13px;font-weight:700;letter-spacing:0;color:var(--osg-amber-ink)}
 
 /* second part of the Paley section: epiphysiodesis timing */
 .c-part{margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--osg-h,64px) + 16px)}
 .c-h3{font-size:clamp(21px,2vw,26px);line-height:1.2;margin:0 0 12px}
 .c-xform{display:grid;gap:14px}
-.c-xform fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin:0}
+.c-xform fieldset{border:1px solid var(--line);border-radius:var(--osg-r);padding:12px 16px 14px;margin:0}
 .c-xform legend{font-weight:600;padding:0 6px}
 .c-xform label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:44px;cursor:pointer}
 .c-xform input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
@@ -119,3 +116,24 @@
 @media (max-width:420px){.c-xform fieldset{padding:10px 10px 12px}}
 /* phone layout: long legends sit above the fieldset box instead of breaking its border */
 @media (max-width:520px){.c-form legend,.c-xform legend{float:left;width:100%;padding:0 0 6px;line-height:1.3}.c-form legend+*,.c-xform legend+*{clear:both}}
+
+/* one calculator at a time: the list stays beside it on wide screens and scrolls sideways on a phone */
+.c-intro{padding-bottom:0}
+.c-layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px 40px;align-items:start;margin-top:20px;margin-bottom:32px}
+.c-tabs ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--osg-line-2)}
+.c-tabs a{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;padding:8px 10px;border-bottom:1px solid var(--osg-line);color:var(--osg-slate);font-size:15px;line-height:1.3;text-decoration:none}
+.c-tabs a:hover{color:var(--osg-ink)}
+.c-tabs a[aria-current]{color:var(--osg-ink);font-weight:600;box-shadow:inset 3px 0 0 var(--osg-teal);background:var(--osg-surface)}
+.c-tabs small{font:500 12px/1.3 var(--osg-mono);color:var(--osg-copper-ink)}
+.c-panels{min-width:0;display:grid;gap:24px}
+.c-panels>section{margin:0}
+.c-calc .osg-review{margin:10px 0 14px}
+.c-calc[data-review=withheld]{border-style:dashed;border-color:var(--osg-copper)}
+.c-presets{display:grid;gap:0}
+@media(max-width:860px){
+  .c-layout{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+  .c-tabs{margin-inline:-18px;overflow-x:auto}
+  .c-tabs ul{display:flex;width:max-content;padding:0 18px;border:0;gap:4px}
+  .c-tabs a{white-space:nowrap;border:1px solid var(--osg-line-2);border-radius:var(--osg-r);padding:8px 12px}
+  .c-tabs a[aria-current]{box-shadow:inset 0 -3px 0 var(--osg-teal)}
+}
