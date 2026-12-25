@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/games/**", "keep.js"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", ".github/workflows/**", "finals/index.html", "research/index.html", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/games/**", "keep.js"]
 permissions:
   contents: read
 jobs:
@@ -27,7 +27,7 @@ jobs:
         run: node tools/viva/build.mjs --check
       - name: Weekly viva rotation and checks
         run: node --test tools/viva/viva.test.mjs
-      - name: "Fellowship page is listed: indexable, linked from Home, in sitemap, banner, own fonts, never cached"
+      - name: "Fellowship page stays unlisted: noindex, no public links, excluded from search and sitemap, never cached"
         run: node tools/fellowship/check.mjs
       - name: "Feedback digest: reads the form's columns, safety reports first"
         run: node --test tools/feedback/digest.test.mjs
@@ -49,5 +49,7 @@ jobs:
         run: node tools/finals/build.mjs --check
       - name: Finals domain tests
         run: node --test tools/finals/finals.test.mjs
+      - name: Editorial integrity, curated practice lab and reviewed viva separation
+        run: node --test tools/site/editorial.test.mjs
       - name: Scripts parse
         run: for f in site.js search.js shell.js home.js home-motion.js about.js site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/scfe-pinning/pinning.js lab/scfe-pinning/ui.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js atlas/atlas-index.js atlas/atlas-page.js; do node --check "$f"; done

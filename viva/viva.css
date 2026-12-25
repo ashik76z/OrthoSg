@@ -60,3 +60,5 @@
 .v-all .v-tag.due{color:#7a4a05;font-weight:700}
 @media(max-width:700px){.v-card{padding:20px 18px;border-radius:14px}}
 @media print{.osg-shell .osg-bar,.v-tools,.v-all,.v-mark,.v-result,.foot nav{display:none}.v-drawer{display:block}}
+
+#v-search{display:block;width:min(100%,34rem);padding:.8rem 1rem;font:inherit;border:1px solid #859d94;border-radius:4px;background:white;margin:.3rem 0} .v-planned li{padding:.35rem 0} #v-all-h{scroll-margin-top:130px}

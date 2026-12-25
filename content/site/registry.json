@@ -1,14 +1,34 @@
 {
-  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is listed as a resource; it keeps its own header and is never cached offline.",
+  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is deliberately unlisted (direct link only); never include it in public navigation, search or sitemap, and never cache it offline.",
   "nav": [
-    { "label": "Atlas", "href": "/atlas" },
-    { "label": "Finals", "href": "/finals" },
-    { "label": "Viva", "href": "/viva" },
-    { "label": "Tools", "href": "/tools" },
-    { "label": "Literature", "href": "/literature" },
-    { "label": "Research", "href": "/research" },
-    { "label": "Arcade", "href": "/games" },
-    { "label": "About", "href": "/about.html" }
+    {
+      "label": "Atlas",
+      "href": "/atlas"
+    },
+    {
+      "label": "FRCS & Viva",
+      "href": "/viva"
+    },
+    {
+      "label": "Finals",
+      "href": "/finals"
+    },
+    {
+      "label": "Tools",
+      "href": "/tools"
+    },
+    {
+      "label": "Evidence",
+      "href": "/literature"
+    },
+    {
+      "label": "Research",
+      "href": "/research"
+    },
+    {
+      "label": "About",
+      "href": "/about.html"
+    }
   ],
   "review_labels": {
     "ok": {
@@ -77,10 +97,10 @@
     },
     {
       "id": "viva",
-      "title": "Weekly viva card",
+      "title": "FRCS & Viva",
       "href": "/viva",
-      "intent": "I want one viva question to work through this week.",
-      "summary": "One fictional paediatric orthopaedic case a week, with five examiner questions, a distinction question, self-marking on the 4 to 8 viva scale and the evidence behind each answer.",
+      "intent": "I want to practise a reviewed paediatric orthopaedic viva.",
+      "summary": "Search reviewed fictional cases and practise the weekly five-minute viva; separate topic gaps are marked as planned.",
       "audience": "Orthopaedic trainees",
       "time": "About 5 minutes a card",
       "review": "ok",
@@ -98,12 +118,30 @@
       "review": "form",
       "visible": true,
       "links": [
-        { "label": "Kocher criteria", "href": "/tools#kocher" },
-        { "label": "Ottawa ankle rules", "href": "/tools#ottawa-ankle" },
-        { "label": "SCFE slip angle and stability", "href": "/tools#scfe" },
-        { "label": "Pirani clubfoot score", "href": "/tools#pirani" },
-        { "label": "Paley multiplier", "href": "/tools#paley" },
-        { "label": "Mangled Extremity Severity Score", "href": "/tools#mess" }
+        {
+          "label": "Kocher criteria",
+          "href": "/tools#kocher"
+        },
+        {
+          "label": "Ottawa ankle rules",
+          "href": "/tools#ottawa-ankle"
+        },
+        {
+          "label": "SCFE slip angle and stability",
+          "href": "/tools#scfe"
+        },
+        {
+          "label": "Pirani clubfoot score",
+          "href": "/tools#pirani"
+        },
+        {
+          "label": "Paley multiplier",
+          "href": "/tools#paley"
+        },
+        {
+          "label": "Mangled Extremity Severity Score",
+          "href": "/tools#mess"
+        }
       ]
     },
     {
@@ -187,13 +225,12 @@
     },
     {
       "id": "arcade",
-      "title": "Arcade",
+      "title": "Practice Lab",
       "href": "/games",
-      "intent": "I have ninety seconds to spare.",
-      "summary": "{count} short games that put clinical decisions under a little pressure.",
-      "count": "games",
+      "intent": "I want a quick pattern-recognition drill.",
+      "summary": "Three focused clinical pattern-recognition and recall drills; use the teaching tools for measurement practice.",
       "audience": "Everyone",
-      "time": "About 90 seconds a game",
+      "time": "A few minutes",
       "review": "ok",
       "visible": true,
       "preview": "/img/about-res-arcade.webp",
@@ -208,12 +245,24 @@
       "audience": "Orthopaedic doctors",
       "time": "About 10 minutes to read",
       "review": "ok",
-      "visible": true,
+      "visible": false,
       "links": [
-        { "label": "Tracks", "href": "/fellowship#tracks" },
-        { "label": "Month-by-month pathway", "href": "/fellowship#pathway" },
-        { "label": "Research deliverables", "href": "/fellowship#research" },
-        { "label": "Enquire", "href": "/fellowship#apply" }
+        {
+          "label": "Tracks",
+          "href": "/fellowship#tracks"
+        },
+        {
+          "label": "Month-by-month pathway",
+          "href": "/fellowship#pathway"
+        },
+        {
+          "label": "Research deliverables",
+          "href": "/fellowship#research"
+        },
+        {
+          "label": "Enquire",
+          "href": "/fellowship#apply"
+        }
       ]
     }
   ],
@@ -250,7 +299,6 @@
       "finals_topic": "supracondylar fractures of the humerus in children",
       "papers": "supracondylar|gartland",
       "games": [
-        "c-arm-sniper",
         "fracture-or-physis"
       ]
     },
@@ -262,9 +310,7 @@
       ],
       "finals_topic": "developmental dysplasia of the hip (DDH)",
       "papers": "\\bDDH\\b|dysplasia of the hip|Pavlik",
-      "games": [
-        "pavlik-fitter"
-      ]
+      "games": []
     },
     {
       "id": "perthes",
@@ -305,9 +351,8 @@
       "atlas": [],
       "finals_topic": "congenital talipes equinovarus (clubfoot)",
       "papers": "clubfoot|talipes|Ponseti",
-      "games": [
-        "ponseti-sculptor"
-      ]
+      "games": [],
+      "viva_card": "clubfoot"
     },
     {
       "id": "scoliosis",
@@ -315,9 +360,9 @@
       "atlas": [],
       "finals_topic": "adolescent idiopathic scoliosis",
       "papers": "scoliosis",
-      "games": [
-        "cobb-angle-sniper"
-      ]
+      "games": [],
+      "viva_card": "scoliosis",
+      "lab": "/lab/draw-the-line/"
     },
     {
       "id": "limb-alignment",
@@ -325,9 +370,8 @@
       "atlas": [],
       "finals_topic": "genu varum",
       "papers": "genu varum|genu valgum|Blount",
-      "games": [
-        "axis-hunter"
-      ]
+      "games": [],
+      "viva_card": "lower-limb-malalignment-principles"
     },
     {
       "id": "limp",

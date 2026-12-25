@@ -68,7 +68,7 @@ export function load(root = ROOT) {
     cant_miss: d.topics.filter((t) => cant.includes(t)),
     links: [
       ...(d.atlas ?? []).map((s) => ({ kind: "Atlas", label: atlasTitle(s), href: `/atlas/${s}` })),
-      ...(d.games ?? []).map((s) => ({ kind: "Arcade", label: gameName(s), href: `/games/${s}.html` })),
+      ...(d.games ?? []).map((s) => ({ kind: "Practice lab", label: gameName(s), href: `/games/${s}.html` })),
     ],
   }));
 }

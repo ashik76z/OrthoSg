@@ -2,13 +2,13 @@
 
 This repository contains the sole canonical OrthoSG public website at <https://www.orthosg.org/>.
 
-It is a static HTML, CSS and JavaScript site with no build step, package dependencies, tracking or internal data collection. The homepage links to the Atlas, Literature digest, finals practice prompts, Research playbook, Arcade and the Google feedback form.
+It is a static HTML, CSS and JavaScript site with no build step, package dependencies, tracking or internal data collection. The homepage links to the Atlas, FRCS/Viva, Finals, evidence digest, research, tools and Practice Lab.
 
 ## Files
 
 ```text
-index.html       Homepage: the opening film and question, the Daily Round, "What brings you here today?", literature, editor, latest changes
-about.html       About page in eight chapters, with a chapter rail, a working demonstration (02.1) and a review explorer (06)
+index.html       Homepage: the opening film and question, the compact editorial homepage, learning journeys, expandable literature highlights
+about.html       compact owner and independence statement, review labels, expandable details
 home.css         Shared base (tokens, header, footer, search, film) and homepage styles; loaded by index and about
 home-motion.css/.js  Homepage motion only (off with reduced motion)
 about.css/.js    About page styles and behaviour
@@ -45,7 +45,17 @@ Counts in summaries ("Six so far", "Eleven prompts", "Ten short games") are writ
 3. Daily Round viva topic: add a topic exactly as written on /finals to `daily.viva_topics`.
 4. Run `node tools/site/build.mjs` and commit the regenerated `index.html`, `about.html` and `site-data.js`.
 
-New Atlas pages and games need no registry change: link the page from `atlas/index.html` (a card with a `data-region` and a 640 × 400 `img/atlas-<slug>.webp`) or add it to the Arcade list, then rebuild. An Atlas page needs `<h1><span class="h1-t">` + its title, the `site:crumbs`, `site:trust`, `site:toc` and `site:pn` markers, and `/atlas/atlas-page.js`. The literature workflows run the site build after each issue.
+New Atlas pages and games need no registry change: link the page from `atlas/index.html` (a card with a `data-region` and a 640 × 400 `img/atlas-<slug>.webp`) or add it to the Practice Lab list, then rebuild. An Atlas page needs `<h1><span class="h1-t">` + its title, the `site:crumbs`, `site:trust`, `site:toc` and `site:pn` markers, and `/atlas/atlas-page.js`. The literature workflows run the site build after each issue.
+
+## Editorial maintenance
+- Keep Home and About compact; no new carousel, animation library or content feed. Preserve the existing clinical approval statements and sources.
+- The Practice Lab features three high-value drills. Seven discontinued discovery entries have archive:true; preserve their existing direct routes and noindex while evaluating consolidation. Never reuse game scores as professional grades.
+- The FRCS index consumes the existing generated card bank; planned topics are labelled and not included in rotation until their questions, references and approval hashes have been reviewed. No private teaching schedules or affiliation references in public pages.
+- Run all existing checks and review browser/mobile interactions before deployment. No new dependency, analytics, paid API or backend.
+
+## Fellowship privacy boundary
+
+The fellowship page is unlisted and accessible by direct URL only. Keep the fellowship resource invisible in the registry, omit links from all public pages and site search, exclude it from the sitemap, preserve the noindex meta tag, and never cache it offline. This is not authentication; the page and public repository must contain no confidential data. The fellowship CI check protects this boundary against accidental relisting.
 
 ## Local preview
 
