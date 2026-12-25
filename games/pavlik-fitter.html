@@ -364,7 +364,7 @@ Shell.sources(["MERCHANT","ATALAR","MUBARAK81","MULPURI","CN_JONES92","CN_MURNAG
 <script type="module">
 import {stage,skin,webglOK} from "/games/assets/vendor/stage3d.js";
 const host=document.getElementById("host");
-const NOGL="This game needs WebGL, which this browser has not made available.";
+const NOGL='This game needs 3D graphics (WebGL), which this browser has not made available. You can study the same topic without it: <a href="/atlas/ddh" style="color:inherit">the hip dysplasia Atlas page</a>.';
 const nogl=m=>{host.innerHTML='<p class="nogl">'+m+'</p>';document.getElementById("go").disabled=true};
 let S3=null;if(webglOK()){try{S3=stage(host,{target:[0.35,0.45,0],dist:3.6,yaw:0.75,pitch:0.55})}catch(e){S3=null}}
 if(!S3){nogl(NOGL+" Try another browser, or switch on hardware acceleration in its settings.")}

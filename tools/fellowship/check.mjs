@@ -9,6 +9,7 @@ ok('noindex, with its own canonical', () => {
   assert.match(page, /<link rel="canonical" href="https:\/\/www\.orthosg\.org\/fellowship">/);
 });
 ok('programme banner present, with the no-patient-details line', () => assert.ok(page.includes('Programme information for prospective Clinical Fellows, not an offer of a place. Do not include patient details in your enquiry.')));
+ok('the standard safety banner is present too, word for word', () => assert.ok(page.includes('Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.')));
 ok('OrthoSG self-hosted fonts, no third-party font host', () => { assert.ok(!/fonts\.googleapis|fonts\.gstatic|IBM Plex/.test(page)); assert.match(page, /\/fonts\/manrope-latin-wght-normal\.woff2/); });
 ok('registry hidden, absent from sitemap and search data', () => {
   const reg = JSON.parse(readFileSync('content/site/registry.json', 'utf8'));
@@ -33,4 +34,4 @@ ok('no public discovery links, no offline copy or alternate route', () => {
   assert.ok(JSON.parse(sw.match(/const NEVER = (\[.*\]);/)[1]).includes('/fellowship'));
   assert.ok(!JSON.parse(sw.match(/const PRECACHE = (\[.*\]);/)[1]).some(p => p.startsWith('/fellowship')));
 });
-console.log(n + ' of 5 pass');
+console.log(n + ' of 6 pass');

@@ -6,7 +6,11 @@
   const panels = [...document.querySelectorAll('.fmt')];
   const topic = document.getElementById('topic');
   const status = document.getElementById('status'), copyBtn = document.getElementById('copy');
-  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+  // the last topic and the must-know filter are kept only while "Keep my progress" is ticked; otherwise nothing is stored
+  const PREFS = ['osg-finals-topic', 'osg-finals-must'];
+  const keeping = () => !!document.getElementById('keep-progress')?.checked;
+  const store = (k, v) => { try { if (v === undefined) return keeping() ? localStorage.getItem(k) : null; if (keeping()) localStorage.setItem(k, v); } catch { return null; } };
+  try { const on = localStorage.getItem('osg-finals-progress') !== null, box = document.getElementById('keep-progress'); if (box) box.checked = on; if (!on) PREFS.forEach((k) => localStorage.removeItem(k)); } catch {}
 
   // "Also on OrthoSG" links for the chosen topic's domain, from /finals/domains.js
   const links = document.getElementById('domain-links');
@@ -96,7 +100,7 @@
     prog[t] = { on: day(), conf: +r.value, due: day(DUE[+r.value]) };
     persist(); describe();
   }));
-  keepBox?.addEventListener('change', () => { if (!keepBox.checked) prog = {}; persist(); describe(); });
+  keepBox?.addEventListener('change', () => { if (keepBox.checked) { store('osg-finals-topic', topic.value); store('osg-finals-must', mustOnly?.checked ? '1' : '0'); } else { prog = {}; try { PREFS.forEach((k) => localStorage.removeItem(k)); } catch {} } persist(); describe(); });
   mustOnly?.addEventListener('change', () => { store('osg-finals-must', mustOnly.checked ? '1' : '0'); rebuild(); fill(); describe(); });
   // next topic: anything due first (earliest due), then unpractised topics by priority, current domain first
   const suggest = () => {
@@ -161,6 +165,6 @@
     const p = current(); const ok = await copy(text(p));
     copyBtn.textContent = ok ? 'Copied' : 'Copy failed';
     setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 1800);
-    if (status) status.textContent = ok ? `“${p.querySelector('h2').textContent}” prompt copied. Paste it into a new chat. When it rates your grasp, record it under Track this topic.` : 'Copy failed. Select the prompt text and copy it manually.';
+    if (status) status.textContent = ok ? `“${p.querySelector('h2').textContent}” prompt copied. Paste it into a new chat. After you have answered, record how secure you feel under Track this topic.` : 'Copy failed. Select the prompt text and copy it manually.';
   });
 })();

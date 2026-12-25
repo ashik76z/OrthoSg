@@ -107,7 +107,7 @@ P({ id: 'biblio', n: 4, group: 'Evidence synthesis', kind: 'analytic', core: tru
   effort: { q: 8, p: 8, d: 30, a: 25, x: 30 } }),
 
 P({ id: 'retro', n: 5, group: 'Observational and measurement research', kind: 'design', core: true, name: 'Retrospective cohort',
-  def: 'A cohort identified from existing records and followed back in time from exposure to outcome.',
+  def: 'A study of existing records in which people are grouped by an exposure or treatment already recorded, then compared on a later outcome that has also already been recorded.',
   questions: 'Associations between an exposure or treatment and later outcomes, using data already recorded.',
   choose: 'Records reliably capture the exposure, outcome and key confounders.',
   avoid: 'If key variables were not recorded consistently, or if treatment allocation is strongly driven by severity you cannot measure.',

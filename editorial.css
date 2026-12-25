@@ -102,3 +102,5 @@ h1,h2,h3{font-family:var(--osg-serif);font-weight:400;margin:0;letter-spacing:-.
   .ab-log li{grid-template-columns:1fr}
 }
 @media print{body{background:#fff;color:#000}.ed-secondary,.ed-week{display:none}.ed-plate{background:#fff;color:#000}.ed-plate a,.ed-image-credit{color:#000}}
+.not-found{padding-block:48px 72px}.not-found ul{list-style:none;margin:18px 0 26px;padding:0;max-width:520px;border-top:1px solid var(--osg-line)}
+.not-found li a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--osg-line);color:var(--osg-teal-ink)}

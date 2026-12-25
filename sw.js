@@ -2,9 +2,9 @@
 // Offline copy of OrthoSG's live pages. Pages are fetched from the network first and fall back to the copy.
 // Draft and unlisted pages are never stored. Nothing about the visitor is stored.
 'use strict';
-const VERSION = 'e9fc758990ce';
+const VERSION = '1f869443b71b';
 const CACHE = 'osg-offline-' + VERSION;
-const PRECACHE = ["/","/atlas","/finals","/atlas/elbow-ossification","/atlas/salter-harris","/atlas/gartland","/atlas/ddh","/atlas/perthes","/atlas/scfe","/atlas/atlas-index.js","/atlas/atlas-page.js","/atlas/atlas.css","/atlas/scfe/scfe3d.js","/editorial.css","/favicon.svg","/finals/domains.js","/finals/finals.css","/finals/finals.js","/fonts/manrope-latin-wght-normal.woff2","/fonts/newsreader-latin-wght-normal.woff2","/home.css","/img/atlas-ddh.webp","/img/atlas-elbow-ossification.webp","/img/atlas-gartland.webp","/img/atlas-perthes.webp","/img/atlas-salter-harris.webp","/img/atlas-scfe.webp","/img/home-elbow-xray-kilborn.jpg","/manifest.webmanifest","/search.css","/search.js","/shell.css","/shell.js","/site-data.js","/site.js","/ui.css","/ui.js"];
+const PRECACHE = ["/","/atlas","/finals","/atlas/elbow-ossification","/atlas/salter-harris","/atlas/gartland","/atlas/ddh","/atlas/perthes","/atlas/scfe","/atlas/atlas-index.js","/atlas/atlas-page.js","/atlas/atlas.css","/atlas/scfe/scfe3d.js","/editorial.css","/favicon.svg","/finals/domains.js","/finals/finals.css","/finals/finals.js","/fonts/ibm-plex-mono-latin-500-normal.woff2","/fonts/ibm-plex-mono-latin-600-normal.woff2","/fonts/ibm-plex-sans-latin-wght-normal.woff2","/fonts/newsreader-latin-wght-normal.woff2","/img/atlas-ddh.webp","/img/atlas-elbow-ossification.webp","/img/atlas-gartland.webp","/img/atlas-perthes.webp","/img/atlas-salter-harris.webp","/img/atlas-scfe.webp","/img/home-elbow-xray-kilborn.jpg","/manifest.webmanifest","/search.css","/search.js","/shell.css","/shell.js","/site-data.js","/tokens.css","/ui.css","/week.js"];
 const NEVER = ["/fellowship","/lab/","/tools","/calc/","/viva","/_vercel/","/sw.js"];
 const KEEP = ['/atlas/', '/finals/', '/fonts/', '/img/'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())); });

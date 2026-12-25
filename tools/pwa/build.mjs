@@ -8,7 +8,7 @@ export const PAGES = { '/': 'index.html', '/atlas': 'atlas/index.html', '/finals
   ...Object.fromEntries(['elbow-ossification', 'salter-harris', 'gartland', 'ddh', 'perthes', 'scfe'].map((s) => ['/atlas/' + s, `atlas/${s}/index.html`])) };
 export const NEVER = ['/fellowship', '/lab/', '/tools', '/calc/', '/viva', '/_vercel/', '/sw.js'];
 const fail = (m) => { console.error('pwa build: ' + m); process.exit(1); };
-const assets = new Set(['/manifest.webmanifest', '/favicon.svg', '/fonts/newsreader-latin-wght-normal.woff2', '/fonts/manrope-latin-wght-normal.woff2']);
+const assets = new Set(['/manifest.webmanifest', '/favicon.svg', '/fonts/newsreader-latin-wght-normal.woff2', '/fonts/ibm-plex-sans-latin-wght-normal.woff2', '/fonts/ibm-plex-mono-latin-500-normal.woff2', '/fonts/ibm-plex-mono-latin-600-normal.woff2']);
 for (const [route, file] of Object.entries(PAGES)) {
   if (!existsSync(file)) fail(`${route}: ${file} missing`);
   const h = readFileSync(file, 'utf8');
