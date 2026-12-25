@@ -1,0 +1,59 @@
+{
+  "slug": "cerebral-palsy-orthoses-rehabilitation",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:a2bd190811a6983a993854c768f5723e2eb4e6281e8eabcdbc462ef6621eff2e"
+  },
+  "prompts": {
+    "q1": {
+      "pass": "Ask about participation, fatigue, walking distance, falls, pain, school and self-care priorities. Describe GMFCS level and baseline function; set specific achievable goals, such as a comfortable school journey, and choose repeatable measures rather than judging appearance alone.",
+      "higher": "Distinguish a gait metric from a meaningful activity outcome; agree an observable functional goal.",
+      "sources": [
+        "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations",
+        "https://www.nice.org.uk/guidance/ng62/chapter/Recommendations"
+      ]
+    },
+    "q2": {
+      "pass": "Observe barefoot and shod gait where feasible; assess hip/knee/ankle range, dynamic tone, selective control, strength, balance, torsion, fixed contracture and footwear/orthosis fit. Consider other causes of pain or functional decline. Refer for instrumented gait assessment when it will inform complex treatment.",
+      "higher": "Explain the distinction between dynamic tone, fixed contracture and compensatory gait and their relevance to treatment.",
+      "sources": [
+        "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations",
+        "https://www.nice.org.uk/guidance/ng62/chapter/Recommendations",
+        "https://pubmed.ncbi.nlm.nih.gov/8458125/"
+      ]
+    },
+    "q3": {
+      "pass": "An AFO modifies ankle position and lever-arm function, which can influence knee moments. NICE suggests solid versus hinged AFO selection according to proximal extension control in equinus, and consideration of a ground-reaction AFO in selected crouch gait with adequate passive hip/knee range. Fixed contracture, torsion and poor fit can limit benefit.",
+      "higher": "Justify the chosen AFO by sagittal mechanics, proximal control and available passive motion, not just appearance.",
+      "sources": [
+        "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations",
+        "https://pubmed.ncbi.nlm.nih.gov/8458125/"
+      ]
+    },
+    "q4": {
+      "pass": "Agree goals with paediatric rehabilitation, physiotherapy, occupational therapy and orthotics. Use individualised task practice, strengthening or range work appropriate to the child's needs and tolerance. Integrate school and family context and consider orthopaedic or other specialist review if structural deformity or new symptoms undermine goals.",
+      "higher": "Link therapy, orthotics and school participation to one goal; discuss adherence and caregiver burden.",
+      "sources": [
+        "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations",
+        "https://www.nice.org.uk/guidance/ng62/chapter/Recommendations"
+      ]
+    },
+    "q5": {
+      "pass": "Check skin, fit, pain, comfort, wear tolerance, hygiene and practical burden; compare agreed functional measures and participation with baseline. Review after growth or changed symptoms, adjust with orthotist and MDT, and address skin injury or significant pain rather than insisting on continued wear.",
+      "higher": "Compare repeated functional measures with baseline and describe when to change or stop an uncomfortable orthosis.",
+      "sources": [
+        "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations",
+        "https://www.nice.org.uk/guidance/ng62/chapter/Recommendations"
+      ]
+    },
+    "distinction": {
+      "pass": "Use shared function/participation goals, an explicit baseline and review points; account for surgical healing, therapy and orthotic changes, and avoid attributing all outcome changes to one intervention. Acknowledge evidence limitations and family burden.",
+      "higher": "Defend a patient-centred plan, explicitly state evidence limitations, and explain what information would change your decision.",
+      "sources": [
+        "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations",
+        "https://www.nice.org.uk/guidance/ng62/chapter/Recommendations"
+      ]
+    }
+  }
+}

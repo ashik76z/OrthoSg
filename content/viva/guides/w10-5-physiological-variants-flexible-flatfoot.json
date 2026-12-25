@@ -1,0 +1,65 @@
+{
+  "slug": "physiological-variants-flexible-flatfoot",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:7b87603a1623f9eb5c18d11ef2e7504518c84de3cf0ff49e929ebd332f26f12a"
+  },
+  "prompts": {
+    "q1": {
+      "pass": "Clarify onset, progression, symmetry, pain, fatigue, function, developmental milestones, neurological symptoms and family history. Look for limp, regression, systemic illness, significant asymmetry and worsening deformity rather than assuming all childhood variation is benign.",
+      "higher": "Use age, symmetry and trajectory to separate reassurance from a concerning phenotype.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/flat-feet-%28acquired-flexible-flat-feet%29",
+        "https://posna.org/physician-education/study-guide/torsional-problems"
+      ]
+    },
+    "q2": {
+      "pass": "Observe gait and foot progression; examine standing and non-weight-bearing arches, heel rise and hindfoot correction, subtalar motion and ankle dorsiflexion; evaluate hip rotation, thigh-foot angle, heel bisector, leg lengths and knee alignment. Add neurological examination when indicated.",
+      "higher": "Integrate the rotational profile and coronal alignment; distinguish flexible from rigid hindfoot on toe rise.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/flat-feet-%28acquired-flexible-flat-feet%29",
+        "https://posna.org/physician-education/study-guide/torsional-problems",
+        "https://posna.org/physician-education/study-guide/genu-valgum",
+        "https://posna.org/physician-education/study-guide/tarsal-coaltion"
+      ]
+    },
+    "q3": {
+      "pass": "Normal development includes changes in arch shape, rotational profile and coronal alignment with growth. Flexible flatfoot has an arch that can reappear unloaded or on heel rise; a fixed hindfoot or restricted subtalar joint raises concern for structural causes. Interpret age and functional context, not a single angle in isolation.",
+      "higher": "Describe developmental variation rather than a rigid normal-age cutoff; explain structural red flags.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/flat-feet-%28acquired-flexible-flat-feet%29",
+        "https://posna.org/physician-education/study-guide/torsional-problems",
+        "https://posna.org/physician-education/study-guide/genu-valgum",
+        "https://posna.org/physician-education/study-guide/tarsal-coaltion"
+      ]
+    },
+    "q4": {
+      "pass": "Typical painless, flexible, symmetric variations usually do not require routine imaging. Pain, persistent stiffness, atypical progression, asymmetric deformity, functional impairment or neurological findings justify investigation and specialist review. Choose appropriate weight-bearing foot or standing alignment films when the suspected pathology requires them.",
+      "higher": "Justify targeted imaging by the suspected pathology; avoid unnecessary films for a typical painless flexible phenotype.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/flat-feet-%28acquired-flexible-flat-feet%29",
+        "https://posna.org/physician-education/study-guide/torsional-problems",
+        "https://posna.org/physician-education/study-guide/genu-valgum",
+        "https://posna.org/physician-education/study-guide/tarsal-coaltion"
+      ]
+    },
+    "q5": {
+      "pass": "Explain that many painless flexible variants improve or remain asymptomatic with growth. Avoid routine corrective shoes or orthoses in healthy painless flat feet; evidence does not show reliable benefit. Consider symptom-oriented management of painful flexible feet after diagnosis, with clear review triggers for pain, rigidity, asymmetry or worsening function.",
+      "higher": "Discuss low-certainty evidence and why findings in healthy painless feet should not be extrapolated to painful or syndromic groups.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/flat-feet-%28acquired-flexible-flat-feet%29",
+        "https://www.cochrane.org/evidence/CD006311_foot-orthoses-treating-flat-feet-children"
+      ]
+    },
+    "distinction": {
+      "pass": "Separate a reassuring flexible developmental phenotype from structural or pathological conditions, e.g. coalition and growth-related alignment disturbance. Explain that evidence for painless healthy flatfoot does not generalise to symptomatic or syndromic groups; use targeted imaging and specialist assessment when indicated.",
+      "higher": "Defend a patient-centred plan, explicitly state evidence limitations, and explain what information would change your decision.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/genu-valgum",
+        "https://posna.org/physician-education/study-guide/tarsal-coaltion",
+        "https://www.cochrane.org/evidence/CD006311_foot-orthoses-treating-flat-feet-children"
+      ]
+    }
+  }
+}

@@ -21,11 +21,13 @@ test("Independent identity and privacy boundary",()=>{
  assert.doesNotMatch(rd("index.html")+rd("about.html"),/href="\/fellowship/);
  assert.match(rd("fellowship/index.html"),/<meta name="robots" content="noindex">/);
 });
-test("Reviewed viva bank stays separate from planned curriculum",()=>{
+test("Reviewed viva bank includes the six approved additions; drafts stay excluded",()=>{
  const d=JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/,""));
- assert.equal(d.cards.filter(c=>c.approved).length,26);
- const h=rd("viva/index.html");assert.match(h,/id="v-search"/);assert.match(h,/Not yet clinician-reviewed/);
- assert.equal((h.match(/class="v-planned">[\s\S]*?<\/ul>/)||[""])[0].match(/<li>/g).length,6);
+ assert.ok(d.cards.length>=32);assert.ok(d.cards.every(c=>c.approved));
+ for(const slug of ["paediatric-tibial-shaft-fractures","fractures-around-growing-knee","paediatric-bone-tumours","congenital-hand-differences","cerebral-palsy-orthoses-rehabilitation","physiological-variants-flexible-flatfoot"]){
+   const card=d.cards.find(c=>c.slug===slug);assert.ok(card?.approved&&card.guide?.approved,slug);
+ }
+ const h=rd("viva/index.html");assert.match(h,/id="v-search"/);assert.doesNotMatch(h,/Not yet clinician-reviewed/);
 });
 test("Shorter reading: Atlas references, optional pyramid and one research selector",()=>{
  for(const slug of ["ddh","elbow-ossification","gartland","perthes","salter-harris","scfe"]){

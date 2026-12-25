@@ -1,0 +1,118 @@
+{
+  "week": 10,
+  "order": 5,
+  "slug": "physiological-variants-flexible-flatfoot",
+  "title": "Physiological variants and flexible flatfoot",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:04c82bfc3c6ef1b817cb803354e836b1bc3611afec212cc85ede24d9da422489"
+  },
+  "exam_angle": "Distinguish normal developmental variation from painful, rigid, progressive or asymmetric pathology.",
+  "stem": "The parents of a 5-year-old report painless bilateral flat feet and intermittent in-toeing. The child keeps up with peers and has no developmental regression.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What history would distinguish developmental variation from a problem needing investigation?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "Describe the examination of foot flexibility, rotational profile and coronal alignment."
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "What developmental and biomechanical factors account for physiological variations?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "When would further imaging or referral be appropriate?"
+    },
+    {
+      "id": "q5",
+      "type": "clinical",
+      "prompt": "How would you counsel the family about natural history, options and follow-up?"
+    }
+  ],
+  "distinction": "Compare a painless flexible foot with a painful rigid flatfoot and progressive unilateral genu valgum. How does the evidence change management?",
+  "safety_trap": "Reassure a child with painful rigid or asymmetric deformity without examining for underlying pathology, or prescribe expensive orthoses for asymptomatic flexible flatfoot as routine prevention.",
+  "references": [
+    {
+      "label": "POSNA: Flat Feet (Acquired Flexible Flat Feet)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/flat-feet-%28acquired-flexible-flat-feet%29",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "kind": "topic_page",
+      "support": "Describes arch reconstitution on heel rise, flexibility and clinical assessment.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Torsional Problems",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/torsional-problems",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "kind": "topic_page",
+      "support": "Describes rotational profile examination and developmental context.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Genu Valgum",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/genu-valgum",
+      "for": [
+        "q2",
+        "q3",
+        "q4",
+        "distinction"
+      ],
+      "kind": "topic_page",
+      "support": "Distinguishes physiological valgus from pathological alignment and describes standing imaging when indicated.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Tarsal Coalition",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/tarsal-coaltion",
+      "for": [
+        "q2",
+        "q3",
+        "q4",
+        "distinction"
+      ],
+      "kind": "topic_page",
+      "support": "Describes painful rigid hindfoot with limited subtalar movement.",
+      "strength": "partial"
+    },
+    {
+      "label": "Evans et al. Foot orthoses for treating paediatric flat feet. Cochrane 2022; CD006311",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.cochrane.org/evidence/CD006311_foot-orthoses-treating-flat-feet-children",
+      "for": [
+        "q5",
+        "distinction"
+      ],
+      "kind": "systematic_review",
+      "support": "Low or very-low certainty evidence found no clear benefit of custom or prefabricated orthoses over shoes for healthy children with painless flat feet.",
+      "strength": "partial"
+    }
+  ]
+}

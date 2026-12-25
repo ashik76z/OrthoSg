@@ -114,7 +114,8 @@
     if (g) {
       const box = el("div", null, "v-guide");
       box.append(el("p", card.guide.approved ? "Marking guide" : "Marking guide (pilot, draft for clinical review)", "v-label"));
-      const cite = " " + g.pmids.map((id) => `[${num.get(card.references.find((r) => r.pmid === id))}]`).join(" ");
+      const linkedRefs = g.sources ? g.sources.map(url => card.references.find(r => r.url === url)) : (g.pmids || []).map(id => card.references.find(r => r.pmid === id));
+      const cite = " " + linkedRefs.filter(Boolean).map(r => `[${num.get(r)}]`).join(" ");
       box.append(el("p", `A 6 covers: ${g.pass}${cite}`), el("p", `A 7 or 8 adds: ${g.higher}${cite}`));
       if (g.unsourced) box.append(el("p", g.unsourced, "v-src"));
       d.append(box);

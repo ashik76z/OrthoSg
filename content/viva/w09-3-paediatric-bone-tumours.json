@@ -1,0 +1,113 @@
+{
+  "week": 9,
+  "order": 3,
+  "slug": "paediatric-bone-tumours",
+  "title": "Paediatric bone tumours and red flags",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:e680a5b1c06787fd2734ccf2917ac935e4d493a2e3b23649b512cfb953a69d41"
+  },
+  "exam_angle": "Systematic radiographic description, differential diagnosis, timely referral and planned biopsy.",
+  "stem": "A 10-year-old has progressively worsening focal thigh pain and swelling without clear trauma. A fictional radiograph shows a metaphyseal lucent lesion with an indistinct margin.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "Which history and examination features would increase concern, and what would you do next?"
+    },
+    {
+      "id": "q2",
+      "type": "basic_science",
+      "prompt": "How do you describe a bone lesion systematically and infer its biological behaviour?"
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "What differential diagnoses would you consider and how would you avoid premature closure?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "How would you plan investigations and referral if a malignant lesion is possible?"
+    },
+    {
+      "id": "q5",
+      "type": "clinical",
+      "prompt": "How would you distinguish an incidental benign lesion from a lesion that requires protection or intervention?"
+    }
+  ],
+  "distinction": "Why could unplanned fixation or biopsy of a presumed benign pathological fracture compromise later sarcoma treatment?",
+  "safety_trap": "Perform curettage, biopsy or definitive fixation of a suspicious bone lesion before specialist sarcoma planning.",
+  "references": [
+    {
+      "label": "NICE NG12: suspected cancer recognition and referral, sarcoma recommendations",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+      "for": [
+        "q1",
+        "q4"
+      ],
+      "kind": "guideline",
+      "support": "Recommends very urgent imaging for unexplained bone pain or swelling in children and urgent specialist referral for suspicious findings.",
+      "strength": "partial"
+    },
+    {
+      "label": "Gerrand et al. UK guidelines for the management of bone sarcomas",
+      "doi": "10.1038/s41416-024-02868-4",
+      "pmid": "39550489",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "Supports early specialist referral, appropriate imaging and biopsy coordinated by a specialist sarcoma multidisciplinary team.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Unicameral Bone Cyst",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/unicameral-bone-cyst",
+      "for": [
+        "q3",
+        "q5"
+      ],
+      "kind": "topic_page",
+      "support": "Describes benign metaphyseal lesions and the relevance of symptoms, location and pathological fracture risk.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Aneurysmal Bone Cyst",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/aneurysmal-bone-cyst-%28abc%29",
+      "for": [
+        "q2",
+        "q3",
+        "q5"
+      ],
+      "kind": "topic_page",
+      "support": "Describes expansile cystic lesions, pathological fracture and differential diagnosis.",
+      "strength": "partial"
+    },
+    {
+      "label": "Imaging Pediatric Bone Tumors",
+      "doi": null,
+      "pmid": "32879016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32879016/",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "review",
+      "support": "Describes systematic radiographic assessment of margins, destruction, periosteal response, location and matrix.",
+      "strength": "partial"
+    }
+  ]
+}

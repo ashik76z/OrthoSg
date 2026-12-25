@@ -1,0 +1,90 @@
+{
+  "week": 11,
+  "order": 5,
+  "slug": "cerebral-palsy-orthoses-rehabilitation",
+  "title": "Cerebral palsy: orthoses and rehabilitation",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:2d883dd72e37fe4aa4336a5354d7f86184c007794fcb36f0ee72dcbb8af06708"
+  },
+  "exam_angle": "Goal-directed orthotic prescription, gait assessment, rehabilitation and participation; complement existing surgical viva.",
+  "stem": "An ambulant 8-year-old with bilateral spastic cerebral palsy is increasingly fatigued on the walk to school. The current ankle-foot orthoses are uncomfortable. The family wants improved walking endurance.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What goals and baseline outcomes would you agree with the child and family?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How would you examine gait and the factors contributing to the difficulty?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "Explain the biomechanical aims of different ankle-foot orthoses in equinus and crouch gait."
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "How would you build a coordinated rehabilitation plan?"
+    },
+    {
+      "id": "q5",
+      "type": "clinical",
+      "prompt": "How would you assess whether an orthosis and rehabilitation programme are helping?"
+    }
+  ],
+  "distinction": "How would you define measurable rehabilitation goals and a reassessment plan before and after a proposed orthopaedic procedure?",
+  "safety_trap": "Prescribe a rigid or hinged orthosis solely from gait appearance, ignoring fixed deformity, proximal control, pain and family goals.",
+  "references": [
+    {
+      "label": "NICE CG145: Spasticity in under 19s, physical therapy and orthoses",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "Sets out goal-based therapy and selection, fit, adverse-effect surveillance and review of orthoses; recommendation 1.3 distinguishes selected AFO indications.",
+      "strength": "partial"
+    },
+    {
+      "label": "NICE NG62: Cerebral palsy in under 25s, assessment and management",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/Recommendations",
+      "for": [
+        "q1",
+        "q2",
+        "q4",
+        "q5",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "Emphasises integrated multidisciplinary assessment, participation, pain and individualised care.",
+      "strength": "partial"
+    },
+    {
+      "label": "Gage. Gait analysis: an essential tool in the treatment of cerebral palsy",
+      "doi": null,
+      "pmid": "8458125",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8458125/",
+      "for": [
+        "q2",
+        "q3"
+      ],
+      "kind": "landmark",
+      "support": "Provides background on gait biomechanics and interpreting deviations; does not independently establish a specific orthotic prescription.",
+      "strength": "partial"
+    }
+  ]
+}

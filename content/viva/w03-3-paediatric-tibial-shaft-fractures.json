@@ -1,0 +1,134 @@
+{
+  "week": 3,
+  "order": 3,
+  "slug": "paediatric-tibial-shaft-fractures",
+  "title": "Paediatric tibial shaft, toddler and open fractures",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:3e546dbb92e2191199f2ab7a1ae495343fdf43a119b0505a2b198bc291d0b511"
+  },
+  "exam_angle": "Recognise occult fracture and threatened limb; justify age-appropriate alignment and stabilisation.",
+  "stem": "A 2-year-old who usually walks refuses weight bearing after a twisting injury. The first tibial radiographs are inconclusive. In a second fictional scenario, an adolescent has a displaced tibial shaft fracture with a wound following high-energy trauma.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How would you assess the toddler and prioritise the differential?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How would you interpret the radiographs and manage diagnostic uncertainty?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "How do skeletal maturity, periosteum and fibular integrity affect stability and remodelling?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "How would you choose immobilisation or fixation for different tibial shaft injuries?"
+    },
+    {
+      "id": "q5",
+      "type": "clinical",
+      "prompt": "How would you manage a suspected open tibial fracture and evolving compartment syndrome?"
+    }
+  ],
+  "distinction": "How would you reconcile a stable toddler fracture with an unstable adolescent tibial fracture when planning follow-up, fixation and counselling?",
+  "safety_trap": "A normal initial radiograph excludes a toddler fracture, or palpable pulses exclude compartment syndrome.",
+  "references": [
+    {
+      "label": "RCH clinical guideline: tibial shaft fractures (emergency)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "kind": "guideline",
+      "support": "Describes occult toddler fractures, imaging, alignment considerations and escalation for unstable or open injury.",
+      "strength": "partial"
+    },
+    {
+      "label": "RCH clinical guideline: tibial shaft fractures (follow-up)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_outpatient/",
+      "for": [
+        "q3",
+        "q4",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "Describes early alignment checks, limitations of rotational remodelling and complications.",
+      "strength": "partial"
+    },
+    {
+      "label": "Boutin et al. Removable Boot vs Casting of Toddler's Fractures: A Randomized Clinical Trial. JAMA Pediatr 2025",
+      "doi": "10.1001/jamapediatrics.2025.0560",
+      "pmid": "40257790",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40257790/",
+      "for": [
+        "q4",
+        "distinction"
+      ],
+      "kind": "primary_study",
+      "support": "In 129 children with radiograph-confirmed toddler fractures, boot treatment was non-inferior for pain at four weeks; skin issues occurred in both groups.",
+      "strength": "partial"
+    },
+    {
+      "label": "BOAST: Open Fractures (2017)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.boa.ac.uk/resource/boast-4-pdf.html",
+      "for": [
+        "q5"
+      ],
+      "kind": "guideline",
+      "support": "Defines early antibiotics, neurovascular reassessment, splinting, protected wound dressing and coordinated orthoplastic care.",
+      "strength": "partial"
+    },
+    {
+      "label": "BOAST: Diagnosis and Management of Compartment Syndrome of the Extremities (2025 update)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html",
+      "for": [
+        "q5"
+      ],
+      "kind": "guideline",
+      "support": "Requires documented serial assessment, release of constrictive dressings, urgent senior assessment and immediate decompression following diagnosis.",
+      "strength": "partial"
+    },
+    {
+      "label": "Bae et al. Acute compartment syndrome in children",
+      "doi": null,
+      "pmid": "11521042",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11521042/",
+      "for": [
+        "q5"
+      ],
+      "kind": "primary_study",
+      "support": "Retrospective paediatric series highlights rising analgesic need as a warning sign alongside clinical findings.",
+      "strength": "partial"
+    },
+    {
+      "label": "RCH trauma guidance: musculoskeletal injury",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.rch.org.au/trauma-service/manual/musculoskeletal-injury/",
+      "for": [
+        "q5"
+      ],
+      "kind": "guideline",
+      "support": "Includes assessment of tetanus protection and emergency open-injury management.",
+      "strength": "partial"
+    }
+  ]
+}

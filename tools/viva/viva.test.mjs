@@ -129,3 +129,18 @@ test("a marking guide cites only the card's references and holds approval back u
   const unapproved = clone(g); unapproved.prompts.q2.pass += " Edited.";
   assert.equal(isApproved(unapproved), false, "editing an approved guide breaks its approval");
 });
+
+test("URL-based guides require a reference mapped to the exact question; drafts never enter browser data", async () => {
+  const {loadGuides, validateGuide} = await import("./lib.mjs");
+  const {guides} = loadGuides(ROOT, cards);
+  const card = cards.find(c => c.references.some(r => (r.for || []).includes("q1")));
+  const url = card.references.find(r => (r.for || []).includes("q1")).url;
+  const draft = {slug: card.slug, approval:{status:"draft",statement:null,content_hash:null},prompts:{q1:{pass:"An appropriately structured initial answer.",higher:"A clearly justified higher-level answer.",sources:[url]}}};
+  assert.deepEqual(validateGuide(draft,card), []);
+  draft.prompts.q1.sources=["https://example.com/not-a-source"];
+  assert.ok(validateGuide(draft,card).some(e => /every URL must be a reference/.test(e)));
+  const generated = JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/,""));
+  const approved = cards.filter(c => isApproved(c) && (!guides[c.slug] || isApproved(guides[c.slug])));
+  assert.deepEqual(generated.cards.map(c=>c.slug),approved.map(c=>c.slug));
+  for (const c of cards.filter(c=>!approved.includes(c))) assert.ok(!generated.cards.some(g=>g.slug===c.slug));
+});

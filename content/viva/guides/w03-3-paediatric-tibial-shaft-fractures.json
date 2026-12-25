@@ -1,0 +1,59 @@
+{
+  "slug": "paediatric-tibial-shaft-fractures",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:5f61cb77764d0c8cf8329bba236a098d99990ba626d8be703c4dfea34393d7cb"
+  },
+  "prompts": {
+    "q1": {
+      "pass": "Establish baseline mobility, mechanism, fever, pain and safeguarding concerns; inspect and palpate the entire limb and assess the hip and knee. Consider stable tibial fracture, infection (including septic arthritis or osteomyelitis), other occult injuries and non-accidental injury where the history or examination raises concern.",
+      "higher": "Explain why persistent inability to walk or fever changes the pathway, and why fracture mechanism and developmental ability matter.",
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/"
+      ]
+    },
+    "q2": {
+      "pass": "Review AP and lateral tibia/fibula radiographs including knee and ankle; assess location, pattern, displacement and associated injury. Initial films may be normal. With persistent suspicion, arrange appropriate review, additional or repeat imaging as clinically indicated; do not label a febrile or unwell child as having an uncomplicated toddler fracture.",
+      "higher": "Describe when re-examination or additional imaging changes management; acknowledge an initially occult fracture and competing diagnoses.",
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/"
+      ]
+    },
+    "q3": {
+      "pass": "Intact periosteum can stabilise a toddler fracture. Consider remaining growth, fracture level, plane, angulation, rotation and shortening when judging alignment; rotational deformity does not reliably remodel. An intact fibula may predispose an isolated tibial fracture to varus.",
+      "higher": "Explain the interaction of growth, plane and fibular support, and distinguish angular from rotational remodelling.",
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/",
+        "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_outpatient/"
+      ]
+    },
+    "q4": {
+      "pass": "Stable fracture: comfort and support tailored to the child. A removable boot is an evidence-supported alternative to casting in selected radiograph-confirmed toddler fractures; counsel regarding skin and follow-up triggers. Displaced but reducible stable fractures may be casted with early alignment checks. Unacceptable or unstable reduction, open injury, major soft-tissue damage or threatened limb require senior operative assessment.",
+      "higher": "Critique boot trial applicability, caregiver burden and skin complications; justify the need for early alignment review in unstable fractures.",
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/",
+        "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_outpatient/",
+        "https://pubmed.ncbi.nlm.nih.gov/40257790/"
+      ]
+    },
+    "q5": {
+      "pass": "Use a structured trauma assessment; document and repeat neurovascular examination, provide analgesia, give prompt intravenous antibiotics under local protocol (BOAST target within one hour of injury) and assess tetanus protection; cover the wound, align/splint and refer urgently for orthoplastic planning. Escalating pain, analgesic requirement or pain on passive stretch warrant immediate senior assessment; release circumferential dressings, reassess promptly, and do not delay decompression once compartment syndrome is diagnosed.",
+      "higher": "Explain why increasing analgesic requirement and normal pulses cannot reassure; distinguish suspected from diagnosed compartment syndrome and prioritise senior action.",
+      "sources": [
+        "https://www.boa.ac.uk/resource/boast-4-pdf.html",
+        "https://www.boa.ac.uk/resource/boast-10-pdf.html",
+        "https://pubmed.ncbi.nlm.nih.gov/11521042/",
+        "https://www.rch.org.au/trauma-service/manual/musculoskeletal-injury/"
+      ]
+    },
+    "distinction": {
+      "pass": "Distinguish the selected population and non-inferiority outcome of the boot trial from high-energy, unstable or open injuries. Relate fixation choice to stability, physis and soft-tissue envelope; recognise the need for surveillance for malalignment, delayed union and growth disturbance.",
+      "higher": "Defend a patient-centred plan, explicitly state evidence limitations, and explain what information would change your decision.",
+      "sources": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_outpatient/",
+        "https://pubmed.ncbi.nlm.nih.gov/40257790/"
+      ]
+    }
+  }
+}
