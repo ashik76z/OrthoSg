@@ -122,9 +122,8 @@ footer.rs-foot .wrap{color:#b9c6c0}
 .ed-paths li>a{transition:background-color .2s,color .2s,transform .35s var(--u-ease,cubic-bezier(.19,1,.22,1))}
 .ed-paths li:hover>a{transform:translateX(4px)}
 /* a quiet glow behind the home hero */
-.ed-hero{position:relative;isolation:isolate}
-body:has(.ed-hero){overflow-x:clip}
-.ed-hero::before{content:"";position:absolute;z-index:-1;inset:-10% -6% auto auto;width:min(640px,62vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(63,154,122,.13),rgba(63,154,122,0));pointer-events:none}
+.ed-hero{position:relative;isolation:isolate;overflow-x:clip;overflow-y:visible}
+.ed-hero::before{content:"";position:absolute;z-index:-1;inset:-10% 0 auto auto;width:min(640px,62vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(63,154,122,.13),rgba(63,154,122,0));pointer-events:none}
 
 /* living plates: images inside cards and the home plate ease in on hover */
 :where(#main) .cards>li>a img,.ed-plate img{transition:transform .8s cubic-bezier(.19,1,.22,1)}

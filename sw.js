@@ -2,7 +2,7 @@
 // Offline copy of OrthoSG's live pages. Pages are fetched from the network first and fall back to the copy.
 // Draft and unlisted pages are never stored. Nothing about the visitor is stored.
 'use strict';
-const VERSION = 'f2668d471ee1';
+const VERSION = '7b1b2fd1e1cf';
 const CACHE = 'osg-offline-' + VERSION;
 const PRECACHE = ["/","/atlas","/finals","/atlas/elbow-ossification","/atlas/salter-harris","/atlas/gartland","/atlas/ddh","/atlas/perthes","/atlas/scfe","/atlas/atlas-index.js","/atlas/atlas-page.js","/atlas/atlas.css","/atlas/scfe/scfe3d.js","/editorial.css","/favicon.svg","/finals/domains.js","/finals/finals.css","/finals/finals.js","/fonts/manrope-latin-wght-normal.woff2","/fonts/newsreader-latin-wght-normal.woff2","/home.css","/img/atlas-ddh.webp","/img/atlas-elbow-ossification.webp","/img/atlas-gartland.webp","/img/atlas-perthes.webp","/img/atlas-salter-harris.webp","/img/atlas-scfe.webp","/img/home-elbow-xray-kilborn.jpg","/manifest.webmanifest","/search.css","/search.js","/shell.css","/shell.js","/site-data.js","/site.js","/ui.css","/ui.js"];
 const NEVER = ["/fellowship","/lab/","/tools","/calc/","/viva","/_vercel/","/sw.js"];
