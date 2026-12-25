@@ -80,6 +80,7 @@
 .pn-cortex>*{fill:#c4c8cd;stroke:#d9dce0;stroke-width:2.4;stroke-linejoin:round}
 .pn-bone>*{fill:url(#pn-boneg);stroke:none}
 .pn .pn-head{fill:url(#pn-headg);stroke:#e4e7eb;stroke-width:1.1}
+.pn-joint{fill:none;stroke:#e4e7eb;stroke-width:.5;stroke-opacity:.75}
 .pn-grain{fill:#fff;opacity:.16;pointer-events:none}
 .pn-halo{stroke:#050608;stroke-width:2.6;stroke-linecap:round;opacity:.7}
 .pn .pn-wire{stroke:#ffffff;stroke-width:1.2}

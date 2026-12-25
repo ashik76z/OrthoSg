@@ -163,6 +163,24 @@ if (want("cobb")) {
   figure("cobb", parts, { vertebrae: V }); for (const v of V) console.log(v.name, "gap", v.gap, JSON.stringify(v.sup), JSON.stringify(v.inf));
 }
 
+// ---------- hip pinning: head, femur and socket in the simulator's own frame (head centre at 0, x lateral, y up, z forward, head radius 22) ----------
+if (want("pin")) {
+  const HEAD = [-87.28, -78.94, 811.33], K0 = 22 / 22.82, C = Math.cos(rad(17.03)), S = Math.sin(rad(17.03)); // the neck is brought from 45.84 to 28.81 degrees below horizontal, as if the leg were abducted 17 degrees
+  const T = spin(HEAD, 3.76, 0, 1), V = ([x, y, z]) => { const a = (HEAD[0] - x) * K0, b = (z - HEAD[2]) * K0; return [a * C - b * S, a * S + b * C, (HEAD[1] - y) * K0]; };
+  const femur = map(obj("FJ3365"), T), F = field(femur, [[-175, -118, 700], [-60, -40, 842]]), n0 = [1, -0.55, 0].map((x) => x / Math.hypot(1, 0.55));
+  const along = (x, y, z) => { const p = V([x, y, z]); return (p[0] * n0[0] + p[1] * n0[1] - 8) / K0; }; // the growth plate is 8 mm from the centre, square to the neck
+  const pel = obj("FJ3152"), P = field(pel, [[-130, -118, 765], [-45, -30, 860]]), socket = surface(P, (d, x, y, z) => Math.max(d, Math.hypot(x - HEAD[0], y - HEAD[1], z - HEAD[2]) - 40));
+  const set = [["epi", surface(F, (d, x, y, z) => Math.max(d, along(x, y, z) + 0.3))], ["femur", surface(F, (d, x, y, z) => Math.max(d, 0.3 - along(x, y, z)))], ["socket", socket]];
+  const bin = [], list = []; let off = 0;
+  for (const [n, m0] of set) {
+    const m1 = map(m0, V), idx = [...MeshoptSimplifier.simplify(new Uint32Array(m1.idx), new Float32Array(m1.pos), 3, 7200, 1)[0]]; for (let t = 0; t < idx.length; t += 3) [idx[t + 1], idx[t + 2]] = [idx[t + 2], idx[t + 1]]; // mirrored, so turn the faces outward again
+    const m = reorder(m1.pos, idx), { bytes, lo, step } = pack(m), e = [0, 1, 2].map((k) => { const v = pts(m).map((p) => p[k]); return [Math.round(Math.min(...v)), Math.round(Math.max(...v))].join(".."); });
+    console.log("pin", n, m.idx.length / 3, "triangles", e.join("  ")); list.push({ n, v: m.pos.length / 3, i: m.idx.length, o: off, lo: lo.map((x) => +x.toFixed(2)), s: +step.toPrecision(7) }); bin.push(bytes); off += bytes.length;
+  }
+  writeFileSync(join(ROOT, "lab", "scfe-pinning", "bones.bin"), gzipSync(Buffer.concat(bin), { level: 9 }));
+  writeFileSync(join(ROOT, "lab", "scfe-pinning", "bones.json"), JSON.stringify({ source: "BodyParts3D 4.0, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Posed, divided and scaled by OrthoSG.", parts: list }));
+}
+
 const marks = JSON.stringify(figures);
 writeFileSync(join(PICS, `figures${ONLY ? "-" + ONLY : ""}.json`), JSON.stringify(figures)); if (ONLY) process.exit(0);
 const bin = [], list = []; let off = 0;
