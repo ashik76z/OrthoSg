@@ -106,13 +106,13 @@ footer.rs-foot .wrap{color:#b9c6c0}
    ===================================================================================== */
 @keyframes ui-rise{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
 @keyframes ui-fade{from{opacity:0}to{opacity:1}}
-@keyframes ui-draw{from{background-size:0% .09em}to{background-size:100% .09em}}
+@keyframes ui-draw{from{background-size:0% .06em}to{background-size:100% .06em}}
 @keyframes ui-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes ui-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes ui-lift{to{box-shadow:0 10px 30px -18px rgba(19,32,28,.35)}}
 
 /* home: the accent phrase gets a hand-drawn green underline (text colour unchanged) */
-.ed-hero h1 em{background-image:linear-gradient(90deg,#3f9a7a,var(--u-accent));background-repeat:no-repeat;background-position:0 92%;background-size:100% .09em;padding-bottom:.04em}
+.ed-hero h1 em{background-image:linear-gradient(90deg,#3f9a7a,var(--u-accent));background-repeat:no-repeat;background-position:0 92%;background-size:100% .06em;padding-bottom:.04em}
 /* eyebrows carry a short copper rule */
 .ed-hero .ed-eyebrow,:where(#main) .intro>p:first-child,:where(#main) .hub-copy>.kicker{display:flex;align-items:center;gap:12px}
 .ed-hero .ed-eyebrow::before,:where(#main) .intro>p:first-child.v-kicker::before,:where(#main) .hub-copy>.kicker::before{content:"";flex:none;width:28px;height:1px;background:currentColor;transform-origin:left}
@@ -123,7 +123,8 @@ footer.rs-foot .wrap{color:#b9c6c0}
 .ed-paths li:hover>a{transform:translateX(4px)}
 /* a quiet glow behind the home hero */
 .ed-hero{position:relative;isolation:isolate}
-.ed-hero::before{content:"";position:absolute;z-index:-1;inset:-10% -20% auto auto;width:min(720px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(63,154,122,.13),rgba(63,154,122,0));pointer-events:none}
+body:has(.ed-hero){overflow-x:clip}
+.ed-hero::before{content:"";position:absolute;z-index:-1;inset:-10% -6% auto auto;width:min(640px,62vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(63,154,122,.13),rgba(63,154,122,0));pointer-events:none}
 
 /* living plates: images inside cards and the home plate ease in on hover */
 :where(#main) .cards>li>a img,.ed-plate img{transition:transform .8s cubic-bezier(.19,1,.22,1)}
