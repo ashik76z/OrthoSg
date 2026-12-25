@@ -314,7 +314,7 @@ const GAMES=[
  {s:"ponseti-sculptor",i:"foot",n:"Ponseti Sculptor",d:"Correct a 3D clubfoot cast by cast, in the right order, around the right fulcrum.",t:"3D · sequence",archive:true},
  {s:"pavlik-fitter",i:"harness",n:"Pavlik Fitter",d:"Tune harness straps on a kicking 3D infant and hold both hips in the safe zone.",t:"3D · control",archive:true}];
 const svg=k=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
-function sgtWeek(){return Math.floor(((Date.now()+8*3600e3)/864e5+3)/7)}   // rolls over Monday 00:00 SGT
-function mondayOf(w){return new Date((w*7-3)*864e5-8*3600e3)}
+function sgtWeek(){return Math.floor((Date.now()/864e5+3)/7)}   // rolls over Monday 08:00 SGT
+function mondayOf(w){return new Date((w*7-3)*864e5)}
 // This index intentionally has no weekly game rotation or surprise picker.
 </script></body></html>

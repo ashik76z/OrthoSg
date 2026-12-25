@@ -62,3 +62,11 @@
 @media print{.osg-shell .osg-bar,.v-tools,.v-all,.v-mark,.v-result,.foot nav{display:none}.v-drawer{display:block}}
 
 #v-search{display:block;width:min(100%,34rem);padding:.8rem 1rem;font:inherit;border:1px solid #859d94;border-radius:4px;background:white;margin:.3rem 0} .v-planned li{padding:.35rem 0} #v-all-h{scroll-margin-top:130px}
+
+.v-card{min-height:100vh}
+.v-feedback{margin:0 0 18px;font:600 15px/1.5 var(--sans);color:var(--teal-ink)}
+.v-reflect label{width:auto;padding:0 14px}
+#v-list{columns:2;column-gap:32px}
+#v-list li{break-inside:avoid}
+#v-list li[hidden]{display:none}
+@media(max-width:700px){#v-list{columns:1}}
