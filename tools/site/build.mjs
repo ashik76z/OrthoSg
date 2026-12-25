@@ -217,6 +217,10 @@ ${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a h
   </ol>`, "index.html");
 // this week: /week.js names the card and a related drill from site-data.js; these links stand on their own if it cannot
 const issueName = `${MONTH[+latestIssue.issue_month.slice(5) - 1]} ${latestIssue.issue_month.slice(0, 4)}`;
+home = splice(home, "games", `  <h2 id="games-h">Practice games</h2>
+  <ul>
+${games.map((g) => `    <li><h3><a href="/games/${g.slug}.html">${esc(g.name)}</a></h3><p>${esc(g.desc)}</p></li>`).join("\n")}
+  </ul>`, "index.html");
 home = splice(home, "week", `  <h2 id="week-h">This week</h2>
   <a id="wk-viva" href="/viva">This week’s viva</a>
   <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>
