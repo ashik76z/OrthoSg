@@ -1,13 +1,15 @@
 // Atlas page furniture, generated from what each page already says, so nothing is typed twice:
 //   site:crumbs  breadcrumb Atlas > region > page (region from the data-region of the card on /atlas)
-//   site:trust   approval and reference count in the page's own fact list (from its approval line and reference list)
+//   site:trust   approval, reference count and 3D anatomy link in the page's own fact list
 //   site:toc     "On this page" contents (from the page's own h2 headings, which get stable ids)
 //   site:approval the approval sentence, from content/site/approvals.json
 //   site:pn      previous and next page, in /atlas order
 // Adds no clinical content. Used by tools/site/build.mjs; --check fails if a page drifts from this.
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const dec = (s) => String(s).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-export const REGIONS = { elbow: "Elbow", physis: "Growth plate", hip: "Hip", knee: "Knee", foot: "Foot and ankle", spine: "Spine", shoulder: "Shoulder", wrist: "Wrist and hand" };
+export const REGIONS = { body: "Whole body", elbow: "Elbow", physis: "Growth plate", hip: "Hip", knee: "Knee", foot: "Foot and ankle", spine: "Spine", shoulder: "Shoulder", wrist: "Wrist and hand" };
+// the 3D anatomy region each page links to: [region of /atlas/anatomy, words of the link]
+const IN_3D = { elbow: ["elbow", "See the adult elbow"], physis: ["whole", "See the adult skeleton"], hip: ["hip", "See the adult hip"], knee: ["knee", "See the adult knee"], foot: ["foot", "See the adult foot and ankle"], spine: ["spine", "See the adult spine"], shoulder: ["shoulder", "See the adult shoulder"], wrist: ["hand", "See the adult wrist and hand"] };
 const slugify = (t) => dec(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
 
 // stable ids on the article's h2 headings (the visually hidden stage heading keeps its own); also feeds search
@@ -57,7 +59,8 @@ export const atlasPage = ({ html, file, slug, title, approved, approval = "", pr
   const crumbs = `      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/atlas">Atlas</a></li><li><a href="/atlas#${region}">${esc(REGIONS[region])}</a></li><li><span aria-current="page">${esc(dec(title))}</span></li></ol></nav>
       <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
   const trust = `      <dt>Review</dt><dd>${approved ? `Approved by A/Prof Mohd Ashik on ${esc(approved)}` : "Clinical review pending for this revision"} · <a href="/about.html#ch6">how pages are checked</a></dd>
-      <dt>References</dt><dd><a href="#refs">${nrefs} ${nrefs === 1 ? "source" : "sources"}, listed below</a></dd>`;
+      <dt>References</dt><dd><a href="#refs">${nrefs} ${nrefs === 1 ? "source" : "sources"}, listed below</a></dd>${IN_3D[region] ? `
+      <dt>3D anatomy</dt><dd><a href="/atlas/anatomy?r=${IN_3D[region][0]}">${IN_3D[region][1]} in 3D</a></dd>` : ""}`;
   const toc = `    <nav class="toc" aria-label="On this page"><h3>On this page</h3><ol>${heads.map((x) => `<li><a href="#${x.id}">${x.t}</a></li>`).join("")}</ol></nav>`;
   const pn = `  <nav class="pn" aria-label="More Atlas pages">${prev ? `<a class="pn-p" href="/atlas/${prev.slug}" rel="prev"><span>Previous</span>${esc(dec(prev.title))}</a>` : "<span></span>"}${next ? `<a class="pn-n" href="/atlas/${next.slug}" rel="next"><span>Next</span>${esc(dec(next.title))}</a>` : `<a class="pn-n" href="/atlas"><span>Back to</span>All Atlas pages</a>`}</nav>`;
   h = splice(h, "crumbs", crumbs, file);

@@ -17,7 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.orthosg.org/atlas","name":"OrthoSG Atlas","description":"Interactive, referenced reference pages for paediatric orthopaedics: ossification, classifications and radiographic measurements you can manipulate.","inLanguage":"en-GB","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Medical students and orthopaedic trainees"},"isPartOf":{"@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/"},"hasPart":[{"@type":"MedicalWebPage","name":"Elbow ossification centres by age","url":"https://www.orthosg.org/atlas/elbow-ossification"},{"@type":"MedicalWebPage","name":"Salter–Harris classification, traced","url":"https://www.orthosg.org/atlas/salter-harris"},{"@type":"MedicalWebPage","name":"Gartland classification and the anterior humeral line","url":"https://www.orthosg.org/atlas/gartland"},{"@type":"MedicalWebPage","name":"DDH radiographic lines and the IHDI grade","url":"https://www.orthosg.org/atlas/ddh"},{"@type":"MedicalWebPage","name":"Perthes disease: the lateral pillar classification","url":"https://www.orthosg.org/atlas/perthes"},{"@type":"MedicalWebPage","name":"SCFE: Klein's line and its modification","url":"https://www.orthosg.org/atlas/scfe"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.orthosg.org/atlas","name":"OrthoSG Atlas","description":"Interactive, referenced reference pages for paediatric orthopaedics: ossification, classifications and radiographic measurements you can manipulate.","inLanguage":"en-GB","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Medical students and orthopaedic trainees"},"isPartOf":{"@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/"},"hasPart":[{"@type":"MedicalWebPage","name":"3D anatomy: spine and limbs","url":"https://www.orthosg.org/atlas/anatomy"},{"@type":"MedicalWebPage","name":"Elbow ossification centres by age","url":"https://www.orthosg.org/atlas/elbow-ossification"},{"@type":"MedicalWebPage","name":"Salter–Harris classification, traced","url":"https://www.orthosg.org/atlas/salter-harris"},{"@type":"MedicalWebPage","name":"Gartland classification and the anterior humeral line","url":"https://www.orthosg.org/atlas/gartland"},{"@type":"MedicalWebPage","name":"DDH radiographic lines and the IHDI grade","url":"https://www.orthosg.org/atlas/ddh"},{"@type":"MedicalWebPage","name":"Perthes disease: the lateral pillar classification","url":"https://www.orthosg.org/atlas/perthes"},{"@type":"MedicalWebPage","name":"SCFE: Klein's line and its modification","url":"https://www.orthosg.org/atlas/scfe"}]}</script>
 <!-- site:seo:end -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -194,7 +194,8 @@
 <!-- site:pathways:end -->
   </details>
   <div class="filt" role="group" aria-label="Filter by region" hidden>
-    <button type="button" aria-pressed="true" data-f="all">All <span class="n">6</span></button>
+    <button type="button" aria-pressed="true" data-f="all">All <span class="n">7</span></button>
+    <button type="button" aria-pressed="false" data-f="body">Whole body <span class="n">1</span></button>
     <button type="button" aria-pressed="false" data-f="elbow">Elbow <span class="n">2</span></button>
     <button type="button" aria-pressed="false" data-f="physis">Growth plate <span class="n">1</span></button>
     <button type="button" aria-pressed="false" data-f="hip">Hip <span class="n">3</span></button>
@@ -202,6 +203,10 @@
   </div>
   <p class="cont" hidden></p>
   <ol class="cards">
+    <li data-region="body"><a href="/atlas/anatomy">
+      <img src="/img/atlas-anatomy.webp" width="640" height="400" alt="" loading="eager" decoding="async">
+      <div class="card-b"><span class="card-r">Whole body</span><h2>3D anatomy</h2><p>Turn the skeleton, open a region, and tap bones, muscles and arteries to name them. Adult reference model.</p>
+      <span class="card-m"><span>3 min</span><span>Interactive</span><span class="chk">Check yourself</span><span>Review pending</span><span class="seen" hidden>Opened</span></span></div></a></li>
     <li data-region="elbow"><a href="/atlas/elbow-ossification">
       <img src="/img/atlas-elbow-ossification.webp" width="640" height="400" alt="" loading="eager" decoding="async">
       <div class="card-b"><span class="card-r">Elbow</span><h2>Elbow ossification centres</h2><p>Drag through sixteen years and watch six centres appear. Why CRITOE is only approximately right.</p>

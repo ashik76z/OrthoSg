@@ -28,7 +28,7 @@ export function contentOf(item, rd) {
   if (item.kind === "atlas") {
     const h = stripGenerated(rd(`atlas/${item.route.split("/").pop()}/index.html`));
     const main = (h.match(/<main[\s\S]*?<\/main>/) ?? [])[0] ?? "";
-    return [text(main), [...main.matchAll(/<svg[\s\S]*?<\/svg>/g)].map((m) => squash(m[0])).join("\n"), inlineScripts(h)].join("\n@@\n");
+    return [text(main), [...main.matchAll(/<svg[\s\S]*?<\/svg>/g)].map((m) => squash(m[0])).join("\n"), inlineScripts(h), ...(item.files ?? []).map(rd)].join("\n@@\n");
   }
   if (item.kind === "calc") {
     const h = stripGenerated(rd("calc/index.html")), id = item.route.split("#")[1];

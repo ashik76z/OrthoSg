@@ -265,7 +265,8 @@
   "daily": {
     "_note": "The Daily Round rotates by Singapore calendar day. Film: Atlas pages except those listed in film_exclude (the homepage opening already uses Gartland). Viva: a spoken-viva prompt on one of these finals topics; each must match a topic option on /finals exactly (checked by the build). Leave out the opening film's topic (supracondylar fractures) so the round does not repeat it.",
     "film_exclude": [
-      "gartland"
+      "gartland",
+      "anatomy"
     ],
     "viva_topics": [
       "the child with a limp",
