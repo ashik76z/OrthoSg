@@ -14,8 +14,9 @@
 <!-- site:seo:end -->
 <meta name="description" content="Correct a 3D clubfoot with the Ponseti sequence: cavus, adductus and varus, then equinus.">
 <script type="importmap">{"imports":{"three":"/games/assets/vendor/three.module.min.js"}}</script>
+<link rel="stylesheet" href="/tokens.css">
 <style>*{box-sizing:border-box}
-:root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
+
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--osg-sans);-webkit-tap-highlight-color:transparent}
 .draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px var(--osg-mono);letter-spacing:1px;padding:6px 3%}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -71,7 +72,6 @@ details.kb .btn{font-size:14px}
 <script src="/search.js" defer></script>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/ui.css">
-<script src="/ui.js" defer></script>
 </head><body>
 <a class="osg-skip" href="#game">Skip to the exercise</a>
 <header class="osg-shell">
@@ -102,6 +102,29 @@ details.kb .btn{font-size:14px}
 <div class="panel" id="intro"><h2>Ponseti Sculptor</h2><p class="muted">A right clubfoot on a training manikin. Correct it session by session, as in serial casting. Each session the soft tissues allow only so much stretch; then you cast and the gain is kept. Find the right fulcrum, put the manoeuvres in the right order, and finish in as few casts as you can without forcing anything.</p><p class="muted keys">Keys: hold 1, 2 or 3 for the manoeuvres · C cast · T tenotomy · F final cast · H hint (practice). Tab to the 3D view to turn it with the arrow keys; + and − zoom, 0 resets. Drag to turn, pinch or scroll to zoom.</p><button class="btn" id="go">Begin first session</button></div>
 <div id="end"></div>
 </main>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/atlas">Atlas</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/literature">Evidence</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/games">Practice Lab</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
 const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
 const SRC = {

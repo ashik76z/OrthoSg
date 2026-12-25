@@ -1,10 +1,5 @@
 /* OrthoSG Research Studio v3.0. Shares tokens with home.css and atlas.css. Fonts self-hosted (SIL OFL 1.1, see /fonts). */
-:root{
-  --porcelain:#f7f8f6;--paper:#fff;--ink:#101820;--muted:#4c5966;--line:#d9dfe0;--line-2:#c4ced1;
-  --midnight:#0b1628;--teal:#087f78;--teal-ink:#06615c;--teal-soft:#e3f1ef;--amber:#d99025;--amber-ink:#8a5a12;--amber-soft:#fbf1e1;
-  --red:#a8352a;--red-soft:#f8e7e4;--cobalt:#2457d6;
-  --serif:"Newsreader",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --rail-h:52px}
+:root{--rail-h:52px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--osg-h,100px) + var(--rail-h) + 16px)}
 body{margin:0;background:var(--porcelain);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
@@ -366,7 +361,7 @@ table.reg th[scope=row] a{color:var(--teal-ink);font-weight:700}table.reg small{
 .about{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px}
 @media (max-width:760px){.sliders{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}.kpis strong{font-size:17px}.tlr{grid-template-columns:90px minmax(0,1fr);row-gap:2px}.tld{grid-column:2;font-size:12.5px}.pr{flex-direction:column;align-items:stretch}.pr-act{flex-direction:row;align-items:center;justify-content:space-between}.typepick{grid-template-columns:1fr 1fr}}
 /* Style B (Dec 2026): warm editorial theme, approved in Figma 17 Dec 2026 */
-:root{--porcelain:#f6f3ee;--ink:#14233a;--muted:#555e6b;--line:#ded8cc;--line-2:#cdc5b6;--teal:#25615a;--teal-ink:#1f5049;--teal-soft:#e3ecea;--coral:#b24a28;--coral-soft:#f9e6de}
+
 .rs-rail{background:rgba(255,253,249,.97)}
 .rs-chapters a:hover,.rs-rail-tools a:hover{background:#efe9df}
 .kicker{color:var(--coral)}

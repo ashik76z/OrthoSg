@@ -21,7 +21,8 @@
 <!-- site:seo:end -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/atlas/atlas.css">
 <style>
   .zlbl{font:600 12px var(--sans);letter-spacing:.12em;fill:#8a9cb0}
@@ -49,7 +50,6 @@
 <script src="/search.js" defer></script>
 <script src="/atlas/atlas-page.js" defer></script>
 <link rel="stylesheet" href="/ui.css">
-<script src="/ui.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -208,13 +208,30 @@
   </aside>
 </div>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
-    <p>&copy; 2026 OrthoSG · <a href="/about.html">About and evidence</a></p>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/atlas">Atlas</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/literature">Evidence</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/games">Practice Lab</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
   </div>
 </footer>
+
 
 <script>
 (()=>{

@@ -1,42 +1,77 @@
-/* OrthoSG shared shell: safety banner, header and menu for every public section.
-   Namespaced (.osg-*) so it cannot collide with section styles. Visually matches the home header (home.css). */
-@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Manrope";src:url(/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-.osg-shell{position:sticky;top:0;z-index:60;background:rgba(247,248,246,.96);backdrop-filter:blur(10px);border-bottom:1px solid #d9dfe0;font:500 15px/1.4 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:#101820;text-align:left}
+/* OrthoSG shared shell: safety banner, header, menu, lesson route and footer for every public page.
+   Namespaced (.osg-*) so it cannot collide with section styles. Values come from /tokens.css.
+   Edit the markup in tools/site/shell.mjs, never in a page. */
+.osg-shell{position:sticky;top:0;z-index:60;background:var(--osg-paper);border-bottom:1px solid var(--osg-line);font:500 15px/1.4 var(--osg-sans);color:var(--osg-ink);text-align:left}
 html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
-.osg-shell *{box-sizing:border-box}
+.osg-shell *,.osg-foot *,.osg-route *{box-sizing:border-box}
 .osg-shell p.osg-banner,.osg-shell .osg-bar,.osg-shell nav.osg-nav{max-width:none;height:auto;float:none;position:static}
 .osg-shell nav.osg-nav{background:none;border:0;padding:0;margin:0}
-.osg-banner{margin:0;background:#101820;color:#f7f8f6;font-size:13px;line-height:1.4;text-align:center;padding:7px 18px}
-.osg-bar{display:flex;align-items:center;gap:20px;width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:60px}
-.osg-brand{font:600 24px/1 "Newsreader",Georgia,serif;letter-spacing:-.02em;text-decoration:none;color:#101820}.osg-brand span{color:#087f78}
-.osg-nav{display:flex;gap:26px}
-.osg-nav a{text-decoration:none;color:#4c5966;padding:6px 0}.osg-nav a:hover{color:#101820}
-.osg-nav a[aria-current=page]{color:#101820;box-shadow:inset 0 -2px 0 #087f78}
-.osg-shell a:focus-visible,.osg-toggle:focus-visible{outline:3px solid #2457d6;outline-offset:3px;border-radius:4px}
-.osg-toggle{display:none;background:none;border:0;color:#101820;width:44px;height:44px;margin-right:-10px;place-items:center;cursor:pointer}
-.osg-brand{margin-right:auto}
-.osg-find{display:none;align-items:center;gap:8px;min-height:38px;padding:0 10px 0 12px;border:1px solid #b9c2c4;border-radius:999px;background:transparent;font:600 14px/1 "Manrope",system-ui,sans-serif;color:#4c5966;cursor:pointer}
+.osg-shell .osg-banner{margin:0;background:var(--osg-dark);color:var(--osg-on-dark);font:500 13px/1.4 var(--osg-sans);text-align:center;padding:7px 18px}
+.osg-bar{display:flex;align-items:center;gap:20px;width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:64px}
+.osg-shell .osg-brand,.osg-foot .osg-brand{font:600 25px/1 var(--osg-serif);letter-spacing:-.02em;text-decoration:none;color:var(--osg-ink);display:inline-flex;align-items:center;min-height:44px}
+.osg-shell .osg-brand span{color:var(--osg-teal)}
+.osg-shell .osg-brand{margin-right:auto}
+.osg-nav{display:flex;gap:4px}
+.osg-shell .osg-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;color:var(--osg-slate);font-weight:500;transition:color var(--osg-fast)}
+.osg-shell .osg-nav a:hover{color:var(--osg-ink)}
+.osg-shell .osg-nav a[aria-current=page]{color:var(--osg-ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--osg-teal)}
+.osg-shell a:focus-visible,.osg-shell button:focus-visible{outline:3px solid var(--osg-focus);outline-offset:2px;border-radius:4px}
+.osg-toggle{display:none;background:none;border:0;color:var(--osg-ink);width:44px;height:44px;margin-right:-10px;place-items:center;cursor:pointer}
+.osg-find{display:none;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--osg-control);border-radius:var(--osg-r);background:var(--osg-surface);font:500 14px/1 var(--osg-sans);color:var(--osg-slate);cursor:pointer}
 .osg-shell.osg-search .osg-find{display:inline-flex}
-.osg-find:hover{border-color:#101820;color:#101820}
-.osg-find:focus-visible{outline:3px solid #2457d6;outline-offset:3px}
-.osg-find .find-k{font:600 11px/1 "Manrope",system-ui,sans-serif;padding:4px 6px;border-radius:4px;background:#e8ebe8;color:#4c5966}
-.osg-skip{position:fixed;left:16px;top:-60px;background:#101820;color:#fff;padding:10px 14px;z-index:100;border-radius:6px;font:600 15px "Manrope",system-ui,sans-serif}.osg-skip:focus{top:12px}
-@media(max-width:1100px){.osg-find .find-k{display:none}}
-@media(max-width:700px){
-  .osg-banner{font-size:12px;padding:6px 14px}
-  .osg-bar{width:calc(100% - 36px);min-height:56px;flex-wrap:wrap}
-  .osg-nav{overflow-x:auto;gap:18px;scrollbar-width:none}.osg-nav a{white-space:nowrap}
-  .osg-find{order:2;min-width:44px;min-height:44px;justify-content:center;padding:0;border-color:transparent}
+.osg-find:hover{border-color:var(--osg-ink);color:var(--osg-ink)}
+.osg-find .find-k{font:500 11px/1 var(--osg-mono);padding:4px 5px;border-radius:3px;background:var(--osg-paper);color:var(--osg-slate)}
+.osg-skip{position:fixed;left:16px;top:-80px;background:var(--osg-ink);color:#fff;padding:12px 16px;z-index:100;border-radius:var(--osg-r);font:600 15px/1.3 var(--osg-sans)}.osg-skip:focus{top:12px}
+@media(max-width:1100px){.osg-find .find-k{display:none}.osg-shell .osg-nav a{padding:0 8px}}
+@media(max-width:860px){
+  .osg-shell .osg-banner{font-size:12px;padding:6px 14px}
+  .osg-bar{width:calc(100% - 36px);min-height:56px;flex-wrap:wrap;gap:0 8px}
+  .osg-nav{overflow-x:auto;flex-basis:100%}.osg-nav a{white-space:nowrap}
+  .osg-find{order:2;min-width:44px;justify-content:center;padding:0;border-color:transparent;background:none}
   .osg-find .find-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .osg-find .find-k{display:none}
   .osg-toggle{order:3}.osg-nav{order:4}
   .osg-shell.osg-js .osg-toggle{display:inline-grid}
-  .osg-shell.osg-js .osg-nav{display:none;flex-basis:100%;flex-direction:column;gap:0;overflow:visible;padding:0 0 10px}
+  .osg-shell.osg-js .osg-nav{display:none;flex-direction:column;gap:0;overflow:visible;padding:0 0 12px}
   .osg-shell.osg-js.open .osg-nav{display:flex}
-  .osg-shell.osg-js .osg-nav a{padding:12px 0;font-size:17px;color:#101820;border-top:1px solid #d9dfe0;min-height:44px}
-  .osg-shell.osg-js .osg-nav a[aria-current=page]{box-shadow:none;color:#06615c}
+  .osg-shell.osg-js .osg-nav a{min-height:50px;padding:0 4px;font:400 20px/1.2 var(--osg-serif);color:var(--osg-ink);border-top:1px solid var(--osg-line)}
+  .osg-shell.osg-js .osg-nav a[aria-current=page]{box-shadow:inset 3px 0 0 var(--osg-teal);padding-left:14px}
 }
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.osg-shell{background:#f7f8f6}}
-@media(max-width:700px){.osg-shell.open{background:#f7f8f6}}
-@media print{.osg-shell{position:static}.osg-toggle,.osg-nav,.osg-find{display:none}}
+
+/* the review line on calculators, drills and games: status comes from content/site/approvals.json */
+.osg-review{margin:16px 0;padding:0 0 0 12px;border-left:3px solid var(--osg-copper);font:400 14px/1.5 var(--osg-sans);color:var(--osg-slate)}
+
+/* a lesson that crosses sections: the same short list on each of its pages */
+.osg-route{background:var(--osg-paper);color:var(--osg-ink);border-top:1px solid var(--osg-line);padding:28px 0;font:400 16px/1.5 var(--osg-sans);text-align:left}
+.osg-route-in{width:min(1180px,calc(100% - 64px));margin:0 auto}
+.osg-route h2{margin:0 0 4px;font:400 26px/1.2 var(--osg-serif);letter-spacing:-.01em;color:var(--osg-ink)}
+.osg-route p{margin:0 0 16px;color:var(--osg-slate)}
+.osg-route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.osg-route li{border-top:2px solid var(--osg-line-2);padding:0}
+.osg-route li a,.osg-route li b{display:block;min-height:44px;padding:10px 0;font-weight:500;color:var(--osg-teal-ink);text-underline-offset:4px}
+.osg-route li small{display:block;font:500 12px/1.4 var(--osg-mono);color:var(--osg-slate)}
+.osg-route li[aria-current]{border-top-color:var(--osg-copper)}
+.osg-route li b{color:var(--osg-ink);font-weight:600}
+.osg-route li.next{border-top-color:var(--osg-teal)}
+.osg-route a:focus-visible{outline:3px solid var(--osg-focus);outline-offset:2px}
+@media(max-width:860px){.osg-route-in{width:calc(100% - 36px)}.osg-route ol{grid-template-columns:1fr}}
+
+/* one footer on every public page */
+.osg-foot{background:var(--osg-dark);color:var(--osg-on-dark-muted);padding:44px 0 26px;margin:0;font:400 15px/1.55 var(--osg-sans);text-align:left}
+.osg-foot-in{width:min(1180px,calc(100% - 64px));margin:0 auto}
+.osg-foot-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.6fr);gap:28px 48px}
+.osg-foot h2{margin:0 0 8px;font:600 14px/1.4 var(--osg-sans);letter-spacing:0;text-transform:none;color:var(--osg-on-dark)}
+.osg-foot ul{list-style:none;margin:0;padding:0}
+.osg-foot-learn ul{columns:2;column-gap:20px}
+.osg-foot a{color:var(--osg-on-dark);text-decoration:none}
+.osg-foot li a{display:inline-flex;align-items:center;min-height:36px}
+.osg-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.osg-foot .osg-fix{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.osg-foot p{margin:0 0 10px;max-width:none;color:inherit}
+.osg-foot .safety{color:var(--osg-on-dark);font-weight:500}
+.osg-foot-base{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:24px;padding-top:14px;border-top:1px solid var(--osg-dark-line)}
+.osg-foot-base p{margin:0;font-size:14px}
+.osg-foot .osg-brand{color:var(--osg-on-dark)}.osg-foot .osg-brand span{color:var(--osg-teal-light)}
+.osg-foot :focus-visible{outline:3px solid var(--osg-focus-dark);outline-offset:3px}
+@media(max-width:860px){.osg-foot{padding-top:32px}.osg-foot-in{width:calc(100% - 36px)}.osg-foot-cols{grid-template-columns:1fr}.osg-foot li a{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.osg-shell *,.osg-foot *{transition:none!important}}
+@media print{.osg-shell{position:static}.osg-toggle,.osg-nav,.osg-find,.osg-route,.osg-foot nav{display:none}.osg-foot,.osg-foot *,.osg-shell .osg-banner{background:#fff;color:#000}}

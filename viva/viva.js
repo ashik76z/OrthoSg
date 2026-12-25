@@ -199,7 +199,9 @@
   if (kept && kept[card.slug]) summary.textContent = `Last tried on ${fmt(new Date(kept[card.slug].on))}; due again ${fmt(new Date(kept[card.slug].due))}. Review your answers again after this attempt.`;
 
   document.title = `${card.title} · Weekly viva card · OrthoSG`;
-  $("v-card").hidden = false;
+  // the elbow lesson is shown only when its own card is open
+  const lesson = document.querySelector(".osg-route[data-card]");
+  if (lesson) lesson.hidden = lesson.dataset.card !== card.slug;
 
   // all cards are listed in the page itself; this filters them and, with a kept record, shows what is due
   const rows = [...document.querySelectorAll("#v-list li")].map((li) => ({ li, card: V.cards.find((c) => c.slug === li.dataset.slug) })).filter((r) => r.card);

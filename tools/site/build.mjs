@@ -5,10 +5,10 @@
 //   content/about/changelog.json (change log).
 // Writes:
 //   site-data.js                      runtime data for the Daily Round, journeys, previews and search
-//   index.html  blocks: foot (literature excerpts are managed separately)
-//   about.html  blocks: log, foot
+//   index.html  shared header and footer (literature excerpts are managed separately)
+//   about.html  block: log
 //   every public page: the shared header (safety banner, main navigation from registry "nav", search button)
-//                      via tools/site/shell.mjs; Home and About keep their own header with the same nav entries
+//                      via tools/site/shell.mjs; Home and About included, plus the shared footer and the lesson route
 //   node tools/site/build.mjs           write
 //   node tools/site/build.mjs --check   fail if anything committed differs from the data, or a link points nowhere (CI)
 // Zero dependencies (Node 20+). Fails closed.
@@ -17,7 +17,7 @@ import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pag
 import { audit, human as approvalDate, load, statusLine } from "./approvals.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BANNER, NAV, sectionOf, shellHeader, homeNavLinks, SHELL_ASSETS } from "./shell.mjs";
+import { BANNER, NAV, sectionOf, shellHeader, shellFooter, lessonRoute, LESSON, SHELL_ASSETS } from "./shell.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CHECK = process.argv.includes("--check");
@@ -128,6 +128,7 @@ const approvedVivaSlugs = new Set(vivaData.cards.filter(c => c.approved).map(c =
 const topics = reg.topics.map((t) => {
   const steps = [];
   for (const s of t.atlas ?? []) { const a = atlasBy[s] ?? fail(`topic ${t.id}: no atlas page ${s}`); steps.push({ kind: "Atlas", label: a.title, href: a.href }); }
+  if (t.lab) steps.push({ kind: "Practice lab", label: t.lab.startsWith("/lab/draw-the-line/") ? "Draw the line on a schematic film" : "Rehearse pinning in situ", href: t.lab });
   if (t.viva_card && !approvedVivaSlugs.has(t.viva_card)) fail(`topic ${t.id}: no reviewed viva ${t.viva_card}`);
   if (t.viva_card) steps.push({ kind: "Reviewed FRCS viva", label: vivaData.cards.find(c=>c.slug===t.viva_card).title, href: `/viva?card=${encodeURIComponent(t.viva_card)}` });
   if (t.finals_topic) steps.push({ kind: "Finals · AI practice", label: "Practise a spoken viva (unreviewed AI prompt)", href: vivaHref(t.finals_topic) });
@@ -138,7 +139,6 @@ const topics = reg.topics.map((t) => {
   }
   for (const s of t.games ?? []) { const g = gameBy[s] ?? fail(`topic ${t.id}: no game ${s}`); steps.push({ kind: "Practice lab", label: g.name, href: `/games/${g.slug}.html` }); }
   if (t.viva_card) steps.push({ kind: "Review · optional", label: "Add to My weak spots", href: `/lab/weak-spots/?w=${encodeURIComponent("viva:"+t.viva_card)}` });
-  if (t.lab) steps.push({ kind: "Practice lab", label: "Practise image measurement", href: t.lab });
   if (steps.length < 2) fail(`topic ${t.id}: fewer than two destinations`);
   return { id: t.id, title: t.title, href: `/atlas#pathway-${t.id}`, steps };
 });
@@ -164,6 +164,8 @@ for (const h of allLinks) {
 }
 
 // ---------- site-data.js ----------
+const calcSrc = rd("calc/index.html");
+const calcs = [...calcSrc.matchAll(/<section class="wrap c-calc" id="([a-z-]+)"[^>]*>\s*<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => ({ id: m[1], title: dec(m[2]), record: approvalOf(`calc-${m[1]}`) }));
 const data = {
   banner: BANNER, form: FORM,
   labels: Object.fromEntries(Object.entries(labels).map(([k, v]) => [k, v.label])),
@@ -175,6 +177,11 @@ const data = {
   viva: reg.daily.viva_topics.map((t) => ({ topic: t, href: vivaHref(t) })),
   papers: papers.map(({ pmid, title, level, design, href, issue }) => ({ pmid, title, level, design, href, issue })),
   topics,
+  vivaCycle: vivaData.cycle,
+  vivaCards: vivaData.cards.map(({ slug, title, week, aliases }) => ({ slug, title, week, aliases })),
+  tools: calcs.map((c) => ({ title: c.record.title, href: `/tools#${c.id}`, withheld: c.record.status === "withheld" })),
+  drills: [...rd("lab/draw-the-line/index.html").matchAll(/data-drill="([a-z]+)"[^>]*>([^<]+)</g)].map((m) => ({ title: `Draw the line: ${dec(m[2])}`, href: `/lab/draw-the-line/#${m[1]}` }))
+    .concat({ title: "SCFE pinning in situ", href: "/lab/scfe-pinning/" }, { title: "My weak spots", href: "/lab/weak-spots/" }),
   research: [
     { label: "Build a research question", href: "/research#qbuilder" }, { label: "Choose a study design", href: "/research#navigator" },
     { label: "Research prompt library", href: "/research#prompts" }, { label: "Plan the months ahead", href: "/research#planner" },
@@ -195,39 +202,6 @@ const logAbout = `      <ol class="ab-log">
 ${log.slice(0, 3).map((e) => `        ${logAboutItem(e)}`).join("\n")}
       </ol>`;
 
-const foot = `<footer class="foot" id="site-foot">
-  <div class="wrap">
-    <p class="foot-state">Maintained by Ashik.</p>
-    <div class="foot-cols">
-      <nav aria-label="Resources">
-        <h2>Learn</h2>
-        <ul>
-${resources.map((r) => `          <li><a href="${esc(r.href)}">${esc(r.title)}</a></li>`).join("\n")}
-        </ul>
-      </nav>
-      <nav aria-label="About OrthoSG">
-        <h2>OrthoSG</h2>
-        <ul>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/about.html#ch6">How content is checked</a></li>
-          <li><a href="/about.html#ch7">Change log</a></li>
-          <li><a href="${esc(FORM)}" rel="noopener noreferrer">Report an error or suggest a topic</a></li>
-        </ul>
-      </nav>
-      <div class="foot-care">
-        <h2>Use with care</h2>
-        <p class="safety">${BANNER}</p>
-        <p>Independent and free. Not affiliated with or endorsed by any institution.</p>
-      </div>
-    </div>
-    <div class="foot-base">
-      <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
-      <p class="copy">&copy; 2026 OrthoSG</p>
-      <a class="foot-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
-  </div>
-</footer>`;
-
 // ---------- splice ----------
 const splice = (text, name, body, file) => {
   const re = new RegExp(`(<!-- site:${name}:start[^>]*-->)[\\s\\S]*?(<!-- site:${name}:end -->)`);
@@ -235,25 +209,23 @@ const splice = (text, name, body, file) => {
   return text.replace(re, (_, a, b) => `${a}\n${body}\n${b}`);
 };
 
-// Home and About: their own header styling, the shared nav entries, and the shared search assets
-const homeNav = (text, current, file) => {
-  const re = /(<nav aria-label="Main" id="main-nav">)[\s\S]*?(<\/nav>)/;
-  if (!re.test(text)) fail(`${file}: main nav not found`);
-  for (const a of ['<link rel="stylesheet" href="/search.css">', '<script src="/search.js" defer></script>'])
-    if (text.split(a).length !== 2) fail(`${file}: must load ${a} exactly once`);
-  return text.replace(re, (_, a, b) => `${a}\n${homeNavLinks(current)}\n    ${b}`);
-};
-
 const out = new Map();
 let home = rd("index.html");
-home = splice(home, "foot", foot, "index.html");
-home = homeNav(home, null, "index.html");
+home = splice(home, "lesson", `  <h2 id="lesson-h">${esc(LESSON.title)}</h2>
+  <p>Read it, measure it, argue it, then check the evidence.</p>
+  <ol>
+${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a href="${esc(x.href)}">${esc(x.label)}</a></li>`).join("\n")}
+  </ol>`, "index.html");
+// this week: /week.js names the card and a related drill from site-data.js; these links stand on their own if it cannot
+const issueName = `${MONTH[+latestIssue.issue_month.slice(5) - 1]} ${latestIssue.issue_month.slice(0, 4)}`;
+home = splice(home, "week", `  <h2 id="week-h">This week</h2>
+  <a id="wk-viva" href="/viva">This week’s viva</a>
+  <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>
+  <a href="/literature/${latestIssue.issue_month}">Latest digest: ${issueName}</a>`, "index.html");
 out.set("index.html", home);
 
 let about = rd("about.html");
 about = splice(about, "log", logAbout, "about.html");
-about = splice(about, "foot", foot, "about.html");
-about = homeNav(about, "/about.html", "about.html");
 out.set("about.html", about);
 out.set("site-data.js", dataJs);
 
@@ -338,8 +310,6 @@ for (const g of games) {
 }
 
 // Calculators: the list, the count and the review line on each come from the page's own sections and the register
-const calcSrc = rd("calc/index.html");
-const calcs = [...calcSrc.matchAll(/<section class="wrap c-calc" id="([a-z-]+)"[^>]*>\s*<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => ({ id: m[1], title: dec(m[2]), record: approvalOf(`calc-${m[1]}`) }));
 const calcLive = calcs.filter((c) => c.record.status !== "withheld");
 {
   const f = "calc/index.html"; let h = calcSrc;
@@ -375,7 +345,7 @@ ${smap.filter(([p]) => !seen.has(p) && seen.add(p)).map(([p, lm]) => {
 out.set("sitemap.xml", smapXml);
 
 // ---------- the shared shell on every public page ----------
-// Every page except Home and About carries the shared header; all of them carry the exact banner.
+// Every public page carries the shared header, footer and exact banner; lesson pages also carry the route.
 // Literature pages are written by tools/literature/build.mjs from the same shell.mjs, so this only checks them.
 const SKIP = new Set([".git", ".github", "node_modules", "tools", "content", "fellowship", "img", "fonts"]);
 const htmlFiles = (dir = "") => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) => {
@@ -383,18 +353,19 @@ const htmlFiles = (dir = "") => readdirSync(join(ROOT, dir), { withFileTypes: tr
   if (d.isDirectory()) return SKIP.has(d.name) || d.name.startsWith(".") ? [] : htmlFiles(rel);
   return d.name.endsWith(".html") ? [rel] : [];
 });
-const SHELL_RE = /<header class="osg-shell">[\s\S]*?<\/header>/;
+const SHELL_RE = /<header class="osg-shell">[\s\S]*?<\/header>/, FOOT_RE = /<footer class="osg-foot"[\s\S]*?<\/footer>/, ROUTE_RE = /<nav class="osg-route"[\s\S]*?<\/nav>\n?/;
+for (const s of LESSON.steps) if (!exists(s.href)) fail(`lesson step points nowhere: ${s.href}`);
 for (const f of htmlFiles().sort()) {
   let h = out.get(f) ?? rd(f);
-  if (f === "index.html" || f === "about.html") { if (SHELL_RE.test(h)) fail(`${f}: keeps its own header`); }
-  else {
-    if ((h.match(/<header class="osg-shell">/g) ?? []).length !== 1) fail(`${f}: needs exactly one shared header (<header class="osg-shell">)`);
-    const next = h.replace(SHELL_RE, shellHeader(sectionOf(f)));
-    for (const a of SHELL_ASSETS) if (next.split(a).length !== 2) fail(`${f}: must load ${a} exactly once`);
-    if (f.startsWith("literature/")) { if (next !== h) fail(`${f}: shared header out of date; run node tools/literature/build.mjs`); continue; }
-    if (next !== h || out.has(f)) out.set(f, next);
-    h = next;
-  }
+  if ((h.match(/<header class="osg-shell">/g) ?? []).length !== 1) fail(`${f}: needs exactly one shared header (<header class="osg-shell">)`);
+  if ((h.match(/<footer class="osg-foot"/g) ?? []).length !== 1) fail(`${f}: needs exactly one shared footer (<footer class="osg-foot">)`);
+  let next = h.replace(SHELL_RE, shellHeader(sectionOf(f))).replace(FOOT_RE, () => shellFooter);
+  const route = lessonRoute(f);
+  if (route) next = next.replace(ROUTE_RE, "").replace(/<footer class="osg-foot"/, () => `${route}\n<footer class="osg-foot"`);
+  for (const a of SHELL_ASSETS) if (next.split(a).length !== 2) fail(`${f}: must load ${a} exactly once`);
+  if (f.startsWith("literature/")) { if (next !== h) fail(`${f}: shared header or footer out of date; run node tools/literature/build.mjs`); continue; }
+  if (next !== h || out.has(f)) out.set(f, next);
+  h = next;
   if (!h.includes(BANNER)) fail(`${f}: the safety banner is missing or altered`);
 }
 for (const n of NAV) if (!exists(n.href)) fail(`nav points nowhere: ${n.href}`);

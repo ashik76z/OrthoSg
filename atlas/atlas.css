@@ -1,11 +1,5 @@
 /* OrthoSG Atlas. Shares tokens with home.css. Fonts self-hosted (SIL OFL 1.1, see /fonts). */
-@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Manrope";src:url(/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{
-  --porcelain:#f7f8f6;--paper:#fff;--ink:#101820;--muted:#4c5966;--line:#d9dfe0;
-  --midnight:#0b1628;--midnight-2:#13223a;--teal:#087f78;--teal-ink:#06615c;--teal-soft:#e3f1ef;--amber:#d99025;--amber-ink:#8a5a12;--cobalt:#2457d6;
-  --serif:"Newsreader",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--porcelain);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}

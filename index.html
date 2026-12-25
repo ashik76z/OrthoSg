@@ -19,69 +19,87 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/shell.css">
 <link rel="stylesheet" href="/search.css">
 <link rel="stylesheet" href="/editorial.css">
 <script src="/site-data.js" defer></script>
-<script src="/site.js" defer></script>
+<script src="/shell.js" defer></script>
 <script src="/search.js" defer></script>
+<script src="/week.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OrthoSG","url":"https://www.orthosg.org/","inLanguage":"en-GB","isAccessibleForFree":true,"description":"Independent orthopaedic education resources: radiograph atlas, finals practice, literature digest, research studio and focused practice drills."}</script>
 <script src="/_vercel/insights/script.js" defer></script>
 <link rel="stylesheet" href="/ui.css">
-<script src="/ui.js" defer></script>
 </head>
 <body class="editorial">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <p class="banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
-  <div class="wrap bar">
-    <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    <nav aria-label="Main" id="main-nav">
-      <a href="/atlas">Atlas</a>
-      <a href="/viva">FRCS &amp; Viva</a>
-      <a href="/finals">Finals</a>
-      <a href="/tools">Tools</a>
-      <a href="/literature">Evidence</a>
-      <a href="/research">Research</a>
-      <a href="/about.html" class="nav-about">About</a>
-    </nav>
-    <button type="button" class="find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/atlas">Atlas</a><a href="/viva">FRCS &amp; Viva</a><a href="/finals">Finals</a><a href="/tools">Tools</a><a href="/literature">Evidence</a><a href="/research">Research</a><a href="/about.html">About</a></nav>
+    <button type="button" class="find osg-find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
   </div>
 </header>
 
 <main id="main" class="ed-main">
-
-<section class="ed-hero wrap" aria-labelledby="ed-title">
+<section class="wrap ed-hero" aria-labelledby="ed-title">
   <div>
-    <p class="ed-eyebrow">Independent paediatric orthopaedic education</p>
-    <h1 id="ed-title">Learn to see.<br><em>Learn to reason.</em></h1>
-    <p class="ed-lede">Visual anatomy, FRCS viva practice and current evidence for medical students and orthopaedic trainees.</p>
-    <a class="ed-primary" href="/viva">Explore the FRCS viva bank <span aria-hidden="true">↗</span></a>
-    <p class="ed-owner">Maintained by Ashik. Free, independent, no account.</p>
+    <h1 id="ed-title">Learn to see. <em>Learn to reason.</em></h1>
+    <p class="ed-lede">Children&rsquo;s radiographs, viva practice and current evidence for medical students and orthopaedic trainees.</p>
+    <a class="ed-primary" href="/atlas/gartland">Start with this elbow film</a>
+    <p class="ed-owner">Free and independent, with no account. <a href="/about.html#ch3">Who is responsible for this site</a></p>
   </div>
   <figure class="ed-plate">
-    <img src="/img/home-elbow-xray-kilborn.jpg" width="500" height="616" alt="Lateral elbow radiograph of a four-year-old child with the anterior humeral line and highlighted capitellum">
-    <figcaption><span>ORTHOSG / ATLAS</span><a href="/atlas/gartland">Read the anterior humeral line →</a>
-      <small class="ed-image-credit">Clinical radiograph: <a href="https://doi.org/10.4102/sajr.v19i2.881">Kilborn, Moodley &amp; Mears (2015), fig. 4a</a>; <a href="https://commons.wikimedia.org/wiki/File:Anterior_humeral_line.jpg">annotations by Mikael Häggström</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Metadata removed.</small></figcaption>
+    <div class="ed-film">
+      <img src="/img/home-elbow-xray-kilborn.jpg" width="500" height="616" fetchpriority="high" alt="Lateral elbow radiograph of a four-year-old child. A line drawn down the front of the humerus passes through the middle third of the capitellum, which is shaded green.">
+      <svg viewBox="0 0 500 616" aria-hidden="true"><path d="M237 44V425"/></svg>
+    </div>
+    <figcaption>
+      <p>The anterior humeral line meets the shaded area, the middle third of the capitellum.</p>
+      <small class="ed-image-credit">Radiograph: <a href="https://doi.org/10.4102/sajr.v19i2.881">Kilborn, Moodley &amp; Mears (2015), fig. 4a</a>. <a href="https://commons.wikimedia.org/wiki/File:Anterior_humeral_line.jpg">Annotations by Mikael Häggström</a>, line recoloured here. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Metadata removed.</small>
+    </figcaption>
   </figure>
 </section>
-<section class="wrap ed-paths" aria-labelledby="ed-path-heading">
-  <h2 id="ed-path-heading">Choose your next step</h2>
+
+<section class="wrap ed-lesson" aria-labelledby="lesson-h">
+<!-- site:lesson:start -->
+  <h2 id="lesson-h">The elbow lesson: one film, four steps</h2>
+  <p>Read it, measure it, argue it, then check the evidence.</p>
   <ol>
-    <li><span>01</span><div><h3><a href="/atlas">Learn from films</a></h3><p>Interactive visual atlas and imaging landmarks.</p></div><a aria-label="Open Atlas" href="/atlas">→</a></li>
-    <li><span>02</span><div><h3><a href="/viva">Practise FRCS &amp; viva</a></h3><p>Reviewed fictional stations and topic index. <a href="/finals">Medical school finals</a> are separate.</p></div><a aria-label="Open FRCS viva" href="/viva">→</a></li>
-    <li><span>03</span><div><h3><a href="/literature">Read the evidence</a></h3><p>Monthly abstract-based digest with sources and limitations.</p></div><a aria-label="Open evidence digest" href="/literature">→</a></li>
+    <li><small>1 Film</small><a href="/atlas/gartland">Read the anterior humeral line</a></li>
+    <li><small>2 Measure</small><a href="/lab/draw-the-line/#ahl">Draw the line yourself</a></li>
+    <li><small>3 Viva</small><a href="/viva?card=paediatric-elbow-fractures">Answer the elbow fracture viva</a></li>
+    <li><small>4 Source</small><a href="/literature/2026-12#p-43024746">Weigh one recent paper</a></li>
   </ol>
+<!-- site:lesson:end -->
 </section>
-<section class="wrap ed-secondary" aria-label="Other study resources">
-  <a href="/atlas#pathways">Learn by topic</a><a href="/tools">Teaching calculators</a><a href="/games">Practice lab</a><a href="/research">Research studio</a><a href="/lab/weak-spots/">My weak spots</a>
+
+<section class="wrap ed-week" aria-labelledby="week-h">
+<!-- site:week:start -->
+  <h2 id="week-h">This week</h2>
+  <a id="wk-viva" href="/viva">This week’s viva</a>
+  <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>
+  <a href="/literature/2026-12">Latest digest: December 2026</a>
+<!-- site:week:end -->
 </section>
-<section class="wrap ed-more" aria-label="Current literature">
-  <details><summary>Latest literature highlights</summary>
-    <section class="lit" aria-labelledby="lit-title"><!-- lit:start (generated by tools/literature/build.mjs; edit content/literature/*.json) -->
+
+<section class="wrap ed-paths" aria-labelledby="ed-path-heading">
+  <h2 id="ed-path-heading">Or choose where to begin</h2>
+  <ul>
+    <li><h3><a href="/atlas">Read films in the Atlas</a></h3><p>Interactive landmarks for children&rsquo;s radiographs, one topic a page.</p></li>
+    <li><h3><a href="/viva">Practise a viva</a></h3><p>Reviewed fictional paediatric stations for the FRCS (Tr &amp; Orth). There is no separate MRCS bank.</p></li>
+    <li><h3><a href="/finals">Prepare for finals</a></h3><p>Prompts that turn your own AI assistant into an examiner. Its answers are not reviewed here.</p></li>
+    <li><h3><a href="/tools">See how a score works</a></h3><p>Teaching calculators that show what goes in and where each rule fails.</p></li>
+  </ul>
+</section>
+<nav class="wrap ed-secondary" aria-label="Other study resources">
+  <a href="/atlas#pathways">Learn by topic</a><a href="/games">Practice Lab</a><a href="/lab/draw-the-line/">Draw the line</a><a href="/research">Research Studio</a><a href="/lab/weak-spots/">My weak spots</a>
+</nav>
+<section class="wrap ed-more" aria-labelledby="lit-title"><!-- lit:start (generated by tools/literature/build.mjs; edit content/literature/*.json) -->
   <div class="wrap lit-grid">
     <div class="lit-intro">
       <p class="kicker">From the literature digest</p>
@@ -89,79 +107,48 @@
       <p class="lit-month">December 2026</p>
       <p>5 of 26 papers added to PubMed between 9 Nov and 14 Dec 2026, chosen for study design and relevance to clinic. Each summary is based on the abstract alone. Summaries written with AI assistance and checked automatically; not individually reviewed by a clinician.</p>
       <p class="lit-key">Level of evidence runs from I, the strongest study designs, to V.</p>
-      <a class="btn ghost" href="/literature">Read the digest</a>
+      <a class="btn ghost" href="/literature/2026-12">Read this issue</a>
     </div>
     <div class="lit-main">
       <article class="lit-feat">
         <p class="lit-feat-k"><span class="lv lv1" title="Level of evidence II">II</span> <span>Prospective cohort, 27 and 20 hips · J Pediatr Orthop</span></p>
-        <h3><a href="/literature#p-43159339">Medial vs anterior open reduction for DDH, followed to skeletal maturity</a></h3>
+        <h3><a href="/literature/2026-12#p-43159339">Medial vs anterior open reduction for DDH, followed to skeletal maturity</a></h3>
         <p class="lit-feat-b">In this cohort, spica abduction of 60 degrees or more after medial open reduction was strongly associated with growth disturbance.</p>
-        <p class="lit-src"><a href="/literature#p-43159339">Summary, PICO and limitations</a><a href="https://pubmed.ncbi.nlm.nih.gov/43159339/" rel="noopener noreferrer">PubMed 43159339 <span aria-hidden="true">↗</span></a></p>
+        <p class="lit-src"><a href="/literature/2026-12#p-43159339">Summary, PICO and limitations</a><a href="https://pubmed.ncbi.nlm.nih.gov/43159339/" rel="noopener noreferrer">PubMed 43159339 <span aria-hidden="true">↗</span></a></p>
       </article>
       <ol class="papers">
-        <li><a href="/literature#p-43024746"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">Emergency department closed reduction for Gartland III supracondylar fractures</span><span class="p-m">Retrospective cohort, 112 children</span></a></li>
-        <li><a href="/literature#p-43037963"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">3D ultrasound and residual dysplasia after Pavlik treatment</span><span class="p-m">Retrospective cohort, 138 hips</span></a></li>
-        <li><a href="/literature#p-43012677"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">How long to follow infants at risk of DDH after a normal ultrasound</span><span class="p-m">Retrospective cohort, 4233 infants</span></a></li>
-        <li><a href="/literature#p-43059626"><span class="lv lv3" title="Level of evidence IV">IV</span><span class="p-t">How reliable is ultrasound for patellofemoral instability?</span><span class="p-m">Systematic review, 33 studies</span></a></li>
+        <li><a href="/literature/2026-12#p-43024746"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">Emergency department closed reduction for Gartland III supracondylar fractures</span><span class="p-m">Retrospective cohort, 112 children</span></a></li>
+        <li><a href="/literature/2026-12#p-43037963"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">3D ultrasound and residual dysplasia after Pavlik treatment</span><span class="p-m">Retrospective cohort, 138 hips</span></a></li>
+        <li><a href="/literature/2026-12#p-43012677"><span class="lv lv2" title="Level of evidence III">III</span><span class="p-t">How long to follow infants at risk of DDH after a normal ultrasound</span><span class="p-m">Retrospective cohort, 4233 infants</span></a></li>
+        <li><a href="/literature/2026-12#p-43059626"><span class="lv lv3" title="Level of evidence IV">IV</span><span class="p-t">How reliable is ultrasound for patellofemoral instability?</span><span class="p-m">Systematic review, 33 studies</span></a></li>
       </ol>
     </div>
   </div>
   <!-- lit:end --></section>
-    <ul class="round-list"><!-- litpick:start -->
-      <li class="rd" data-kind="paper" id="pick-paper">
-        <p class="rd-k"><span class="rd-n">02</span> The paper</p>
-        <h3><a href="/literature#p-43024746" data-f="link"><span class="lv lv2" title="Level of evidence III">III</span> <span data-f="title">Emergency department closed reduction for Gartland III supracondylar fractures</span></a></h3>
-        <p class="rd-b" data-f="body">No vascular injuries followed ED reduction; new nerve deficits appeared only in children left unreduced while waiting for theatre.</p>
-        <p class="rd-t">About 2 minutes · Literature<span class="rd-done" data-f="done"></span></p>
-      </li>
-    <!-- litpick:end --></ul>
-  </details>
-</section>
-
 </main>
-
-<!-- site:foot:start (generated by tools/site/build.mjs) -->
-<footer class="foot" id="site-foot">
-  <div class="wrap">
-    <p class="foot-state">Maintained by Ashik.</p>
-    <div class="foot-cols">
-      <nav aria-label="Resources">
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
         <h2>Learn</h2>
-        <ul>
-          <li><a href="/atlas">Atlas</a></li>
-          <li><a href="/finals">Finals practice</a></li>
-          <li><a href="/viva">FRCS &amp; Viva</a></li>
-          <li><a href="/tools">Teaching calculators</a></li>
-          <li><a href="/lab/draw-the-line/">Draw the line</a></li>
-          <li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li>
-          <li><a href="/lab/weak-spots/">My weak spots</a></li>
-          <li><a href="/literature">Literature digest</a></li>
-          <li><a href="/research">Research Studio</a></li>
-          <li><a href="/games">Practice Lab</a></li>
-        </ul>
+        <ul><li><a href="/atlas">Atlas</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/literature">Evidence</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/scfe-pinning/">SCFE pinning in situ</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/games">Practice Lab</a></li></ul>
       </nav>
       <nav aria-label="About OrthoSG">
-        <h2>OrthoSG</h2>
-        <ul>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/about.html#ch6">How content is checked</a></li>
-          <li><a href="/about.html#ch7">Change log</a></li>
-          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a></li>
-        </ul>
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
       </nav>
-      <div class="foot-care">
+      <div>
         <h2>Use with care</h2>
         <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
-        <p>Independent and free. Not affiliated with or endorsed by any institution.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
       </div>
     </div>
-    <div class="foot-base">
-      <a class="brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
-      <p class="copy">&copy; 2026 OrthoSG</p>
-      <a class="foot-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
     </div>
   </div>
 </footer>
-<!-- site:foot:end -->
+
 </body>
 </html>

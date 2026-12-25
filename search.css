@@ -6,7 +6,7 @@
 .srch::backdrop{background:#081625b3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .srch-bar{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 18px;border-bottom:1px solid var(--line,#d9dedc)}
 .srch-bar svg{flex:none;color:var(--muted,#4c5966)}
-.srch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 21px/1.4 var(--serif,"Newsreader",Georgia,serif);color:var(--ink,#111c25);padding:10px 0}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 21px/1.4 var(--osg-serif);color:var(--ink,#111c25);padding:10px 0}
 .srch input::placeholder{color:#7b8a97}
 .srch-x{flex:none;min-width:44px;min-height:44px;border:0;background:none;font-size:13px;font-weight:600;color:var(--muted,#4c5966)}
 .srch-x:hover{color:var(--ink,#111c25)}
@@ -22,7 +22,7 @@
 .srch-out mark{background:#fbe7c4;color:inherit;border-radius:2px;padding:0 1px}
 .srch-none{padding:18px;color:var(--muted,#4c5966);font-size:15px;margin:0}
 .srch-foot{margin:0;padding:10px 18px;border-top:1px solid var(--line,#d9dedc);font-size:12px;color:var(--muted,#4c5966);background:var(--porcelain,#f8f8f5)}
-.srch{font:400 17px/1.65 var(--sans,"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif);-webkit-font-smoothing:antialiased}
+.srch{font:400 17px/1.65 var(--osg-sans);-webkit-font-smoothing:antialiased}
 .srch button{font-family:inherit;cursor:pointer}
 .srch button:focus-visible{outline:3px solid var(--cobalt,#2457d6);outline-offset:3px;border-radius:2px}
 .srch-banner{margin:0;background:var(--ink,#111c25);color:#f7f8f6;font-size:13px;line-height:1.4;text-align:center;padding:7px 18px}

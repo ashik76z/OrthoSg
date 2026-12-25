@@ -397,7 +397,7 @@
 
   btnCheck.addEventListener('click', () => { if (state === 'draw') check(); });
   btnNext.addEventListener('click', () => { seed += 1; start(); });
-  document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => { drill = b.dataset.drill; seed = 1 + Math.floor(Math.random() * 100000); start(); }));
+  document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => { drill = b.dataset.drill; seed = 1 + Math.floor(Math.random() * 100000); history.replaceState(null, '', `#${drill}`); start(); }));
   document.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => setLevel(b.dataset.level)));
   document.querySelectorAll('[data-look]').forEach((b) => b.addEventListener('click', () => setLook(b.dataset.look)));
 
@@ -410,6 +410,10 @@
     if (s.via) li.append(` (cited on ${s.via})`);
     ol.append(li);
   }));
+  // a link such as /lab/draw-the-line/#ahl opens that drill
+  const fromHash = () => { const h = location.hash.slice(1); return NEED_LINES[h] !== undefined && h !== drill ? h : null; };
+  drill = fromHash() || drill;
+  addEventListener('hashchange', () => { const h = fromHash(); if (h) { drill = h; start(); } });
   setLook('film');
   setLevel('standard');
   start();

@@ -1,5 +1,5 @@
 // OrthoSG shared shell markup. One source for the safety banner, the main navigation and the search button,
-// used by tools/site/build.mjs (Atlas, Arcade, Finals, Research, 404, plus the Home and About nav) and by
+// used by tools/site/build.mjs (Atlas, Arcade, Finals, Research, 404, Home and About) and by
 // tools/literature/lib.mjs (Literature pages). Navigation entries live in content/site/registry.json ("nav").
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -40,8 +40,48 @@ export const shellHeader = (current) => `<header class="osg-shell">
   </div>
 </header>`;
 
-// the links inside the Home and About header (their own styling, same entries)
-export const homeNavLinks = (current) => NAV.map((n) => `      <a href="${esc(n.href)}"${n.href === "/about.html" ? ' class="nav-about"' : ""}${n.href === current ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("\n");
+// one footer for every public page: the learning sections, the policy, how to report an error, and the exact banner
+export const shellFooter = (() => {
+  const reg = JSON.parse(readFileSync(join(ROOT, "content/site/registry.json"), "utf8"));
+  const learn = [...NAV.filter((n) => n.href !== "/about.html"), ...reg.resources.filter((r) => r.visible !== false && !NAV.some((n) => n.href === r.href)).map((r) => ({ label: r.title, href: r.href }))];
+  return `<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul>${learn.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join("")}</ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">${BANNER}</p>
+        <a class="osg-fix" href="${esc(reg.feedback.form)}" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Maintained by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>`;
+})();
+
+// a lesson that crosses sections (registry "lesson"): the same ordered steps on each page that carries one
+export const LESSON = JSON.parse(readFileSync(join(ROOT, "content/site/registry.json"), "utf8")).lesson;
+export const lessonRoute = (file) => {
+  const at = LESSON.steps.findIndex((s) => s.file === file);
+  if (at < 0) return null;
+  return `<nav class="osg-route" aria-labelledby="osg-route-h"${LESSON.steps[at].card ? ` data-card="${esc(LESSON.steps[at].card)}" hidden` : ""}>
+  <div class="osg-route-in">
+    <h2 id="osg-route-h">${esc(LESSON.title)}</h2>
+    <p>Step ${at + 1} of ${LESSON.steps.length}.${LESSON.steps[at + 1] ? ` Next: ${esc(LESSON.steps[at + 1].kind.toLowerCase())}.` : ""}</p>
+    <ol>${LESSON.steps.map((s, i) => `<li${i === at ? ' aria-current="step"' : i === at + 1 ? ' class="next"' : ""}><small>${i + 1} ${esc(s.kind)}</small>${i === at ? `<b>${esc(s.label)}</b>` : `<a href="${esc(s.href)}">${esc(s.label)}</a>`}</li>`).join("")}</ol>
+  </div>
+</nav>`;
+};
 
 // assets every shell page loads, once each
-export const SHELL_ASSETS = ['<link rel="stylesheet" href="/shell.css">', '<link rel="stylesheet" href="/search.css">', '<link rel="stylesheet" href="/ui.css">', '<script src="/shell.js" defer></script>', '<script src="/search.js" defer></script>', '<script src="/ui.js" defer></script>'];
+export const SHELL_ASSETS = ['<link rel="stylesheet" href="/tokens.css">', '<link rel="stylesheet" href="/shell.css">', '<link rel="stylesheet" href="/search.css">', '<link rel="stylesheet" href="/ui.css">', '<script src="/shell.js" defer></script>', '<script src="/search.js" defer></script>'];

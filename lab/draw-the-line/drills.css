@@ -1,12 +1,12 @@
-/* Draw the line: radiology darkroom stage (#0b0e14), tokens and base from /finals/finals.css */
+/* Draw the line: a dark stage for the figure, with the controls beside it (below it on a phone). Tokens from /tokens.css. */
 .dl{margin:20px auto 32px}
 .dl-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.dl-btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
-.dl-btn.alt{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.dl-btn{min-height:44px;padding:8px 16px;border-radius:var(--osg-r);border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+.dl-btn.alt{background:var(--paper);color:var(--ink);border-color:var(--osg-control)}
 .dl-btn.alt[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
 .dl-btn:disabled{opacity:.55;cursor:default}
 .dl-prompt{max-width:48em;margin:6px 0 12px}
-.dl-stage{position:relative;background:#0b0e14;border-radius:16px;max-width:560px;touch-action:none}
+.dl-stage{position:relative;background:#0b0e14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
 .dl-svg{display:block;width:100%;height:auto;user-select:none}
 .dl-bone{fill:#c9d1d6;fill-opacity:.22;stroke:#d9e1e6;stroke-width:2}
 .dl-epi{fill-opacity:.32}
@@ -59,7 +59,7 @@ path.dl-glow{fill:none}
 @media (prefers-reduced-motion:reduce){.dl-anim{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
 /* round 2: two stacked layers. The figure (.dl-back) sits on its own layer and is never repainted while a handle moves;
    the drawing layer (.dl-top) passes pointer events through except on its handles */
-.dl-stage .dl-back{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;will-change:transform}
+.dl-stage .dl-back{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--osg-r);will-change:transform}
 .dl-stage .dl-top{position:relative;pointer-events:none}
 .dl-top .dl-h{pointer-events:all}
 .dl-vig,.dl-haze{display:none}
@@ -80,6 +80,13 @@ path.dl-glow{fill:none}
 .dl-film .dl-marker rect{stroke:#e6ecef;stroke-width:2.5}
 .dl-film .dl-marker text{fill:#f4f7f9}
 .dl-film .dl-lab{fill:#b7c4cc}
-/* phone layout: give the sticky action bar a surface, and let it sit in the flow on small screens; let the tally wrap */
-.dl-bar{background:var(--paper,#fff);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 4px 14px rgba(19,35,43,.12)}
-@media (max-width:640px){.dl-bar{position:static;box-shadow:none}.dl-tally{font-size:13px}.dl-tally th,.dl-tally td{white-space:normal;padding:6px 5px;vertical-align:top}}
+/* figure and controls side by side on wide screens; on a phone the controls follow the figure in the flow, never over it */
+.dl-work{display:grid;grid-template-columns:minmax(0,620px) minmax(280px,1fr);gap:20px 36px;align-items:start}
+.dl-side .dl-prompt{margin-top:0;font:400 21px/1.4 var(--osg-serif)}
+.dl-options{border-top:1px solid var(--osg-line);margin-top:12px}
+.dl-options summary{min-height:44px;padding:10px 0;font-weight:600;font-size:15px}
+@media(max-width:860px){.dl-work{grid-template-columns:1fr;gap:12px}.dl-stage{max-width:100%}}
+@media(max-width:640px){
+  .dl-pick{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:4px 18px}.dl-pick .dl-btn{flex:none}
+  .dl-tally{font-size:13px}.dl-tally th,.dl-tally td{white-space:normal;padding:6px 5px;vertical-align:top}
+}

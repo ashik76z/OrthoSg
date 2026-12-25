@@ -100,7 +100,7 @@
       "title": "FRCS & Viva",
       "href": "/viva",
       "intent": "I want to practise a reviewed paediatric orthopaedic viva.",
-      "summary": "Search reviewed fictional cases and practise the weekly five-minute viva; separate topic gaps are marked as planned.",
+      "summary": "Search reviewed fictional paediatric cases and practise a five-minute viva; a new one is featured each Monday.",
       "audience": "Orthopaedic trainees",
       "time": "About 5 minutes a card",
       "review": "ok",
@@ -137,10 +137,6 @@
         {
           "label": "Paley multiplier",
           "href": "/tools#paley"
-        },
-        {
-          "label": "Mangled Extremity Severity Score",
-          "href": "/tools#mess"
         }
       ]
     },
@@ -301,7 +297,8 @@
       "games": [
         "fracture-or-physis"
       ],
-      "viva_card": "paediatric-elbow-fractures"
+      "viva_card": "paediatric-elbow-fractures",
+      "lab": "/lab/draw-the-line/#ahl"
     },
     {
       "id": "ddh",
@@ -447,5 +444,35 @@
   "feedback": {
     "_note": "The editor's Google form. The prefilled value must be one of the form's existing choices.",
     "form": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Other"
+  },
+  "lesson": {
+    "_note": "One connected lesson. It only links pages that exist; each step's page shows the same list (tools/site/shell.mjs lessonRoute).",
+    "title": "The elbow lesson: one film, four steps",
+    "steps": [
+      {
+        "kind": "Film",
+        "label": "Read the anterior humeral line",
+        "href": "/atlas/gartland",
+        "file": "atlas/gartland/index.html"
+      },
+      {
+        "kind": "Measure",
+        "label": "Draw the line yourself",
+        "href": "/lab/draw-the-line/#ahl",
+        "file": "lab/draw-the-line/index.html"
+      },
+      {
+        "kind": "Viva",
+        "label": "Answer the elbow fracture viva",
+        "href": "/viva?card=paediatric-elbow-fractures",
+        "file": "viva/index.html",
+        "card": "paediatric-elbow-fractures"
+      },
+      {
+        "kind": "Source",
+        "label": "Weigh one recent paper",
+        "href": "/literature/2026-12#p-43024746"
+      }
+    ]
   }
 }
