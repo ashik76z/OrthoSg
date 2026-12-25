@@ -1,8 +1,8 @@
 # Weekly viva cards
 
-One JSON file per card, named `wNN-O-slug.json` (week 1 to 13, order within the week). `/viva` shows one card a week, changing at Monday 00:00 Singapore time; when a week has several cards, they take turns in later 13-week rounds. The page is unlisted: noindex, and not in the navigation, sitemap or search.
+One JSON file per card, named `wNN-O-slug.json` (week 1 to 13, order within the week). `/viva` shows one card a week, changing at Monday 00:00 Singapore time; when a week has several cards, they take turns in later 13-week rounds. The page is listed in navigation, sitemap and search.
 
-Every card stays marked "Draft, awaiting clinical review" until it is approved. To approve a card, after reading its exact wording:
+Draft cards and guides stay out of the generated browser bank entirely. Never push unreviewed teaching content to a public repository. To approve a card, after reading its exact wording:
 
 1. Run `node tools/viva/build.mjs --hash content/viva/<file>.json` and copy the hash it prints.
 2. In the card, set `approval` to `{"status": "approved", "statement": "Approved for publication by A/Prof Mohd Ashik, D Mmm YYYY", "content_hash": "<hash>"}`.
@@ -29,4 +29,4 @@ Learners mark each answer on the closed 4 to 8 viva scale. The lowest mark sets 
 
 ## Marking guides (pilot)
 
-`content/viva/guides/<card file>.json` can hold, per prompt, what a 6 covers (`pass`), what lifts it to a 7 or 8 (`higher`), what is not yet sourced (`unsourced`), and the PMIDs it rests on, which must be references on the card. Only Perthes disease has one so far, written only from the abstracts of its cited sources. A guide has its own `approval` block and hash (`node tools/viva/build.mjs --hash content/viva/guides/<file>.json`); a card with a guide shows as approved only when both are approved.
+`content/viva/guides/<card file>.json` can hold, per prompt, what a 6 covers (`pass`), what lifts it to a 7 or 8 (`higher`), what is not yet sourced (`unsourced`), and the exact source URLs it rests on, which must be references mapped to the same prompt (legacy PMID lists remain supported). Only Perthes disease has one so far, written only from the abstracts of its cited sources. A guide has its own `approval` block and hash (`node tools/viva/build.mjs --hash content/viva/guides/<file>.json`); a card with a guide shows as approved only when both are approved.

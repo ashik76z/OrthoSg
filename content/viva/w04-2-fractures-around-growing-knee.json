@@ -1,0 +1,105 @@
+{
+  "week": 4,
+  "order": 2,
+  "slug": "fractures-around-growing-knee",
+  "title": "Fractures around the growing knee",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:daf36e47f0781bfc91fd870e8e07e12b67aec9022f0554494254daaed30bb97b"
+  },
+  "exam_angle": "Differentiate tubercle, eminence and sleeve avulsions; preserve extensor function, joint congruity and growth.",
+  "stem": "A 13-year-old feels a sudden pop during a jump and cannot actively straighten the knee. There is an effusion and anterior swelling. Consider alternative fictional cases with tibial eminence or patellar sleeve injury.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What are your immediate examination priorities?"
+    },
+    {
+      "id": "q2",
+      "type": "clinical",
+      "prompt": "How would you distinguish tibial tubercle, tibial eminence and patellar sleeve fractures?"
+    },
+    {
+      "id": "q3",
+      "type": "basic_science",
+      "prompt": "How does skeletal maturity shape the injury pattern and risk of growth disturbance?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "What radiographs and additional imaging are useful, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "clinical",
+      "prompt": "Compare the management goals and early complications of these fractures."
+    }
+  ],
+  "distinction": "How would you plan follow-up and rehabilitation after fixation of a displaced avulsion in a child with substantial growth remaining?",
+  "safety_trap": "Dismiss a tiny patellar fleck as a trivial fracture despite loss of active extension, or miss compartment syndrome after tubercle fracture.",
+  "references": [
+    {
+      "label": "POSNA: Tibial Tubercle Fractures",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/tibial-tubercle-fractures",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "distinction"
+      ],
+      "kind": "topic_page",
+      "support": "Discusses articular extension, imaging, fixation, associated injury, compartment risk and possible growth disturbance.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Tibial Spine Fractures",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/tibial-spine-fractures",
+      "for": [
+        "q2",
+        "q4",
+        "q5",
+        "distinction"
+      ],
+      "kind": "topic_page",
+      "support": "Describes haemarthrosis, blocked extension, MRI assessment of interposed tissue and fixation principles.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Patellar Fractures",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/patellar-fractures",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "kind": "topic_page",
+      "support": "Describes the substantial cartilaginous component of sleeve avulsion and extensor mechanism assessment.",
+      "strength": "partial"
+    },
+    {
+      "label": "BOAST: Compartment Syndrome of the Extremities",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html",
+      "for": [
+        "q1",
+        "q5"
+      ],
+      "kind": "guideline",
+      "support": "Supports acute compartment syndrome recognition and urgent escalation.",
+      "strength": "partial"
+    }
+  ]
+}

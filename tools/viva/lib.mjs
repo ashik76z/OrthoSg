@@ -97,7 +97,7 @@ export function validate(card, file = "") {
 }
 
 // Optional per-card marking guides (pilot): content/viva/guides/<card file>.json.
-// Each prompt: pass (what a 6 covers), higher (what lifts it to 7 or 8), optional unsourced, and pmids that must be on the card.
+// Each prompt: pass, higher, optional unsourced, and verified sources (exact reference URLs or legacy PMIDs).
 // A guide has its own approval block and hash; a card with a guide counts as approved only when both are approved.
 export function validateGuide(g, card) {
   const p = [], need = (ok, m) => { if (!ok) p.push(m); };
@@ -107,8 +107,13 @@ export function validateGuide(g, card) {
   for (const [t, x] of Object.entries(g?.prompts ?? {})) {
     need(TARGETS.includes(t), `guide prompt ${t} is not q1 to q5 or distinction`);
     for (const k of ["pass", "higher"]) need(typeof x?.[k] === "string" && x[k].trim().length >= 20, `guide ${t}.${k} is missing or too short`);
-    need(Array.isArray(x?.pmids) && x.pmids.length > 0 && x.pmids.every((id) => pm.has(id)), `guide ${t}: every pmid must be a reference on the card`);
-    const extra = Object.keys(x ?? {}).filter((k) => !["pass", "higher", "unsourced", "pmids"].includes(k));
+    const urls = new Set((card?.references ?? []).filter(r => (r.for ?? []).includes(t)).map(r => r.url));
+    const legacy = Array.isArray(x?.pmids);
+    const linked = Array.isArray(x?.sources);
+    need(legacy !== linked, `guide ${t}: provide either legacy pmids or exact source URLs`);
+    if (legacy) need(x.pmids.length > 0 && x.pmids.every(id => pm.has(id)), `guide ${t}: every pmid must be a reference on the card`);
+    if (linked) need(x.sources.length > 0 && new Set(x.sources).size === x.sources.length && x.sources.every(url => urls.has(url)), `guide ${t}: every URL must be a reference on the card mapped to this prompt`);
+    const extra = Object.keys(x ?? {}).filter((k) => !["pass", "higher", "unsourced", "pmids", "sources"].includes(k));
     need(!extra.length, `guide ${t}: unknown field ${extra.join(", ")}`);
   }
   const a = g?.approval ?? {};

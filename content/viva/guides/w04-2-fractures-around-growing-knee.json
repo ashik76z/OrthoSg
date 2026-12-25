@@ -1,0 +1,63 @@
+{
+  "slug": "fractures-around-growing-knee",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:83a999ed8d2aa1608f57fb7758b8c2d7ba7f9220b07d82932ae7288ba2fc4128"
+  },
+  "prompts": {
+    "q1": {
+      "pass": "Check overall trauma status, skin, tenderness site, effusion and active straight-leg raise if safe; document distal perfusion and neurological status, and reassess for compartment syndrome. Pain can impede active extension, so interpret findings in context and avoid repeated forceful testing.",
+      "higher": "Differentiate impaired active extension due to pain from true disruption and recognise compartment risk even with palpable pulses.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/tibial-tubercle-fractures",
+        "https://posna.org/physician-education/study-guide/patellar-fractures",
+        "https://www.boa.ac.uk/resource/boast-10-pdf.html"
+      ]
+    },
+    "q2": {
+      "pass": "Tubercle avulsion: anterior proximal tibial pain, possible extensor disruption. Eminence avulsion: ACL-equivalent injury, haemarthrosis and possible extension block. Sleeve fracture: cartilage/periosteum avulsed, often small osseous fleck and abnormal patellar height despite extensor mechanism injury.",
+      "higher": "Relate injury mechanism, site and threatened function to the examination and radiographs.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/tibial-tubercle-fractures",
+        "https://posna.org/physician-education/study-guide/tibial-spine-fractures",
+        "https://posna.org/physician-education/study-guide/patellar-fractures"
+      ]
+    },
+    "q3": {
+      "pass": "Immature apophysis, cartilage and physis differ mechanically from adult bone and tendon. Distinguish avulsions from physeal or intra-articular extension; assess remaining growth and risk of proximal tibial growth disturbance or recurvatum. Avoid assuming a small visible fragment represents the entire lesion.",
+      "higher": "Explain why incompletely ossified cartilage can conceal injury and why the physis changes fixation planning.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/tibial-tubercle-fractures",
+        "https://posna.org/physician-education/study-guide/patellar-fractures"
+      ]
+    },
+    "q4": {
+      "pass": "Start with adequate knee radiographs; scrutinise ossification, patellar position, tubercle and intercondylar region. MRI can clarify cartilaginous injury, meniscal entrapment or other soft-tissue injury when it would alter management; CT can define complex articular fracture anatomy selectively. Do not delay urgent escalation for threatened limbs.",
+      "higher": "Justify MRI or selective CT by the decision it changes rather than routine advanced imaging.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/tibial-tubercle-fractures",
+        "https://posna.org/physician-education/study-guide/tibial-spine-fractures",
+        "https://posna.org/physician-education/study-guide/patellar-fractures"
+      ]
+    },
+    "q5": {
+      "pass": "Restore active extension, joint congruity and stability. Selected undisplaced injuries with intact function or stable reduction may be immobilised; displaced extensor disruptions or irreducible displaced eminence fractures usually need reduction and fixation. Recognise compartment syndrome, stiffness, arthrofibrosis, laxity and growth disturbance. Individualise mobilisation.",
+      "higher": "Compare restoration of articular congruity and extensor function with stable ACL-equivalent reduction; describe rehabilitation trade-offs.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/tibial-tubercle-fractures",
+        "https://posna.org/physician-education/study-guide/tibial-spine-fractures",
+        "https://posna.org/physician-education/study-guide/patellar-fractures",
+        "https://www.boa.ac.uk/resource/boast-10-pdf.html"
+      ]
+    },
+    "distinction": {
+      "pass": "Balance fixation stability, healing and early safe motion against stiffness; document extensor lag, ligament stability, range and alignment, with growth surveillance when indicated. Explain different risks across the three injuries rather than using a single threshold.",
+      "higher": "Defend a patient-centred plan, explicitly state evidence limitations, and explain what information would change your decision.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/tibial-tubercle-fractures",
+        "https://posna.org/physician-education/study-guide/tibial-spine-fractures"
+      ]
+    }
+  }
+}

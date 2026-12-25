@@ -1,0 +1,103 @@
+{
+  "week": 11,
+  "order": 4,
+  "slug": "congenital-hand-differences",
+  "title": "Congenital hand differences",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:d6088b5192663a3e8ab6d443a7241c297f818e5dc3adf29a2982d3beec855fc7"
+  },
+  "exam_angle": "Functional assessment of radial longitudinal deficiency and thumb hypoplasia; recognise syndromic associations.",
+  "stem": "An infant is referred with a short radial-sided forearm and a small thumb. The family seeks advice about future grasp, independence and whether surgery is necessary.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "How would you assess the whole upper limb and the child's function?"
+    },
+    {
+      "id": "q2",
+      "type": "basic_science",
+      "prompt": "Explain how radial longitudinal deficiency and thumb hypoplasia are classified and why this matters."
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "What associated syndromes and medical problems should you consider?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "What investigations and multidisciplinary assessment would you arrange?"
+    },
+    {
+      "id": "q5",
+      "type": "clinical",
+      "prompt": "What are your principles for family counselling and management?"
+    }
+  ],
+  "distinction": "How would you compare two infants with similar wrist deformity but different thumb stability, medical comorbidity and family priorities?",
+  "safety_trap": "Proceed directly to elective reconstruction without considering associated haematological, cardiac and renal disorders.",
+  "references": [
+    {
+      "label": "POSNA: Radial Longitudinal Deficiency",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/blogs/resident-review/september-2017/poland-syndrome%2C-sprengel-deformity-radial-longitudinal-deficiency-%28rld%29",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "kind": "topic_page",
+      "support": "Describes radial deficiency, associated conditions and the importance of systemic evaluation.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Thumb Hypoplasia",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/blogs/resident-review/september-2017/thumb-hypoplasia%2C-ulnar-longitudinal-deficiency-%28uld%29-ulnar-dimelia",
+      "for": [
+        "q1",
+        "q2",
+        "q5",
+        "distinction"
+      ],
+      "kind": "topic_page",
+      "support": "Describes thumb deficiency severity and functional reconstructive principles.",
+      "strength": "partial"
+    },
+    {
+      "label": "Radial longitudinal deficiency: incidence of associated medical and musculoskeletal conditions",
+      "doi": null,
+      "pmid": "16945723",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16945723/",
+      "for": [
+        "q3",
+        "q4",
+        "distinction"
+      ],
+      "kind": "primary_study",
+      "support": "A retrospective cohort documents frequent associated abnormalities and supports systematic medical assessment.",
+      "strength": "partial"
+    },
+    {
+      "label": "Fanconi Cancer Foundation clinical care guidelines: Hand and Arm Abnormalities",
+      "doi": null,
+      "pmid": null,
+      "url": "https://fanconi.org/clinical-care-guidelines/clinical-care-of-hand-and-arm-abnormalities-in-fanconi-anemia/",
+      "for": [
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "kind": "guideline",
+      "support": "Highlights radial and thumb anomalies as indications to consider testing for Fanconi anaemia and individualised treatment.",
+      "strength": "partial"
+    }
+  ]
+}

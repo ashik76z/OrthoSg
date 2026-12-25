@@ -1,0 +1,60 @@
+{
+  "slug": "paediatric-bone-tumours",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by A/Prof Mohd Ashik, 25 Dec 2026",
+    "content_hash": "sha256:4962f4b458df6bba34ba8aafce3bf7483234422fee9b6cafac6e652d8451f668"
+  },
+  "prompts": {
+    "q1": {
+      "pass": "Clarify progression, rest/night pain, swelling, fever, weight change, injury and function. Examine mass, tenderness, adjacent joints and neurovascular status. Persistent unexplained bone pain or swelling warrants timely imaging and review; suspicious imaging or ongoing concern requires urgent specialist assessment.",
+      "higher": "Explain persistent symptoms despite a reassuring first test and avoid false reassurance from a normal blood test.",
+      "sources": [
+        "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/"
+      ]
+    },
+    "q2": {
+      "pass": "State patient age, bone and segment, medullary or cortical location, margin and zone of transition, matrix, cortical integrity, periosteal response and soft-tissue component. Aggressive features increase concern but do not determine histology; infection can mimic malignancy.",
+      "higher": "Integrate lesion morphology with age and site; explain why an aggressive pattern is not a tissue diagnosis.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/",
+        "https://posna.org/physician-education/study-guide/aneurysmal-bone-cyst-%28abc%29",
+        "https://pubmed.ncbi.nlm.nih.gov/32879016/"
+      ]
+    },
+    "q3": {
+      "pass": "Include benign lesions such as unicameral or aneurysmal cyst and non-ossifying fibroma, primary malignancy including osteosarcoma and Ewing sarcoma, and infection. Match age and anatomical distribution, but avoid definitive diagnosis from a single imaging sign; consider fracture risk and inflammatory or systemic findings.",
+      "higher": "Rank diagnoses using clinical and imaging context and explain why infection and tumour can overlap.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/",
+        "https://posna.org/physician-education/study-guide/unicameral-bone-cyst",
+        "https://posna.org/physician-education/study-guide/aneurysmal-bone-cyst-%28abc%29",
+        "https://pubmed.ncbi.nlm.nih.gov/32879016/"
+      ]
+    },
+    "q4": {
+      "pass": "Arrange prompt specialist sarcoma assessment, plain imaging followed by locally appropriate MRI and staging directed by the specialist team. Blood tests can inform the differential but do not exclude tumour. Biopsy should be planned by the sarcoma team with definitive resection in mind; avoid unplanned biopsy or fixation.",
+      "higher": "Describe planned biopsy in relation to a definitive resection field and the sarcoma MDT; avoid unsafe unplanned intervention.",
+      "sources": [
+        "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/"
+      ]
+    },
+    "q5": {
+      "pass": "Assess symptoms, diagnostic confidence, lesion behaviour, cortical reserve, site and mechanical consequences of fracture. Typical low-risk lesions may be observed; painful, enlarging, uncertain or structurally threatening lesions need specialist management. Protect a threatened limb while diagnosis and treatment are planned.",
+      "higher": "Use structural risk, site, certainty and symptoms to justify protection, observation or specialist treatment.",
+      "sources": [
+        "https://posna.org/physician-education/study-guide/unicameral-bone-cyst",
+        "https://posna.org/physician-education/study-guide/aneurysmal-bone-cyst-%28abc%29"
+      ]
+    },
+    "distinction": {
+      "pass": "Explain potential contamination of tissue planes and surgical margins, the value of planned MRI and specialist biopsy, and how an uncertain diagnosis changes urgency and treatment. Discuss multidisciplinary care and the limits of radiographic specificity.",
+      "higher": "Defend a patient-centred plan, explicitly state evidence limitations, and explain what information would change your decision.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/"
+      ]
+    }
+  }
+}
