@@ -41,3 +41,23 @@ test("Shorter reading: Atlas references, optional pyramid and one research selec
  assert.doesNotMatch(rd("research/index.html"),/On behalf of the Paediatric Orthopaedics research team/);
  assert.match(rd("research/js/app.js"),/<select id="hub-type" name="hubtype" aria-describedby="hub-type-description">/);
 });
+
+test("Topic pathways are generated from approved registry entries and exact opt-in review links",()=>{
+ const data=JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/,""));
+ const bank=JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/,""));
+ const approved=new Set(bank.cards.filter(c=>c.approved).map(c=>c.slug));
+ const html=rd("atlas/index.html");
+ assert.equal(data.topics.length,15);
+ assert.equal(new Set(data.topics.map(t=>t.id)).size,data.topics.length);
+ for(const t of data.topics){
+  assert.equal(t.href,"/atlas#pathway-"+t.id);
+  assert.ok(html.includes('id="pathway-'+t.id+'"'));
+  assert.ok(t.steps.length>=2);
+  const v=t.steps.find(s=>s.kind==="Reviewed FRCS viva");
+  if(v){const slug=new URL(v.href,"https://orthosg.org").searchParams.get("card");assert.ok(approved.has(slug));assert.ok(t.steps.some(s=>s.href==="/lab/weak-spots/?w="+encodeURIComponent("viva:"+slug)));}
+  assert.ok(t.steps.every(s=>!s.href.includes("fellowship")));
+ }
+ assert.equal((html.match(/<li data-region=/g)||[]).length,6);
+ assert.ok(rd("search.js").includes("t.title, t.href,"));
+ assert.match(rd("index.html"),/href="\/atlas#pathways"/);
+});

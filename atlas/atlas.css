@@ -219,3 +219,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 .atlas-reading summary h2{display:inline;font:inherit;font-weight:700;margin:0}
 .atlas-reading[open] .refs{margin:0 0 16px}
 @media print{.atlas-reading summary{list-style:none}.atlas-reading:not([open])>.refs{display:block}}
+
+
+/* One compact topic index, progressively disclosed; no storage, no decorative motion. */
+.pathways{margin:0 0 1.6rem;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:0 1rem;scroll-margin-top:7rem}
+.pathways>summary{cursor:pointer;min-height:52px;padding:12px 0;font:600 16px/1.5 var(--sans);color:var(--teal-ink)}
+.pathways>summary span{font-weight:400;color:var(--muted);font-size:13px;margin-left:.4rem}
+.pathways-intro{font-size:14px;color:var(--muted);margin:0 0 1rem}
+.topic-pathway{border-top:1px solid var(--line);scroll-margin-top:7rem}
+.topic-pathway summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;color:var(--ink)}
+.topic-pathway summary span{font-size:12px;font-weight:400;color:var(--muted);margin-left:.4rem}
+.topic-pathway ol{list-style:none;margin:0 0 1rem;padding:0}
+.topic-pathway li{display:grid;grid-template-columns:minmax(8rem,12rem) minmax(0,1fr);gap:.5rem;padding:.45rem 0}
+.topic-pathway li span{font:600 12px/1.6 var(--sans);color:var(--muted)}
+.topic-pathway li a{min-height:44px;display:flex;align-items:center;color:var(--teal-ink);text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:640px){.pathways>summary span{display:block;margin:0}.topic-pathway li{grid-template-columns:1fr;gap:.1rem;padding:.6rem 0}}

@@ -300,7 +300,8 @@
       "papers": "supracondylar|gartland",
       "games": [
         "fracture-or-physis"
-      ]
+      ],
+      "viva_card": "paediatric-elbow-fractures"
     },
     {
       "id": "ddh",
@@ -310,7 +311,8 @@
       ],
       "finals_topic": "developmental dysplasia of the hip (DDH)",
       "papers": "\\bDDH\\b|dysplasia of the hip|Pavlik",
-      "games": []
+      "games": [],
+      "viva_card": "developmental-dysplasia-of-the-hip"
     },
     {
       "id": "perthes",
@@ -320,7 +322,8 @@
       ],
       "finals_topic": "Perthes disease",
       "papers": "Perthes",
-      "games": []
+      "games": [],
+      "viva_card": "perthes-disease"
     },
     {
       "id": "scfe",
@@ -330,7 +333,9 @@
       ],
       "finals_topic": "slipped capital femoral epiphysis (SCFE)",
       "papers": "\\bSCFE\\b|slipped capital",
-      "games": []
+      "games": [],
+      "viva_card": "slipped-capital-femoral-epiphysis",
+      "lab": "/lab/scfe-pinning/"
     },
     {
       "id": "physis",
@@ -343,7 +348,8 @@
       "papers": "Salter|physeal|physis",
       "games": [
         "fracture-or-physis"
-      ]
+      ],
+      "viva_card": "paediatric-fracture-principles"
     },
     {
       "id": "clubfoot",
@@ -382,6 +388,59 @@
       "games": [
         "gait-detective"
       ]
+    },
+    {
+      "id": "tibial-shaft",
+      "title": "Paediatric tibial shaft fractures",
+      "atlas": [],
+      "viva_card": "paediatric-tibial-shaft-fractures",
+      "games": [],
+      "papers": "tibial shaft|toddler fracture",
+      "finals_topic": "tibial shaft fractures in children"
+    },
+    {
+      "id": "growing-knee",
+      "title": "Fractures around the growing knee",
+      "atlas": [],
+      "viva_card": "fractures-around-growing-knee",
+      "games": [],
+      "papers": "tibial tubercle|tibial eminence|patellar sleeve"
+    },
+    {
+      "id": "bone-tumours",
+      "title": "Paediatric bone tumours",
+      "atlas": [],
+      "viva_card": "paediatric-bone-tumours",
+      "games": [],
+      "papers": "bone tumour|bone tumor|sarcoma",
+      "finals_topic": "bone tumours: examination and plain radiographs"
+    },
+    {
+      "id": "hand-differences",
+      "title": "Congenital hand differences",
+      "atlas": [],
+      "viva_card": "congenital-hand-differences",
+      "games": [],
+      "papers": "congenital hand|thumb hypoplasia",
+      "finals_topic": "congenital hand differences"
+    },
+    {
+      "id": "cp-rehab",
+      "title": "Cerebral palsy: orthoses and rehabilitation",
+      "atlas": [],
+      "viva_card": "cerebral-palsy-orthoses-rehabilitation",
+      "games": [],
+      "papers": "cerebral palsy",
+      "finals_topic": "cerebral palsy"
+    },
+    {
+      "id": "flexible-flatfoot",
+      "title": "Flexible flatfoot and physiological variants",
+      "atlas": [],
+      "viva_card": "physiological-variants-flexible-flatfoot",
+      "games": [],
+      "papers": "flatfoot|flat foot|physiological variant",
+      "finals_topic": "pes planus (flat foot)"
     }
   ],
   "hero_topic": "supracondylar",
