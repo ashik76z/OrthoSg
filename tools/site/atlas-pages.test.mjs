@@ -9,7 +9,7 @@ const splice = (text, name, body) => text.replace(new RegExp(`(<!-- site:${name}
 const page = (h1 = '<h1><span class="h1-t">Demo page</span> A hook</h1>') => `<script src="/atlas/atlas-page.js" defer></script>
 <!-- site:crumbs:start --><!-- site:crumbs:end -->${h1}<dl class="meta"><!-- site:trust:start --><!-- site:trust:end --></dl>
 <article><h2>First part</h2><p>x</p><h2>First part</h2><h2 id="check">Check yourself</h2><h2>References</h2><ol class="refs"><li>A</li><li>B</li></ol>
-<!-- site:pn:start --><!-- site:pn:end --></article><aside><!-- site:toc:start --><!-- site:toc:end --></aside>`;
+<!-- site:approval:start --><!-- site:approval:end --><!-- site:pn:start --><!-- site:pn:end --></article><aside><!-- site:toc:start --><!-- site:toc:end --></aside>`;
 const args = (html) => ({ html, file: "demo", slug: "demo", title: "Demo page", approved: "16 Dec 2026", prev: null, next: { slug: "b", title: "Bee" }, region: "hip", splice, fail });
 
 test("headings get stable, unique ids and References becomes #refs", () => {

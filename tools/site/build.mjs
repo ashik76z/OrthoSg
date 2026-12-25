@@ -14,6 +14,7 @@
 // Zero dependencies (Node 20+). Fails closed.
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
+import { audit, human as approvalDate, load, statusLine } from "./approvals.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BANNER, NAV, sectionOf, shellHeader, homeNavLinks, SHELL_ASSETS } from "./shell.mjs";
@@ -35,6 +36,12 @@ const human = (d) => { const [y, m, day] = d.split("-").map(Number); return `${d
 const reg = JSON.parse(rd("content/site/registry.json"));
 const FORM = reg.feedback.form;
 
+// Clinical approvals: every page shows its own record, and a missing or stale record stops the build
+const { register, needed } = load(ROOT);
+const approvalProblems = audit(register, { rd, needed });
+if (approvalProblems.length) fail(`approval register\n- ${approvalProblems.join("\n- ")}`);
+const approvalOf = (id) => register.items.find((i) => i.id === id) ?? fail(`no approval record for ${id}`);
+
 // ---------- read the owning files ----------
 // Atlas: order from the Atlas index, details from each page
 const atlasOrder = [...rd("atlas/index.html").matchAll(/<li data-region="[a-z-]+"><a href="\/atlas\/([a-z0-9-]+)">/g)].map((m) => m[1]).filter((v, i, a) => a.indexOf(v) === i);
@@ -45,8 +52,9 @@ const atlas = atlasOrder.map((slug) => {
   const h = rd(`atlas/${slug}/index.html`);
   const title = dec((h.match(/<title>([^<]+?)\s*·\s*OrthoSG Atlas<\/title>/) ?? fail(`atlas/${slug}: title`))[1]);
   const desc = dec((h.match(/<meta name="description" content="([^"]+)"/) ?? fail(`atlas/${slug}: description`))[1]);
-  const approved = (h.match(/Approved for publication by [^,]+, (\d{1,2} \w{3} \d{4})/) ?? [])[1] ?? null;
-  if (!approved) fail(`atlas/${slug}: no approval line; only approved pages are listed`);
+  const record = approvalOf(`atlas-${slug}`);
+  if (record.status === "withheld") fail(`atlas/${slug}: withheld, so it must not be listed`);
+  const approved = record.status === "approved" ? approvalDate(record.approved_on) : null;
   const sections = articleIds(h, `atlas/${slug}/index.html`, fail).heads.filter((x) => x.id !== "refs").map((x) => ({ id: x.id, t: dec(x.t) }));
   return { slug, href: `/atlas/${slug}`, title, desc, approved, sections };
 });
@@ -274,7 +282,7 @@ const seoPage = (file, html, body) => { const s = splice(html, "seo", body, file
 for (const a of atlas) {
   const f = `atlas/${a.slug}/index.html`, h = rd(f), url = `${SITE}${a.href}`;
   const ld = { "@context": "https://schema.org", "@type": "MedicalWebPage", url, name: a.title, description: a.desc, inLanguage: "en-GB",
-    isAccessibleForFree: true, lastReviewed: iso(a.approved), reviewedBy: { "@type": "Person", name: "Mohd Ashik", honorificPrefix: "A/Prof" },
+    isAccessibleForFree: true, ...(a.approved ? { lastReviewed: iso(a.approved), reviewedBy: { "@type": "Person", name: "Mohd Ashik", honorificPrefix: "A/Prof" } } : {}),
     audience: { "@type": "Audience", audienceType: "Medical students and orthopaedic trainees" },
     isPartOf: { "@type": "WebSite", name: "OrthoSG", url: `${SITE}/` } };
   seoPage(f, h, `${card(h, { title: `${a.title} · OrthoSG Atlas`, desc: a.desc, url, type: "article" })}\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`);
@@ -285,7 +293,7 @@ for (const a of atlas) {
   atlas.forEach((a, i) => {
     const f = `atlas/${a.slug}/index.html`;
     if (!exists(`/img/atlas-${a.slug}.webp`)) fail(`atlas/index.html: /img/atlas-${a.slug}.webp (the card picture) is missing`);
-    out.set(f, atlasPage({ html: out.get(f) ?? rd(f), file: f, slug: a.slug, title: a.title, approved: a.approved, prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
+    out.set(f, atlasPage({ html: out.get(f) ?? rd(f), file: f, slug: a.slug, title: a.title, approved: a.approved, approval: statusLine(approvalOf(`atlas-${a.slug}`), rd), prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
   });
 }
 // Section pages: a CollectionPage or LearningResource that lists only live, listed pages.
@@ -329,9 +337,30 @@ for (const g of games) {
   seoPage(f, h, card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/) || `${g.name} · OrthoSG Arcade`, desc, url: `${SITE}/games/${g.slug}.html`, needDesc: !own }));
 }
 
+// Calculators: the list, the count and the review line on each come from the page's own sections and the register
+const calcSrc = rd("calc/index.html");
+const calcs = [...calcSrc.matchAll(/<section class="wrap c-calc" id="([a-z-]+)"[^>]*>\s*<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => ({ id: m[1], title: dec(m[2]), record: approvalOf(`calc-${m[1]}`) }));
+const calcLive = calcs.filter((c) => c.record.status !== "withheld");
+{
+  const f = "calc/index.html"; let h = calcSrc;
+  const names = calcLive.map((c) => c.record.title), n = word(calcLive.length);
+  const list = `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  const desc = `${n} teaching explorers for orthopaedic rules and scores: ${list}. How each works and where it fails.`;
+  h = splice(h, "seo", `<meta name="description" content="${esc(desc)}">\n${card(h, { title: "Teaching calculators · OrthoSG", desc, url: `${SITE}/tools` })}\n${ldTag({ "@context": "https://schema.org", "@type": "CollectionPage", url: `${SITE}/tools`, name: "OrthoSG teaching calculators", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site, hasPart: calcLive.map((c) => ({ "@type": "LearningResource", name: c.record.title, url: `${SITE}/tools#${c.id}` })) })}`, f);
+  h = splice(h, "calc-lede", `  <p class="lede">${n} rules and scores from orthopaedic exams: what goes in, what comes out, and where each one fails. Try one, then practise a case.</p>`, f);
+  h = splice(h, "calc-nav", `  <ul>${calcs.map((c) => `<li><a href="#${c.id}">${esc(c.record.title)}${c.record.status === "withheld" ? " <small>withheld</small>" : ""}</a></li>`).join("")}</ul>`, f);
+  for (const c of calcs) {
+    h = splice(h, `review-${c.id}`, `  <p class="osg-review">${statusLine(c.record, rd)}</p>`, f);
+    h = h.replace(new RegExp(`(<section class="wrap c-calc" id="${c.id}")(?: data-review="[a-z]+")?`), `$1 data-review="${c.record.status}"`);
+  }
+  out.set(f, h);
+}
+// Drills and games: their review line
+for (const i of register.items.filter((x) => x.kind === "files")) out.set(i.page, splice(out.get(i.page) ?? rd(i.page), "review", `<p class="osg-review wrap">${statusLine(i, rd)}</p>`, i.page));
+
 // sitemap: home, every visible resource (viva, tools and lab pages included; unlisted routes excluded), About, Atlas pages, games and published literature issues
 const smap = [["/", null], ...resources.map((r) => [r.href, null]), ["/about.html", null],
-  ...atlas.map((a) => [a.href, iso(a.approved)]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
+  ...atlas.map((a) => [a.href, a.approved ? iso(a.approved) : null]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
   ...issues.map((d) => [`/literature/${d.issue_month}`, (d.reviewed_at ?? d.generated_at ?? "").slice(0, 10) || null])];
 const seen = new Set();
 const smapXml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -56,19 +56,49 @@ test("Ottawa knee: negative with none, positive with each single finding", () =>
   assert.equal(C.ottawaKnee({ age55: T, fibularHead: T, isolatedPatella: T, cannotFlex90: T, unableToBearWeight: T }).found.length, 5);
 });
 
-test("MESS: incomplete input gives no score", () => {
+const M = (o) => C.mess({ energy: "low", ischaemia: "perfused", shock: "sbpAbove90", age: "under30", ischaemiaHours: 0, ...o });
+test("MESS: incomplete input gives no score, including a missing or impossible duration", () => {
   assert.deepEqual(C.mess({}), { complete: false, score: null });
-  assert.equal(C.mess({ energy: "low", ischaemia: "perfused", shock: "sbpAbove90" }).complete, false);
-  assert.equal(C.mess({ energy: "extreme", ischaemia: "perfused", shock: "sbpAbove90", age: "under30" }).complete, false);
+  assert.equal(M({ age: undefined }).complete, false);
+  assert.equal(M({ energy: "extreme" }).complete, false);
+  for (const ischaemiaHours of [undefined, null, "7", -1, 6.5, 25]) assert.equal(M({ ischaemiaHours }).complete, false, String(ischaemiaHours));
 });
 
-test("MESS: minimum 2, maximum 11, threshold flips between 6 and 7", () => {
-  assert.equal(C.mess({ energy: "low", ischaemia: "perfused", shock: "sbpAbove90", age: "under30" }).score, 2);
-  assert.equal(C.mess({ energy: "veryHigh", ischaemia: "coolParalysedInsensate", shock: "persistent", age: "over50" }).score, 11);
-  const six = C.mess({ energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "under30" });
-  const seven = C.mess({ energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "from30to50" });
+test("MESS: ischaemia points double only after more than six hours, and nothing else changes", () => {
+  const w = (ischaemiaHours) => M({ energy: "high", ischaemia: "pulseAbsent", ischaemiaHours });
+  for (const h of [0, 1, 5, 6]) { assert.equal(w(h).score, 5, `${h} h`); assert.equal(w(h).doubled, F); }
+  for (const h of [7, 24]) { assert.equal(w(h).score, 7, `${h} h`); assert.equal(w(h).doubled, T); }
+  assert.equal(w(6).atOrAboveJohansenThreshold, F); assert.equal(w(7).atOrAboveJohansenThreshold, T);
+  for (const energy of Object.keys(C.MESS.energy)) for (const ischaemia of Object.keys(C.MESS.ischaemia)) for (const shock of Object.keys(C.MESS.shock)) for (const age of Object.keys(C.MESS.age)) {
+    const early = C.mess({ energy, ischaemia, shock, age, ischaemiaHours: 6 }), late = C.mess({ energy, ischaemia, shock, age, ischaemiaHours: 7 });
+    assert.equal(late.score - early.score, C.MESS.ischaemia[ischaemia]);
+    for (const k of ["energy", "shock", "age"]) assert.equal(late.parts[k], early.parts[k]);
+  }
+});
+
+test("MESS: minimum 2, maximum 14, threshold flips between 6 and 7", () => {
+  assert.equal(M().score, 2);
+  const most = { energy: "veryHigh", ischaemia: "coolParalysedInsensate", shock: "persistent", age: "over50" };
+  assert.equal(M(most).score, 11); assert.equal(M({ ...most, ischaemiaHours: 7 }).score, 14);
+  const six = M({ energy: "high", ischaemia: "pulseAbsent", shock: "transient" }), seven = M({ energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "from30to50" });
   assert.equal(six.score, 6); assert.equal(six.atOrAboveJohansenThreshold, F);
   assert.equal(seven.score, 7); assert.equal(seven.atOrAboveJohansenThreshold, T);
+});
+
+test("MESS stays withheld until its record is approved: no live form, score or practice on the page", () => {
+  const status = JSON.parse(readFileSync(join(ROOT, "content/site/approvals.json"), "utf8")).items.find((i) => i.id === "calc-mess").status;
+  const section = page.slice(page.indexOf('id="mess"'), page.indexOf("</section>", page.indexOf('id="mess"')));
+  assert.ok(section.startsWith(`id="mess" data-review="${status}"`));
+  const live = section.replace(/<template[\s\S]*?<\/template>/, "");
+  assert.doesNotMatch(live, /<form|<input|c-out/);
+  if (status === "withheld") assert.match(live, /Withheld pending clinical review/);
+  assert.match(live, /Scores should never be the sole basis for amputation/);
+});
+
+test("the count in the description and introduction matches the calculators that are not withheld", () => {
+  const live = [...page.matchAll(/<section class="wrap c-calc" id="[a-z-]+" data-review="([a-z]+)"/g)].filter((m) => m[1] !== "withheld").length;
+  const word = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][live];
+  assert.ok(page.includes(`<p class="lede">${word} rules`)); assert.ok(page.includes(`content="${word} teaching explorers`));
 });
 
 test("every source cited on the page exists, with a PMID or, where the PMID is not confirmed, a DOI", () => {
@@ -388,9 +418,9 @@ test("Explanations: Ottawa knee lists the findings present", () => {
 });
 
 test("Explanations: MESS shows each component's points and the threshold side", () => {
-  const c = { calc: "mess", inputs: { energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "under30" }, options: ["5", "6", "7", "8"], answerIndex: 1 };
+  const c = { calc: "mess", inputs: { energy: "high", ischaemia: "pulseAbsent", shock: "transient", age: "under30", ischaemiaHours: 2 }, options: ["5", "6", "7", "8"], answerIndex: 1 };
   const ex = C.explainOptions(c);
-  assert.equal(ex[1], "6: correct. Energy 3 (high) + ischaemia 2 (pulse absent) + shock 1 (transient hypotension) + age 0 (under 30) = 6, below the threshold of 7 used in Johansen’s series.");
+  assert.equal(ex[1], "6: correct. Energy 3 (high) + ischaemia 2 (pulse absent, 2 h) + shock 1 (transient hypotension) + age 0 (under 30) = 6, below the threshold of 7 used in Johansen’s series.");
   assert.equal(ex[0], "5: energy 3 + ischaemia 2 + shock 1 + age 0 = 6, not 5.");
   assert.match(ex[2], /7 would be at or above the threshold of 7, and this case is below it\.$/);
 });
@@ -516,17 +546,14 @@ test("Epiphysiodesis: no multiplier, no discrepancy, no solution and invalid inp
   assert.deepEqual(C.EPI_KAPPA, { femur: 0.71, tibia: 0.57, both: 0.67 });
 });
 
-test("Epiphysiodesis: page part is a teaching walk-through with no draft flag, keeps the two caveats, sliders in range", () => {
+test("Epiphysiodesis: the page offers fictional presets only, with no free entry, and keeps the two caveats", () => {
   const part = page.slice(page.indexOf('id="epi"'), page.indexOf("</section>", page.indexOf('id="epi"')));
-  assert.ok(part.length > 0);
-  assert.doesNotMatch(part, /Draft for clinician review/);
-  assert.match(part, /A teaching walk-through of the timing arithmetic/);
-  assert.doesNotMatch(part, /Unverified values/);
+  assert.match(part, /Three fictional examples/);
   assert.match(part, /Mills and Nelson suggest using skeletal age after 10 years\./);
   assert.match(part, /Mills and Nelson note that clinical judgement must still decide which epiphysiodesis, if any, is appropriate\./);
-  assert.match(part, /<input type="range" name="femurMm" min="150" max="500" step="1"[^>]*form="f-paley"/);
-  assert.match(part, /<input type="range" name="tibiaMm" min="120" max="420" step="1"[^>]*form="f-paley"/);
-  for (const v of ["femur", "tibia", "both"]) assert.match(part, new RegExp(`name="physis" value="${v}" form="f-paley"`));
+  assert.doesNotMatch(part, /<input|<form/);
+  assert.doesNotMatch(page, /name="(femurMm|tibiaMm|physis)"/);
   assert.match(part, /aria-live="polite"/);
-  assert.ok(!/This explorer does not time an epiphysiodesis/.test(page));
+  assert.equal(C.EPI_PRESETS.length, 3);
+  for (const p of C.EPI_PRESETS) assert.equal(C.epiphysiodesisTiming(p.values).valid, T, p.id);
 });

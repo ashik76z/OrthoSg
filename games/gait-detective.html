@@ -15,27 +15,27 @@
 <!-- site:seo:end -->
 <style>*{box-sizing:border-box}
 :root{--bg:#f9f8f2;--ink:#142f2c;--muted:#435854;--green:#105647;--deep:#113d35;--accent:#d35e37;--line:#bccac3;--card:#e9efe8;--ok:#1f8a5b;--bad:#b3261e;--warn:#c98a00}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
-.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px monospace;letter-spacing:1px;padding:6px 3%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--osg-sans);-webkit-tap-highlight-color:transparent}
+.draft{background:#7a2e12;color:#fff;text-align:center;font:bold 12px var(--osg-mono);letter-spacing:1px;padding:6px 3%}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(980px,94%);margin:auto;padding:14px 0;border-bottom:1px solid var(--line)}
-.bar a{color:var(--green);text-decoration:none;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
-.bar h1{font:normal clamp(22px,4vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+.bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-decoration:none;font:bold 13px var(--osg-mono);letter-spacing:1px;text-transform:uppercase}
+.bar h1{font:normal clamp(22px,4vw,32px)/1.1 var(--osg-serif);letter-spacing:-.03em;margin:0}
 .bar .tools{display:flex;gap:8px;align-items:center}
-.pill{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
+.pill{font:bold 12px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:none;color:var(--ink);cursor:pointer}
 main{width:min(980px,94%);margin:auto;padding:16px 0 40px}
 .hud{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
-.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px monospace}
-.hud b{display:block;font:normal 11px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
-.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px Arial;cursor:pointer;touch-action:manipulation}
+.hud div{background:var(--card);border-radius:8px;padding:8px 12px;font:bold 13px var(--osg-mono)}
+.hud b{display:block;font:normal 11px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;margin:4px 6px 4px 0;background:var(--green);color:#fff;font:bold 15px var(--osg-sans);cursor:pointer;touch-action:manipulation}
 .btn:hover{background:var(--deep)}.btn.alt{background:transparent;color:var(--green);border:1px solid #859d94}
 .btn:disabled{opacity:.45;cursor:default}
 .panel{background:var(--card);border-radius:10px;padding:18px 20px;margin:12px 0}
-.panel h2{font:normal 26px/1.1 Georgia,serif;margin:0 0 8px}
+.panel h2{font:normal 26px/1.1 var(--osg-serif);margin:0 0 8px}
 .muted{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%}
 .toast.on{opacity:1}
 details.src{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
-details.src summary{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+details.src summary{cursor:pointer;min-height:44px;padding:12px 0;font:bold 12px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;color:var(--green)}
 details.src li{margin:6px 0}details.src a{color:var(--green)}
 .disc{font-size:12px;color:var(--muted);margin-top:10px}
 .overlay{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
@@ -49,13 +49,13 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 .views figure{margin:0;background:#0d1412;border-radius:12px;overflow:hidden;position:relative}
 .views canvas{width:100%;display:block}
 @media(max-width:600px){.views{gap:6px}.views figure{display:flex;flex-direction:column-reverse}.views figure figcaption{position:static;font-size:9px;letter-spacing:.3px;padding:5px 6px 0;line-height:1.25}.opts .btn{min-height:48px}}
-.views figcaption{position:absolute;left:10px;top:8px;font:bold 11px monospace;letter-spacing:1px;color:#9fb3ad;text-transform:uppercase}
+.views figcaption{position:absolute;left:10px;top:8px;font:bold 11px var(--osg-mono);letter-spacing:1px;color:#9fb3ad;text-transform:uppercase}
 .timer{height:8px;background:#cfd8d3;border-radius:4px;overflow:hidden;margin:10px 0}.timer b{display:block;height:100%;background:var(--green)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .opts .btn{margin:0;min-height:52px;font-size:14px;line-height:1.2}
 .fb{min-height:56px;font-size:14px}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
 .hint{font-size:14px;color:var(--muted);min-height:20px}
-.opts kbd{display:inline-block;min-width:18px;font:bold 11px monospace;border:1px solid #ffffff80;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
+.opts kbd{display:inline-block;min-width:18px;font:bold 11px var(--osg-mono);border:1px solid #ffffff80;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
 .nextw .btn{margin:0 0 8px}
 #modebox .osg-modes button{min-height:44px}
 .keys{font-size:13px;color:var(--muted);margin:8px 0 0}
@@ -68,6 +68,7 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 <link rel="stylesheet" href="/ui.css">
 <script src="/ui.js" defer></script>
 </head><body>
+<a class="osg-skip" href="#game">Skip to the exercise</a>
 <header class="osg-shell">
   <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
   <div class="osg-bar">
@@ -78,7 +79,7 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
   </div>
 </header>
 
-<main>
+<main id="game" tabindex="-1">
 <div class="panel" id="intro"><h2>Gait Detective</h2><p class="muted">Nine gaits over twelve walkers, each shown in a side view and a front view (with footprints) and driven by a simple joint-angle model. Name the gait while the clock runs, then pick the likely culprit for a bonus. For one-sided gaits the affected leg is chosen at random and drawn in yellow: it is the leg nearer you in the side view. Bilateral gaits look the same whichever side is shown.</p><div id="modebox"></div><p class="muted" id="modeinfo"></p><button class="btn" id="go">Start clinic</button><p class="keys">Keys: 1–9 pick an answer, H describe it, P or Esc pause, Enter next (practice).</p></div>
 <div class="hud"><div><b>Walker</b><span id="rnd">1/12</span></div><div><b>Score</b><span id="score">0</span></div><div><b>Streak</b><span id="streak">0</span></div><button type="button" class="pill" id="pauseb" hidden aria-keyshortcuts="P">Pause (P)</button></div>
 <div class="views"><figure><figcaption>Side view · right leg nearer</figcaption><canvas id="sag" width="480" height="300" role="img" aria-label="Animated walker, side view, right leg nearer. Use Describe it for a text description."></canvas></figure><figure><figcaption>Front view · walking towards you</figcaption><canvas id="fro" width="320" height="300" role="img" aria-label="Animated walker, front view. Use Describe it for a text description."></canvas></figure></div>
@@ -89,6 +90,9 @@ details.src li{margin:6px 0}details.src a{color:var(--green)}
 <p class="fb" id="fb"></p>
 <div class="nextw" id="nextw" hidden><button class="btn" id="nextb">Next walker (Enter)</button></div>
 <div id="end"></div>
+<!-- site:review:start -->
+<p class="osg-review wrap"><strong>Clinical review pending: this revision is not yet approved.</strong> Last clinical change (22 Dec 2026) has no recorded approval. Revision 68aa4fb.</p>
+<!-- site:review:end -->
 </main>
 <script>/* OrthoSG Arcade shared shell — inlined into every game at build time. */
 const REVIEW_MODE = window.ORTHOSG_REVIEW === true; // a page sets window.ORTHOSG_REVIEW=true until clinician sign-off
@@ -217,28 +221,28 @@ const Shell = {
     this.slug=slug;this.muted=this.store("orthosg-mute")==="1";
     if(!document.getElementById("arcade-v2")){const css=document.createElement("style");css.id="arcade-v2";css.textContent=
       ".sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}"+
-      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:32px}"+
+      ".btn,.pill,button{touch-action:manipulation}.btn{min-height:44px}.pill{min-height:44px}"+
       ".btn:focus-visible,.pill:focus-visible,a:focus-visible,button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d35e37;outline-offset:2px}"+
       ".osg-next{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.osg-next a{color:var(--green);font-weight:bold}"+
-      ".osg-rank{display:inline-block;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
+      ".osg-rank{display:inline-block;font:bold 12px var(--osg-mono);letter-spacing:1px;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:4px 10px;margin:2px 0 8px}"+
       ".osg-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.osg-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:osgfall 1.6s ease-in forwards}"+
       "@keyframes osgfall{to{transform:translate3d(var(--dx),105vh,0) rotate(540deg);opacity:.2}}"+
-      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px Arial;cursor:pointer;min-height:40px}"+
+      ".osg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.osg-modes button{border:1px solid #859d94;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:bold 13px var(--osg-sans);cursor:pointer;min-height:40px}"+
       ".osg-modes button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}"+
       ".osg-paused{position:fixed;inset:0;background:#142f2ccc;display:flex;align-items:center;justify-content:center;z-index:45;padding:16px}"+
       "@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}";
       document.head.appendChild(css)}
     const top=document.createElement("section");top.setAttribute("aria-label","Game header");
     top.innerHTML=(REVIEW_MODE?'<div class="draft">DRAFT FOR CLINICIAN REVIEW · educational game · not clinical guidance</div>':'')+
-      '<div class="bar"><a href="/games">← Arcade</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
+      '<div class="bar"><a href="/games">← Practice Lab</a><h1>'+title+'</h1><div class="tools"><span class="pill" id="pb">Best: '+(this.best()??"–")+'</span><button type="button" class="pill" id="mute">'+(this.muted?"Sound off":"Sound on")+'</button></div></div><p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>';
     const sh=document.querySelector(".osg-shell");if(sh)sh.after(top);else document.body.prepend(top);
     document.getElementById("mute").onclick=e=>{this.muted=!this.muted;this.store("orthosg-mute",this.muted?"1":"0");e.target.textContent=this.muted?"Sound off":"Sound on"};
     const t=document.createElement("div");t.className="toast";t.id="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);
     const sr=document.createElement("div");sr.className="sr-only";sr.id="osg-sr";sr.setAttribute("aria-live","assertive");sr.setAttribute("aria-atomic","true");document.body.appendChild(sr);
   },
-  best(){const v=this.store("orthosg-best-"+this.slug);return v===null?null:+v},
+  best(){const v=this.visit("best-"+this.slug)??null;return v===null?null:+v},
   record(score,lowerIsBetter){const b=this.best();const isNew=b===null||(lowerIsBetter?score<b:score>b);
-    if(isNew){this.store("orthosg-best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
+    if(isNew){this.visit("best-"+this.slug,score);const el=document.getElementById("pb");if(el)el.textContent="Best: "+score;if(b!==null)this.celebrate()}
     this.visit("played",(+(this.visit("played")||0))+1);const done=(this.visit("games")||"").split(",").filter(Boolean);if(!done.includes(this.slug)){done.push(this.slug);this.visit("games",done.join(","))}
     return isNew},
   /* Screen-reader announcement; visible text stays where the game puts it. */
@@ -427,7 +431,7 @@ function over(){S.on=false;S.stage="done";opts.innerHTML="";nextw.hidden=true;pa
   const ranked=S.mode==="std"&&!S.retry,pb=ranked&&Shell.record(S.score);Shell.beep("win");const n=S.order.length,p=S.mode==="practice";
   const uniq=[...new Set(S.miss)];const text="Gait Detective 🚶 "+(p?"practice · ":S.mode==="hard"?"hard · ":"")+S.score+" pts\n"+S.log.join("");
   end.innerHTML='<div class="panel"><h2>Clinic closed</h2>'+Shell.rank((S.gOk+S.cOk)/(2*n))+'<p class="muted">Score '+S.score+(pb?" · new personal best":"")+' · gaits named '+S.gOk+'/'+n+' · culprits '+S.cOk+'/'+n+(ranked?"":" · "+(p?"practice":"hard mode")+", no best recorded")+'</p><p style="font-size:20px" aria-hidden="true">'+S.log.join("")+'</p>'+
-  (uniq.length?'<h3 style="font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul>'+uniq.map(k=>"<li><b>"+GAITS[k].n+"</b> — "+sided(GAITS[k].d,S.mside[k])+"<br><span class=\"muted\">Culprit: "+GAITS[k].c+". "+GAITS[k].x+" "+GAITS[k].s.map(Shell.cite).join(" ")+"</span></li>").join("")+"</ul>":"<p>No misses this clinic.</p>")+
+  (uniq.length?'<h3 style="font:bold 13px var(--osg-mono);letter-spacing:1px;text-transform:uppercase">Review your misses</h3><ul>'+uniq.map(k=>"<li><b>"+GAITS[k].n+"</b> — "+sided(GAITS[k].d,S.mside[k])+"<br><span class=\"muted\">Culprit: "+GAITS[k].c+". "+GAITS[k].x+" "+GAITS[k].s.map(Shell.cite).join(" ")+"</span></li>").join("")+"</ul>":"<p>No misses this clinic.</p>")+
   Shell.shareButtons(text)+'<button class="btn alt" id="again">Next clinic</button>'+(uniq.length?'<button class="btn alt" id="redo">Practise your misses ('+uniq.length+')</button>':'')+'<button class="btn alt" id="chg">Change mode</button>'+Shell.endExtras()+'</div>';
   document.getElementById("again").onclick=()=>begin(S.mode==="practice"&&S.retry?"practice":S.mode);const rd=document.getElementById("redo");if(rd)rd.onclick=()=>begin("practice",uniq);
   document.getElementById("chg").onclick=()=>{end.innerHTML="";intro.style.display="";Shell.focus(intro)};
