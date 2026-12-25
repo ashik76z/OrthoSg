@@ -15,7 +15,7 @@ h1,h2,h3{font-family:var(--osg-serif);font-weight:400;margin:0;letter-spacing:-.
 .ed-owner{margin:16px 0 0;font-size:15px;color:var(--osg-slate)}
 .ed-owner a{color:var(--osg-teal-ink)}
 .ed-plate{margin:0;background:var(--osg-dark);color:var(--osg-on-dark);border-radius:var(--osg-r);overflow:hidden}
-.ed-film{position:relative;background:#000}
+.ed-film{position:relative;background:var(--osg-dark)}
 .ed-film img,.ed-film svg{display:block;width:auto;height:min(440px,56vh);max-width:100%;aspect-ratio:500/616;margin:0 auto}
 .ed-film svg{position:absolute;inset:0;width:100%}
 .ed-film path{stroke:var(--osg-copper-light);stroke-width:5;fill:none}
@@ -104,3 +104,27 @@ h1,h2,h3{font-family:var(--osg-serif);font-weight:400;margin:0;letter-spacing:-.
 @media print{body{background:#fff;color:#000}.ed-secondary,.ed-week{display:none}.ed-plate{background:#fff;color:#000}.ed-plate a,.ed-image-credit{color:#000}}
 .not-found{padding-block:48px 72px}.not-found ul{list-style:none;margin:18px 0 26px;padding:0;max-width:520px;border-top:1px solid var(--osg-line)}
 .not-found li a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--osg-line);color:var(--osg-teal-ink)}
+
+/* Home opening in Radiology Darkroom, on the owner's Canva "OrthoSG Website Hero" artwork (design DAHd8lKl2o4,
+   restored 25 Dec 2026). The trabecular bone is atmosphere at the right edge; the credited film is the evidence on top.
+   One band, token colours only; the wording and the film are unchanged. */
+.editorial .ed-hero{position:relative;isolation:isolate;color:var(--osg-on-dark);padding-block:clamp(40px,6vw,96px)}
+.editorial .ed-hero::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,var(--osg-dark) 0%,var(--osg-dark) 38%,rgb(8 25 35 / .6) 62%,rgb(8 25 35 / .1) 100%),
+             url(/img/home-hero-bone.jpg) right center/cover no-repeat,var(--osg-dark);
+  background:linear-gradient(90deg,var(--osg-dark) 0%,var(--osg-dark) 38%,rgb(8 25 35 / .6) 62%,rgb(8 25 35 / .1) 100%),
+             image-set(url(/img/home-hero-bone.webp) type("image/webp"),url(/img/home-hero-bone.jpg) type("image/jpeg")) right center/cover no-repeat,var(--osg-dark)}
+html:has(.ed-hero){overflow-x:clip}
+.editorial .ed-hero h1{color:var(--osg-surface)}
+.editorial .ed-hero h1 em{color:var(--osg-teal-light)}
+.editorial .ed-hero .ed-lede,.editorial .ed-hero .ed-owner{color:var(--osg-on-dark-muted)}
+.editorial .ed-hero .ed-lede{color:var(--osg-on-dark)}
+.editorial .ed-hero .ed-owner a{color:var(--osg-on-dark)}
+.editorial .ed-hero :focus-visible{outline-color:var(--osg-focus-dark)}
+.editorial .ed-hero .ed-plate{background:var(--osg-dark);box-shadow:0 0 0 1px var(--osg-dark-line)}
+:where(#main) .ed-hero .ed-primary{background:var(--osg-surface);border-color:var(--osg-surface);color:var(--osg-ink)}
+:where(#main) .ed-hero .ed-primary:hover{background:var(--osg-teal-light);border-color:var(--osg-teal-light);color:var(--osg-ink)}
+@media(max-width:860px){
+  .editorial .ed-hero::before{background:linear-gradient(180deg,rgb(8 25 35 / .9) 0%,rgb(8 25 35 / .82) 50%,var(--osg-dark) 100%),url(/img/home-hero-bone-960.webp) 70% 0/cover no-repeat,var(--osg-dark)}
+}
+@media print{.editorial .ed-hero::before{display:none}.editorial .ed-hero,.editorial .ed-hero h1,.editorial .ed-hero h1 em,.editorial .ed-hero .ed-lede,.editorial .ed-hero .ed-owner{color:#000}}

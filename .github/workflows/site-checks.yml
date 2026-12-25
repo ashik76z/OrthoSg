@@ -63,6 +63,8 @@ jobs:
         run: node --test tools/site/rebuild.test.mjs
       - name: "Search and AI discovery: canonicals, structured data, robots, sitemap, unlisted pages"
         run: node --test tools/site/discovery.test.mjs
+      - name: "Asset budget: no three.js on landing or reading routes; darkroom frames never pure black"
+        run: node --test tools/site/budget.test.mjs
       - name: Scripts parse
         run: for f in week.js search.js shell.js  site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/scfe-pinning/pinning.js lab/scfe-pinning/film.js lab/scfe-pinning/view3d.js lab/scfe-pinning/ui.js lab/draw-the-line/landmarks.js lab/draw-the-line/view3d.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js atlas/atlas-index.js atlas/atlas-page.js atlas/anatomy/anatomy3d.js atlas/anatomy/model.js atlas/elbow-ossification/elbow3d.js; do node --check "$f"; done
 
