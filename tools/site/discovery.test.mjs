@@ -5,7 +5,6 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { ENTITY } from "./entity.mjs";
-import { takeaway } from "./takeaways.mjs";
 
 const rd = (f) => readFileSync(f, "utf8");
 const walk = (d) => readdirSync(d).flatMap((n) => {
@@ -101,14 +100,6 @@ test("unlisted pages carry noindex, nofollow in the page and in the response hea
   // Vercel publishes only public/ when that folder exists, which would take the rest of the site offline
   assert.ok(!existsSync("public"), "put slides in slides/, not public/slides/");
   for (const f of pages) assert.doesNotMatch(rd(f), /href="[^"]*\/slides/, f);
-});
-
-test("a key takeaway can only repeat whole sentences from its own page", () => {
-  const fail = (m) => { throw new Error(m); };
-  const page = "<main><p>One is true. <strong>Two</strong> is true.</p><p>It is not the case that three is true. Four</p><p>is true.</p><!-- site:toc:start -->Generated is true.<!-- site:toc:end --></main>";
-  assert.match(takeaway("x", ["One is true.", "Two is true."], page, fail), /One is true\. Two is true\./);
-  for (const bad of ["Five is true.", "three is true.", "Four is true.", "Generated is true.", "One is"]) assert.throws(() => takeaway("x", ["One is true.", bad], page, fail), /takeaways\.json/, bad);
-  for (const s of Object.keys(JSON.parse(rd("content/site/takeaways.json")).pages)) assert.ok(rd(`atlas/${s}/index.html`).includes('<p class="tk-h" id="tk-h">Key takeaway</p>'), s);
 });
 
 test("the teaching text and references stand in the HTML without scripts", () => {

@@ -56,7 +56,6 @@ New Atlas pages and games need no registry change: link the page from `atlas/ind
 ## Search and AI discovery
 
 - `entity` in `content/site/registry.json` holds the one sentence that describes OrthoSG and its editor. The build writes it into the text, search description, sharing card and structured data of Home and About.
-- `content/site/takeaways.json` holds the Key takeaway on each Atlas page. Each entry is a whole sentence copied from that page's approved text; the build stops if the sentence is not on the page. Never write new wording there.
 - Structured data, canonicals and `sitemap.xml` are generated. Atlas dates come from the approval register only.
 - `robots.txt` is open to search and AI crawlers. Unlisted pages (`/fellowship`, `/slides`) are kept out of results by their own `noindex, nofollow` tag and the `X-Robots-Tag` header in `vercel.json`, not by robots.txt.
 - Do not create a top-level `public/` folder: Vercel would then publish only that folder.

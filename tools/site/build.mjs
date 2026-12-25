@@ -16,7 +16,6 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "
 import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
 import { audit, human as approvalDate, load, statusLine } from "./approvals.mjs";
 import { ENTITY, siteNode, editorNode, siteRef, editorRef, ldTag } from "./entity.mjs";
-import { takeaway } from "./takeaways.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BANNER, NAV, sectionOf, shellHeader, shellFooter, lessonRoute, LESSON, SHELL_ASSETS } from "./shell.mjs";
@@ -279,13 +278,11 @@ for (const a of atlas) {
 }
 // Atlas page furniture (breadcrumb, approval and references, contents, previous and next): tools/site/atlas-pages.mjs
 {
-  const regions = regionsFromIndex(rd("atlas/index.html"), fail), takes = JSON.parse(rd("content/site/takeaways.json")).pages;
-  for (const s of Object.keys(takes)) if (!atlasBy[s]) fail(`takeaways.json: no atlas page ${s}`);
+  const regions = regionsFromIndex(rd("atlas/index.html"), fail);
   atlas.forEach((a, i) => {
     const f = `atlas/${a.slug}/index.html`;
     if (!exists(`/img/atlas-${a.slug}.webp`)) fail(`atlas/index.html: /img/atlas-${a.slug}.webp (the card picture) is missing`);
-    const html = splice(out.get(f) ?? rd(f), "takeaway", takeaway(a.slug, takes[a.slug], rd(f), fail), f);
-    out.set(f, atlasPage({ html, file: f, slug: a.slug, title: a.title, approved: a.approved, approval: statusLine(approvalOf(`atlas-${a.slug}`), rd), prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
+    out.set(f, atlasPage({ html: out.get(f) ?? rd(f), file: f, slug: a.slug, title: a.title, approved: a.approved, approval: statusLine(approvalOf(`atlas-${a.slug}`), rd), prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
   });
 }
 // Section pages: a CollectionPage or LearningResource that lists only live, listed pages.
