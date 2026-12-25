@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { gunzipSync } from 'node:zlib';
+import { join } from 'node:path';
 const P = createRequire(import.meta.url)('../../lab/scfe-pinning/pinning.js');
 
 test('the centre-centre wire scores as a pass for every slip from 10 to 60 degrees', () => {
@@ -339,8 +341,44 @@ test('page: case selector, shared defs, schematic note, comparison shown after a
   for (const id of ['pn-fov', 'pn-soft', 'pn-grain', 'pn-headg', 'pn-boneg', 'pn-fieldg']) assert.ok(html.includes(`id="${id}"`), id);
   assert.match(html, /feTurbulence/); assert.match(html, /feGaussianBlur/);
   assert.match(html, /id="pn-defs"[^>]*aria-hidden="true"/);
-  assert.match(html, /Schematic, not an anatomical model/);
-  assert.match(html, /It is not an anatomical model, not a radiograph and not a patient image\./, 'limits wording kept');
+  assert.match(html, /Simulated views of real adult bone shapes, not radiographs/); assert.match(html, /slip made by hand/);
+  assert.ok(html.includes('BodyParts3D, &copy; The Database Center for Life Science licensed under') && html.includes('https://creativecommons.org/licenses/by/4.0/'), 'credit line is a licence condition');
+  assert.match(html, /This is not a radiograph and not a patient image\./, 'limits wording kept');
   assert.match(ui, /P\.compareToIdeal\(/); assert.match(ui, /Your wire and the centre-centre wire/);
-  assert.ok(!/<image|\.png|\.jpe?g|\.webp/i.test(html + ui), 'no image files');
+  assert.ok(!/\.png|\.jpe?g|\.webp/i.test(html + ui), 'no image files');
+});
+
+// ---------- the simulated views of real bone (film.js): drawn to match the scoring geometry, never part of it ----------
+const F = createRequire(import.meta.url)(join(process.cwd(), 'lab/scfe-pinning/film.js'));
+const bones = () => { const { parts } = JSON.parse(readFileSync('lab/scfe-pinning/bones.json', 'utf8')), b = gunzipSync(readFileSync('lab/scfe-pinning/bones.bin')); return Object.fromEntries(parts.map((p) => [p.n, F.decode(b, p)])); };
+const each = (s, fn) => { for (let i = 0; i < s.pos.length; i += 3) fn(s.pos[i], s.pos[i + 1], s.pos[i + 2]); };
+
+test('bones: the head fits the scoring sphere and is cut at the scoring growth plate', () => {
+  const B = bones(), a = P.neckAxis(0), n = Math.hypot(a.x, a.y, a.z), along = (x, y, z) => (x * a.x + y * a.y + z * a.z) / n;
+  let far = 0, onSphere = 0, count = 0, top = -99, low = 99;
+  each(B.epi, (x, y, z) => { const r = Math.hypot(x, y, z); far = Math.max(far, r); count++; if (Math.abs(r - P.R) < 1) onSphere++; top = Math.max(top, along(x, y, z)); });
+  each(B.femur, (x, y, z) => { low = Math.min(low, along(x, y, z)); });
+  assert.ok(far < P.R + 1, `no bone more than 1 mm outside the joint surface that is scored: ${far}`); // a real head is not a perfect sphere
+  assert.ok(onSphere / count > 0.5, `most of the head lies on the sphere: ${onSphere / count}`);
+  assert.ok(Math.abs(top - P.PHYSIS) < 0.8 && Math.abs(low - P.PHYSIS) < 0.8, `${top} ${low}`);
+});
+
+test('views: a point of bone is drawn where the wire engine projects it, for AP, lateral and every beam angle', () => {
+  const at = { x: 14, y: -9, z: 6 }, h = 1.5, pos = new Float32Array([h, 0, 0, -h, 0, 0, 0, h, 0, 0, -h, 0, 0, 0, h, 0, 0, -h].map((v, i) => v + [at.x, at.y, at.z][i % 3]));
+  const idx = new Uint32Array([0, 2, 4, 2, 1, 4, 1, 3, 4, 3, 0, 4, 2, 0, 5, 1, 2, 5, 3, 1, 5, 0, 3, 5]), nor = new Float32Array(pos.length).fill(0.577), none = { pos: new Float32Array(0), nor: new Float32Array(0), idx: new Uint32Array(0) };
+  for (const view of ['ap', 'lat', ...Array.from({ length: 36 }, (_, i) => i * 5)]) {
+    const beam = view === 'ap' ? 0 : view === 'lat' ? -90 : view, v = F.view({ epi: { pos, idx, nor }, femur: none, socket: none }, { neckAxis: P.neckAxis, slip: 0, beam });
+    let w = 0, u = 0, t = 0; v.alpha.forEach((a, i) => { w += a; u += a * (i % v.W + 0.5); t += a * (Math.floor(i / v.W) + 0.5); });
+    const q = P.project(at, view); assert.ok(w > 0, String(view));
+    assert.ok(Math.hypot(u / w / 4 - 48 - q.u, -(t / w / 4 - 56) - q.w) < 0.3, `${view}: ${u / w / 4 - 48},${-(t / w / 4 - 56)} against ${q.u},${q.w}`);
+  }
+});
+
+test('slip: the head turns with the scoring growth plate and the femur slides without turning', () => {
+  for (const s of [10, 35, 60]) {
+    const p = F.place(P.neckAxis, s), a = P.neckAxis(s), b = P.neckAxis(0), t = p.turn * Math.PI / 180;
+    assert.ok(Math.abs(b.x * Math.cos(t) - a.x) < 1e-9 && Math.abs(b.x * Math.sin(t) - a.z) < 1e-9 && Math.abs(a.y - b.y) < 1e-9, 'cut face follows neckAxis');
+    assert.ok(p.shift[2] > 0, 'the femur moves forwards, so the head lies behind it');
+  }
+  const src = readFileSync('lab/scfe-pinning/pinning.js', 'utf8'); assert.ok(!/PINFILM|film\.js/.test(src), 'scoring does not read the picture');
 });
