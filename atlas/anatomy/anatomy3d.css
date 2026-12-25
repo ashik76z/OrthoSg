@@ -1,0 +1,58 @@
+/* 3D anatomy page only. Colours come from tokens.css (Darkroom). */
+.a3d-stage{padding:18px 0 28px}
+.a3d-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.a3d-stage button,.a3d-stage select#a3d-find{min-height:44px;border:1px solid var(--osg-control);border-radius:var(--osg-r);background:transparent;color:var(--osg-on-dark);font:600 15px/1.25 var(--sans);padding:8px 14px}
+.a3d-stage select option,.a3d-stage select optgroup{background:var(--osg-dark-2);color:var(--osg-on-dark)}
+.a3d-stage button:hover:not(:disabled){border-color:var(--osg-on-dark)}
+.a3d-stage button:disabled{color:#8397a1;border-color:var(--osg-dark-line);cursor:default}
+.a3d-stage button[aria-pressed="true"]{background:var(--osg-on-dark);border-color:var(--osg-on-dark);color:var(--osg-dark)}
+.a3d-stage :focus-visible{outline-color:var(--osg-focus-dark)}
+.a3d-regions,.a3d-row{display:flex;flex-wrap:wrap;gap:8px}
+.a3d-regions{margin-bottom:14px}
+.a3d-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+#a3d{position:relative;scroll-margin-top:calc(var(--osg-h,84px) + 8px);height:clamp(420px,64vh,680px);border:1px solid var(--osg-dark-line);border-radius:var(--osg-r);overflow:hidden}
+#a3d canvas{display:block;width:100%;height:100%;cursor:grab}
+#a3d canvas:active{cursor:grabbing}
+#a3d canvas:focus-visible{outline-offset:-3px}
+#a3d img{width:100%;height:100%;object-fit:contain}
+#a3d.is-live img{display:none}
+#a3d.is-loading::after{content:"Loading the model";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--osg-dark-2);border:1px solid var(--osg-dark-line);border-radius:var(--osg-r);padding:8px 14px;font-size:14px}
+.a3d-edge{position:absolute;top:50%;font:600 14px/1 var(--sans);color:var(--osg-on-dark-muted);pointer-events:none}
+.a3d-edge-l{left:14px}.a3d-edge-r{right:14px}
+.a3d-views{margin-top:12px}
+.a3d-zoom{display:flex;gap:8px;margin-left:auto}
+.a3d-zoom button{min-width:44px}
+.a3d-stage .a3d-credit{margin-top:12px;color:var(--osg-on-dark-muted);max-width:78ch}
+.a3d-credit a{color:var(--osg-on-dark)}
+.a3d-panel>div:not([hidden]){display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.a3d-name{font:400 30px/1.15 var(--serif);margin:0;min-height:2.3em;display:flex;align-items:flex-end}
+.a3d-name::first-letter{text-transform:uppercase}
+.a3d-kind{margin:-8px 0 0;color:var(--osg-on-dark-muted);font-size:15px;min-height:1.65em}
+.a3d-layers{display:grid;gap:8px;border-top:1px solid var(--osg-dark-line);padding-top:14px}
+.a3d-layers button{display:flex;align-items:center;gap:10px;text-align:left}
+.a3d-layers button::before{content:"";width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 1px var(--osg-dark)}
+.a3d-layers [data-layer=bone]::before{background:#e8dcc3}.a3d-layers [data-layer=soft]::before{background:#9cc7cf}
+.a3d-layers [data-layer=muscle]::before{background:#a9544a}.a3d-layers [data-layer=artery]::before{background:#e23a2c}
+.a3d-stage .a3d-main{background:var(--osg-teal-light);border-color:var(--osg-teal-light);color:var(--osg-dark)}
+.a3d-stage button.a3d-link{color:var(--osg-teal-light);border-color:var(--osg-teal-light)}
+#a3d-quiz h3{font-size:26px;line-height:1.2}
+#a3d-quiz h3:focus{outline:0}
+.a3d-stage .opts button{color:var(--osg-on-dark);background:transparent;border-color:var(--osg-control);border-radius:var(--osg-r)}
+.a3d-stage .opts button[data-state=right]{background:var(--osg-teal-soft);border-color:var(--osg-teal-light);color:var(--osg-ink)}
+.a3d-stage .opts button[data-state=right]::after{content:" ✓"}
+.a3d-stage .opts button[data-state=wrong]{background:var(--osg-bad-soft);border-color:var(--osg-bad);color:var(--osg-ink)}
+.a3d-stage .opts button[data-state=wrong]::after{content:" ✗"}
+.a3d-why{margin:0;min-height:3.3em}
+.a3d-start2{min-height:44px;border:0;border-radius:var(--osg-r);background:var(--teal-ink);color:#fff;font-weight:600;padding:10px 18px}
+@media (max-width:900px){
+  .a3d-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .a3d-fig{display:contents}
+  #a3d{height:min(44vh,460px)}
+  .a3d-panel{order:1}.a3d-views,.a3d-stage .a3d-credit{order:2;margin-top:0}
+  .a3d-regions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px}
+  .a3d-regions button{flex:none}
+  .a3d-zoom{margin-left:0}
+  .a3d-name{font-size:26px;min-height:0}
+  #a3d-quiz h3{font-size:20px}.a3d-why{min-height:1.65em}
+  .a3d-panel>div:not([hidden]){gap:10px}
+}

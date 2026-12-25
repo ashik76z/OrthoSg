@@ -57,7 +57,7 @@ test("Topic pathways are generated from approved registry entries and exact opt-
   if(v){const slug=new URL(v.href,"https://orthosg.org").searchParams.get("card");assert.ok(approved.has(slug));assert.ok(t.steps.some(s=>s.href==="/lab/weak-spots/?w="+encodeURIComponent("viva:"+slug)));}
   assert.ok(t.steps.every(s=>!s.href.includes("fellowship")));
  }
- assert.equal((html.match(/<li data-region=/g)||[]).length,6);
+ assert.equal((html.match(/<li data-region=/g)||[]).length,7);
  assert.ok(rd("search.js").includes("t.title, t.href,"));
  assert.match(rd("index.html"),/href="\/atlas#pathways"/);
 });
