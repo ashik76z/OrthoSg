@@ -52,7 +52,7 @@ test("site-wide search data covers vivas, calculators and drills by the names pe
 
 test("/frcs and /about lead to real pages without a loop; headers are set and the content policy only reports", () => {
   const v = JSON.parse(rd("vercel.json"));
-  const to = Object.fromEntries(v.redirects.map((r) => [r.source, r.destination]));
+  const to = Object.fromEntries(v.redirects.filter((r) => !r.has).map((r) => [r.source, r.destination]));
   assert.deepEqual(to, { "/frcs": "/viva", "/about": "/about.html" });
   const h = Object.fromEntries(v.headers[0].headers.map((x) => [x.key, x.value]));
   assert.equal(h["X-Content-Type-Options"], "nosniff");

@@ -66,6 +66,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:
 .aside a{display:block;text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--line)}.aside a:hover{color:var(--teal-ink)}
 .aside a span{display:block;font-size:13px;color:var(--muted)}
 
+/* key takeaway: sentences repeated from the page itself */
+.tk{margin:0 0 40px;padding:16px 0 18px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.tk p{margin:0;font:400 20px/1.5 var(--serif)}
+.tk .tk-h{font:600 13px/1.4 var(--sans);letter-spacing:.02em;color:var(--teal-ink);margin:0 0 8px}
+
 /* self-check */
 .q{border-top:1px solid var(--line);padding:22px 0}
 .q p.stem{font:400 20px/1.4 var(--serif);margin:0 0 14px}

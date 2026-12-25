@@ -64,7 +64,9 @@ if (!page.includes("Educational simulation tool only. Not for clinical diagnosis
 if ((page.match(/<script src="\/viva\/cards\.js" defer><\/script>/g) ?? []).length !== 1) fail("viva/index.html must load /viva/cards.js once");
 // the weekly change time is a site fact, not a teaching-session time, so that one exact phrase is allowed
 const ROLLOVER = "each Monday at 08:00 Singapore time";
-for (const why of leaks(page.replace(/<header class="osg-shell">[\s\S]*?<\/header>/, "").replace(ROLLOVER, ""))) fail(`viva/index.html contains: ${why}`);
+// the shared footer names the site's editor, so that one exact sentence is allowed, once
+const EDITOR = "Edited by A/Prof Ashik. Not affiliated with or endorsed by any institution.";
+for (const why of leaks(page.replace(/<header class="osg-shell">[\s\S]*?<\/header>/, "").replace(ROLLOVER, "").replace(EDITOR, ""))) fail(`viva/index.html contains: ${why}`);
 
 // listed: in navigation, sitemap, search data and Home; never blocked in robots
 const reg = JSON.parse(rd("content/site/registry.json"));

@@ -15,6 +15,8 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
 import { audit, human as approvalDate, load, statusLine } from "./approvals.mjs";
+import { ENTITY, siteNode, editorNode, siteRef, editorRef, ldTag } from "./entity.mjs";
+import { takeaway } from "./takeaways.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BANNER, NAV, sectionOf, shellHeader, shellFooter, lessonRoute, LESSON, SHELL_ASSETS } from "./shell.mjs";
@@ -225,10 +227,21 @@ home = splice(home, "week", `  <h2 id="week-h">This week</h2>
   <a id="wk-viva" href="/viva">This week’s viva</a>
   <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>
   <a href="/literature/${latestIssue.issue_month}">Latest digest: ${issueName}</a>`, "index.html");
+const LD = "https://schema.org";
+const entityHead = (title, graph) => `<meta name="description" content="${esc(ENTITY.sentence)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(ENTITY.sentence)}">
+${ldTag({ "@context": LD, "@graph": graph })}`;
+const titleOf = (h, f) => dec((h.match(/<title>([^<]+)<\/title>/) ?? fail(`${f}: title`))[1]);
+home = splice(home, "seo", entityHead(titleOf(home, "index.html"), [siteNode, editorNode]), "index.html");
+home = splice(home, "entity", `    <p class="ed-owner">${esc(ENTITY.sentence)} No account needed. <a href="/about.html#ch3">Who is responsible for this site</a></p>`, "index.html");
 out.set("index.html", home);
 
 let about = rd("about.html");
 about = splice(about, "log", logAbout, "about.html");
+about = splice(about, "seo", entityHead(titleOf(about, "about.html"), [
+  { "@type": "AboutPage", url: `${ENTITY.url}about.html`, name: "About OrthoSG", inLanguage: "en-GB", dateModified: log[0].date, isPartOf: { "@id": siteNode["@id"] }, about: { "@id": siteNode["@id"] } }, siteNode, editorNode]), "about.html");
+about = splice(about, "entity", `  <p class="ed-lede" id="ch2">${esc(ENTITY.sentence)}</p>`, "about.html");
 out.set("about.html", about);
 out.set("site-data.js", dataJs);
 
@@ -256,24 +269,27 @@ const seoPage = (file, html, body) => { const s = splice(html, "seo", body, file
 
 for (const a of atlas) {
   const f = `atlas/${a.slug}/index.html`, h = rd(f), url = `${SITE}${a.href}`;
-  const ld = { "@context": "https://schema.org", "@type": "MedicalWebPage", url, name: a.title, description: a.desc, inLanguage: "en-GB",
-    isAccessibleForFree: true, ...(a.approved ? { lastReviewed: iso(a.approved), reviewedBy: { "@type": "Person", name: "Mohd Ashik", honorificPrefix: "A/Prof" } } : {}),
+  const ld = { "@context": "https://schema.org", "@type": ["MedicalWebPage", "LearningResource"], url, name: a.title, description: a.desc, inLanguage: "en-GB",
+    educationalLevel: dec((h.match(/<dt>Level<\/dt><dd>([^<]+)<\/dd>/) ?? fail(`${f}: no "Level" fact`))[1]),
+    // dates come only from the approval record; a page awaiting review states neither a date nor a reviewer
+    isAccessibleForFree: true, author: editorRef, ...(a.approved ? { dateModified: iso(a.approved), lastReviewed: iso(a.approved), reviewedBy: editorRef } : {}),
     audience: { "@type": "Audience", audienceType: "Medical students and orthopaedic trainees" },
-    isPartOf: { "@type": "WebSite", name: "OrthoSG", url: `${SITE}/` } };
-  seoPage(f, h, `${card(h, { title: `${a.title} · OrthoSG Atlas`, desc: a.desc, url, type: "article" })}\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`);
+    isPartOf: siteRef };
+  seoPage(f, h, `${card(h, { title: `${a.title} · OrthoSG Atlas`, desc: a.desc, url, type: "article" })}\n${ldTag(ld)}`);
 }
 // Atlas page furniture (breadcrumb, approval and references, contents, previous and next): tools/site/atlas-pages.mjs
 {
-  const regions = regionsFromIndex(rd("atlas/index.html"), fail);
+  const regions = regionsFromIndex(rd("atlas/index.html"), fail), takes = JSON.parse(rd("content/site/takeaways.json")).pages;
+  for (const s of Object.keys(takes)) if (!atlasBy[s]) fail(`takeaways.json: no atlas page ${s}`);
   atlas.forEach((a, i) => {
     const f = `atlas/${a.slug}/index.html`;
     if (!exists(`/img/atlas-${a.slug}.webp`)) fail(`atlas/index.html: /img/atlas-${a.slug}.webp (the card picture) is missing`);
-    out.set(f, atlasPage({ html: out.get(f) ?? rd(f), file: f, slug: a.slug, title: a.title, approved: a.approved, approval: statusLine(approvalOf(`atlas-${a.slug}`), rd), prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
+    const html = splice(out.get(f) ?? rd(f), "takeaway", takeaway(a.slug, takes[a.slug], rd(f), fail), f);
+    out.set(f, atlasPage({ html, file: f, slug: a.slug, title: a.title, approved: a.approved, approval: statusLine(approvalOf(`atlas-${a.slug}`), rd), prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
   });
 }
 // Section pages: a CollectionPage or LearningResource that lists only live, listed pages.
-const ldTag = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
-const site = { "@type": "WebSite", name: "OrthoSG", url: `${SITE}/` };
+const site = siteRef;
 const learners = { "@type": "Audience", audienceType: "Medical students and orthopaedic trainees" };
 {
   const f = "atlas/index.html", h = rd(f), desc = metaOf(h, /<meta name="description" content="([^"]+)"/);
@@ -304,6 +320,11 @@ ${t.steps.map(step=>`        <li><span>${esc(step.kind)}</span><a href="${esc(st
   const ld = { "@context": "https://schema.org", "@type": "LearningResource", url: `${SITE}/finals`, name: metaOf(h, /<meta property="og:title" content="([^"]+)"/) || "Orthopaedic finals practice prompts",
     description: metaOf(h, /<meta name="description" content="([^"]+)"/), learningResourceType: "Practice prompts", educationalLevel: "Undergraduate medical", inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site };
   seoPage(f, h, ldTag(ld));
+}
+{ // Research: the review label is the one the registry gives this section
+  const f = "research/index.html", h = rd(f), r = resources.find((x) => x.href === "/research"), l = labels[r.review];
+  seoPage(f, h, ldTag({ "@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], url: `${SITE}/research`, name: titleOf(h, f), description: metaOf(h, /<meta name="description" content="([^"]+)"/),
+    creativeWorkStatus: `${l.label}. ${l.about}`, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, editor: editorRef, isPartOf: site }));
 }
 for (const g of games) {
   const f = `games/${g.slug}.html`, h = rd(f);

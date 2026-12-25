@@ -53,6 +53,15 @@ New Atlas pages and games need no registry change: link the page from `atlas/ind
 - The FRCS index consumes the existing generated card bank; planned topics are labelled and not included in rotation until their questions, references and approval hashes have been reviewed. No private teaching schedules or affiliation references in public pages.
 - Run all existing checks and review browser/mobile interactions before deployment. No new dependency, analytics, paid API or backend.
 
+## Search and AI discovery
+
+- `entity` in `content/site/registry.json` holds the one sentence that describes OrthoSG and its editor. The build writes it into the text, search description, sharing card and structured data of Home and About.
+- `content/site/takeaways.json` holds the Key takeaway on each Atlas page. Each entry is a whole sentence copied from that page's approved text; the build stops if the sentence is not on the page. Never write new wording there.
+- Structured data, canonicals and `sitemap.xml` are generated. Atlas dates come from the approval register only.
+- `robots.txt` is open to search and AI crawlers. Unlisted pages (`/fellowship`, `/slides`) are kept out of results by their own `noindex, nofollow` tag and the `X-Robots-Tag` header in `vercel.json`, not by robots.txt.
+- Do not create a top-level `public/` folder: Vercel would then publish only that folder.
+- `node --test tools/site/discovery.test.mjs` checks all of this.
+
 ## Fellowship privacy boundary
 
 The fellowship page is unlisted and accessible by direct URL only. Keep the fellowship resource invisible in the registry, omit links from all public pages and site search, exclude it from the sitemap, preserve the noindex meta tag, and never cache it offline. This is not authentication; the page and public repository must contain no confidential data. The fellowship CI check protects this boundary against accidental relisting.

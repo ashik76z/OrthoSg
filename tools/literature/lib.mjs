@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { shellHeader, shellFooter, SHELL_ASSETS } from "../site/shell.mjs";
+import { siteRef } from "../site/entity.mjs";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -10,6 +11,8 @@ const fmtDate = (d) => { const [y, m, day] = d.split("-"); return [day ? String(
 const fmtMonth = (ym) => { const [y, m] = ym.split("-"); return `${MONTH[+m - 1]} ${y}`; };
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const TIER = { Guideline: 0, I: 0, II: 1, III: 2, IV: 3, V: 4 };
+// the review status an issue states on its page, repeated in its structured data
+const reviewStatus = (x) => x.review_type === "clinician" ? `Reviewed by ${x.reviewed_by} on ${fmtDate(x.reviewed_at.slice(0, 10))}.` : "Summaries use the abstract only, written with AI assistance and checked automatically; not individually reviewed by a clinician.";
 const DESIGNS = ["RCT","Prospective Cohort","Retrospective Cohort","Systematic Review / Meta-Analysis","Clinical Practice Guideline","Registry Study","Other"];
 const TAGS = ["Trauma","Hip & DDH","Spine","Foot & Ankle","Limb Deformity","Neuromuscular","Sports","Infection & Tumour","General Paeds"];
 // Advice phrased as an instruction from us is not allowed; attribute to the authors instead.
@@ -345,7 +348,8 @@ const levelSummary = [0,1,2,3,4].map((i) => `Level ${TIERNAME[i]}: ${arts.filter
 
 // only what the issue file records: dates, sources and the review method; no reviewer is named for an automated issue
 const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: pageTitle, description: pageDesc, inLanguage: "en-GB", isAccessibleForFree: true,
-  isPartOf: { "@type": "CollectionPage", name: "OrthoSG literature digest", url: canonical.replace(/\/\d{4}-\d{2}$/, "") },
+  isPartOf: { "@type": "CollectionPage", name: "OrthoSG literature digest", url: canonical.replace(/\/\d{4}-\d{2}$/, ""), isPartOf: siteRef },
+  ...(sample ? {} : { creativeWorkStatus: reviewStatus(cur) }),
   ...(cur.reviewed_at ? { datePublished: cur.reviewed_at.slice(0, 10) } : {}),
   hasPart: arts.map((a) => ({ "@type": "ScholarlyArticle", name: a.title, sameAs: `https://doi.org/${a.doi}`, identifier: `PMID ${a.pmid}` })) };
 
@@ -441,8 +445,9 @@ h2{margin:0;font:400 30px/1.2 var(--osg-serif)}.issue-block p{margin:8px 0 0;fon
 #main li a:hover .t{color:var(--osg-teal-ink);text-decoration:underline;text-underline-offset:4px}.lv{font:600 13px/2 var(--osg-mono);color:var(--osg-teal-ink)}.t{font:400 19px/1.35 var(--osg-serif)}.m{grid-column:2;font-size:14px;color:var(--osg-slate)}
 @media(max-width:860px){.w{width:calc(100% - 36px)}.issue-block{grid-template-columns:1fr}}`;
   const sha = (t) => `'sha256-${createHash("sha256").update(t).digest("base64")}'`;
-  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: "OrthoSG literature digest", description: desc, inLanguage: "en-GB", isAccessibleForFree: true,
-    hasPart: live.map((x) => ({ "@type": "CollectionPage", name: `Paediatric orthopaedic literature, ${fmtMonth(x.issue_month)}`, url: `${canonical}/${x.issue_month}` })) };
+  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: "OrthoSG literature digest", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, isPartOf: siteRef,
+    ...(live.length && live.every((x) => x.review_type === "automated") ? { creativeWorkStatus: reviewStatus(live[0]) } : {}),
+    hasPart: live.map((x) => ({ "@type": "CollectionPage", creativeWorkStatus: reviewStatus(x), name: `Paediatric orthopaedic literature, ${fmtMonth(x.issue_month)}`, url: `${canonical}/${x.issue_month}` })) };
   const block = (x) => {
     const arts = [...x.articles].sort((a, b) => TIER[a.level_of_evidence] - TIER[b.level_of_evidence]);
     return `<section class="w issue-block" aria-labelledby="i-${x.issue_month}">
