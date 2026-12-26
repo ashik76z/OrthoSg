@@ -187,6 +187,7 @@ const data = {
   games: games.map(({ slug, name, desc }) => ({ slug, name, desc })),
   formats,
   viva: reg.daily.viva_topics.map((t) => ({ topic: t, href: vivaHref(t) })),
+  lessons: lessons.map((L) => ({ id: L.id, title: L.title, href: `/lesson/${L.id}/`, tutor: `/lesson/${L.id}/tutor/`, steps: L.steps.length + 1, kinds: [...L.steps.map((s) => s.kind.toLowerCase()), "review"] })),
   papers: papers.map(({ pmid, title, level, design, meta, cited, href, issue }) => (cited ? { pmid, title, meta, cited: true, href, issue } : { pmid, title, level, design, href, issue })),
   topics,
   vivaCycle: vivaData.cycle,

@@ -44,6 +44,7 @@
     OSG.viva.forEach((v) => add('Finals practice', `Spoken viva: ${v.topic}`, v.href, 'A five-minute viva prompt on this topic', 'Finals', 'viva oral'));
     OSG.games.forEach((g) => add('Practice Lab', g.name, `/games/${g.slug}.html`, g.desc, 'Game', 'game play arcade'));
     OSG.papers.forEach((p) => p.cited ? add('Literature', p.title, p.href, `${p.meta} · citation only, summary awaiting clinician approval`, 'Citation', `paper citation ${p.issue}`) : add('Literature', p.title, p.href, `${p.design} · level of evidence ${p.level}`, `Level ${p.level}`, `paper evidence ${p.issue}`));
+    (OSG.lessons || []).forEach((l) => { add('Lessons', `${l.title}: lesson`, l.href, `${l.steps} steps: ${(l.kinds || []).join(', ')}`, 'Lesson', 'lesson course pathway learn'); add('Lessons', `${l.title}: tutor view`, l.tutor, 'Ten-minute tutor plan and print copy', 'Tutor', 'tutor teach print plan'); });
     OSG.research.forEach((r) => add('Research Studio', r.label, r.href, '', 'Research', 'research project study'));
     OSG.about.forEach((r) => add('About OrthoSG', r.label, r.href, '', 'About', 'about editor review checked feedback error'));
   };
@@ -90,7 +91,7 @@
     flush();
     return span;
   };
-  const ORDER = ['Topics', 'Resources', 'Atlas', 'In Atlas pages', 'Viva cards', 'Calculators', 'Drills', 'Finals practice', 'Literature', 'Practice Lab', 'Research Studio', 'About OrthoSG'];
+  const ORDER = ['Topics', 'Lessons', 'Resources', 'Atlas', 'In Atlas pages', 'Viva cards', 'Calculators', 'Drills', 'Finals practice', 'Literature', 'Practice Lab', 'Research Studio', 'About OrthoSG'];
 
   const lens = el('span', { 'aria-hidden': 'true' });
   lens.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';

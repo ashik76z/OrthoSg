@@ -116,3 +116,13 @@ test("progress stays in this tab: sessionStorage only, Repeat clears it, print o
   els["[data-ls-reset]"]._l.click();
   assert.equal(store.size, 0); assert.equal(els["[data-ls-next]"].href, "/s0");
 });
+
+test("search finds every lesson and its tutor view, and literature citations without levels", () => {
+  const data = JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/, ""));
+  assert.deepEqual(data.lessons.map((l) => l.id).sort(), ids);
+  for (const l of data.lessons) assert.ok(existsSync(join(ROOT, l.href, "index.html")) && existsSync(join(ROOT, l.tutor, "index.html")), l.id);
+  const s = rd("search.js");
+  assert.match(s, /OSG\.lessons \|\| \[\]\)\.forEach/);
+  assert.match(s, /const ORDER = \[[^\]]*'Lessons'/, "a group missing from ORDER is never shown");
+  for (const p of data.papers.filter((x) => x.cited)) assert.ok(!("level" in p) && !("design" in p), p.pmid);
+});
