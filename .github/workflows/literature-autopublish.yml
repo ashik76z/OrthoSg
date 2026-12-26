@@ -1,11 +1,12 @@
-# Silent monthly publishing. Once a day this looks for open literature pull requests
-# (branch literature/YYYY-MM, opened from this repository) that are older than the hold window
-# in content/literature/config.json (72 hours) and do not carry the label "hold".
-# For each, it re-runs every check, marks the issue as published after automated checks
-# (the page says it was not individually reviewed by a clinician), and squash-merges.
-# To stop an issue: add the label "hold" or close the pull request. To review it yourself
-# before then: add the label "clinically-reviewed" (see literature-publish.yml).
-name: Literature auto-publish
+# Daily citation release and exception check. Silence never publishes a summary (owner brief, 26 Dec 2026).
+# Once a day this looks for open literature pull requests (branch literature/YYYY-MM, opened from this repository)
+# older than the hold window in content/literature/config.json (72 hours) and without the label "hold".
+# For each, it removes every summary that lacks a current approval in content/site/approvals.json, so only
+# verified citation metadata and source links reach main, rebuilds every generated file (sw.js last), re-runs
+# every check and squash-merges. If PubMed or Crossref verification fails, nothing is merged and the last good
+# issue stays live. Summaries are published only through literature-publish.yml (the owner's label) or a recorded
+# written approval. A separate step reports an issue that has not arrived, even when the job itself succeeds.
+name: Literature citation release
 on:
   schedule:
     - cron: "23 2 * * *"   # 10:23 SGT daily
@@ -17,7 +18,7 @@ concurrency:
   group: literature-autopublish
   cancel-in-progress: false
 jobs:
-  autopublish:
+  release:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -28,34 +29,46 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with: { node-version: "22" }
-      - name: Publish pull requests whose hold window has passed
+      - name: Release the citations of pull requests whose hold window has passed
         run: |
           set -euo pipefail
-          hours=$(node -e "const c=require('./content/literature/config.json');console.log(c.publish_mode==='auto_after_hold_window'?c.hold_window_hours:-1)")
+          mode=$(node -e "console.log(require('./content/literature/config.json').publish_mode)")
+          if [ "$mode" != "citations_after_hold_window" ]; then echo "Citation release is switched off in config.json ($mode)."; exit 0; fi
+          hours=$(node -e "console.log(require('./content/literature/config.json').hold_window_hours)")
           hold=$(node -e "console.log(require('./content/literature/config.json').hold_label||'hold')")
-          if [ "$hours" -lt 0 ]; then echo "Auto-publish is switched off in config.json."; exit 0; fi
-          cutoff=$(date -u -d "-${hours} hours" +%Y-%m-%dT%H:%M:%SZ)
-          gh pr list --state open --base main --limit 20 \
-            --json number,headRefName,createdAt,isCrossRepository,labels \
-            --jq ".[] | select((.headRefName|test(\"^literature/[0-9]{4}-(0[1-9]|1[0-2])$\")) and (.isCrossRepository|not) and (.createdAt < \"$cutoff\") and ([.labels[].name]|index(\"$hold\")|not)) | \"\(.number) \(.headRefName)\"" > due.txt
-          if [ ! -s due.txt ]; then echo "Nothing due."; exit 0; fi
+          gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" > prs.json
+          node tools/literature/release.mjs due --prs prs.json --hours "$hours" --hold "$hold" > due.txt
+          if [ ! -s due.txt ]; then echo "Nothing due." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git config user.name "orthosg-literature-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           while read -r num branch; do
             month="${branch#literature/}"
             echo "::group::PR #$num ($month)"
             git checkout -B "$branch" "origin/$branch"
-            if node -e "process.exit(require('./content/literature/$month.json').status==='published'?0:1)"; then
-              echo "Already signed off by the owner."
-            else
-              node tools/literature/build.mjs --publish "$month" --automated
+            # verify first: a failed lookup releases nothing and leaves the last good issue in place
+            if ! node tools/literature/verify-pubmed.mjs "$month" --write-notices; then
+              echo "- $month (PR #$num): PubMed or Crossref check failed; nothing released, last good issue kept." >> "$GITHUB_STEP_SUMMARY"
+              echo "::endgroup::"; continue
             fi
-            node tools/literature/build.mjs --check
+            node tools/literature/release.mjs metadata "$month"
+            node tools/literature/build.mjs
             node tools/site/build.mjs
-            node tools/literature/verify-pubmed.mjs "$month"
-            git add content/literature literature index.html home.js about.html site-data.js sitemap.xml
-            git diff --cached --quiet || git commit -m "Literature: publish $month after automated checks"
+            node tools/pwa/build.mjs
+            node tools/literature/build.mjs --check
+            node tools/site/build.mjs --check
+            node tools/pwa/build.mjs --check
+            node tools/site/approvals.mjs --check
+            # every generated output, sw.js included; tooling and workflows are never changed by this job
+            git add -A -- . ':!tools' ':!.github'
+            git diff --cached --quiet || git commit -m "Literature: release $month citations after the hold window (summaries withheld until approved)"
             git push origin "$branch"
-            gh pr merge "$num" --squash --delete-branch --subject "Literature digest: $month"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/pulls/$num/merge" -f merge_method=squash -f commit_title="Literature citations: $month"
+            echo "- $month (PR #$num): citations released; summaries withheld until approved." >> "$GITHUB_STEP_SUMMARY"
             echo "::endgroup::"
           done < due.txt
+      - name: Has this month's issue arrived? (checked separately from job success)
+        if: always()
+        run: |
+          git checkout -q origin/main
+          open=$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '[.[].head.ref | select(test("^literature/"))] | join(",")')
+          node tools/literature/release.mjs arrival --open "$open" | tee -a "$GITHUB_STEP_SUMMARY"

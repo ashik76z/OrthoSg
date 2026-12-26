@@ -12,6 +12,7 @@
 //   node tools/site/build.mjs           write
 //   node tools/site/build.mjs --check   fail if anything committed differs from the data, or a link points nowhere (CI)
 // Zero dependencies (Node 20+). Fails closed.
+import { publicIssue } from "../literature/quarantine.mjs";
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
 import { audit, human as approvalDate, load, statusLine } from "./approvals.mjs";
@@ -82,11 +83,15 @@ for (const t of reg.daily.viva_topics) vivaHref(t);
 
 // Literature: published issues only, newest first
 const litFiles = readdirSync(join(ROOT, "content/literature")).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).sort().reverse();
-const issues = litFiles.map((f) => JSON.parse(rd(`content/literature/${f}`))).filter((d) => d.status === "published");
-const papers = issues.flatMap((d) => d.articles.map((a) => ({
-  pmid: a.pmid, title: a.home_title || a.title, full: a.title, level: a.level_of_evidence, design: a.study_design, meta: a.home_meta,
-  issue: d.issue_month, href: `/literature/${d.issue_month}#p-${a.pmid}`,
-})));
+// Public view only: a paper whose summary is not approved for its exact wording appears as a citation (title, journal, year).
+const litRegister = JSON.parse(rd("content/site/approvals.json"));
+const issues = litFiles.map((f) => publicIssue(JSON.parse(rd(`content/literature/${f}`)), litRegister)).filter((d) => d.status === "published");
+const citeTitle = (t) => { const v = t.replace(/\.$/, "").split(/:\s/)[0]; return v.length > 90 ? v.slice(0, 88).replace(/\s\S*$/, "") + "…" : v; };
+const papers = issues.flatMap((d) => d.articles.map((a) => a.withheld
+  ? { pmid: a.pmid, title: citeTitle(a.title), full: a.title, level: null, design: null, meta: `${a.journal_abbrev} ${a.published_date.slice(0, 4)}`, year: a.published_date.slice(0, 4), cited: true,
+      issue: d.issue_month, href: `/literature/${d.issue_month}#p-${a.pmid}` }
+  : { pmid: a.pmid, title: a.home_title || a.title, full: a.title, level: a.level_of_evidence, design: a.study_design, meta: a.home_meta, year: a.published_date.slice(0, 4),
+      issue: d.issue_month, href: `/literature/${d.issue_month}#p-${a.pmid}` }));
 for (const p of papers) if (!existsSync(join(ROOT, "literature", p.issue, "index.html"))) fail(`literature/${p.issue}/ not built`);
 const latestIssue = issues[0];
 
@@ -136,7 +141,7 @@ const topics = reg.topics.map((t) => {
   if (t.papers) {
     const re = new RegExp(t.papers, "i");
     papers.filter((p) => re.test(p.full) || re.test(p.title)).slice(0, 2)
-      .forEach((p) => steps.push({ kind: `Literature · Level ${p.level}`, label: p.title, href: p.href }));
+      .forEach((p) => steps.push({ kind: p.cited ? `Literature · citation, ${p.year}` : `Literature · Level ${p.level}`, label: p.title, href: p.href }));
   }
   for (const s of t.games ?? []) { const g = gameBy[s] ?? fail(`topic ${t.id}: no game ${s}`); steps.push({ kind: "Practice lab", label: g.name, href: `/games/${g.slug}.html` }); }
   if (t.viva_card) steps.push({ kind: "Review · optional", label: "Add to My weak spots", href: `/lab/weak-spots/?w=${encodeURIComponent("viva:"+t.viva_card)}` });
@@ -176,7 +181,7 @@ const data = {
   games: games.map(({ slug, name, desc }) => ({ slug, name, desc })),
   formats,
   viva: reg.daily.viva_topics.map((t) => ({ topic: t, href: vivaHref(t) })),
-  papers: papers.map(({ pmid, title, level, design, href, issue }) => ({ pmid, title, level, design, href, issue })),
+  papers: papers.map(({ pmid, title, level, design, meta, cited, href, issue }) => (cited ? { pmid, title, meta, cited: true, href, issue } : { pmid, title, level, design, href, issue })),
   topics,
   vivaCycle: vivaData.cycle,
   vivaCards: vivaData.cards.map(({ slug, title, week, aliases }) => ({ slug, title, week, aliases })),

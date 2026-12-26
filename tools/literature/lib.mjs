@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { shellHeader, shellFooter, SHELL_ASSETS } from "../site/shell.mjs";
 import { siteRef } from "../site/entity.mjs";
+import { hasInterpretation, dmy } from "./quarantine.mjs";
+export { publicIssue, metadataOnly, archiveState, ARCHIVE_DAYS } from "./quarantine.mjs";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -12,7 +14,12 @@ const fmtMonth = (ym) => { const [y, m] = ym.split("-"); return `${MONTH[+m - 1]
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const TIER = { Guideline: 0, I: 0, II: 1, III: 2, IV: 3, V: 4 };
 // the review status an issue states on its page, repeated in its structured data
-const reviewStatus = (x) => x.review_type === "clinician" ? `Reviewed by ${x.reviewed_by} on ${fmtDate(x.reviewed_at.slice(0, 10))}.` : "Summaries use the abstract only, written with AI assistance and checked automatically; not individually reviewed by a clinician.";
+// Citation metadata may be released automatically; a summary appears only once Ashik has approved its exact wording.
+const approvedOf = (x) => x.articles.filter((a) => !a.withheld).length;
+const reviewStatus = (x) => { const n = approvedOf(x), all = x.articles.length;
+  if (!n) return `Citations only, checked against PubMed and Crossref. ${all === 1 ? "The summary is" : "Summaries are"} withheld until a clinician approves the exact wording.`;
+  return `${n === all ? "Every summary" : `${n} of ${all} summaries`} approved by a clinician for this exact wording${n < all ? "; the rest are citations only until approved" : ""}.`; };
+export const WITHHELD_LINE = "Citation only. The summary is withheld until a clinician approves the exact wording.";
 const DESIGNS = ["RCT","Prospective Cohort","Retrospective Cohort","Systematic Review / Meta-Analysis","Clinical Practice Guideline","Registry Study","Other"];
 const TAGS = ["Trauma","Hip & DDH","Spine","Foot & Ankle","Limb Deformity","Neuromuscular","Sports","Infection & Tumour","General Paeds"];
 // Advice phrased as an instruction from us is not allowed; attribute to the authors instead.
@@ -24,10 +31,11 @@ export function check(issue) {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(issue.issue_month)) e.push("issue_month");
   if (!["draft", "published"].includes(issue.status)) e.push(`status ${issue.status}`);
   if (issue.status === "published") {
-    if (!["clinician", "automated"].includes(issue.review_type)) e.push("a published issue needs review_type clinician or automated");
+    // "automated" (publication after a silent hold window) is no longer a way to publish interpretation.
+    if (!["clinician", "metadata"].includes(issue.review_type)) e.push("a published issue needs review_type clinician or metadata (automated publication of summaries was retired on 26 Dec 2026)");
     if (!issue.reviewed_at) e.push("a published issue needs reviewed_at");
     if (issue.review_type === "clinician" && !issue.reviewed_by) e.push("a clinician-reviewed issue needs reviewed_by");
-    if (issue.review_type === "automated" && issue.reviewed_by) e.push("an automated issue must not name a reviewer");
+    if (issue.review_type === "metadata" && issue.reviewed_by) e.push("a citation-only release must not name a reviewer");
   }
   const am = issue.audit_metadata ?? {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(am.window_from ?? "") || !/^\d{4}-\d{2}-\d{2}$/.test(am.window_to ?? "") || am.window_from > am.window_to) e.push("audit_metadata window_from/window_to");
@@ -39,6 +47,9 @@ export function check(issue) {
     if (!/^\d{7,9}$/.test(id)) e.push(`pmid ${id}`);
     if (seen.has(id)) e.push(`duplicate pmid ${id}`); seen.add(id);
     if (!/^10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+$/.test(a.doi)) e.push(`doi ${a.doi}`);
+    for (const k of ["title", "authors_short", "journal_abbrev"]) if (!a[k]) e.push(`${k} ${id}`);
+    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(a.published_date ?? "")) e.push(`published_date ${id}`);
+    if (!hasInterpretation(a)) continue; // a citation-only entry carries nothing else to check
     if (!(a.level_of_evidence in TIER)) e.push(`level ${id}`);
     if (!["journal", "assigned"].includes(a.loe_source)) e.push(`loe_source ${id}`);
     if (!DESIGNS.includes(a.study_design)) e.push(`design ${id}`);
@@ -59,7 +70,10 @@ export function check(issue) {
 export function renderPage(issues, cur, { canonical }) {
 const sample = cur.status !== "published";
 
-const arts = [...cur.articles].sort((a, b) => TIER[a.level_of_evidence] - TIER[b.level_of_evidence]);
+// cur is the public view (quarantine.mjs publicIssue): approved summaries, and the rest as citations only.
+const arts = cur.articles.filter((a) => !a.withheld).sort((a, b) => TIER[a.level_of_evidence] - TIER[b.level_of_evidence]);
+const cites = cur.articles.filter((a) => a.withheld);
+const released = cur.reviewed_at ? cur.reviewed_at.slice(0, 10) : null;
 const tags = TAGS.filter((t) => arts.some((a) => a.subspecialty_tags.includes(t)));
 const surname = (a) => a.authors_short.split(" ")[0];
 const year = (a) => a.published_date.slice(0, 4);
@@ -86,6 +100,7 @@ const entry = (a) => `
     <p class="kicker">Level ${esc(a.level_of_evidence)} <span>${a.loe_source === "journal" ? "as stated by the journal" : "assigned by us"}</span></p>
     <h3>${esc(a.title.replace(/\.$/, ""))}</h3>
     <p class="byline">${esc(a.authors_short)} <i>${esc(a.journal_abbrev)}</i> ${esc(fmtDate(a.published_date))}</p>
+    <p class="approved-line">Approved for publication by ${esc(a.approval.by)}, ${esc(dmy(a.approval.on))}. Revision ${esc(a.approval.hash.slice(0, 7))}.</p>
     <dl class="facts">
       <div><dt>Design</dt><dd>${esc(a.study_design)}</dd></div>
       ${a.sample_size ? `<div><dt>Sample</dt><dd>${esc(a.sample_size)}</dd></div>` : ""}
@@ -118,7 +133,20 @@ const entry = (a) => `
   </div>
 </article>`;
 
+const citeEntry = (a) => `
+<li class="cite-only" id="p-${esc(a.pmid)}" tabindex="-1">
+  <h3>${esc(a.title.replace(/\.$/, ""))}</h3>
+  <p class="byline">${esc(a.authors_short)} <i>${esc(a.journal_abbrev)}</i> ${esc(fmtDate(a.published_date))}</p>
+  ${(a.notices ?? []).map((n) => `<p class="flag" role="note"><b>${n.type === "retraction" ? "Retracted." : n.type === "correction" ? "Corrected." : "Expression of concern."}</b> ${esc(n.text)}</p>`).join("")}
+  ${(cur.withdrawals ?? []).filter((w) => w.pmid === a.pmid).map((w) => `<p class="flag" role="note"><b>Summary withdrawn ${esc(dmy(w.on))}.</b> ${esc(w.reason)}</p>`).join("")}
+  <p class="held">${a.record ? `<strong>${a.record.status === "withheld" ? "Withheld pending clinical review." : "Clinical review pending: this revision is not yet approved."}</strong> ${esc(a.record.reason)} Revision ${esc(a.record.revision.slice(0, 7))}.` : WITHHELD_LINE}</p>
+  <p class="actions"><a class="link" href="https://doi.org/${esc(a.doi)}" rel="noopener noreferrer">Full text</a> <a class="link" href="https://pubmed.ncbi.nlm.nih.gov/${esc(a.pmid)}/" rel="noopener noreferrer">PubMed ${esc(a.pmid)}</a></p>
+</li>`;
+
 const css = `
+.cites{list-style:none;margin:0;padding:24px 0 8px;display:grid;gap:16px}.cite-only{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 26px;scroll-margin-top:90px}
+.cite-only h3{font:500 21px/1.3 var(--serif);margin:0}.held{margin:10px 0 0;font-size:15px;color:var(--muted)}.cite-only .actions{margin-top:8px;border:0;padding:0}
+.approved-line{margin:6px 0 0;font-size:13px;color:var(--muted)}.lit-archive{margin:14px 0 0;font-size:15px;color:var(--muted)}.lit-archive.archived{color:#7a2e12;font-weight:600}
 :root{--t0:#0d4a3e;--t1:#1d6b59;--t2:#4b8f7b;--t3:#8bb7a8;--t4:#c4d9d0}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
@@ -339,19 +367,19 @@ const isHub = !/\/\d{4}-\d{2}$/.test(canonical);
 const pageTitle = isHub
   ? "Monthly paediatric orthopaedic literature digest · OrthoSG"
   : `Paediatric orthopaedic literature, ${fmtMonth(cur.issue_month)} · OrthoSG`;
-const pageDesc = isHub
-  ? "A monthly digest of new paediatric orthopaedic papers from PubMed, with study design, level of evidence, PICO and limitations. AI-assisted abstract summaries, not individually clinician reviewed."
-  : `Paediatric orthopaedic papers for ${fmtMonth(cur.issue_month)}: study design, level of evidence, PICO and limitations. AI-assisted abstract summaries, not individually clinician reviewed.`;
+const pageDesc = arts.length
+  ? `Paediatric orthopaedic papers for ${fmtMonth(cur.issue_month)}: ${reviewStatus(cur)}`
+  : `Paediatric orthopaedic papers for ${fmtMonth(cur.issue_month)}, as citations checked against PubMed. Summaries are withheld until a clinician approves the exact wording.`;
 const m = cur.audit_metadata;
 const range = `${fmtDate(m.window_from)} and ${fmtDate(m.window_to)}`;
-const levelSummary = [0,1,2,3,4].map((i) => `Level ${TIERNAME[i]}: ${arts.filter((a) => TIER[a.level_of_evidence] === i).length}`).join(". ");
+const levelSummary = !arts.length ? "" : [0,1,2,3,4].map((i) => `Level ${TIERNAME[i]}: ${arts.filter((a) => TIER[a.level_of_evidence] === i).length}`).join(". ");
 
 // only what the issue file records: dates, sources and the review method; no reviewer is named for an automated issue
 const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: pageTitle, description: pageDesc, inLanguage: "en-GB", isAccessibleForFree: true,
   isPartOf: { "@type": "CollectionPage", name: "OrthoSG literature digest", url: canonical.replace(/\/\d{4}-\d{2}$/, ""), isPartOf: siteRef },
   ...(sample ? {} : { creativeWorkStatus: reviewStatus(cur) }),
   ...(cur.reviewed_at ? { datePublished: cur.reviewed_at.slice(0, 10) } : {}),
-  hasPart: arts.map((a) => ({ "@type": "ScholarlyArticle", name: a.title, sameAs: `https://doi.org/${a.doi}`, identifier: `PMID ${a.pmid}` })) };
+  hasPart: cur.articles.map((a) => ({ "@type": "ScholarlyArticle", name: a.title, sameAs: `https://doi.org/${a.doi}`, identifier: `PMID ${a.pmid}` })) };
 
 return (`<!doctype html>
 <html lang="en-GB">
@@ -387,34 +415,37 @@ ${shellHeader("/literature")}
   <div>
     <p class="eyebrow">Monthly digest</p>
     <h1>Paediatric orthopaedic literature <span class="issue">${esc(fmtMonth(cur.issue_month))}</span></h1>
-    <p class="lede">${arts.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(range)}, chosen for study design and relevance to clinic. For healthcare professionals. Each summary is based on the abstract only${cur.review_type === "automated" ? ", written with AI assistance and checked automatically against PubMed, not reviewed individually by a clinician" : ""}.</p>
-    <ul class="facts-row" aria-label="This issue"><li>${arts.length} ${arts.length === 1 ? "paper" : "papers"}</li><li>${arts[0].level_of_evidence === arts[arts.length - 1].level_of_evidence ? `Level ${esc(arts[0].level_of_evidence)}` : `Levels ${esc(arts[0].level_of_evidence)}–${esc(arts[arts.length - 1].level_of_evidence)}`}</li><li>${cur.status === "published" ? `Published ${esc(fmtDate(cur.reviewed_at.slice(0, 10)))}` : "Draft"}</li></ul>
+    <p class="lede">${cur.articles.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(range)}, chosen for study design and relevance to clinic. For healthcare professionals. ${esc(reviewStatus(cur))}${arts.length ? " Each summary is based on the abstract only." : ""}</p>
+    <ul class="facts-row" aria-label="This issue"><li>${cur.articles.length} ${cur.articles.length === 1 ? "paper" : "papers"}</li>${arts.length ? `<li>${arts[0].level_of_evidence === arts[arts.length - 1].level_of_evidence ? `Level ${esc(arts[0].level_of_evidence)}` : `Levels ${esc(arts[0].level_of_evidence)}–${esc(arts[arts.length - 1].level_of_evidence)}`}</li>` : "<li>Citations only</li>"}<li>${cur.status === "published" ? `Released ${esc(fmtDate(released))}` : "Draft"}</li></ul>
+    ${released && cur.status === "published" ? `<p class="lit-archive" data-lit-issued="${esc(released)}">Latest issue, released ${esc(fmtDate(released))}.</p>` : ""}
   </div>
   <figure class="art"><img src="/img/literature-hero.webp" alt="" width="1200" height="1088" fetchpriority="high" decoding="async"></figure>
 </section>
-<section class="w" aria-labelledby="g-h">
-  <div class="glancehead"><h2 id="g-h">In this issue</h2><p>Ordered by level of evidence</p></div>
+${arts.length ? `<section class="w" aria-labelledby="g-h">
+  <div class="glancehead"><h2 id="g-h">Approved summaries</h2><p>Ordered by level of evidence</p></div>
   <ol class="glance" id="glance">${arts.map(row).join("")}</ol>
 </section>
 <details class="w pyramid-disclosure"><summary>Explore the evidence pyramid</summary><section class="pyr" aria-labelledby="pyr-h">
-  <div class="stage"><canvas id="pyr" tabindex="0" role="img" aria-label="Evidence pyramid for this issue. ${esc(levelSummary)}. Arrow keys turn it."></canvas><div class="tip" id="tip" aria-hidden="true"></div></div>
-  <div><h2 id="pyr-h">Evidence pyramid</h2><p class="stagecap">Each marker is one paper, placed by its level of evidence. Drag to turn, or select a marker to open the paper.</p></div>
+  <div class="stage"><canvas id="pyr" tabindex="0" role="img" aria-label="Evidence pyramid for the approved summaries. ${esc(levelSummary)}. Arrow keys turn it."></canvas><div class="tip" id="tip" aria-hidden="true"></div></div>
+  <div><h2 id="pyr-h">Evidence pyramid</h2><p class="stagecap">Each marker is one paper with an approved summary, placed by its level of evidence. Drag to turn, or select a marker to open the paper.</p></div>
 </section></details>
 <div class="tools"><div class="w">
   <div class="seg" role="group" aria-label="Subspecialty"><button type="button" data-f="all" aria-pressed="true">All</button>${tags.map((t) => `<button type="button" data-f="${esc(slug(t))}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
   <div class="seg" role="group" aria-label="Order"><button type="button" data-s="level" aria-pressed="true">Strongest evidence</button><button type="button" data-s="date" aria-pressed="false">Newest</button></div>
   <label class="switch"><input type="checkbox" id="hidesum"> Appraise first (hide findings)</label>
-</div></div>
+</div></div>` : ""}
 <div class="w">
-  <div class="papers" id="papers">${arts.map(entry).join("")}</div>
+  ${arts.length ? `<div class="papers" id="papers">${arts.map(entry).join("")}</div>` : ""}
+  ${cites.length ? `<section aria-labelledby="c-h"><div class="glancehead"><h2 id="c-h">${arts.length ? "Citations awaiting clinician approval" : "Papers in this issue"}</h2><p>Title, authors and journal as PubMed records them</p></div>
+  <ol class="cites">${cites.map(citeEntry).join("")}</ol></section>` : ""}
   <section class="end" aria-labelledby="m-h">
     <p class="caution"><b>Before you change practice</b>Abstracts can leave out harms, losses to follow-up and analysis problems that appear in the full paper. Read the full text before changing practice.</p>
     <details class="method-disclosure"><summary><h2 id="m-h">How this issue was put together</h2></summary>
     <ol class="steps">
       <li>PubMed was searched for papers added between ${esc(range)} in core paediatric orthopaedic journals.</li>
-      <li>Papers were ranked by study design and clinical relevance. Summaries draw only on each abstract.</li>
+      <li>Papers were ranked by study design and clinical relevance. Draft summaries draw only on each abstract.</li>
       <li>Each PMID, DOI and title was matched against its PubMed record. Papers that failed were removed (${m.dropped_count} this month).</li>
-      <li>${cur.status !== "published" ? "Awaiting publication." : cur.review_type === "clinician" ? `Reviewed by ${esc(cur.reviewed_by)} on ${esc(fmtDate(cur.reviewed_at.slice(0, 10)))} before publication.` : `Published on ${esc(fmtDate(cur.reviewed_at.slice(0, 10)))} after the automated checks above. Not individually reviewed by a clinician.`}</li>
+      <li>${cur.status !== "published" ? "Awaiting release." : `Citations released on ${esc(fmtDate(released))} after the checks above. A summary appears only after a clinician approves its exact wording; any later change withdraws it until approved again.`}</li>
     </ol></details>
     ${issues.filter((x) => x !== cur && x.status === "published").length ? `<h2>Past issues</h2><ul>${issues.filter((x) => x !== cur && x.status === "published").map((x) => `<li><a href="/literature/${esc(x.issue_month)}">${esc(fmtMonth(x.issue_month))}</a>, ${x.articles.length} papers</li>`).join("")}</ul>` : ""}
     <p>Bibliographic data from <a href="https://pubmed.ncbi.nlm.nih.gov/" rel="noopener noreferrer">PubMed</a>, US National Library of Medicine. No patient data. Generated ${esc(fmtDate(cur.generated_at.slice(0, 10)))}.</p>
@@ -422,9 +453,10 @@ ${shellHeader("/literature")}
 </div>
 </main>
 ${shellFooter}
-<div class="dock" id="dock" role="region" aria-label="My list"><span id="dockn"></span><label class="keep"><input type="checkbox" id="keeplist"> Keep on this device</label><button type="button" id="export">Copy list</button></div>
+${arts.length ? `<div class="dock" id="dock" role="region" aria-label="My list"><span id="dockn"></span><label class="keep"><input type="checkbox" id="keeplist"> Keep on this device</label><button type="button" id="export">Copy list</button></div>
 <p id="status" class="sr" role="status" aria-live="polite"></p>
-<script>${js}</script>
+<script>${js}</script>` : ""}
+<script src="/lit-archive.js" defer></script>
 </body>
 </html>
 `);
@@ -435,7 +467,7 @@ ${shellFooter}
 export function renderIndex(issues, { canonical }) {
   const live = issues.filter((x) => x.status === "published");
   const title = "Paediatric orthopaedic literature digest · OrthoSG";
-  const desc = "Monthly abstract-based digest of paediatric orthopaedic papers, with study design, level of evidence, sources and limitations.";
+  const desc = "Monthly digest of new paediatric orthopaedic papers from PubMed. Citations are checked automatically; a summary appears only after a clinician approves its exact wording.";
   const js = `const go=()=>{const m=/^#p-\\d+$/.exec(location.hash),a=m&&document.querySelector("a[data-p='"+m[0].slice(3)+"']");if(a)location.replace(a.href)};go();addEventListener("hashchange",go);`;
   const css = `*{box-sizing:border-box}body{margin:0;background:var(--osg-paper);color:var(--osg-ink);font:400 17px/1.6 var(--osg-sans)}
 .w{width:min(1180px,calc(100% - 64px));margin:0 auto}.intro{padding:clamp(28px,4vw,56px) 0 12px}.intro h1{margin:0}.lede{max-width:60ch;margin:14px 0 0;font-size:19px;color:var(--osg-slate)}
@@ -443,18 +475,24 @@ export function renderIndex(issues, { canonical }) {
 h2{margin:0;font:400 30px/1.2 var(--osg-serif)}.issue-block p{margin:8px 0 0;font-size:15px;color:var(--osg-slate)}.issue-block .button{margin-top:16px}
 #main ol{list-style:none;margin:0;padding:0}#main li{border-bottom:1px solid var(--osg-line);scroll-margin-top:140px}#main li a{display:grid;grid-template-columns:44px 1fr;gap:0 12px;padding:12px 0;min-height:44px;color:inherit;text-decoration:none}
 #main li a:hover .t{color:var(--osg-teal-ink);text-decoration:underline;text-underline-offset:4px}.lv{font:600 13px/2 var(--osg-mono);color:var(--osg-teal-ink)}.t{font:400 19px/1.35 var(--osg-serif)}.m{grid-column:2;font-size:14px;color:var(--osg-slate)}
+.lit-archive{color:var(--osg-slate);font-size:15px}.lit-archive.archived{color:#7a2e12;font-weight:600}
 @media(max-width:860px){.w{width:calc(100% - 36px)}.issue-block{grid-template-columns:1fr}}`;
   const sha = (t) => `'sha256-${createHash("sha256").update(t).digest("base64")}'`;
   const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: "OrthoSG literature digest", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, isPartOf: siteRef,
-    ...(live.length && live.every((x) => x.review_type === "automated") ? { creativeWorkStatus: reviewStatus(live[0]) } : {}),
+    ...(live.length ? { creativeWorkStatus: reviewStatus(live[0]) } : {}),
     hasPart: live.map((x) => ({ "@type": "CollectionPage", creativeWorkStatus: reviewStatus(x), name: `Paediatric orthopaedic literature, ${fmtMonth(x.issue_month)}`, url: `${canonical}/${x.issue_month}` })) };
   const block = (x) => {
-    const arts = [...x.articles].sort((a, b) => TIER[a.level_of_evidence] - TIER[b.level_of_evidence]);
+    const ok = x.articles.filter((a) => !a.withheld).sort((a, b) => TIER[a.level_of_evidence] - TIER[b.level_of_evidence]);
+    const arts = [...ok, ...x.articles.filter((a) => a.withheld)];
+    const short = (t) => { const v = t.replace(/\.$/, "").split(/:\s/)[0]; return v.length > 90 ? v.slice(0, 88).replace(/\s\S*$/, "") + "…" : v; };
+    const li = (a) => a.withheld
+      ? `<li id="p-${esc(a.pmid)}"><a data-p="${esc(a.pmid)}" href="/literature/${x.issue_month}#p-${esc(a.pmid)}"><span class="lv" title="Citation only">Cit.</span><span class="t">${esc(short(a.title))}</span><span class="m">${esc(a.journal_abbrev)} ${esc(a.published_date.slice(0, 4))}. Citation only, summary awaiting clinician approval</span></a></li>`
+      : `<li id="p-${esc(a.pmid)}"><a data-p="${esc(a.pmid)}" href="/literature/${x.issue_month}#p-${esc(a.pmid)}"><span class="lv" title="Level of evidence ${esc(a.level_of_evidence)}">${esc(a.level_of_evidence)}</span><span class="t">${esc(a.home_title)}</span><span class="m">${esc(a.home_meta)}</span></a></li>`;
     return `<section class="w issue-block" aria-labelledby="i-${x.issue_month}">
   <div><h2 id="i-${x.issue_month}">${esc(fmtMonth(x.issue_month))}</h2>
-    <p>${arts.length} papers from ${x.audit_metadata.candidates_fetched} added to PubMed. ${x.review_type === "clinician" ? `Reviewed by ${esc(x.reviewed_by)} on ${esc(fmtDate(x.reviewed_at.slice(0, 10)))}.` : `Published ${esc(fmtDate(x.reviewed_at.slice(0, 10)))}. Summaries use the abstract only, written with AI assistance and checked automatically; not individually reviewed by a clinician.`}</p>
+    <p>${arts.length} papers from ${x.audit_metadata.candidates_fetched} added to PubMed. Released ${esc(fmtDate(x.reviewed_at.slice(0, 10)))}. ${esc(reviewStatus(x))}</p>
     <a class="button" href="/literature/${x.issue_month}">Read the ${esc(fmtMonth(x.issue_month))} issue</a></div>
-  <ol>${arts.map((a) => `<li id="p-${esc(a.pmid)}"><a data-p="${esc(a.pmid)}" href="/literature/${x.issue_month}#p-${esc(a.pmid)}"><span class="lv" title="Level of evidence ${esc(a.level_of_evidence)}">${esc(a.level_of_evidence)}</span><span class="t">${esc(a.home_title)}</span><span class="m">${esc(a.home_meta)}</span></a></li>`).join("\n")}</ol>
+  <ol>${arts.map(li).join("\n")}</ol>
 </section>`;
   };
   return `<!doctype html>
@@ -490,10 +528,12 @@ ${shellHeader("/literature")}
   <h1>Literature digest</h1>
   <p class="lede">A few new paediatric orthopaedic papers each month, chosen for study design and relevance to clinic. Read the full paper before changing practice.</p>
 </section>
+${live.length ? `<p class="w lit-archive" data-lit-issued="${esc(live[0].reviewed_at.slice(0, 10))}">Latest issue, released ${esc(fmtDate(live[0].reviewed_at.slice(0, 10)))}.</p>` : ""}
 ${live.map(block).join("\n")}
 </main>
 ${shellFooter}
 <script>${js}</script>
+<script src="/lit-archive.js" defer></script>
 </body>
 </html>
 `;

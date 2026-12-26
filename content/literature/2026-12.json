@@ -22,29 +22,7 @@
       "title": "Medial Open Reduction for Developmental Dysplasia of the Hip Compared to Delayed Anterior Approach: Is there a Difference at Skeletal Maturity?",
       "authors_short": "Stoddart M et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2027-01",
-      "subspecialty_tags": [
-        "Hip & DDH"
-      ],
-      "study_design": "Prospective Cohort",
-      "level_of_evidence": "II",
-      "sample_size": "27 hips (23 children) MOR; 20 hips (19 children) AOR",
-      "pico": {
-        "population": "Children with DDH after failed closed reduction or late presentation, followed to skeletal maturity",
-        "intervention": "Medial open reduction (MOR)",
-        "comparator": "Delayed anterolateral open reduction (AOR)",
-        "outcome": "Proximal femoral growth disturbance (PFGD) in 19% after MOR and 30% after AOR. MOR needed more secondary procedures for persisting dysplasia; AOR had more young-adult osteoarthritis, with two total hip replacements."
-      },
-      "monday_clinic_takeaway": "In this cohort, spica abduction of 60 degrees or more after medial open reduction was strongly associated with growth disturbance. The authors advise keeping abduction below 60 degrees.",
-      "key_limitations": [
-        "Small cohorts (27 and 20 hips) with no randomisation between approaches",
-        "The abstract gives no comparative statistics for the main outcomes"
-      ],
-      "loe_source": "journal",
-      "flags": [],
-      "home_title": "Medial vs anterior open reduction for DDH, followed to skeletal maturity",
-      "home_meta": "Prospective cohort, 27 and 20 hips",
-      "home_finding": "In this cohort, spica abduction of 60 degrees or more after medial open reduction was strongly associated with growth disturbance."
+      "published_date": "2027-01"
     },
     {
       "id": "sch-type3-ed-closed-reduction",
@@ -53,31 +31,7 @@
       "title": "Safety and Clinical Impact of Emergency Department Closed Reduction for Gartland Type III Supracondylar Humerus Fractures.",
       "authors_short": "Kelley NH et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2026-11-16",
-      "subspecialty_tags": [
-        "Trauma"
-      ],
-      "study_design": "Retrospective Cohort",
-      "level_of_evidence": "III",
-      "sample_size": "112 patients (54 reduced, 58 not reduced)",
-      "pico": {
-        "population": "Children with extension-type Gartland III supracondylar humerus fractures at one level 1 trauma centre over 5 years",
-        "intervention": "Closed reduction in the emergency department by orthopaedic residents before fixation",
-        "comparator": "Splinting in situ without reduction",
-        "outcome": "No vascular injuries with reduction. Six unreduced patients with normal initial exams developed new neurological deficits while awaiting surgery (P=0.03). Better radiographic alignment after reduction."
-      },
-      "monday_clinic_takeaway": "No vascular injuries were observed among the 54 children who underwent reduction in this retrospective series. Alignment improved after reduction. New nerve deficits appeared only in the group left unreduced while waiting for theatre.",
-      "key_limitations": [
-        "Retrospective, single centre; the decision to reduce was not randomised",
-        "Neurological deficits were assessed in a non-blinded, retrospective chart review"
-      ],
-      "loe_source": "journal",
-      "flags": [
-        "The abstract reports injury-to-theatre times of 21.0 h (not reduced) and 17.0 h (reduced) but says the unreduced group was faster. Check the full text."
-      ],
-      "home_title": "Emergency department closed reduction for Gartland III supracondylar fractures",
-      "home_meta": "Retrospective cohort, 112 children",
-      "home_finding": "No vascular injuries followed ED reduction; new nerve deficits appeared only in children left unreduced while waiting for theatre."
+      "published_date": "2026-11-16"
     },
     {
       "id": "ddh-pavlik-3d-ultrasound",
@@ -86,29 +40,7 @@
       "title": "3D Ultrasound Measurements Better Predict Residual Acetabular Dysplasia Following Successful Pavlik Treatment of DDH Compared With 2D Metrics Alone.",
       "authors_short": "Blanchard S et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2026-11-17",
-      "subspecialty_tags": [
-        "Hip & DDH"
-      ],
-      "study_design": "Retrospective Cohort",
-      "level_of_evidence": "III",
-      "sample_size": "138 hips in 83 patients",
-      "pico": {
-        "population": "Infants with DDH treated successfully in a Pavlik harness with 3D ultrasound before treatment",
-        "intervention": "3D ultrasound metrics, including acetabular contact angle (ACA)",
-        "comparator": "Conventional 2D ultrasound metrics",
-        "outcome": "16.6% had radiographic dysplasia at 6 months. Weaning before 81 days (OR 4.34) and ACA at wean below 50 degrees (OR 2.94) predicted residual dysplasia."
-      },
-      "monday_clinic_takeaway": "One in six hips judged normal on 2D ultrasound at Pavlik wean still had radiographic dysplasia at 6 months. The authors conclude that conventional 2D criteria for a normal hip may not be enough.",
-      "key_limitations": [
-        "Even with 3D variables, the model's sensitivity was only 19%",
-        "3D ultrasound is not widely available, and the study is retrospective"
-      ],
-      "loe_source": "journal",
-      "flags": [],
-      "home_title": "3D ultrasound and residual dysplasia after Pavlik treatment",
-      "home_meta": "Retrospective cohort, 138 hips",
-      "home_finding": "About one in six hips judged normal on 2D ultrasound at wean still had radiographic dysplasia at 6 months."
+      "published_date": "2026-11-17"
     },
     {
       "id": "ddh-surveillance-normal-screening-us",
@@ -117,29 +49,7 @@
       "title": "Improving Surveillance Duration for Developmental Dysplasia of the Hip: A Single-Center Retrospective Quality Improvement Initiative.",
       "authors_short": "Bozzo I et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2026-11-12",
-      "subspecialty_tags": [
-        "Hip & DDH"
-      ],
-      "study_design": "Retrospective Cohort",
-      "level_of_evidence": "III",
-      "sample_size": "4233 infants referred; 2497 returned for a radiograph",
-      "pico": {
-        "population": "Infants with breech presentation or a first-degree family history and a normal screening ultrasound (5 weeks to 6 months)",
-        "intervention": "Surveillance pelvic radiograph at 12 to 18 months, then yearly if borderline",
-        "comparator": "None (single-arm surveillance review)",
-        "outcome": "None of the 4233 infants developed dysplasia needing treatment up to January 2026."
-      },
-      "monday_clinic_takeaway": "No infant with risk factors and a normal screening ultrasound later needed DDH treatment in this cohort. The authors suggest surveillance radiographs could safely be reduced.",
-      "key_limitations": [
-        "Only 59% returned for the surveillance radiograph, so missed cases cannot be excluded",
-        "Single centre; cases were found by database search, with manual review of only 100 charts"
-      ],
-      "loe_source": "journal",
-      "flags": [],
-      "home_title": "How long to follow infants at risk of DDH after a normal ultrasound",
-      "home_meta": "Retrospective cohort, 4233 infants",
-      "home_finding": "None of 4233 at-risk infants with a normal screening ultrasound went on to need DDH treatment."
+      "published_date": "2026-11-12"
     },
     {
       "id": "pfi-ultrasound-metrics-sr",
@@ -148,31 +58,13 @@
       "title": "Reliability of Ultrasound-Based Metrics for Patellofemoral Instability: A Systematic Review.",
       "authors_short": "Jain D et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2026-11-19",
-      "subspecialty_tags": [
-        "Sports"
-      ],
-      "study_design": "Systematic Review / Meta-Analysis",
-      "level_of_evidence": "IV",
-      "sample_size": "33 studies; 3263 knees in 1997 patients",
-      "pico": {
-        "population": "Studies assessing the patellofemoral joint with ultrasound",
-        "intervention": "Ultrasound measures of trochlea, patellar height, alignment, tracking and soft tissue",
-        "comparator": "Inter- and intra-rater reliability; accuracy against reference imaging",
-        "outcome": "Osseous trochlear measures were reliable (interrater ICC 0.71 to 0.90) and patellar height excellent (ICC 0.96 to 0.98). Cartilaginous sulcus angle and facet asymmetry were poor."
-      },
-      "monday_clinic_takeaway": "Ultrasound measured osseous trochlear shape and patellar height reliably across 33 studies. The authors say it needs paediatric validation before wider clinical use.",
-      "key_limitations": [
-        "Included studies were not mainly paediatric; the authors call for paediatric validation",
-        "Overall level of evidence IV, with heterogeneous image acquisition"
-      ],
-      "loe_source": "journal",
-      "flags": [],
-      "home_title": "How reliable is ultrasound for patellofemoral instability?",
-      "home_meta": "Systematic review, 33 studies",
-      "home_finding": "Osseous trochlear shape and patellar height were measured reliably; the authors call for paediatric validation."
+      "published_date": "2026-11-19"
     }
   ],
   "reviewed_at": "2026-12-15T09:23:48.895Z",
-  "review_type": "automated"
+  "review_type": "metadata",
+  "quarantine": {
+    "on": "2026-12-26",
+    "note": "Summaries released on 15 Dec 2026 after a silent 72-hour hold were withdrawn from public view on 26 Dec 2026. They await clinician approval of their exact wording and are not kept on main."
+  }
 }

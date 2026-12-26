@@ -43,7 +43,7 @@
     (OSG.drills || []).forEach((d) => add('Drills', d.title, d.href, '', 'Drill', `practice lab drill ${/pinning/i.test(d.title) ? 'pin fixation screw slipped epiphysis' : ''}`));
     OSG.viva.forEach((v) => add('Finals practice', `Spoken viva: ${v.topic}`, v.href, 'A five-minute viva prompt on this topic', 'Finals', 'viva oral'));
     OSG.games.forEach((g) => add('Practice Lab', g.name, `/games/${g.slug}.html`, g.desc, 'Game', 'game play arcade'));
-    OSG.papers.forEach((p) => add('Literature', p.title, p.href, `${p.design} · level of evidence ${p.level}`, `Level ${p.level}`, `paper evidence ${p.issue}`));
+    OSG.papers.forEach((p) => p.cited ? add('Literature', p.title, p.href, `${p.meta} · citation only, summary awaiting clinician approval`, 'Citation', `paper citation ${p.issue}`) : add('Literature', p.title, p.href, `${p.design} · level of evidence ${p.level}`, `Level ${p.level}`, `paper evidence ${p.issue}`));
     OSG.research.forEach((r) => add('Research Studio', r.label, r.href, '', 'Research', 'research project study'));
     OSG.about.forEach((r) => add('About OrthoSG', r.label, r.href, '', 'About', 'about editor review checked feedback error'));
   };

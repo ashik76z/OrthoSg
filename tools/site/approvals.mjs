@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { interpretiveText, hasInterpretation, recordId } from "../literature/quarantine.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -37,6 +38,11 @@ export function contentOf(item, rd) {
     if (!section || !code) return "";
     return [text(section), (section.match(/data-src="([^"]+)"/) ?? [])[1] ?? "", code].join("\n@@\n");
   }
+  // literature: the interpretive wording of one paper in one issue (summary, PICO, design, level, limitations, flags)
+  if (item.kind === "literature") {
+    let issue; try { issue = JSON.parse(rd(`content/literature/${item.issue}.json`)); } catch { return ""; }
+    return interpretiveText(issue.articles.find((a) => a.pmid === item.pmid) ?? {});
+  }
   if (item.kind === "files") {
     const h = stripGenerated(rd(item.page)).replace(/<header class="osg-shell">[\s\S]*?<\/header>/, "");
     return [text((h.match(/<main[\s\S]*?<\/main>/) ?? [""])[0]), inlineScripts(h), ...item.files.map(rd)].join("\n@@\n");
@@ -50,6 +56,11 @@ export function required(rd, ls) {
   const ids = ls("atlas").filter((d) => !d.includes(".")).map((d) => `atlas-${d}`);
   ids.push(...[...rd("calc/index.html").matchAll(/<section class="wrap c-calc" id="([a-z-]+)"/g)].map((m) => `calc-${m[1]}`));
   ids.push(...ls("lab").filter((d) => !d.includes(".") && d !== "weak-spots").map((d) => `lab-${d}`));
+  // every summary on main in a released issue (drafts live on their pull request branch until approved or stripped)
+  for (const f of ls("content/literature").filter((x) => /^\d{4}-\d{2}\.json$/.test(x))) {
+    const d = JSON.parse(rd(`content/literature/${f}`));
+    if (d.status === "published") ids.push(...d.articles.filter(hasInterpretation).map((a) => recordId(d.issue_month, a.pmid)));
+  }
   const games = (rd("games/index.html").match(/const GAMES=\[([\s\S]*?)\];/) ?? ["", ""])[1];
   ids.push(...[...games.matchAll(/\{([^{}]+)\}/g)].filter((m) => !/archive:true/.test(m[1])).map((m) => `game-${m[1].match(/\bs:"([^"]+)"/)[1]}`));
   return ids;
@@ -62,6 +73,7 @@ export function audit(register, { rd, needed = [], release = false }) {
     const say = (m) => problems.push(`${item.id}: ${m}`);
     if (seen.has(item.id)) say("listed twice"); seen.add(item.id);
     if (!STATUS.includes(item.status)) { say(`status must be one of ${STATUS.join(", ")}`); continue; }
+    if (item.kind === "literature" && (!/^\d{4}-\d{2}$/.test(item.issue ?? "") || !/^\d{7,9}$/.test(item.pmid ?? "") || item.id !== recordId(item.issue, item.pmid))) { say("a literature record needs issue, pmid and the id lit-<issue>-<pmid>"); continue; }
     if (!contentOf(item, rd)) { say("the content it describes was not found"); continue; }
     if (item.status === "approved") {
       if (item.approver !== register.approver) say("approver missing or not the named approver");

@@ -23,6 +23,8 @@ jobs:
         run: node tools/literature/build.mjs --check
       - name: Shared site data matches the literature (journeys, search, Daily Round)
         run: node tools/site/build.mjs --check
+      - name: Silence never publishes a summary
+        run: node --test tools/literature/release.test.mjs
       - name: Re-check every article against PubMed and Crossref
         env: { NCBI_API_KEY: "${{ secrets.NCBI_API_KEY }}" }
         run: node tools/literature/verify-pubmed.mjs
@@ -37,7 +39,7 @@ jobs:
           f=$(ls content/literature/[0-9][0-9][0-9][0-9]-[0-9][0-9].json | sort | tail -1)
           status=$(node -e "console.log(require('./'+process.argv[1]).status)" "$f")
           if [ "$status" != "published" ]; then
-            echo "::notice::$f is a draft. It will publish automatically 72 hours after this pull request opened unless you add the label 'hold' or close it. To review it yourself first, add 'clinically-reviewed'."
+            echo "::notice::$f is a draft. After 72 hours only its citations are released (summaries withheld) unless you add the label 'hold' or close it. To publish the summaries, read them and add 'clinically-reviewed'."
           else
             echo "$f is published."
           fi

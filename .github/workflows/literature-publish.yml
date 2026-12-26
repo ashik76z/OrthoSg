@@ -1,6 +1,9 @@
 # Sign-off: when the repository owner adds the label "clinically-reviewed" to a literature pull request,
-# this marks the issue as reviewed, rebuilds the pages, re-runs every check and commits to the same branch.
-# The owner then merges. Nothing is published without that label.
+# this records the owner's approval of the exact wording now on the branch (one record per paper in
+# content/site/approvals.json, with the hash of that wording), rebuilds every generated file (sw.js last),
+# re-runs every check and commits to the same branch. The owner then merges. Any later change to the
+# wording makes the approval stale, so the summary is withheld again until the label is added again.
+# Clinical approval does not deploy anything: merging stays the owner's act.
 name: Literature sign-off
 on:
   pull_request:
@@ -21,21 +24,31 @@ jobs:
         with: { ref: "${{ github.event.pull_request.head.ref }}" }
       - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with: { node-version: "22" }
-      - name: Mark reviewed and rebuild
-        env: { BRANCH: "${{ github.event.pull_request.head.ref }}" }
+      - name: Re-check against PubMed and Crossref
+        env: { NCBI_API_KEY: "${{ secrets.NCBI_API_KEY }}", BRANCH: "${{ github.event.pull_request.head.ref }}" }
+        run: node tools/literature/verify-pubmed.mjs "${BRANCH#literature/}" --write-notices
+      - name: Record the approval of this exact wording and rebuild
+        env:
+          BRANCH: "${{ github.event.pull_request.head.ref }}"
+          PR: "${{ github.event.pull_request.number }}"
+          SHA: "${{ github.event.pull_request.head.sha }}"
+          WHO: "${{ github.event.sender.login }}"
         run: |
+          set -euo pipefail
           month="${BRANCH#literature/}"
           echo "$month" | grep -Eq '^[0-9]{4}-(0[1-9]|1[0-2])$' || { echo "::error::branch must be literature/YYYY-MM"; exit 1; }
-          node tools/literature/build.mjs --publish "$month"
-          node tools/literature/build.mjs --check
+          node tools/literature/release.mjs approve "$month" --evidence "Repository owner ($WHO) added the label clinically-reviewed to pull request #$PR at commit ${SHA:0:7}"
+          node tools/literature/build.mjs
           node tools/site/build.mjs
-      - name: Re-check against PubMed and Crossref
-        env: { NCBI_API_KEY: "${{ secrets.NCBI_API_KEY }}" }
-        run: node tools/literature/verify-pubmed.mjs
+          node tools/pwa/build.mjs
+          node tools/literature/build.mjs --check
+          node tools/site/build.mjs --check
+          node tools/pwa/build.mjs --check
+          node tools/site/approvals.mjs --check
       - name: Commit sign-off
         run: |
           git config user.name "orthosg-literature-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/literature literature index.html home.js about.html site-data.js sitemap.xml
-          git commit -m "Literature: clinical sign-off for ${GITHUB_HEAD_REF#literature/}"
+          git add -A -- . ':!tools' ':!.github'
+          git commit -m "Literature: owner approval recorded for ${GITHUB_HEAD_REF#literature/}"
           git push
