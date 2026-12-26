@@ -16,7 +16,10 @@ test("No game promotes a score to a professional grade",()=>{
  for(const f of readdirSync("games").filter(f=>f.endsWith(".html")))assert.doesNotMatch(rd("games/"+f),/const R=\["Medical student","House officer"/);
 });
 test("Independent identity and privacy boundary",()=>{
- assert.match(rd("index.html"),/Edited by A\/Prof Ashik/);
+ assert.match(rd("index.html"),/Edited by Ashik\./);
+ // owner's instruction of 26 Dec 2026: credit "Ashik" only, no title and no affiliation, on every deployed page except the direct-only fellowship page
+ const deployed=(d=".")=>readdirSync(d,{withFileTypes:true}).flatMap(e=>{const p=d==="."?e.name:`${d}/${e.name}`;if(e.isDirectory())return /^(\.git|\.github|node_modules|tools|content|reports|fonts|img|fellowship)$/.test(p)?[]:deployed(p);return /\.(html|js|json|xml|webmanifest|txt)$/.test(e.name)?[p]:[]});
+ for(const f of deployed()) if(!/three|vendor|scfe3d/.test(f)) assert.doesNotMatch(rd(f),/A\/Prof|Assoc(iate)? Prof|Mohd Ashik|Zainuddin|Head of Orthopaedic|Head, Orthopaedic|Clinical Educator|\bKKH\b|SingHealth|Duke-NUS|\bNUS\b|MSK ACP|KK Women/,f);
  assert.match(rd("about.html"),/not affiliated with, sponsored by or endorsed by any/);
  assert.doesNotMatch(rd("index.html")+rd("about.html"),/href="\/fellowship/);
  assert.match(rd("fellowship/index.html"),/<meta name="robots" content="noindex, nofollow">/);

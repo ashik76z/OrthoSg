@@ -5,11 +5,9 @@
     "name": "OrthoSG",
     "url": "https://www.orthosg.org/",
     "language": "en-SG",
-    "sentence": "OrthoSG (orthosg.org) is a free, independent paediatric orthopaedic learning hub for medical students and trainees in Singapore, edited by A/Prof Ashik.",
+    "sentence": "OrthoSG (orthosg.org) is a free, independent paediatric orthopaedic learning hub for medical students and trainees in Singapore, edited by Ashik.",
     "editor": {
-      "name": "A/Prof Ashik",
-      "full_name": "A/Prof Mohd Ashik",
-      "job_title": "Orthopaedic Surgeon and Clinical Educator"
+      "name": "Ashik"
     }
   },
   "nav": [

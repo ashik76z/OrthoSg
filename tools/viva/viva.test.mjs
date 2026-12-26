@@ -53,15 +53,15 @@ test("approval gate: exact statement and a matching hash, nothing less", () => {
   const c = clone(cards[0]);
   c.approval = { status: "draft", statement: null, content_hash: null };
   assert.equal(isApproved(c), false);
-  c.approval = { status: "approved", statement: "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027", content_hash: contentHash(c) };
+  c.approval = { status: "approved", statement: "Approved for publication by Ashik, 4 Jan 2027", content_hash: contentHash(c) };
   assert.equal(isApproved(c), true);
   assert.deepEqual(validate(c), []);
   const changed = clone(c); changed.questions[0].prompt = "What would you do first, and why does it matter here?";
   assert.equal(isApproved(changed), false);
   assert.ok(validate(changed).some((m) => /content_hash does not match/.test(m)));
-  const badWords = clone(c); badWords.approval.statement = "Approved by A/Prof Mohd Ashik, 4 Jan 2027";
+  const badWords = clone(c); badWords.approval.statement = "Approved by Ashik, 4 Jan 2027";
   assert.equal(isApproved(badWords), false);
-  const draftWithStatement = clone(cards[0]); draftWithStatement.approval.status = "draft"; draftWithStatement.approval.statement = "Approved for publication by A/Prof Mohd Ashik, 4 Jan 2027";
+  const draftWithStatement = clone(cards[0]); draftWithStatement.approval.status = "draft"; draftWithStatement.approval.statement = "Approved for publication by Ashik, 4 Jan 2027";
   assert.ok(validate(draftWithStatement).length > 0);
 });
 

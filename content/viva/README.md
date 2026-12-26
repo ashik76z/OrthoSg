@@ -5,7 +5,7 @@ One JSON file per card, named `wNN-O-slug.json` (week 1 to 13, order within the 
 Draft cards and guides stay out of the generated browser bank entirely. Never push unreviewed teaching content to a public repository. To approve a card, after reading its exact wording:
 
 1. Run `node tools/viva/build.mjs --hash content/viva/<file>.json` and copy the hash it prints.
-2. In the card, set `approval` to `{"status": "approved", "statement": "Approved for publication by A/Prof Mohd Ashik, D Mmm YYYY", "content_hash": "<hash>"}`.
+2. In the card, set `approval` to `{"status": "approved", "statement": "Approved for publication by Ashik, D Mmm YYYY", "content_hash": "<hash>"}`.
 3. Run `node tools/viva/build.mjs` and commit both files.
 
 Any later change to the wording breaks the hash, and the check fails until the card is approved again or set back to `"draft"` with a null statement and hash.

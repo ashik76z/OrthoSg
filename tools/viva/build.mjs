@@ -1,7 +1,7 @@
 // OrthoSG weekly viva cards (/viva).
 // Reads content/viva/*.json, checks every card (shape, 13-week coverage, privacy strip list, approval gate),
 // and writes viva/cards.js, the only data the page loads. Draft cards and any cards with draft guides are excluded until approved:
-// approval.status "approved", the statement "Approved for publication by A/Prof Mohd Ashik, D Mmm YYYY",
+// approval.status "approved", the statement "Approved for publication by Ashik, D Mmm YYYY",
 // and approval.content_hash equal to the hash of the card's current wording.
 //   node tools/viva/build.mjs                 write viva/cards.js
 //   node tools/viva/build.mjs --check         fail if anything is wrong or viva/cards.js is out of date (CI)
@@ -73,7 +73,7 @@ if ((page.match(/<script src="\/viva\/cards\.js" defer><\/script>/g) ?? []).leng
 // the weekly change time is a site fact, not a teaching-session time, so that one exact phrase is allowed
 const ROLLOVER = "each Monday at 08:00 Singapore time";
 // the shared footer names the site's editor, so that one exact sentence is allowed, once
-const EDITOR = "Edited by A/Prof Ashik. Not affiliated with or endorsed by any institution.";
+const EDITOR = "Edited by Ashik. Not affiliated with or endorsed by any institution.";
 for (const why of leaks(page.replace(/<header class="osg-shell">[\s\S]*?<\/header>/, "").replace(ROLLOVER, "").replace(EDITOR, ""))) fail(`viva/index.html contains: ${why}`);
 
 // listed: in navigation, sitemap, search data and Home; never blocked in robots

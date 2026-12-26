@@ -58,7 +58,7 @@ export const atlasPage = ({ html, file, slug, title, approved, approval = "", pr
     { "@type": "ListItem", position: 3, name: dec(title), item: `https://www.orthosg.org/atlas/${slug}` }] };
   const crumbs = `      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/atlas">Atlas</a></li><li><a href="/atlas#${region}">${esc(REGIONS[region])}</a></li><li><span aria-current="page">${esc(dec(title))}</span></li></ol></nav>
       <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
-  const trust = `      <dt>Review</dt><dd>${approved ? `Approved by A/Prof Mohd Ashik on ${esc(approved)}` : "Clinical review pending for this revision"} · <a href="/about.html#ch6">how pages are checked</a></dd>
+  const trust = `      <dt>Review</dt><dd>${approved ? `Approved by Ashik on ${esc(approved)}` : "Clinical review pending for this revision"} · <a href="/about.html#ch6">how pages are checked</a></dd>
       <dt>References</dt><dd><a href="#refs">${nrefs} ${nrefs === 1 ? "source" : "sources"}, listed below</a></dd>${IN_3D[region] ? `
       <dt>3D anatomy</dt><dd><a href="/atlas/anatomy?r=${IN_3D[region][0]}">${IN_3D[region][1]} in 3D</a></dd>` : ""}`;
   const toc = `    <nav class="toc" aria-label="On this page"><h3>On this page</h3><ol>${heads.map((x) => `<li><a href="#${x.id}">${x.t}</a></li>`).join("")}</ol></nav>`;
