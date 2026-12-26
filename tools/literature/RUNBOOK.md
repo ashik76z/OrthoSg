@@ -3,10 +3,14 @@
 Run on the 3rd of each month by a Claude scheduled task (no paid API). The run prepares a pull request.
 It never merges, never pushes to `main` and never changes `tools/` or `.github/`.
 
-Publication is silent by default (`publish_mode` in `content/literature/config.json`): `literature-autopublish.yml`
-re-runs every check and merges the pull request 72 hours after it opens, unless the owner adds the label `hold`
-or closes it. Such issues are labelled on the page as checked automatically, not reviewed by a clinician.
-If the owner adds `clinically-reviewed` first (`literature-publish.yml`), the issue is marked as reviewed instead.
+Silence never publishes a summary (owner brief, 26 Dec 2026). `literature-autopublish.yml` (daily, 10:23 SGT)
+re-runs the PubMed and Crossref checks 72 hours after the pull request opens and, if they pass, releases the
+**citations only** (title, authors, journal, date, PMID and DOI links): every summary, PICO, design, level of evidence,
+limitation and home-page line without a current approval is removed before anything reaches `main`. To stop even
+that, add the label `hold` or close the pull request. A summary is published only when the owner reads it and adds
+`clinically-reviewed` (`literature-publish.yml`), which records approval of that exact wording in
+`content/site/approvals.json`. Any later change to the wording withdraws it until approved again.
+Deputy cover, withdrawal, rollback and recovery: `tools/literature/HANDOVER.md`.
 
 ## 1. Set up
 1. Attach `ashik76z/OrthoSg` with push access and clone it. Work on `main`.
@@ -36,7 +40,7 @@ relevance. Prefer a spread of subspecialties. Paediatric relevance is required.
 
 ## 5. Write `content/literature/YYYY-MM.json`
 Copy the structure of the newest existing issue. Rules:
-- `status` = `"draft"`, `reviewed_by` = `null`, `reviewed_at` = `null`.
+- `status` = `"draft"`, `reviewed_by` = `null`, `reviewed_at` = `null`. Never write `"published"` and never add approval records.
 - `audit_metadata`: `source` `"PubMed"`, `candidates_fetched` (after de-duplication), `selected`,
   `verified_count`, `dropped_count`, `window_from`, `window_to`, `model_id`, `query_version` (from config history; `"1"`).
 - Copy exactly from the connector: `pmid`, `doi`, `title` (verbatim, keep the final full stop),
@@ -75,8 +79,9 @@ remove it and record it under `dropped_count`. If fewer than 3 remain, stop: ope
    - a table: title, design, level (and source), PMID link, DOI link;
    - candidates fetched, selected, dropped and why;
    - any `flags`;
-   - "This publishes automatically 72 hours after opening (daily run at 10:23 SGT). To stop it, add the label
-     `hold` or close this pull request. To publish it as clinician-reviewed, add `clinically-reviewed`."
+   - the output of `node tools/literature/release.mjs review YYYY-MM` (the exact wording approval would cover, with hashes);
+   - "After 72 hours only the citations are released (daily run at 10:23 SGT); the summaries stay unpublished until
+     you read them and add `clinically-reviewed`. To stop the citation release too, add `hold` or close this pull request."
 3. Do not merge. Also create the labels if missing: `literature-digest`, `needs-clinical-review`, `hold`, `clinically-reviewed`.
 
 ## 8. Report
