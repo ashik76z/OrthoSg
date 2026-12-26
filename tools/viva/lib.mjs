@@ -5,9 +5,9 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 
 export const CYCLE = 13; // weeks in one round
-export const APPROVER = "A/Prof Mohd Ashik";
+export const APPROVER = "Ashik";
 const MON = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec";
-export const STATEMENT_RE = new RegExp(`^Approved for publication by A/Prof Mohd Ashik, ([1-9]|[12]\\d|3[01]) (${MON}) 20\\d\\d$`);
+export const STATEMENT_RE = new RegExp(`^Approved for publication by Ashik, ([1-9]|[12]\\d|3[01]) (${MON}) 20\\d\\d$`);
 const FILE_RE = /^w(\d\d)-(\d)-([a-z0-9-]+)\.json$/;
 const TARGETS = ["q1", "q2", "q3", "q4", "q5", "distinction"];
 export const KINDS = ["landmark", "systematic_review", "guideline", "review", "topic_page", "primary_study"];

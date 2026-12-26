@@ -7,7 +7,7 @@ export const SITE_ID = `${ENTITY.url}#website`, EDITOR_ID = `${ENTITY.url}about.
 
 // the full records, on Home and About only
 export const siteNode = { "@type": "WebSite", "@id": SITE_ID, name: ENTITY.name, url: ENTITY.url, description: ENTITY.sentence, inLanguage: ENTITY.language, isAccessibleForFree: true, editor: { "@id": EDITOR_ID } };
-export const editorNode = { "@type": "Person", "@id": EDITOR_ID, name: ENTITY.editor.name, alternateName: ENTITY.editor.full_name, jobTitle: ENTITY.editor.job_title, url: `${ENTITY.url}about.html#ch3` };
+export const editorNode = { "@type": "Person", "@id": EDITOR_ID, name: ENTITY.editor.name, url: `${ENTITY.url}about.html#ch3` };
 // short references to the same two records, on every other page
 export const siteRef = { "@type": "WebSite", "@id": SITE_ID, name: ENTITY.name, url: ENTITY.url };
 export const editorRef = { "@type": "Person", "@id": EDITOR_ID, name: ENTITY.editor.name };

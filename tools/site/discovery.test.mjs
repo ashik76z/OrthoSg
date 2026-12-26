@@ -46,7 +46,7 @@ test("structured data parses, names one site and one editor, and claims no insti
   for (const f of ["index.html", "about.html"]) {
     const g = lds(f)[0]["@graph"], site = g.find((n) => n["@type"] === "WebSite"), ed = g.find((n) => n["@type"] === "Person");
     assert.deepEqual([site.name, site.url, site.description, site.inLanguage], ["OrthoSG", "https://www.orthosg.org/", ENTITY.sentence, "en-SG"], f);
-    assert.deepEqual([ed.name, ed.jobTitle], ["A/Prof Ashik", "Orthopaedic Surgeon and Clinical Educator"], f);
+    assert.deepEqual([ed.name, ed.jobTitle, ed.alternateName, ed.honorificPrefix], ["Ashik", undefined, undefined, undefined], f);
   }
 });
 
@@ -69,7 +69,7 @@ test("Atlas dates in structured data are the approval dates; the digest and Rese
     assert.deepEqual(o["@type"], ["MedicalWebPage", "LearningResource"]);
     assert.equal(o.dateModified, i.approved_on, i.id);
     assert.equal(o.lastReviewed, i.approved_on, i.id);
-    assert.ok(o.isAccessibleForFree && o.educationalLevel && o.description && o.author.name === "A/Prof Ashik", i.id);
+    assert.ok(o.isAccessibleForFree && o.educationalLevel && o.description && o.author.name === "Ashik", i.id);
   }
   const lit = lds("literature/index.html")[0].creativeWorkStatus;
   assert.match(lit, /not individually reviewed by a clinician/);

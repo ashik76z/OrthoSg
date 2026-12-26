@@ -40,7 +40,7 @@ test("each page shows exactly its own record, and only approved items name an ap
 test("no page claims a review its record does not hold", () => {
   const { items } = JSON.parse(rd("content/site/approvals.json"));
   for (const i of items.filter((x) => x.kind === "atlas")) {
-    const claims = /Approved for publication by A\/Prof Mohd Ashik/.test(rd(`${i.route.slice(1)}/index.html`));
+    const claims = /Approved for publication by Ashik,/.test(rd(`${i.route.slice(1)}/index.html`));
     assert.equal(claims, i.status === "approved", i.id);
   }
 });
