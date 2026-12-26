@@ -217,6 +217,7 @@ home = splice(home, "lesson", `  <h2 id="lesson-h">${esc(LESSON.title)}</h2>
 ${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a href="${esc(x.href)}">${esc(x.label)}</a></li>`).join("\n")}
   </ol>`, "index.html");
 // this week: /week.js names the card and a related drill from site-data.js; these links stand on their own if it cannot
+const digestPaused = JSON.parse(rd("content/literature/config.json")).publish_mode === "paused";
 const issueName = `${MONTH[+latestIssue.issue_month.slice(5) - 1]} ${latestIssue.issue_month.slice(0, 4)}`;
 home = splice(home, "games", `  <h2 id="games-h">Practice games</h2>
   <ul>
@@ -225,7 +226,7 @@ ${games.map((g) => `    <li><h3><a href="/games/${g.slug}.html">${esc(g.name)}</
 home = splice(home, "week", `  <h2 id="week-h">This week</h2>
   <a id="wk-viva" href="/viva">This week’s viva</a>
   <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>
-  <a href="/literature/${latestIssue.issue_month}">Latest digest: ${issueName}</a>`, "index.html");
+  <a href="/literature/${latestIssue.issue_month}">${digestPaused ? "Digest archive" : "Latest digest"}: ${issueName}</a>`, "index.html");
 const LD = "https://schema.org";
 const entityHead = (title, graph) => `<meta name="description" content="${esc(ENTITY.sentence)}">
 <meta property="og:title" content="${esc(title)}">

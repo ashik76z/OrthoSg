@@ -17,12 +17,14 @@ const pubIdx = args.indexOf("--publish");
 const PUBLISH = pubIdx >= 0 ? args[pubIdx + 1] : null;
 
 const config = JSON.parse(readFileSync(join(DATA, "config.json"), "utf8"));
+const PAUSED = config.publish_mode === "paused";
 const files = readdirSync(DATA).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).sort().reverse();
 if (!files.length) fail("no issues in content/literature");
 const issues = files.map((f) => ({ f, d: JSON.parse(readFileSync(join(DATA, f), "utf8")) }));
 
 for (const { f, d } of issues) if (`${d.issue_month}.json` !== f) fail(`${f}: issue_month ${d.issue_month} does not match the file name`);
 
+if (PUBLISH && PAUSED) fail("the digest is paused (publish_mode in content/literature/config.json)");
 if (PUBLISH) {
   const it = issues.find((x) => x.d.issue_month === PUBLISH) ?? fail(`no issue ${PUBLISH}`);
   const automated = args.includes("--automated");
@@ -46,8 +48,8 @@ for (const { d } of issues) for (const a of d.articles) {
 const all = issues.map((x) => x.d);           // newest first
 const latest = all[0];
 const out = new Map();                         // path -> content
-out.set("literature/index.html", renderIndex(all, { canonical: `${config.site}/literature` }));
-for (const d of all) out.set(`literature/${d.issue_month}/index.html`, renderPage(all, d, { canonical: `${config.site}/literature/${d.issue_month}` }));
+out.set("literature/index.html", renderIndex(all, { canonical: `${config.site}/literature`, paused: PAUSED }));
+for (const d of all) out.set(`literature/${d.issue_month}/index.html`, renderPage(all, d, { canonical: `${config.site}/literature/${d.issue_month}`, paused: PAUSED }));
 
 // ---- home page blocks ----
 const TIER = { Guideline: 0, I: 0, II: 1, III: 2, IV: 3, V: 4 };
@@ -66,9 +68,9 @@ const f0 = arts[0], rest = arts.slice(1);
 const litBlock = `  <div class="wrap lit-grid">
     <div class="lit-intro">
       <p class="kicker">From the literature digest</p>
-      <h2 id="lit-title" class="sec-title">New in the literature</h2>
+      <h2 id="lit-title" class="sec-title">${PAUSED ? "Literature archive" : "New in the literature"}</h2>
       <p class="lit-month">${esc(fmtMonth(latest.issue_month))}</p>
-      <p>${arts.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(fmtDay(m.window_from))} and ${esc(fmtDay(m.window_to))} ${esc(m.window_to.slice(0, 4))}, chosen for study design and relevance to clinic. Each summary is based on the abstract alone.${draftNote}</p>
+      <p>${arts.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(fmtDay(m.window_from))} and ${esc(fmtDay(m.window_to))} ${esc(m.window_to.slice(0, 4))}, chosen for study design and relevance to clinic. Each summary is based on the abstract alone.${draftNote}${PAUSED ? " The digest is paused; this issue is kept as an archive." : ""}</p>
       <p class="lit-key">Level of evidence runs from I, the strongest study designs, to V.</p>
       <a class="btn ghost" href="/literature/${esc(latest.issue_month)}">Read this issue</a>
     </div>

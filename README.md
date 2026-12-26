@@ -48,6 +48,9 @@ Counts in summaries ("Six so far", "Eleven prompts", "Ten short games") are writ
 New Atlas pages and games need no registry change: link the page from `atlas/index.html` (a card with a `data-region` and a 640 × 400 `img/atlas-<slug>.webp`) or add it to the Practice Lab list, then rebuild. An Atlas page needs `<h1><span class="h1-t">` + its title, the `site:crumbs`, `site:trust`, `site:toc` and `site:pn` markers, and `/atlas/atlas-page.js`. The literature workflows run the site build after each issue.
 
 ## Editorial maintenance
+- Review dates: every approved item in `content/site/approvals.json` has a `review_by` date, and viva cards take theirs from `viva_review` by rotation week. After that day the page says its review is overdue. No check fails and nothing is taken down.
+- Visit counts: every page loads the host's counter. Lab, Viva, Tools and Games pages load `/visits.js` first, which removes anything after `?` or `#`.
+- The literature digest is paused (`publish_mode` in `content/literature/config.json`), so its pages are labelled as an archive.
 - Keep Home and About compact; no new carousel, animation library or content feed. Preserve the existing clinical approval statements and sources.
 - The Practice Lab features three high-value drills. Seven discontinued discovery entries have archive:true; preserve their existing direct routes and noindex while evaluating consolidation. Never reuse game scores as professional grades.
 - The FRCS index consumes the existing generated card bank; planned topics are labelled and not included in rotation until their questions, references and approval hashes have been reviewed. No private teaching schedules or affiliation references in public pages.

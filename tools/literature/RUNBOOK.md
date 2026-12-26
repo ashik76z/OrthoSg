@@ -8,10 +8,14 @@ re-runs every check and merges the pull request 72 hours after it opens, unless 
 or closes it. Such issues are labelled on the page as checked automatically, not reviewed by a clinician.
 If the owner adds `clinically-reviewed` first (`literature-publish.yml`), the issue is marked as reviewed instead.
 
+**Paused by the owner on 26 Dec 2026** (`publish_mode` is `"paused"`). While it is paused, do nothing: prepare no issue and open no pull request.
+Before it resumes, the publishing workflows must also rebuild and commit `sw.js` and `atlas/index.html`, which they leave out of date today.
+
 ## 1. Set up
 1. Attach `ashik76z/OrthoSg` with push access and clone it. Work on `main`.
 2. Issue month = the current month in Singapore time, `YYYY-MM`.
 3. Stop and report (do nothing else) if any of these is true:
+   - `publish_mode` in `content/literature/config.json` is `"paused"`;
    - `tools/literature/build.mjs` does not exist on `main` (the tooling has not been merged yet);
    - `content/literature/YYYY-MM.json` already exists;
    - a remote branch `literature/YYYY-MM` already exists.

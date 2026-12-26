@@ -78,3 +78,4 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
 @media(max-width:860px){.osg-foot{padding-top:32px}.osg-foot-in{width:calc(100% - 36px)}.osg-foot-cols{grid-template-columns:1fr}.osg-foot li a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.osg-shell *,.osg-foot *{transition:none!important}}
 @media print{.osg-shell{position:static}.osg-toggle,.osg-nav,.osg-find,.osg-route,.osg-foot nav{display:none}.osg-foot,.osg-foot *,.osg-shell .osg-banner{background:#fff;color:#000}}
+.osg-due.late{font-weight:600;color:var(--osg-copper-ink,#8a4b08)}

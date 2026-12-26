@@ -56,7 +56,8 @@ export function check(issue) {
 
 
 // Renders the page for issue `cur`; `issues` (newest first) feeds the past-issues list.
-export function renderPage(issues, cur, { canonical }) {
+export const ARCHIVE_NOTE = "The monthly digest is paused. Published issues stay here as a dated archive and are not updated.";
+export function renderPage(issues, cur, { canonical, paused = false }) {
 const sample = cur.status !== "published";
 
 const arts = [...cur.articles].sort((a, b) => TIER[a.level_of_evidence] - TIER[b.level_of_evidence]);
@@ -385,9 +386,9 @@ ${shellHeader("/literature")}
 <main id="main">
 <section class="w hero">
   <div>
-    <p class="eyebrow">Monthly digest</p>
+    <p class="eyebrow">${paused ? "Digest archive" : "Monthly digest"}</p>
     <h1>Paediatric orthopaedic literature <span class="issue">${esc(fmtMonth(cur.issue_month))}</span></h1>
-    <p class="lede">${arts.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(range)}, chosen for study design and relevance to clinic. For healthcare professionals. Each summary is based on the abstract only${cur.review_type === "automated" ? ", written with AI assistance and checked automatically against PubMed, not reviewed individually by a clinician" : ""}.</p>
+    <p class="lede">${arts.length} of ${m.candidates_fetched} papers added to PubMed between ${esc(range)}, chosen for study design and relevance to clinic. For healthcare professionals. Each summary is based on the abstract only${cur.review_type === "automated" ? ", written with AI assistance and checked automatically against PubMed, not reviewed individually by a clinician" : ""}.</p>${paused ? `\n    <p class="lede">${ARCHIVE_NOTE}</p>` : ""}
     <ul class="facts-row" aria-label="This issue"><li>${arts.length} ${arts.length === 1 ? "paper" : "papers"}</li><li>${arts[0].level_of_evidence === arts[arts.length - 1].level_of_evidence ? `Level ${esc(arts[0].level_of_evidence)}` : `Levels ${esc(arts[0].level_of_evidence)}–${esc(arts[arts.length - 1].level_of_evidence)}`}</li><li>${cur.status === "published" ? `Published ${esc(fmtDate(cur.reviewed_at.slice(0, 10)))}` : "Draft"}</li></ul>
   </div>
   <figure class="art"><img src="/img/literature-hero.webp" alt="" width="1200" height="1088" fetchpriority="high" decoding="async"></figure>
@@ -432,10 +433,10 @@ ${shellFooter}
 
 // /literature: a short index of dated issues. Each issue has one permanent page of its own, so nothing is published twice.
 // Every paper keeps its #p-<pmid> anchor here, and a link that arrives with one goes on to the paper in its issue.
-export function renderIndex(issues, { canonical }) {
+export function renderIndex(issues, { canonical, paused = false }) {
   const live = issues.filter((x) => x.status === "published");
   const title = "Paediatric orthopaedic literature digest · OrthoSG";
-  const desc = "Monthly abstract-based digest of paediatric orthopaedic papers, with study design, level of evidence, sources and limitations.";
+  const desc = (paused ? "Archive of abstract-based summaries" : "Monthly abstract-based digest") + " of paediatric orthopaedic papers, with study design, level of evidence, sources and limitations.";
   const js = `const go=()=>{const m=/^#p-\\d+$/.exec(location.hash),a=m&&document.querySelector("a[data-p='"+m[0].slice(3)+"']");if(a)location.replace(a.href)};go();addEventListener("hashchange",go);`;
   const css = `*{box-sizing:border-box}body{margin:0;background:var(--osg-paper);color:var(--osg-ink);font:400 17px/1.6 var(--osg-sans)}
 .w{width:min(1180px,calc(100% - 64px));margin:0 auto}.intro{padding:clamp(28px,4vw,56px) 0 12px}.intro h1{margin:0}.lede{max-width:60ch;margin:14px 0 0;font-size:19px;color:var(--osg-slate)}
@@ -487,8 +488,8 @@ ${SHELL_ASSETS.join("\n")}
 ${shellHeader("/literature")}
 <main id="main">
 <section class="w intro">
-  <h1>Literature digest</h1>
-  <p class="lede">A few new paediatric orthopaedic papers each month, chosen for study design and relevance to clinic. Read the full paper before changing practice.</p>
+  <h1>${paused ? "Literature digest archive" : "Literature digest"}</h1>
+  <p class="lede">${paused ? `${ARCHIVE_NOTE} Read the full paper before changing practice.` : "A few new paediatric orthopaedic papers each month, chosen for study design and relevance to clinic. Read the full paper before changing practice."}</p>
 </section>
 ${live.map(block).join("\n")}
 </main>

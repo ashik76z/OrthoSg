@@ -56,8 +56,10 @@
     : `Week ${card.week} of ${V.cycle} · not this week's card`;
 
   const st = $("v-status");
-  st.textContent = card.approved ? `Clinician approved, ${card.approved_on}` : "Draft, awaiting clinical review";
-  st.className = "v-status " + (card.approved ? "ok" : "draft");
+  const late = card.approved && window.OSG_REVIEW.overdue(card.review_by), due = fmt(new Date(`${card.review_by}T12:00:00+08:00`));
+  st.textContent = !card.approved ? "Draft, awaiting clinical review"
+    : `Clinician approved, ${card.approved_on} · ${late ? `review overdue since ${due}` : `review due by ${due}`}`;
+  st.className = "v-status " + (card.approved && !late ? "ok" : "draft");
   $("v-title").textContent = card.title;
   $("v-angle").textContent = card.exam_angle;
   $("v-stem").textContent = card.stem;

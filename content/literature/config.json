@@ -4,7 +4,7 @@
   "pubmed_query": "(\"J Pediatr Orthop\"[Journal] OR \"J Child Orthop\"[Journal] OR \"Bone Joint J\"[Journal] OR \"J Bone Joint Surg Am\"[Journal] OR \"Clin Orthop Relat Res\"[Journal] OR \"Acta Orthop\"[Journal] OR \"J Am Acad Orthop Surg\"[Journal]) AND (child[MeSH Terms] OR adolescent[MeSH Terms] OR infant[MeSH Terms] OR pediatric[Title/Abstract] OR paediatric[Title/Abstract])",
   "overlap_days": 5,
   "articles_target": 5,
-  "publish_mode": "auto_after_hold_window",
+  "publish_mode": "paused",
   "hold_window_hours": 72,
   "hold_label": "hold"
 }
