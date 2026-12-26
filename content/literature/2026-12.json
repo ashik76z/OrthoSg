@@ -1,7 +1,7 @@
 {
   "issue_month": "2026-12",
   "generated_at": "2026-12-15T17:30:00+08:00",
-  "reviewed_by": null,
+  "reviewed_by": "a paediatric orthopaedic surgeon",
   "status": "published",
   "audit_metadata": {
     "source": "PubMed",
@@ -22,7 +22,29 @@
       "title": "Medial Open Reduction for Developmental Dysplasia of the Hip Compared to Delayed Anterior Approach: Is there a Difference at Skeletal Maturity?",
       "authors_short": "Stoddart M et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2027-01"
+      "published_date": "2027-01",
+      "subspecialty_tags": [
+        "Hip & DDH"
+      ],
+      "study_design": "Prospective Cohort",
+      "level_of_evidence": "II",
+      "sample_size": "27 hips (23 children) MOR; 20 hips (19 children) AOR",
+      "pico": {
+        "population": "Children with DDH after failed closed reduction or late presentation, followed to skeletal maturity",
+        "intervention": "Medial open reduction (MOR)",
+        "comparator": "Delayed anterolateral open reduction (AOR)",
+        "outcome": "Proximal femoral growth disturbance (PFGD) in 19% after MOR and 30% after AOR. MOR needed more secondary procedures for persisting dysplasia; AOR had more young-adult osteoarthritis, with two total hip replacements."
+      },
+      "monday_clinic_takeaway": "In this cohort, spica abduction of 60 degrees or more after medial open reduction was strongly associated with growth disturbance. The authors advise keeping abduction below 60 degrees.",
+      "key_limitations": [
+        "Small cohorts (27 and 20 hips) with no randomisation between approaches",
+        "The abstract gives no comparative statistics for the main outcomes"
+      ],
+      "loe_source": "journal",
+      "flags": [],
+      "home_title": "Medial vs anterior open reduction for DDH, followed to skeletal maturity",
+      "home_meta": "Prospective cohort, 27 and 20 hips",
+      "home_finding": "In this cohort, spica abduction of 60 degrees or more after medial open reduction was strongly associated with growth disturbance."
     },
     {
       "id": "sch-type3-ed-closed-reduction",
@@ -40,7 +62,29 @@
       "title": "3D Ultrasound Measurements Better Predict Residual Acetabular Dysplasia Following Successful Pavlik Treatment of DDH Compared With 2D Metrics Alone.",
       "authors_short": "Blanchard S et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2026-11-17"
+      "published_date": "2026-11-17",
+      "subspecialty_tags": [
+        "Hip & DDH"
+      ],
+      "study_design": "Retrospective Cohort",
+      "level_of_evidence": "III",
+      "sample_size": "138 hips in 83 patients",
+      "pico": {
+        "population": "Infants with DDH treated successfully in a Pavlik harness with 3D ultrasound before treatment",
+        "intervention": "3D ultrasound metrics, including acetabular contact angle (ACA)",
+        "comparator": "Conventional 2D ultrasound metrics",
+        "outcome": "16.6% had radiographic dysplasia at 6 months. Weaning before 81 days (OR 4.34) and ACA at wean below 50 degrees (OR 2.94) predicted residual dysplasia."
+      },
+      "monday_clinic_takeaway": "One in six hips judged normal on 2D ultrasound at Pavlik wean still had radiographic dysplasia at 6 months. The authors conclude that conventional 2D criteria for a normal hip may not be enough.",
+      "key_limitations": [
+        "Even with 3D variables, the model's sensitivity was only 19%",
+        "3D ultrasound is not widely available, and the study is retrospective"
+      ],
+      "loe_source": "journal",
+      "flags": [],
+      "home_title": "3D ultrasound and residual dysplasia after Pavlik treatment",
+      "home_meta": "Retrospective cohort, 138 hips",
+      "home_finding": "About one in six hips judged normal on 2D ultrasound at wean still had radiographic dysplasia at 6 months."
     },
     {
       "id": "ddh-surveillance-normal-screening-us",
@@ -49,7 +93,29 @@
       "title": "Improving Surveillance Duration for Developmental Dysplasia of the Hip: A Single-Center Retrospective Quality Improvement Initiative.",
       "authors_short": "Bozzo I et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2026-11-12"
+      "published_date": "2026-11-12",
+      "subspecialty_tags": [
+        "Hip & DDH"
+      ],
+      "study_design": "Retrospective Cohort",
+      "level_of_evidence": "III",
+      "sample_size": "4233 infants referred; 2497 returned for a radiograph",
+      "pico": {
+        "population": "Infants with breech presentation or a first-degree family history and a normal screening ultrasound (5 weeks to 6 months)",
+        "intervention": "Surveillance pelvic radiograph at 12 to 18 months, then yearly if borderline",
+        "comparator": "None (single-arm surveillance review)",
+        "outcome": "None of the 4233 infants developed dysplasia needing treatment up to January 2026."
+      },
+      "monday_clinic_takeaway": "No infant with risk factors and a normal screening ultrasound later needed DDH treatment in this cohort. The authors suggest surveillance radiographs could safely be reduced.",
+      "key_limitations": [
+        "Only 59% returned for the surveillance radiograph, so missed cases cannot be excluded",
+        "Single centre; cases were found by database search, with manual review of only 100 charts"
+      ],
+      "loe_source": "journal",
+      "flags": [],
+      "home_title": "How long to follow infants at risk of DDH after a normal ultrasound",
+      "home_meta": "Retrospective cohort, 4233 infants",
+      "home_finding": "None of 4233 at-risk infants with a normal screening ultrasound went on to need DDH treatment."
     },
     {
       "id": "pfi-ultrasound-metrics-sr",
@@ -58,13 +124,35 @@
       "title": "Reliability of Ultrasound-Based Metrics for Patellofemoral Instability: A Systematic Review.",
       "authors_short": "Jain D et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2026-11-19"
+      "published_date": "2026-11-19",
+      "subspecialty_tags": [
+        "Sports"
+      ],
+      "study_design": "Systematic Review / Meta-Analysis",
+      "level_of_evidence": "IV",
+      "sample_size": "33 studies; 3263 knees in 1997 patients",
+      "pico": {
+        "population": "Studies assessing the patellofemoral joint with ultrasound",
+        "intervention": "Ultrasound measures of trochlea, patellar height, alignment, tracking and soft tissue",
+        "comparator": "Inter- and intra-rater reliability; accuracy against reference imaging",
+        "outcome": "Osseous trochlear measures were reliable (interrater ICC 0.71 to 0.90) and patellar height excellent (ICC 0.96 to 0.98). Cartilaginous sulcus angle and facet asymmetry were poor."
+      },
+      "monday_clinic_takeaway": "Ultrasound measured osseous trochlear shape and patellar height reliably across 33 studies. The authors say it needs paediatric validation before wider clinical use.",
+      "key_limitations": [
+        "Included studies were not mainly paediatric; the authors call for paediatric validation",
+        "Overall level of evidence IV, with heterogeneous image acquisition"
+      ],
+      "loe_source": "journal",
+      "flags": [],
+      "home_title": "How reliable is ultrasound for patellofemoral instability?",
+      "home_meta": "Systematic review, 33 studies",
+      "home_finding": "Osseous trochlear shape and patellar height were measured reliably; the authors call for paediatric validation."
     }
   ],
   "reviewed_at": "2026-12-15T09:23:48.895Z",
-  "review_type": "metadata",
+  "review_type": "clinician",
   "quarantine": {
     "on": "2026-12-26",
-    "note": "Summaries released on 15 Dec 2026 after a silent 72-hour hold were withdrawn from public view on 26 Dec 2026. They await clinician approval of their exact wording and are not kept on main."
+    "note": "Summaries released on 15 Dec 2026 after a silent 72-hour hold were withdrawn from public view on 26 Dec 2026. Four were approved by the owner for their exact wording on 26 Dec 2026; PMID 43024746 stays a citation until its revised wording is approved."
   }
 }

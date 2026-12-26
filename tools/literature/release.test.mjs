@@ -58,6 +58,10 @@ test("72 hours of silence: the pull request is due, and only citations survive",
   assert.deepEqual(withheld, ["41000001", "41000002", "41000003"]);
   assert.ok(issue.articles.every((a) => !hasInterpretation(a)));
   assert.doesNotMatch(JSON.stringify(issue), new RegExp(SENTINEL));
+  // approving later keeps the first release date, so the 45-day archive clock is not reset by an approval
+  const later = approve({ ...draft(), status: "published", review_type: "metadata", reviewed_at: "2027-01-06T03:00:00Z" }, REG(), { evidence: "Owner's written reply approving C1", pmids: ["41000001"], on: "2027-01-20", reviewerLabel: "r", nowISO: "2027-01-20T03:00:00Z" });
+  assert.equal(later.issue.reviewed_at, "2027-01-06T03:00:00Z");
+  assert.equal(later.issue.review_type, "clinician");
 });
 
 test("wrong or stale approval withholds the summary; only the named approver's current revision shows it", () => {
@@ -194,6 +198,12 @@ test("the real December 2026 issue on main carries no unapproved wording", () =>
   const reg = JSON.parse(readFileSync(join(ROOT, "content/site/approvals.json"), "utf8"));
   for (const a of d.articles) if (hasInterpretation(a)) assert.equal(decide("2026-12", a, reg).show, true, a.pmid);
   assert.notEqual(d.review_type, "automated");
+});
+
+test("the register is written one record per line, exactly as committed", async () => {
+  const { registerText } = await import("./release.mjs");
+  const t = readFileSync(join(ROOT, "content/site/approvals.json"), "utf8");
+  assert.equal(registerText(JSON.parse(t)), t);
 });
 
 test("the workflows release citations only and rebuild sw.js after the pages", () => {

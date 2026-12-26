@@ -17,6 +17,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { metadataOnly, decide, hasInterpretation, interpretiveOf, litRevision, recordId, CITATION_FIELDS, NOTICE_FIELD } from "./quarantine.mjs";
 
 const HOLD_HOURS = 72;
+// content/site/approvals.json keeps one record per line; writing it the same way keeps reviews to the lines that changed
+const inline = (v) => Array.isArray(v) ? `[${v.map(inline).join(", ")}]` : v && typeof v === "object" ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${inline(x)}`).join(", ")} }` : JSON.stringify(v);
+export const registerText = (r) => `{\n${Object.entries(r).map(([k, v]) => k === "items" ? `  "items": [\n${v.map((i) => `    ${inline(i)}`).join(",\n")}\n  ]` : `  ${JSON.stringify(k)}: ${inline(v)}`).join(",\n")}\n}\n`;
 const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 const sgtDate = (iso) => new Date(Date.parse(iso) + 8 * 3600000).toISOString().slice(0, 10);
 
@@ -29,7 +32,8 @@ export function releaseMetadata(issue, register, nowISO) {
   out.status = "published";
   out.review_type = kept ? "clinician" : "metadata";
   out.reviewed_by = kept ? (issue.reviewed_by ?? null) : null;
-  out.reviewed_at = nowISO;
+  // the release date is the first release; a later approval of an already released issue does not move it
+  out.reviewed_at = issue.status === "published" && issue.reviewed_at ? issue.reviewed_at : nowISO;
   return { issue: out, withheld: issue.articles.filter((a) => hasInterpretation(a) && !decide(issue.issue_month, a, register).show).map((a) => a.pmid) };
 }
 
@@ -100,7 +104,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const issuePath = (m) => join(ROOT, "content", "literature", `${m}.json`);
   const regPath = join(ROOT, "content", "site", "approvals.json");
   const read = (p) => JSON.parse(readFileSync(p, "utf8"));
-  const write = (p, d) => writeFileSync(p, JSON.stringify(d, null, 2) + "\n");
+  const write = (p, d) => writeFileSync(p, registerText(d));
   const month = args[1];
   const needMonth = () => { if (!MONTH_RE.test(month ?? "") || !existsSync(issuePath(month))) die(`no issue ${month}`); };
   try {
