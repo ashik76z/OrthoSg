@@ -12,7 +12,9 @@
 //   node tools/site/build.mjs           write
 //   node tools/site/build.mjs --check   fail if anything committed differs from the data, or a link points nowhere (CI)
 // Zero dependencies (Node 20+). Fails closed.
-import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { publicIssue } from "../literature/quarantine.mjs";
+import { lessonOf, renderLesson, renderTutor } from "./lessons.mjs";
+import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSync } from "node:fs";
 import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
 import { audit, human as approvalDate, load, statusLine } from "./approvals.mjs";
 import { ENTITY, siteNode, editorNode, siteRef, editorRef, ldTag } from "./entity.mjs";
@@ -82,11 +84,15 @@ for (const t of reg.daily.viva_topics) vivaHref(t);
 
 // Literature: published issues only, newest first
 const litFiles = readdirSync(join(ROOT, "content/literature")).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).sort().reverse();
-const issues = litFiles.map((f) => JSON.parse(rd(`content/literature/${f}`))).filter((d) => d.status === "published");
-const papers = issues.flatMap((d) => d.articles.map((a) => ({
-  pmid: a.pmid, title: a.home_title || a.title, full: a.title, level: a.level_of_evidence, design: a.study_design, meta: a.home_meta,
-  issue: d.issue_month, href: `/literature/${d.issue_month}#p-${a.pmid}`,
-})));
+// Public view only: a paper whose summary is not approved for its exact wording appears as a citation (title, journal, year).
+const litRegister = JSON.parse(rd("content/site/approvals.json"));
+const issues = litFiles.map((f) => publicIssue(JSON.parse(rd(`content/literature/${f}`)), litRegister)).filter((d) => d.status === "published");
+const citeTitle = (t) => { const v = t.replace(/\.$/, "").split(/:\s/)[0]; return v.length > 90 ? v.slice(0, 88).replace(/\s\S*$/, "") + "…" : v; };
+const papers = issues.flatMap((d) => d.articles.map((a) => a.withheld
+  ? { pmid: a.pmid, title: citeTitle(a.title), full: a.title, level: null, design: null, meta: `${a.journal_abbrev} ${a.published_date.slice(0, 4)}`, year: a.published_date.slice(0, 4), cited: true,
+      issue: d.issue_month, href: `/literature/${d.issue_month}#p-${a.pmid}` }
+  : { pmid: a.pmid, title: a.home_title || a.title, full: a.title, level: a.level_of_evidence, design: a.study_design, meta: a.home_meta, year: a.published_date.slice(0, 4),
+      issue: d.issue_month, href: `/literature/${d.issue_month}#p-${a.pmid}` }));
 for (const p of papers) if (!existsSync(join(ROOT, "literature", p.issue, "index.html"))) fail(`literature/${p.issue}/ not built`);
 const latestIssue = issues[0];
 
@@ -136,22 +142,27 @@ const topics = reg.topics.map((t) => {
   if (t.papers) {
     const re = new RegExp(t.papers, "i");
     papers.filter((p) => re.test(p.full) || re.test(p.title)).slice(0, 2)
-      .forEach((p) => steps.push({ kind: `Literature · Level ${p.level}`, label: p.title, href: p.href }));
+      .forEach((p) => steps.push({ kind: p.cited ? `Literature · citation, ${p.year}` : `Literature · Level ${p.level}`, label: p.title, href: p.href }));
   }
   for (const s of t.games ?? []) { const g = gameBy[s] ?? fail(`topic ${t.id}: no game ${s}`); steps.push({ kind: "Practice lab", label: g.name, href: `/games/${g.slug}.html` }); }
   if (t.viva_card) steps.push({ kind: "Review · optional", label: "Add to My weak spots", href: `/lab/weak-spots/?w=${encodeURIComponent("viva:"+t.viva_card)}` });
   if (steps.length < 2) fail(`topic ${t.id}: fewer than two destinations`);
   return { id: t.id, title: t.title, href: `/atlas#pathway-${t.id}`, steps };
 });
+// lessons: one per topic with an approved viva card and a film or a lab; the same records feed the tutor view
+const lessons = reg.topics.map((t) => lessonOf(t, { atlasBy, cards: vivaData.cards, papers })).filter(Boolean);
+for (const t of topics) { const L = lessons.find((x) => x.id === t.id); if (L) t.steps.unshift({ kind: "Lesson", label: `Do the ${L.steps.length + 1}-step lesson`, href: `/lesson/${L.id}/` }); }
 const heroTopic = topics.find((t) => t.id === reg.hero_topic) ?? fail("hero_topic not found");
 const film = atlas.filter((a) => !reg.daily.film_exclude.includes(a.slug));
 
 // every internal link must resolve to a file in this repository (or to the file a vercel.json rewrite serves)
 const REWRITES = Object.fromEntries((JSON.parse(rd("vercel.json")).rewrites ?? []).map((r) => [r.source.replace(/\/$/, "") || "/", r.destination]));
 const route = (href) => { const p = href.split(/[?#]/)[0]; return REWRITES[p.replace(/\/$/, "") || "/"] ?? p; };
+const GENERATED = new Set(lessons.flatMap((L) => [`/lesson/${L.id}/`, `/lesson/${L.id}/tutor/`])); // written below by this build
 const exists = (href) => {
   const p = route(href);
   if (!p.startsWith("/")) return true;
+  if (GENERATED.has(p)) return true;
   const f = join(ROOT, p);
   return (existsSync(f) && statSync(f).isFile()) || existsSync(join(f, "index.html")) || existsSync(f + ".html");
 };
@@ -176,7 +187,8 @@ const data = {
   games: games.map(({ slug, name, desc }) => ({ slug, name, desc })),
   formats,
   viva: reg.daily.viva_topics.map((t) => ({ topic: t, href: vivaHref(t) })),
-  papers: papers.map(({ pmid, title, level, design, href, issue }) => ({ pmid, title, level, design, href, issue })),
+  lessons: lessons.map((L) => ({ id: L.id, title: L.title, href: `/lesson/${L.id}/`, tutor: `/lesson/${L.id}/tutor/`, steps: L.steps.length + 1, kinds: [...L.steps.map((s) => s.kind.toLowerCase()), "review"] })),
+  papers: papers.map(({ pmid, title, level, design, meta, cited, href, issue }) => (cited ? { pmid, title, meta, cited: true, href, issue } : { pmid, title, level, design, href, issue })),
   topics,
   vivaCycle: vivaData.cycle,
   vivaCards: vivaData.cards.map(({ slug, title, week, aliases }) => ({ slug, title, week, aliases })),
@@ -215,9 +227,8 @@ home = splice(home, "lesson", `  <h2 id="lesson-h">${esc(LESSON.title)}</h2>
   <p>Read it, measure it, argue it, then check the evidence.</p>
   <ol>
 ${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a href="${esc(x.href)}">${esc(x.label)}</a></li>`).join("\n")}
-  </ol>`, "index.html");
+  </ol>${LESSON.hub ? `\n  <p><a class="ed-lesson-hub" href="${esc(LESSON.hub)}">Lesson overview, progress and tutor view</a></p>` : ""}`, "index.html");
 // this week: /week.js names the card and a related drill from site-data.js; these links stand on their own if it cannot
-const digestPaused = JSON.parse(rd("content/literature/config.json")).publish_mode === "paused";
 const issueName = `${MONTH[+latestIssue.issue_month.slice(5) - 1]} ${latestIssue.issue_month.slice(0, 4)}`;
 home = splice(home, "games", `  <h2 id="games-h">Practice games</h2>
   <ul>
@@ -226,7 +237,7 @@ ${games.map((g) => `    <li><h3><a href="/games/${g.slug}.html">${esc(g.name)}</
 home = splice(home, "week", `  <h2 id="week-h">This week</h2>
   <a id="wk-viva" href="/viva">This week’s viva</a>
   <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>
-  <a href="/literature/${latestIssue.issue_month}">${digestPaused ? "Digest archive" : "Latest digest"}: ${issueName}</a>`, "index.html");
+  <a href="/literature/${latestIssue.issue_month}">Latest digest: ${issueName}</a>`, "index.html");
 const LD = "https://schema.org";
 const entityHead = (title, graph) => `<meta name="description" content="${esc(ENTITY.sentence)}">
 <meta property="og:title" content="${esc(title)}">
@@ -350,9 +361,10 @@ const calcLive = calcs.filter((c) => c.record.status !== "withheld");
 // Drills and games: their review line
 for (const i of register.items.filter((x) => x.kind === "files")) out.set(i.page, splice(out.get(i.page) ?? rd(i.page), "review", `<p class="osg-review wrap">${statusLine(i, rd)}</p>`, i.page));
 
+for (const L of lessons) { out.set(`lesson/${L.id}/index.html`, renderLesson(L, SITE)); out.set(`lesson/${L.id}/tutor/index.html`, renderTutor(L, SITE)); }
 // sitemap: home, every visible resource (viva, tools and lab pages included; unlisted routes excluded), About, Atlas pages, games and published literature issues
 const smap = [["/", null], ...resources.map((r) => [r.href, null]), ["/about.html", null],
-  ...atlas.map((a) => [a.href, a.approved ? iso(a.approved) : null]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
+  ...atlas.map((a) => [a.href, a.approved ? iso(a.approved) : null]), ...lessons.flatMap((L) => [[`/lesson/${L.id}/`, null], [`/lesson/${L.id}/tutor/`, null]]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
   ...issues.map((d) => [`/literature/${d.issue_month}`, (d.reviewed_at ?? d.generated_at ?? "").slice(0, 10) || null])];
 const seen = new Set();
 const smapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -396,7 +408,7 @@ for (const n of NAV) if (!exists(n.href)) fail(`nav points nowhere: ${n.href}`);
 const drift = [];
 for (const [f, s] of out) {
   if (CHECK) { if (!existsSync(join(ROOT, f)) || rd(f) !== s) drift.push(f); }
-  else writeFileSync(join(ROOT, f), s);
+  else { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); writeFileSync(join(ROOT, f), s); }
 }
 if (drift.length) fail(`out of date: ${drift.join(", ")}. Run node tools/site/build.mjs and commit.`);
 console.log(`${CHECK ? "check ok" : "built"}: ${[...out.keys()].join(", ")} | ${resources.length} resources, ${atlas.length} atlas pages, ${games.length} games, ${formats.length} finals formats, ${papers.length} papers, ${topics.length} topics, ${log.length} log entries`);

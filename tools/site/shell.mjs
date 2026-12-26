@@ -78,7 +78,8 @@ export const lessonRoute = (file) => {
   <div class="osg-route-in">
     <h2 id="osg-route-h">${esc(LESSON.title)}</h2>
     <p>Step ${at + 1} of ${LESSON.steps.length}.${LESSON.steps[at + 1] ? ` Next: ${esc(LESSON.steps[at + 1].kind.toLowerCase())}.` : ""}</p>
-    <ol>${LESSON.steps.map((s, i) => `<li${i === at ? ' aria-current="step"' : i === at + 1 ? ' class="next"' : ""}><small>${i + 1} ${esc(s.kind)}</small>${i === at ? `<b>${esc(s.label)}</b>` : `<a href="${esc(s.href)}">${esc(s.label)}</a>`}</li>`).join("")}</ol>
+    <ol>${LESSON.steps.map((s, i) => `<li${i === at ? ' aria-current="step"' : i === at + 1 ? ' class="next"' : ""}><small>${i + 1} ${esc(s.kind)}</small>${i === at ? `<b>${esc(s.label)}</b>` : `<a href="${esc(s.href)}">${esc(s.label)}</a>`}</li>`).join("")}</ol>${LESSON.hub ? `
+    <p class="osg-route-hub"><a href="${esc(LESSON.hub)}">Lesson overview, progress and tutor view</a></p>` : ""}
   </div>
 </nav>`;
 };

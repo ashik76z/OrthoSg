@@ -1,7 +1,7 @@
 {
   "issue_month": "2026-12",
   "generated_at": "2026-12-15T17:30:00+08:00",
-  "reviewed_by": null,
+  "reviewed_by": "a paediatric orthopaedic surgeon",
   "status": "published",
   "audit_metadata": {
     "source": "PubMed",
@@ -53,31 +53,7 @@
       "title": "Safety and Clinical Impact of Emergency Department Closed Reduction for Gartland Type III Supracondylar Humerus Fractures.",
       "authors_short": "Kelley NH et al.",
       "journal_abbrev": "J Pediatr Orthop",
-      "published_date": "2026-11-16",
-      "subspecialty_tags": [
-        "Trauma"
-      ],
-      "study_design": "Retrospective Cohort",
-      "level_of_evidence": "III",
-      "sample_size": "112 patients (54 reduced, 58 not reduced)",
-      "pico": {
-        "population": "Children with extension-type Gartland III supracondylar humerus fractures at one level 1 trauma centre over 5 years",
-        "intervention": "Closed reduction in the emergency department by orthopaedic residents before fixation",
-        "comparator": "Splinting in situ without reduction",
-        "outcome": "No vascular injuries with reduction. Six unreduced patients with normal initial exams developed new neurological deficits while awaiting surgery (P=0.03). Better radiographic alignment after reduction."
-      },
-      "monday_clinic_takeaway": "No vascular injuries were observed among the 54 children who underwent reduction in this retrospective series. Alignment improved after reduction. New nerve deficits appeared only in the group left unreduced while waiting for theatre.",
-      "key_limitations": [
-        "Retrospective, single centre; the decision to reduce was not randomised",
-        "Neurological deficits were assessed in a non-blinded, retrospective chart review"
-      ],
-      "loe_source": "journal",
-      "flags": [
-        "The abstract reports injury-to-theatre times of 21.0 h (not reduced) and 17.0 h (reduced) but says the unreduced group was faster. Check the full text."
-      ],
-      "home_title": "Emergency department closed reduction for Gartland III supracondylar fractures",
-      "home_meta": "Retrospective cohort, 112 children",
-      "home_finding": "No vascular injuries followed ED reduction; new nerve deficits appeared only in children left unreduced while waiting for theatre."
+      "published_date": "2026-11-16"
     },
     {
       "id": "ddh-pavlik-3d-ultrasound",
@@ -174,5 +150,9 @@
     }
   ],
   "reviewed_at": "2026-12-15T09:23:48.895Z",
-  "review_type": "automated"
+  "review_type": "clinician",
+  "quarantine": {
+    "on": "2026-12-26",
+    "note": "Summaries released on 15 Dec 2026 after a silent 72-hour hold were withdrawn from public view on 26 Dec 2026. Four were approved by the owner for their exact wording on 26 Dec 2026; PMID 43024746 stays a citation until its revised wording is approved."
+  }
 }

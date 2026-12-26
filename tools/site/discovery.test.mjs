@@ -72,7 +72,9 @@ test("Atlas dates in structured data are the approval dates; the digest and Rese
     assert.ok(o.isAccessibleForFree && o.educationalLevel && o.description && o.author.name === "Ashik", i.id);
   }
   const lit = lds("literature/index.html")[0].creativeWorkStatus;
-  assert.match(lit, /not individually reviewed by a clinician/);
+  // since 26 Dec 2026: citations are released automatically, summaries only on approval of their exact wording
+  assert.match(lit, /^Citations only, checked against PubMed and Crossref\. Summaries are withheld until a clinician approves the exact wording\.$|approved by a clinician for this exact wording/);
+  assert.doesNotMatch(rd("literature/index.html"), /checked automatically; not individually reviewed by a clinician/);
   assert.ok(rd("literature/index.html").split("<main")[1].includes(lit));
   assert.match(lds("research/index.html")[0].creativeWorkStatus, /^Formative guidance/);
 });

@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { interpretiveText, hasInterpretation, recordId } from "../literature/quarantine.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -37,6 +38,11 @@ export function contentOf(item, rd) {
     if (!section || !code) return "";
     return [text(section), (section.match(/data-src="([^"]+)"/) ?? [])[1] ?? "", code].join("\n@@\n");
   }
+  // literature: the interpretive wording of one paper in one issue (summary, PICO, design, level, limitations, flags)
+  if (item.kind === "literature") {
+    let issue; try { issue = JSON.parse(rd(`content/literature/${item.issue}.json`)); } catch { return ""; }
+    return interpretiveText(issue.articles.find((a) => a.pmid === item.pmid) ?? {});
+  }
   if (item.kind === "files") {
     const h = stripGenerated(rd(item.page)).replace(/<header class="osg-shell">[\s\S]*?<\/header>/, "");
     return [text((h.match(/<main[\s\S]*?<\/main>/) ?? [""])[0]), inlineScripts(h), ...item.files.map(rd)].join("\n@@\n");
@@ -50,6 +56,11 @@ export function required(rd, ls) {
   const ids = ls("atlas").filter((d) => !d.includes(".")).map((d) => `atlas-${d}`);
   ids.push(...[...rd("calc/index.html").matchAll(/<section class="wrap c-calc" id="([a-z-]+)"/g)].map((m) => `calc-${m[1]}`));
   ids.push(...ls("lab").filter((d) => !d.includes(".") && d !== "weak-spots").map((d) => `lab-${d}`));
+  // every summary on main in a released issue (drafts live on their pull request branch until approved or stripped)
+  for (const f of ls("content/literature").filter((x) => /^\d{4}-\d{2}\.json$/.test(x))) {
+    const d = JSON.parse(rd(`content/literature/${f}`));
+    if (d.status === "published") ids.push(...d.articles.filter(hasInterpretation).map((a) => recordId(d.issue_month, a.pmid)));
+  }
   const games = (rd("games/index.html").match(/const GAMES=\[([\s\S]*?)\];/) ?? ["", ""])[1];
   ids.push(...[...games.matchAll(/\{([^{}]+)\}/g)].filter((m) => !/archive:true/.test(m[1])).map((m) => `game-${m[1].match(/\bs:"([^"]+)"/)[1]}`));
   return ids;
@@ -62,11 +73,14 @@ export function audit(register, { rd, needed = [], release = false }) {
     const say = (m) => problems.push(`${item.id}: ${m}`);
     if (seen.has(item.id)) say("listed twice"); seen.add(item.id);
     if (!STATUS.includes(item.status)) { say(`status must be one of ${STATUS.join(", ")}`); continue; }
+    if (item.kind === "literature" && (!/^\d{4}-\d{2}$/.test(item.issue ?? "") || !/^\d{7,9}$/.test(item.pmid ?? "") || item.id !== recordId(item.issue, item.pmid))) { say("a literature record needs issue, pmid and the id lit-<issue>-<pmid>"); continue; }
     if (!contentOf(item, rd)) { say("the content it describes was not found"); continue; }
     if (item.status === "approved") {
       if (item.approver !== register.approver) say("approver missing or not the named approver");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(item.approved_on ?? "")) say("approved_on missing");
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(item.review_by ?? "")) say("review_by missing");
+      // digest summaries are dated by their issue and carry their own archive notice, so they need no review date
+      if (item.kind === "literature" && !item.review_by) { /* none */ }
+      else if (!/^\d{4}-\d{2}-\d{2}$/.test(item.review_by ?? "")) say("review_by missing");
       else if (item.review_by <= (item.approved_on ?? "")) say("review_by must be after approved_on");
       if (!item.evidence) say("evidence missing");
       if (!item.hash) say("hash of the approved revision missing");
@@ -87,7 +101,7 @@ export function statusLine(item, rd) {
   const rev = `Revision ${revision(item, rd).slice(0, 7)}.`;
   if (item.status === "approved") {
     const eng = (item.engineering ?? []).map((e) => ` Engineering fix ${human(e.on)}: ${e.change}`).join("");
-    return `Approved for publication by ${esc(item.approver)}, ${human(item.approved_on)}. ${rev}${esc(eng)} <span class="osg-due" data-review-by="${item.review_by}">Review due by ${human(item.review_by)}.</span>`;
+    return `Approved for publication by ${esc(item.approver)}, ${human(item.approved_on)}. ${rev}${esc(eng)}${item.review_by ? ` <span class="osg-due" data-review-by="${item.review_by}">Review due by ${human(item.review_by)}.</span>` : ""}`;
   }
   const label = item.status === "withheld" ? "Withheld pending clinical review." : "Clinical review pending: this revision is not yet approved.";
   return `<strong>${label}</strong> ${esc(item.reason)}${item.previous ? ` ${esc(item.previous)}.` : ""} ${rev}`;
@@ -103,7 +117,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const release = process.argv.includes("--release"), { register, rd, needed } = load();
   const problems = audit(register, { rd, needed, release });
   if (!release && !process.argv.includes("--check"))
-    for (const i of register.items) console.log(`${i.status.padEnd(9)} ${revision(i, rd)}  ${i.id}${i.approved_on ? `  (${human(i.approved_on)}, review due by ${human(i.review_by)})` : ""}`);
+    for (const i of register.items) console.log(`${i.status.padEnd(9)} ${revision(i, rd)}  ${i.id}${i.approved_on ? `  (${human(i.approved_on)}${i.review_by ? `, review due by ${human(i.review_by)}` : ""})` : ""}`);
   if (problems.length) { console.error(`approvals: ${problems.length} to resolve\n- ${problems.join("\n- ")}`); process.exit(1); }
   const n = (s) => register.items.filter((i) => i.status === s).length;
   console.log(`approvals ${release ? "release gate" : "check"} ok: ${n("approved")} approved, ${n("pending")} pending, ${n("withheld")} withheld`);

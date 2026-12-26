@@ -38,7 +38,8 @@ test("Shorter reading: Atlas references, optional pyramid and one research selec
   assert.match(h,/<details class="atlas-reading"><summary><h2 id="refs">References<\/h2><\/summary>[\s\S]*?<ol class="refs">/);
  }
  const lit=rd("literature/2026-12/index.html");
- assert.match(lit,/<details class="w pyramid-disclosure">/);
+ // the pyramid shows levels of evidence, so it appears only for approved summaries, and then only on request
+ assert.equal(lit.includes('class="w pyramid-disclosure"'),/class="paper" id="p-/.test(lit));
  assert.match(lit,/<details class="method-disclosure">/);
  assert.doesNotMatch(lit,/requestAnimationFrame\(tick\)/);
  assert.doesNotMatch(rd("research/index.html"),/On behalf of the Paediatric Orthopaedics research team/);
@@ -63,4 +64,17 @@ test("Topic pathways are generated from approved registry entries and exact opt-
  assert.equal((html.match(/<li data-region=/g)||[]).length,7);
  assert.ok(rd("search.js").includes("t.title, t.href,"));
  assert.match(rd("index.html"),/href="\/atlas#pathways"/);
+});
+test("With an approved summary, the evidence pyramid is optional: inside a closed disclosure",async()=>{
+ const {renderPage}=await import("../literature/lib.mjs");
+ const {litRevision,publicIssue}=await import("../literature/quarantine.mjs");
+ const a={id:"x",pmid:"41000001",doi:"10.1000/x1",title:"A synthetic trial.",authors_short:"Test A et al.",journal_abbrev:"J Test",published_date:"2027-01-02",
+  subspecialty_tags:["Trauma"],study_design:"RCT",level_of_evidence:"I",loe_source:"assigned",sample_size:"40 children",pico:{population:"p",intervention:"i",comparator:"c",outcome:"o"},
+  monday_clinic_takeaway:"In this synthetic trial the authors report a synthetic finding for testing only.",key_limitations:["Synthetic"],flags:[],home_title:"Synthetic",home_meta:"RCT, 40 children",home_finding:"A synthetic finding written for the test fixture only, not real."};
+ const cites=[1,2].map(i=>({id:"c"+i,pmid:"4100000"+(i+1),doi:"10.1000/c"+i,title:"Citation "+i+".",authors_short:"Cite B et al.",journal_abbrev:"J Test",published_date:"2027-01"}));
+ const issue={issue_month:"2027-01",status:"published",review_type:"clinician",reviewed_by:"r",reviewed_at:"2027-01-06T02:00:00Z",generated_at:"2027-01-03T02:00:00Z",audit_metadata:{window_from:"2026-12-10",window_to:"2027-01-02",candidates_fetched:20,dropped_count:0},articles:[a,...cites]};
+ const reg={approver:"Ashik",items:[{id:"lit-2027-01-41000001",kind:"literature",status:"approved",approver:"Ashik",approved_on:"2027-01-06",hash:litRevision(a)}]};
+ const h=renderPage([issue],publicIssue(issue,reg),{canonical:"https://www.orthosg.org/literature/2027-01"});
+ assert.match(h,/<details class="w pyramid-disclosure"><summary>/);
+ assert.ok(!/pyramid-disclosure" open/.test(h));
 });

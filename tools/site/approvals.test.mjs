@@ -65,7 +65,7 @@ test("elbow page: only a whole age from 0 to 16 in the link moves the slider", (
 });
 
 test("every approved page states its review date, and /shell.js marks it overdue only after that day in Singapore", () => {
-  for (const i of register.items.filter((x) => x.status === "approved")) assert.ok(statusLine(i, rd).includes(`data-review-by="${i.review_by}"`), i.id);
+  for (const i of register.items.filter((x) => x.status === "approved" && x.kind !== "literature")) assert.ok(statusLine(i, rd).includes(`data-review-by="${i.review_by}"`), i.id);
   const src = (rd("shell.js").match(/window\.OSG_REVIEW = ([\s\S]*?\n\}\)\(\));/) ?? [])[1];
   const { overdue } = new Function(`return ${src}`)();
   assert.equal(overdue("2027-12-31", Date.parse("2027-12-31T15:59:59Z")), false);
