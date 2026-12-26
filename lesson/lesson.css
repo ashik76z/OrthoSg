@@ -1,0 +1,37 @@
+/* OrthoSG lessons and tutor views. Values from /tokens.css. One clear next action, visible progress, restrained motion. */
+.ls{width:min(860px,calc(100% - 40px));margin:0 auto;padding:clamp(24px,4vw,48px) 0 64px;color:var(--osg-ink)}
+.ls h1{font:400 clamp(32px,4.4vw,50px)/1.1 var(--osg-serif);margin:6px 0 0}
+.ls h2{font:400 24px/1.25 var(--osg-serif);margin:0}
+.ls-lede{font-size:19px;color:var(--osg-slate);max-width:60ch;margin:14px 0 0}
+.ls-progress{margin:22px 0 6px;font-size:15px;color:var(--osg-slate)}
+.ls-bar{height:8px;border-radius:999px;background:var(--osg-line);overflow:hidden;max-width:420px}
+.ls-bar span{display:block;height:100%;width:0;background:var(--osg-teal-ink);transition:width .25s ease}
+.ls-next{margin:18px 0 0}
+.ls .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--osg-ink);color:var(--osg-paper);text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
+.ls .btn:hover{text-decoration:underline}
+.ls :focus-visible{outline:3px solid var(--osg-copper-ink,#a2471c);outline-offset:3px}
+.ls-steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:14px}
+.ls-step{border:1px solid var(--osg-line-2,#cfd6d3);border-radius:14px;padding:18px 22px;background:var(--osg-paper)}
+.ls-step.is-done{border-color:var(--osg-teal-ink)}.ls-step.is-done .ls-k::after{content:" · done";color:var(--osg-teal-ink)}
+.ls-k{margin:0 0 4px;font:600 14px/1.4 var(--osg-sans);color:var(--osg-copper-ink,#a2471c)}
+.ls-step h2 a{color:inherit;text-underline-offset:4px}
+.ls-note{margin:8px 0 0;font-size:16px;color:var(--osg-slate)}
+.ls-done,.ls .link,.ls-self button{min-height:44px;margin-top:10px;border:1px solid var(--osg-ink);background:none;color:var(--osg-ink);border-radius:999px;padding:6px 16px;font:500 15px var(--osg-sans);cursor:pointer}
+.ls-done[aria-pressed=true],.ls-self button[aria-pressed=true]{background:var(--osg-ink);color:var(--osg-paper)}
+.ls-finish{margin-top:36px;padding-top:20px;border-top:1px solid var(--osg-line-2,#cfd6d3)}
+.ls-actions{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ls-actions a{min-height:44px;display:inline-flex;align-items:center}
+.ls-self{border:1px solid var(--osg-line);border-radius:12px;padding:12px 18px;margin:14px 0}
+.ls-self legend{font-weight:600;padding:0 6px}.ls-self span{display:inline-flex;flex-wrap:wrap;gap:8px;margin-left:6px}
+.ls-src{font-size:14px;color:var(--osg-slate)}
+.ls section{margin-top:28px}.ls-q{padding-left:22px}.ls-q li{margin:0 0 18px}
+.ls-ans{margin:8px 0}.ls-ans summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.ls-time{padding-left:22px}.ls-time li{margin:4px 0}
+.ls-share code{font:500 15px var(--osg-mono);word-break:break-all}
+@media (prefers-reduced-motion:reduce){.ls-bar span{transition:none}}
+@media print{
+  .ls .btn,.ls-done,.ls .link,.ls-bar,.ls-progress,.ls-next,.ls-self,.ls-actions{display:none!important}
+  .ls-ans{display:block}.ls-ans>*{display:block}.ls-ans summary{font-weight:700}
+  .ls-step{break-inside:avoid;border-color:#999}
+  .ls a{color:#000}.ls a[href^="/"]::after{content:" (orthosg.org" attr(href) ")";font-size:12px}
+}

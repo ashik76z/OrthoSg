@@ -13,7 +13,8 @@
 //   node tools/site/build.mjs --check   fail if anything committed differs from the data, or a link points nowhere (CI)
 // Zero dependencies (Node 20+). Fails closed.
 import { publicIssue } from "../literature/quarantine.mjs";
-import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { lessonOf, renderLesson, renderTutor } from "./lessons.mjs";
+import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSync } from "node:fs";
 import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
 import { audit, human as approvalDate, load, statusLine } from "./approvals.mjs";
 import { ENTITY, siteNode, editorNode, siteRef, editorRef, ldTag } from "./entity.mjs";
@@ -148,15 +149,20 @@ const topics = reg.topics.map((t) => {
   if (steps.length < 2) fail(`topic ${t.id}: fewer than two destinations`);
   return { id: t.id, title: t.title, href: `/atlas#pathway-${t.id}`, steps };
 });
+// lessons: one per topic with an approved viva card and a film or a lab; the same records feed the tutor view
+const lessons = reg.topics.map((t) => lessonOf(t, { atlasBy, cards: vivaData.cards, papers })).filter(Boolean);
+for (const t of topics) { const L = lessons.find((x) => x.id === t.id); if (L) t.steps.unshift({ kind: "Lesson", label: `Do the ${L.steps.length + 1}-step lesson`, href: `/lesson/${L.id}/` }); }
 const heroTopic = topics.find((t) => t.id === reg.hero_topic) ?? fail("hero_topic not found");
 const film = atlas.filter((a) => !reg.daily.film_exclude.includes(a.slug));
 
 // every internal link must resolve to a file in this repository (or to the file a vercel.json rewrite serves)
 const REWRITES = Object.fromEntries((JSON.parse(rd("vercel.json")).rewrites ?? []).map((r) => [r.source.replace(/\/$/, "") || "/", r.destination]));
 const route = (href) => { const p = href.split(/[?#]/)[0]; return REWRITES[p.replace(/\/$/, "") || "/"] ?? p; };
+const GENERATED = new Set(lessons.flatMap((L) => [`/lesson/${L.id}/`, `/lesson/${L.id}/tutor/`])); // written below by this build
 const exists = (href) => {
   const p = route(href);
   if (!p.startsWith("/")) return true;
+  if (GENERATED.has(p)) return true;
   const f = join(ROOT, p);
   return (existsSync(f) && statSync(f).isFile()) || existsSync(join(f, "index.html")) || existsSync(f + ".html");
 };
@@ -220,7 +226,7 @@ home = splice(home, "lesson", `  <h2 id="lesson-h">${esc(LESSON.title)}</h2>
   <p>Read it, measure it, argue it, then check the evidence.</p>
   <ol>
 ${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a href="${esc(x.href)}">${esc(x.label)}</a></li>`).join("\n")}
-  </ol>`, "index.html");
+  </ol>${LESSON.hub ? `\n  <p><a class="ed-lesson-hub" href="${esc(LESSON.hub)}">Lesson overview, progress and tutor view</a></p>` : ""}`, "index.html");
 // this week: /week.js names the card and a related drill from site-data.js; these links stand on their own if it cannot
 const issueName = `${MONTH[+latestIssue.issue_month.slice(5) - 1]} ${latestIssue.issue_month.slice(0, 4)}`;
 home = splice(home, "games", `  <h2 id="games-h">Practice games</h2>
@@ -354,9 +360,10 @@ const calcLive = calcs.filter((c) => c.record.status !== "withheld");
 // Drills and games: their review line
 for (const i of register.items.filter((x) => x.kind === "files")) out.set(i.page, splice(out.get(i.page) ?? rd(i.page), "review", `<p class="osg-review wrap">${statusLine(i, rd)}</p>`, i.page));
 
+for (const L of lessons) { out.set(`lesson/${L.id}/index.html`, renderLesson(L, SITE)); out.set(`lesson/${L.id}/tutor/index.html`, renderTutor(L, SITE)); }
 // sitemap: home, every visible resource (viva, tools and lab pages included; unlisted routes excluded), About, Atlas pages, games and published literature issues
 const smap = [["/", null], ...resources.map((r) => [r.href, null]), ["/about.html", null],
-  ...atlas.map((a) => [a.href, a.approved ? iso(a.approved) : null]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
+  ...atlas.map((a) => [a.href, a.approved ? iso(a.approved) : null]), ...lessons.flatMap((L) => [[`/lesson/${L.id}/`, null], [`/lesson/${L.id}/tutor/`, null]]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
   ...issues.map((d) => [`/literature/${d.issue_month}`, (d.reviewed_at ?? d.generated_at ?? "").slice(0, 10) || null])];
 const seen = new Set();
 const smapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -400,7 +407,7 @@ for (const n of NAV) if (!exists(n.href)) fail(`nav points nowhere: ${n.href}`);
 const drift = [];
 for (const [f, s] of out) {
   if (CHECK) { if (!existsSync(join(ROOT, f)) || rd(f) !== s) drift.push(f); }
-  else writeFileSync(join(ROOT, f), s);
+  else { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); writeFileSync(join(ROOT, f), s); }
 }
 if (drift.length) fail(`out of date: ${drift.join(", ")}. Run node tools/site/build.mjs and commit.`);
 console.log(`${CHECK ? "check ok" : "built"}: ${[...out.keys()].join(", ")} | ${resources.length} resources, ${atlas.length} atlas pages, ${games.length} games, ${formats.length} finals formats, ${papers.length} papers, ${topics.length} topics, ${log.length} log entries`);

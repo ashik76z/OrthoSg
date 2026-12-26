@@ -459,6 +459,7 @@
   "lesson": {
     "_note": "One connected lesson. It only links pages that exist; each step's page shows the same list (tools/site/shell.mjs lessonRoute).",
     "title": "The elbow lesson: one film, four steps",
+    "hub": "/lesson/supracondylar/",
     "steps": [
       {
         "kind": "Film",
@@ -481,7 +482,7 @@
       },
       {
         "kind": "Source",
-        "label": "Weigh one recent paper",
+        "label": "Read the 2026 source paper",
         "href": "/literature/2026-12#p-43024746"
       }
     ]
