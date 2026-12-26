@@ -7,7 +7,7 @@ import { audit, load, revision, statusLine, contentOf } from "./approvals.mjs";
 const { register, rd, needed } = load();
 const PAGE = '<main><p class="a">Clinical text</p></main><script>answer=1</script>';
 const files = (page) => (p) => { if (p !== "x.html") throw new Error(p); return page; };
-const item = (over = {}) => ({ id: "lab-x", title: "X", route: "/lab/x/", kind: "files", files: [], page: "x.html", status: "approved", approver: "A", approved_on: "2026-12-16", evidence: "note", ...over });
+const item = (over = {}) => ({ id: "lab-x", title: "X", route: "/lab/x/", kind: "files", files: [], page: "x.html", status: "approved", approver: "A", approved_on: "2026-12-16", review_by: "2027-12-31", evidence: "note", ...over });
 const reg = (i) => ({ approver: "A", items: [i] });
 const good = item(); good.hash = revision(good, files(PAGE));
 
@@ -19,7 +19,7 @@ test("changed clinical wording or answers make an approval stale; a class name d
   assert.deepEqual(audit(reg(good), { rd: files(PAGE.replace('class="a"', 'class="b"')) }), []);
 });
 test("an approval needs the named approver, a date, evidence and a hash", () => {
-  for (const [over, re] of [[{ approver: "B" }, /approver/], [{ approved_on: undefined }, /approved_on/], [{ evidence: "" }, /evidence/], [{ hash: undefined }, /hash/]])
+  for (const [over, re] of [[{ approver: "B" }, /approver/], [{ approved_on: undefined }, /approved_on/], [{ evidence: "" }, /evidence/], [{ hash: undefined }, /hash/], [{ review_by: undefined }, /review_by missing/], [{ review_by: "2026-12-16" }, /after approved_on/]])
     assert.match(audit(reg({ ...good, ...over }), { rd: files(PAGE) }).join(), re);
 });
 test("pending passes the build check but fails the release gate; withheld passes both", () => {
@@ -62,4 +62,12 @@ test("elbow page: only a whole age from 0 to 16 in the link moves the slider", (
   for (const q of ["", "age=", "age=abc", "age=-1", "age=17", "age=6.5", "age= 3", "age=1e1", "sex=m"]) assert.equal(start(q), 6, q);
   for (const n of [0, 6, 16]) assert.equal(start(`age=${n}`), n);
   assert.match(h, /id="age" type="range" min="0" max="16" step="1" value="6"/);
+});
+
+test("every approved page states its review date, and /shell.js marks it overdue only after that day in Singapore", () => {
+  for (const i of register.items.filter((x) => x.status === "approved" && x.kind !== "literature")) assert.ok(statusLine(i, rd).includes(`data-review-by="${i.review_by}"`), i.id);
+  const src = (rd("shell.js").match(/window\.OSG_REVIEW = ([\s\S]*?\n\}\)\(\));/) ?? [])[1];
+  const { overdue } = new Function(`return ${src}`)();
+  assert.equal(overdue("2027-12-31", Date.parse("2027-12-31T15:59:59Z")), false);
+  assert.equal(overdue("2027-12-31", Date.parse("2027-12-31T16:00:00Z")), true);
 });

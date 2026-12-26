@@ -79,3 +79,4 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
 @media(prefers-reduced-motion:reduce){.osg-shell *,.osg-foot *{transition:none!important}}
 @media print{.osg-shell{position:static}.osg-toggle,.osg-nav,.osg-find,.osg-route,.osg-foot nav{display:none}.osg-foot,.osg-foot *,.osg-shell .osg-banner{background:#fff;color:#000}}
 .osg-route-hub{margin:10px 0 0;font-size:15px}.osg-route-hub a{display:inline-flex;align-items:center;min-height:44px}
+.osg-due.late{font-weight:600;color:var(--osg-copper-ink)}

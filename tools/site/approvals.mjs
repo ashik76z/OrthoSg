@@ -78,6 +78,10 @@ export function audit(register, { rd, needed = [], release = false }) {
     if (item.status === "approved") {
       if (item.approver !== register.approver) say("approver missing or not the named approver");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(item.approved_on ?? "")) say("approved_on missing");
+      // digest summaries are dated by their issue and carry their own archive notice, so they need no review date
+      if (item.kind === "literature" && !item.review_by) { /* none */ }
+      else if (!/^\d{4}-\d{2}-\d{2}$/.test(item.review_by ?? "")) say("review_by missing");
+      else if (item.review_by <= (item.approved_on ?? "")) say("review_by must be after approved_on");
       if (!item.evidence) say("evidence missing");
       if (!item.hash) say("hash of the approved revision missing");
       const last = item.engineering?.at(-1)?.hash ?? item.hash, now = revision(item, rd);
@@ -97,7 +101,7 @@ export function statusLine(item, rd) {
   const rev = `Revision ${revision(item, rd).slice(0, 7)}.`;
   if (item.status === "approved") {
     const eng = (item.engineering ?? []).map((e) => ` Engineering fix ${human(e.on)}: ${e.change}`).join("");
-    return `Approved for publication by ${esc(item.approver)}, ${human(item.approved_on)}. ${rev}${esc(eng)}`;
+    return `Approved for publication by ${esc(item.approver)}, ${human(item.approved_on)}. ${rev}${esc(eng)}${item.review_by ? ` <span class="osg-due" data-review-by="${item.review_by}">Review due by ${human(item.review_by)}.</span>` : ""}`;
   }
   const label = item.status === "withheld" ? "Withheld pending clinical review." : "Clinical review pending: this revision is not yet approved.";
   return `<strong>${label}</strong> ${esc(item.reason)}${item.previous ? ` ${esc(item.previous)}.` : ""} ${rev}`;
@@ -113,7 +117,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const release = process.argv.includes("--release"), { register, rd, needed } = load();
   const problems = audit(register, { rd, needed, release });
   if (!release && !process.argv.includes("--check"))
-    for (const i of register.items) console.log(`${i.status.padEnd(9)} ${revision(i, rd)}  ${i.id}${i.approved_on ? `  (${human(i.approved_on)})` : ""}`);
+    for (const i of register.items) console.log(`${i.status.padEnd(9)} ${revision(i, rd)}  ${i.id}${i.approved_on ? `  (${human(i.approved_on)}${i.review_by ? `, review due by ${human(i.review_by)}` : ""})` : ""}`);
   if (problems.length) { console.error(`approvals: ${problems.length} to resolve\n- ${problems.join("\n- ")}`); process.exit(1); }
   const n = (s) => register.items.filter((i) => i.status === s).length;
   console.log(`approvals ${release ? "release gate" : "check"} ok: ${n("approved")} approved, ${n("pending")} pending, ${n("withheld")} withheld`);
