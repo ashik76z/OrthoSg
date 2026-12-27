@@ -20,6 +20,7 @@ class Node {
   get parentElement() { return this.parentNode && this.parentNode.nodeType === 1 ? this.parentNode : null; }
   append(...ns) { for (let n of ns) { if (typeof n === "string") n = this.ownerDocument.createTextNode(n); if (n.parentNode) n.parentNode.removeChild(n); n.parentNode = this; this.childNodes.push(n); } }
   appendChild(n) { this.append(n); return n; }
+  insertBefore(n, ref) { if (!ref) return this.appendChild(n); if (n.parentNode) n.parentNode.removeChild(n); n.parentNode = this; this.childNodes.splice(this.childNodes.indexOf(ref), 0, n); return n; }
   removeChild(n) { const i = this.childNodes.indexOf(n); if (i >= 0) this.childNodes.splice(i, 1); n.parentNode = null; return n; }
   addEventListener(t, f) { (this._l[t] ||= []).push(f); }
   removeEventListener(t, f) { this._l[t] = (this._l[t] || []).filter((x) => x !== f); }

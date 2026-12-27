@@ -70,22 +70,27 @@ test("no free text: learners answer with choices, sliders and taps only", () => 
 
 test("drafts and the clinical review queue never reach a served or cached file", () => {
   const q = JSON.parse(rd("tools/parallax/review-queue.json"));
-  assert.ok(q.items.length >= 6 && q.items.every((i) => i.state === "withheld"));
+  assert.ok(q.items.length >= 6 && q.items.every((i) => ["withheld", "approved"].includes(i.state)));
   for (const t of ["supracondylar", "lateral condyle", "radial neck", "Monteggia", "normal development and positioning"]) assert.ok(q.items.some((i) => i.topic === t), t);
   const served = [...PAGES, ...SCRIPTS, ...STYLES, "sw.js", "site-data.js"].map((p) => [p, rd(p)]);
-  for (const it of q.items) for (const [p, s] of served) assert.ok(!s.includes(it.proposed.slice(0, 60)), `${it.id} wording found in ${p}`);
+  // withheld items never appear; an approved item appears only in clinical.js, and only if it has a build location
+  for (const it of q.items) for (const [p, s] of served) {
+    const found = s.includes(it.proposed.slice(0, 60));
+    if (it.state === "approved" && it.build && p === "parallax/js/clinical.js") assert.ok(found, `${it.id} approved but missing from clinical.js`);
+    else assert.ok(!found, `${it.id} (${it.state}) wording found in ${p}`);
+  }
   const ex = JSON.parse(rd("tools/parallax/examples/authoring-example.json"));
   for (const [p, s] of served) assert.ok(!s.includes(ex.id), `draft example in ${p}`);
   assert.ok(rd(".vercelignore").split(/\s+/).includes("tools") && rd(".vercelignore").split(/\s+/).includes("content"), "queue and records are not deployed");
   // no clinical terms in what learners see ("radius" is allowed: it is the capsule geometry's word): the elbow is a schematic model with upper and lower segments
-  for (const [p, s] of served.filter(([p]) => p.startsWith("parallax/"))) assert.doesNotMatch(s, /supracondylar|condyl|radial neck|Monteggia|fracture|ossification|Gartland|Baumann|humer|\bulna\b|radial|olecran|capitell/i, p);
+  for (const [p, s] of served.filter(([p]) => p.startsWith("parallax/") && p !== "parallax/js/clinical.js")) assert.doesNotMatch(s, /supracondylar|condyl|radial neck|Monteggia|fracture|ossification|Gartland|Baumann|humer|\bulna\b|radial|olecran|capitell/i, p);
 });
 
 test("models are labelled as schematic and simulated beside every image, never as films", () => {
   const stage = rd("parallax/js/stage.js");
   assert.match(stage, /Schematic model · simulated projection/); assert.match(stage, /Schematic model · surface view/);
   for (const p of PAGES) { assert.match(rd(p), /Not films, and not validated anatomy|Schematic model\./, p); assert.match(rd(p), /class="px-label"/, p); }
-  for (const p of [...PAGES, ...SCRIPTS]) assert.doesNotMatch(rd(p), /\b(radiograph|X-ray|x-ray)\b(?![^<]*schematic)/, `${p}: never calls an image a radiograph`);
+  for (const p of [...PAGES, ...SCRIPTS].filter((p) => p !== "parallax/js/clinical.js")) assert.doesNotMatch(rd(p), /\b(radiograph|X-ray|x-ray)\b(?![^<]*schematic)/, `${p}: never calls an image a radiograph`);
 });
 
 test("the owner is credited as Ashik only, with no title or affiliation", () => {
@@ -95,7 +100,7 @@ test("the owner is credited as Ashik only, with no title or affiliation", () => 
 
 test("PARALLAX scripts parse and load in a fixed order that works from a file on disk", () => {
   const order = [...rd("parallax/index.html").matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(order, ["js/engine.js", "js/teach.js", "js/cases.js", "js/practice.js", "js/stage.js", "js/app.js"]);
+  assert.deepEqual(order, ["js/engine.js", "js/teach.js", "js/cases.js", "js/clinical.js", "js/practice.js", "js/stage.js", "js/app.js"]);
   for (const p of PAGES) assert.doesNotMatch(rd(p), /type="module"|importmap/, `${p}: classic scripts, so file:// works`);
   for (const p of PAGES) for (const m of rd(p).matchAll(/(?:src|href)="(\.\.?\/[^"#?]+|[a-z][^":#?]*\.(?:js|css|svg))"/g)) {
     const target = join(ROOT, p, "..", m[1]);
@@ -140,4 +145,25 @@ test("accessibility basics: 44 px targets, visible focus, reduced motion, named 
   }
   assert.match(rd("parallax/js/stage.js"), /role: "img", "aria-label"/);
   assert.match(rd("parallax/js/app.js"), /setAttribute\("aria-label", V\.label\)/, "the one-variable slider is named after its variable");
+});
+
+test("approved clinical lines: exact approved wording, sourced, hash-bound; any edit or missing source fails the build", async () => {
+  const { clinical } = await import("./build.mjs");
+  const { createHash } = await import("node:crypto");
+  const q = JSON.parse(rd("tools/parallax/review-queue.json"));
+  const sha = (t) => createHash("sha256").update(t).digest("hex");
+  const approved = q.items.filter((i) => i.state === "approved");
+  assert.deepEqual(approved.map((i) => i.id), ["C1", "C5"]);
+  for (const it of approved) {
+    assert.equal(it.approved_hash, sha(it.proposed)); assert.equal(it.approved_by, "Ashik");
+    assert.ok(it.sources.length && it.sources.every((s) => (s.doi || s.pmid) && s.title && s.supports), it.id);
+  }
+  assert.deepEqual(q.items.filter((i) => i.state === "withheld").map((i) => i.id), ["C2", "C3", "C4", "C6"]);
+  const { out, problems } = clinical(q);
+  assert.deepEqual(problems, []); assert.deepEqual(out.map((o) => o.id), ["C1"], "C5 has no place in this build");
+  // an edit after approval, or a missing source, is refused
+  const edited = JSON.parse(JSON.stringify(q)); edited.items[0].proposed += " Edited.";
+  assert.match(clinical(edited).problems.join(), /C1: wording changed after approval/);
+  const unsourced = JSON.parse(JSON.stringify(q)); unsourced.items[0].sources = [];
+  assert.match(clinical(unsourced).problems.join(), /C1: approved without a source/);
 });

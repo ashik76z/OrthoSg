@@ -36,7 +36,7 @@ test("opening lesson: front pair, hidden answer, separate confidence, second vie
   for (const c of d.querySelectorAll("#lesson-stage canvas.px-img")) assert.match(c.getAttribute("aria-label"), /^Model [AB]: schematic model · simulated projection seen from 0 degrees\.$/);
   // before the reveal nothing in the page gives the answer away
   const before = p.everything();
-  for (const leak of ["Answer:", "towards you.", "depth of", "First pair", "0.60", "B moved", "lower centre"]) assert.ok(!before.includes(leak), "leaks: " + leak);
+  for (const leak of ["Clinical link", "Answer:", "towards you.", "depth of", "First pair", "0.60", "B moved", "lower centre"]) assert.ok(!before.includes(leak), "leaks: " + leak);
   for (const ov of d.querySelectorAll("#lesson-stage canvas.px-ov")) assert.ok(!(ov._ov || []).length, "no landmark marks drawn before the reveal");
   assert.equal(d.querySelector("#lesson-viewctl input").disabled, true, "views stay locked until a prediction is made");
   // the answer alone does not unlock the next step: confidence is recorded separately
@@ -56,6 +56,8 @@ test("opening lesson: front pair, hidden answer, separate confidence, second vie
   assert.match(t, /Your first prediction, revisited: I can’t tell from this view at 0°, warranted uncertainty\./);
   assert.match(t, /What the first view lost.*keeps each line’s total and loses where along the line/);
   assert.match(t, /0\.60 × sin 90° = 0\.60 u/);
+  assert.match(t, /Clinical link: a radiograph is a projection too\..*Sources: Another fractured neck of femur: do we need a lateral X-ray\? \(Br J Radiol, 2011\).*Approved for this exact wording by Ashik, 27 Dec 2026\./);
+  assert.equal(d.querySelector(".px-clinical a").getAttribute("href"), "https://doi.org/10.1259/bjr/57316056");
   // scrub back until the difference disappears
   const sl = d.querySelector("#lesson-viewctl input");
   for (const v of [45, 10, 3, 1]) { sl.value = v; sl.dispatchEvent(new Ev("input")); p.flush(); }

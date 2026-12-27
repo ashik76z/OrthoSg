@@ -174,6 +174,13 @@
         h("h3", { text: "What turning showed" }), h("p", { text: x.found }),
         h("p", { class: "px-live", "aria-live": "polite", text: liveLine(view, x, identical) }),
       );
+      // an approved clinical line for this case: exact wording, its sources, and the approval it carries
+      for (const cl of (P.clinical || []).filter((k) => k.cases.includes(c.id) && k.slot === "reveal-after-found")) {
+        box.insertBefore(h("aside", { class: "px-clinical", "aria-label": "Clinical link" },
+          h("p", { text: cl.text }),
+          h("p", { class: "px-src" }, "Sources: ", ...cl.sources.flatMap((s, i) => [i ? "; " : "", h("a", { href: s.doi ? "https://doi.org/" + s.doi : "https://pubmed.ncbi.nlm.nih.gov/" + s.pmid + "/", rel: "noopener", target: "_blank" }, `${s.title} (${s.journal}, ${s.year})`)]), "."),
+          h("p", { class: "px-src", text: `Approved for this exact wording by ${cl.approved_by}, ${cl.approved_on.split("-").reverse().map((x, i) => (i === 1 ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+x - 1] : String(+x))).join(" ")}.` })), box.querySelector(".px-live"));
+      }
       if (level === "resident" && st.chosenView != null) {
         const rk = T.rankViews(r);
         const jdOk = c.judgement.choices.find((q) => q.id === st.judgement)?.changes;

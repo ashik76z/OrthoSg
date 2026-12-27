@@ -132,3 +132,6 @@
 .px-selectl{display:inline-flex;align-items:center;gap:8px;font-weight:500}
 .px-selectl select{min-height:44px;padding:0 10px;border:1px solid var(--osg-control);border-radius:var(--osg-r);background:var(--osg-surface);font:500 15px/1.2 var(--osg-sans);color:var(--osg-ink)}
 @media print{.px-examiner .px-exsel,.px-examiner #ex-copy,.px-examiner #ex-print,.px-examiner #ex-next{display:none!important}.px-notes{border:0;padding:0}.px-notes summary{display:block;min-height:0}}
+.px-clinical{border-left:3px solid var(--osg-copper);background:var(--osg-copper-soft);padding:8px 12px;margin:0 0 10px;border-radius:0 var(--osg-r) var(--osg-r) 0}
+.px-clinical p{margin:0 0 6px}.px-src{font-size:13px;color:var(--osg-slate)}
+.px-src a{color:var(--osg-teal-ink)}
