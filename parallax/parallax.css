@@ -100,6 +100,7 @@
 
 @media (max-width:900px){
   .px-work{grid-template-columns:1fr}
+  .px-frame{max-height:48vh}.px-pair .px-frame{max-width:calc(48vh * 220 / 364)}
   .px-wrap{width:calc(100% - 28px)}
   .px-shell .osg-bar{flex-wrap:wrap;gap:0 10px;width:calc(100% - 28px)}
   .px-nav{flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}

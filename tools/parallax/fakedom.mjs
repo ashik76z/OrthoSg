@@ -166,8 +166,9 @@ export function load(root, page, { search = "", hash = "", reducedMotion = true 
   win.URLSearchParams = URLSearchParams; win.URL = URL; win.Math = Math; win.JSON = JSON; win.Object = Object; win.Array = Array; win.Number = Number; win.String = String; win.Map = Map; win.Set = Set;
   win.ImageData = class { constructor(data, w, h) { this.data = data; this.width = w; this.height = h; } };
   win.matchMedia = (q) => ({ matches: /reduce/.test(q) ? reducedMotion : false, addEventListener() {} });
-  let clock = performance.now();
-  win.requestAnimationFrame = (f) => { timers.push(() => f((clock = Math.max(clock + 16, performance.now())))); return timers.length; };
+  // like a real browser, a frame's timestamp is when the frame began, which can be earlier than performance.now()
+  let clock = performance.now() - 120;
+  win.requestAnimationFrame = (f) => { timers.push(() => f((clock += 16))); return timers.length; };
   win.cancelAnimationFrame = () => {};
   win.setTimeout = (f) => { timers.push(f); return timers.length; }; win.clearTimeout = () => {};
   win.performance = performance; win.scrollTo = () => {}; win.print = () => { win._printed = (win._printed || 0) + 1; };
