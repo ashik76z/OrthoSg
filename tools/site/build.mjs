@@ -381,7 +381,7 @@ out.set("sitemap.xml", smapXml);
 // ---------- the shared shell on every public page ----------
 // Every public page carries the shared header, footer and exact banner; lesson pages also carry the route.
 // Literature pages are written by tools/literature/build.mjs from the same shell.mjs, so this only checks them.
-const SKIP = new Set([".git", ".github", "node_modules", "tools", "content", "fellowship", "img", "fonts"]);
+const SKIP = new Set([".git", ".github", "node_modules", "tools", "content", "fellowship", "parallax", "img", "fonts"]); // parallax: unlisted private preview, own checks in tools/parallax
 const htmlFiles = (dir = "") => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) => {
   const rel = dir ? `${dir}/${d.name}` : d.name;
   if (d.isDirectory()) return SKIP.has(d.name) || d.name.startsWith(".") ? [] : htmlFiles(rel);

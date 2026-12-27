@@ -1,0 +1,154 @@
+{
+ "format": "parallax-case/1",
+ "id": "bend",
+ "revision": 1,
+ "title": "Bend or shortening",
+ "concept": "bend",
+ "order": 3,
+ "levels": [
+  "student",
+  "resident",
+  "faculty"
+ ],
+ "model": {
+  "id": "schematic-elbow",
+  "version": "1.0.0"
+ },
+ "start": {
+  "view": 0,
+  "mode": "projection"
+ },
+ "question": {
+  "kind": "difference",
+  "text": "What is different about B?",
+  "choices": [
+   {
+    "id": "shorten",
+    "text": "B is shorter"
+   },
+   {
+    "id": "bend",
+    "text": "B is bent towards or away from you"
+   },
+   {
+    "id": "none",
+    "text": "Nothing"
+   },
+   {
+    "id": "cant",
+    "text": "I can’t tell from this view"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "v1",
+   "label": "First pair",
+   "A": {},
+   "B": {
+    "bend": 20
+   }
+  },
+  {
+   "id": "v2",
+   "label": "Bent the other way",
+   "A": {},
+   "B": {
+    "bend": -18
+   }
+  },
+  {
+   "id": "control",
+   "label": "True shortening",
+   "A": {},
+   "B": {
+    "shorten": 0.35
+   }
+  },
+  {
+   "id": "removed",
+   "label": "No change",
+   "A": {},
+   "B": {}
+  }
+ ],
+ "next_views": [
+  30,
+  60,
+  90
+ ],
+ "judgement": {
+  "text": "What would change your judgement?",
+  "choices": [
+   {
+    "id": "j1",
+    "text": "A different view in which depth becomes side-to-side",
+    "changes": true
+   },
+   {
+    "id": "j2",
+    "text": "A larger copy of the same view",
+    "changes": false
+   },
+   {
+    "id": "j3",
+    "text": "More contrast in the same view",
+    "changes": false
+   },
+   {
+    "id": "j4",
+    "text": "Nothing: this view settles it",
+    "changes": false
+   }
+  ]
+ },
+ "measure": {
+  "kind": "angle",
+  "model": "B",
+  "from": "lower block centre",
+  "to": "lower far end",
+  "text": "Draw along B’s lower segment, from the block to the far end, and read its angle from vertical."
+ },
+ "explain": {
+  "lost": "From the front a bend towards or away from you only foreshortens the lower segment by cos of the bend. The far end rises, but the gap at the joint stays the same, which a pure shortening would close.",
+  "found": "From the side the bend is seen at its true angle. The landmark that moved most is the far end: {shift} u at {theta}°."
+ },
+ "branches": {
+  "warranted-uncertainty": "Honest answer: in this view the two images are identical, so nothing here can decide it.",
+  "unsupported-guess": "The two images are identical in this view, so this answer cannot come from what you see. Keep it as a prediction and test it.",
+  "unwarranted-uncertainty": "The images differ in this view. Look again: the difference is there to be found.",
+  "correct": "This view shows why: compare the marked landmarks.",
+  "wrong": "Compare the marked landmarks, then turn the view again."
+ },
+ "prompts": {
+  "student": "B looks shorter. Look at the joint gap before you answer.",
+  "resident": "Name the clue in the front view that separates a bend from a shortening, then pick one view to confirm it.",
+  "examiner": [
+   "B appears shorter. What are the possible explanations?",
+   "Which clue in this view separates them?",
+   "Which view confirms it, and what will you see?"
+  ]
+ },
+ "discussion": [
+  "A front view shows a bend towards the viewer only as foreshortening.",
+  "Shortening closes the joint gap; a bend about the joint does not."
+ ],
+ "evidence": {
+  "kind": "geometry",
+  "statement": "Feedback is computed from the model's own transforms and rendered images. No clinical claim is made.",
+  "citations": []
+ },
+ "rights": {
+  "assets": "Procedural geometry written for OrthoSG. No photographs, films or third-party images.",
+  "patient_data": "none",
+  "licence": "Same terms as the OrthoSG site"
+ },
+ "review": {
+  "state": "geometry-checked",
+  "clinical_content": false,
+  "approved_by": null,
+  "approved_on": null,
+  "approved_hash": null,
+  "note": "Schematic geometry only; checked by tools/parallax tests."
+ }
+}

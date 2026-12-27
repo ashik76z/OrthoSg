@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX examiner view · OrthoSG (private preview)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#081923">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../shell.css">
+<link rel="stylesheet" href="../parallax.css">
+<script src="../js/engine.js" defer></script>
+<script src="../js/teach.js" defer></script>
+<script src="../js/cases.js" defer></script>
+<script src="../js/stage.js" defer></script>
+<script src="../js/examiner.js" defer></script>
+</head>
+<body class="px-body px-examiner">
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell px-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <span class="px-name">PARALLAX <small>private preview</small></span>
+    <nav class="px-nav" aria-label="PARALLAX"><a href="../#lesson">Lesson</a><a href="../#change">Change one thing</a><a href="../#practice">Practice</a><a href="../#cases">Cases</a><a href="./" aria-current="page">Examiner</a></nav>
+  </div>
+</header>
+<main id="main">
+<noscript><p class="px-wrap px-noscript">The examiner view draws its images in your browser and needs JavaScript.</p></noscript>
+<div class="px-wrap px-head">
+  <div>
+    <h1>Faculty viva</h1>
+    <p class="px-sub">Ten minutes, one case, three prompts. Share the screen or the learner link; keep the notes to yourself.</p>
+  </div>
+  <div class="px-row px-exsel">
+    <label class="px-selectl">Case <select id="ex-case"></select></label>
+    <label class="px-selectl">Pair <select id="ex-pair"></select></label>
+  </div>
+</div>
+<div class="px-wrap px-work">
+  <div class="px-stagecol">
+    <div class="px-dark">
+      <div class="px-stage px-pair" id="ex-stage"></div>
+      <div class="px-viewctl" id="ex-viewctl"></div>
+    </div>
+    <p class="px-label">Schematic models and simulated projections. Not films, and not validated anatomy.</p>
+  </div>
+  <div class="px-panel">
+    <h2 class="px-h2" id="ex-title"></h2>
+    <ol class="px-prompts" id="ex-prompts"></ol>
+    <div class="px-row"><button type="button" class="px-btn px-primary" id="ex-next">Next prompt</button></div>
+    <details class="px-notes" id="ex-notes">
+      <summary>Examiner notes (keep hidden from the learner)</summary>
+      <div id="ex-notes-body"></div>
+    </details>
+    <h3>Learner link</h3>
+    <p class="px-note">Opens the same case and pair as a student lesson. It carries no answer, notes, score or progress.</p>
+    <p class="px-row"><output class="px-link" id="ex-link"></output><button type="button" class="px-btn" id="ex-copy">Copy link</button></p>
+    <p class="px-row"><button type="button" class="px-btn" id="ex-print">Print examiner sheet</button></p>
+  </div>
+</div>
+</main>
+<footer class="px-foot"><div class="px-wrap"><p>PARALLAX private preview by Ashik. Schematic geometry only. Nothing is stored or sent.</p></div></footer>
+</body>
+</html>

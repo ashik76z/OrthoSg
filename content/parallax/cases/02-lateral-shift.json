@@ -1,0 +1,154 @@
+{
+ "format": "parallax-case/1",
+ "id": "lateral-shift",
+ "revision": 1,
+ "title": "Sideways shift",
+ "concept": "lateral",
+ "order": 2,
+ "levels": [
+  "student",
+  "resident",
+  "faculty"
+ ],
+ "model": {
+  "id": "schematic-elbow",
+  "version": "1.0.0"
+ },
+ "start": {
+  "view": 90,
+  "mode": "projection"
+ },
+ "question": {
+  "kind": "sideways",
+  "text": "Which lower segment has shifted to the learner’s right in the front view’s frame?",
+  "choices": [
+   {
+    "id": "A",
+    "text": "A"
+   },
+   {
+    "id": "B",
+    "text": "B"
+   },
+   {
+    "id": "neither",
+    "text": "Neither"
+   },
+   {
+    "id": "cant",
+    "text": "I can’t tell from this view"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "v1",
+   "label": "First pair",
+   "A": {
+    "lateral": 0.5
+   },
+   "B": {}
+  },
+  {
+   "id": "v2",
+   "label": "Sides swapped",
+   "A": {},
+   "B": {
+    "lateral": 0.6
+   }
+  },
+  {
+   "id": "reversed",
+   "label": "Shift reversed",
+   "A": {
+    "lateral": -0.5
+   },
+   "B": {}
+  },
+  {
+   "id": "removed",
+   "label": "Shift removed",
+   "A": {},
+   "B": {}
+  }
+ ],
+ "next_views": [
+  0,
+  30,
+  60
+ ],
+ "judgement": {
+  "text": "What would change your judgement?",
+  "choices": [
+   {
+    "id": "j1",
+    "text": "A view closer to the front",
+    "changes": true
+   },
+   {
+    "id": "j2",
+    "text": "A larger copy of this side view",
+    "changes": false
+   },
+   {
+    "id": "j3",
+    "text": "Rotating the image on the screen",
+    "changes": false
+   },
+   {
+    "id": "j4",
+    "text": "Nothing: this view settles it",
+    "changes": false
+   }
+  ]
+ },
+ "measure": {
+  "kind": "dx",
+  "model": "changed",
+  "from": "upper end centre",
+  "to": "lower block centre",
+  "text": "Measure the side-to-side gap between the two marks on the changed model."
+ },
+ "explain": {
+  "lost": "Seen from the side, the learner’s right (x) runs along the line of sight. A shift of {d} u along x slides every chord along its own line, so the side images match.",
+  "found": "At θ the shift appears as {d} × cos {theta}° = {shift} u: full size from the front, gone at 90°."
+ },
+ "branches": {
+  "warranted-uncertainty": "Honest answer: in this view the two images are identical, so nothing here can decide it.",
+  "unsupported-guess": "The two images are identical in this view, so this answer cannot come from what you see. Keep it as a prediction and test it.",
+  "unwarranted-uncertainty": "The images differ in this view. Look again: the difference is there to be found.",
+  "correct": "This view shows why: compare the marked landmarks.",
+  "wrong": "Compare the marked landmarks, then turn the view again."
+ },
+ "prompts": {
+  "student": "These are side views. Answer, then say how sure you are.",
+  "resident": "Choose the one view that would change your judgement most.",
+  "examiner": [
+   "Both side images match. Has either lower segment shifted to the right?",
+   "Which view would you ask for next?",
+   "Why does a shift that is obvious from the front disappear from the side?"
+  ]
+ },
+ "discussion": [
+  "The same rule as hidden depth, turned through 90°: an offset along the line of sight is invisible.",
+  "Two views at right angles cover both horizontal directions."
+ ],
+ "evidence": {
+  "kind": "geometry",
+  "statement": "Feedback is computed from the model's own transforms and rendered images. No clinical claim is made.",
+  "citations": []
+ },
+ "rights": {
+  "assets": "Procedural geometry written for OrthoSG. No photographs, films or third-party images.",
+  "patient_data": "none",
+  "licence": "Same terms as the OrthoSG site"
+ },
+ "review": {
+  "state": "geometry-checked",
+  "clinical_content": false,
+  "approved_by": null,
+  "approved_on": null,
+  "approved_hash": null,
+  "note": "Schematic geometry only; checked by tools/parallax tests."
+ }
+}

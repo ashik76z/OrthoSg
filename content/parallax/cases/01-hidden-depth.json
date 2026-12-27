@@ -1,0 +1,163 @@
+{
+ "format": "parallax-case/1",
+ "id": "hidden-depth",
+ "revision": 1,
+ "title": "Hidden depth",
+ "concept": "depth",
+ "order": 1,
+ "levels": [
+  "student",
+  "resident",
+  "faculty"
+ ],
+ "model": {
+  "id": "schematic-elbow",
+  "version": "1.0.0"
+ },
+ "start": {
+  "view": 0,
+  "mode": "projection"
+ },
+ "question": {
+  "kind": "toward",
+  "text": "Which lower segment moved towards you?",
+  "choices": [
+   {
+    "id": "A",
+    "text": "A"
+   },
+   {
+    "id": "B",
+    "text": "B"
+   },
+   {
+    "id": "neither",
+    "text": "Neither"
+   },
+   {
+    "id": "cant",
+    "text": "I can’t tell from this view"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "v1",
+   "label": "First pair",
+   "A": {},
+   "B": {
+    "depth": 0.6
+   }
+  },
+  {
+   "id": "v2",
+   "label": "Sides swapped",
+   "A": {
+    "depth": 0.45
+   },
+   "B": {}
+  },
+  {
+   "id": "reversed",
+   "label": "Hidden change reversed",
+   "A": {},
+   "B": {
+    "depth": -0.6
+   }
+  },
+  {
+   "id": "removed",
+   "label": "Hidden change removed",
+   "A": {},
+   "B": {}
+  },
+  {
+   "id": "v3",
+   "label": "Smaller change",
+   "A": {
+    "depth": 0.3
+   },
+   "B": {}
+  }
+ ],
+ "next_views": [
+  30,
+  60,
+  90
+ ],
+ "judgement": {
+  "text": "What would change your judgement?",
+  "choices": [
+   {
+    "id": "j1",
+    "text": "A different view in which depth becomes side-to-side",
+    "changes": true
+   },
+   {
+    "id": "j2",
+    "text": "A larger copy of the same view",
+    "changes": false
+   },
+   {
+    "id": "j3",
+    "text": "More contrast in the same view",
+    "changes": false
+   },
+   {
+    "id": "j4",
+    "text": "Nothing: this view settles it",
+    "changes": false
+   }
+  ]
+ },
+ "measure": {
+  "kind": "dx",
+  "model": "changed",
+  "from": "upper end centre",
+  "to": "lower block centre",
+  "text": "Measure the side-to-side gap between the two marks on the changed model."
+ },
+ "explain": {
+  "lost": "The front view looks straight along depth. A projection adds up density along each line of sight, so it keeps each line’s total and loses where along the line the density sits. Sliding a lower segment {d} u along depth moved every chord along its own line: every total stayed the same, so the two front images are identical pixel for pixel.",
+  "found": "At a viewing angle θ a point lands at x cos θ + z sin θ. A pure depth change d therefore moves the lower segment sideways by d sin θ: here {d} × sin {theta}° = {shift} u."
+ },
+ "branches": {
+  "warranted-uncertainty": "Honest answer: in this view the two images are identical, so nothing here can decide it.",
+  "unsupported-guess": "The two images are identical in this view, so this answer cannot come from what you see. Keep it as a prediction and test it.",
+  "unwarranted-uncertainty": "The images differ in this view. Look again: the difference is there to be found.",
+  "correct": "This view shows why: compare the marked landmarks.",
+  "wrong": "Compare the marked landmarks, then turn the view again."
+ },
+ "prompts": {
+  "student": "Look at both front images. Answer, then say how sure you are.",
+  "resident": "You may take one more view. Pick the view that would change your judgement most, before you see it.",
+  "examiner": [
+   "Both front images match. Which lower segment moved towards the viewer?",
+   "Which single further view would you ask for, and why that one?",
+   "Turned through θ, how far should the lower segment appear to move? When does the difference vanish?"
+  ]
+ },
+ "discussion": [
+  "Strong answers say the front view cannot decide this, and ask for a view at an angle to it.",
+  "The shift is d sin θ: zero at 0°, largest at ±90°. At small angles it falls below one pixel before it is truly zero.",
+  "Reverse the change and the answer becomes ‘neither’; remove it and both images match at every angle."
+ ],
+ "evidence": {
+  "kind": "geometry",
+  "statement": "Feedback is computed from the model's own transforms and rendered images. No clinical claim is made.",
+  "citations": []
+ },
+ "rights": {
+  "assets": "Procedural geometry written for OrthoSG. No photographs, films or third-party images.",
+  "patient_data": "none",
+  "licence": "Same terms as the OrthoSG site"
+ },
+ "review": {
+  "state": "geometry-checked",
+  "clinical_content": false,
+  "approved_by": null,
+  "approved_on": null,
+  "approved_hash": null,
+  "note": "Schematic geometry only; checked by tools/parallax tests."
+ }
+}
