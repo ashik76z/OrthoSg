@@ -1,0 +1,132 @@
+{
+ "format": "parallax-review-queue/1",
+ "note": "Private. Never served, cached or searched. Approval binds to the exact hash of the proposed wording; any edit withdraws it. Clinical approval does not authorise publication.",
+ "items": [
+  {
+   "id": "C1",
+   "topic": "general",
+   "location": "Lesson, reveal step, after ‘What turning showed’",
+   "proposed": "Clinical link: a radiograph is a projection too. Displacement along the beam can be invisible on a single view, which is one reason two views at right angles are usually taken.",
+   "uncertainty": "General teaching principle; no citation attached; wording not checked against local practice.",
+   "source": "See sources (abstracts read 27 Dec 2026; full texts not read)",
+   "recommendation": "Approve after a source is attached, or approve as an unreferenced teaching principle.",
+   "fallback": "Omit. The lesson stays purely geometric.",
+   "state": "approved",
+   "hash": "6c3248178934d884ec96eb66277f359f1aecc60f09aabbcee9d62747f3d73ca5",
+   "approved_by": "Ashik",
+   "approved_on": "2026-12-27",
+   "approved_hash": "6c3248178934d884ec96eb66277f359f1aecc60f09aabbcee9d62747f3d73ca5",
+   "sources": [
+    {
+     "title": "Another fractured neck of femur: do we need a lateral X-ray?",
+     "authors": "Almazedi B, Smith C, et al.",
+     "journal": "Br J Radiol",
+     "year": 2011,
+     "doi": "10.1259/bjr/57316056",
+     "supports": "Displacement not seen on the AP view was detected on the lateral view (intracapsular hip fractures). Caveat: the authors conclude one view is adequate for most hip fractures.",
+     "read": "abstract (via Consensus)"
+    },
+    {
+     "title": "[Diagnostic reliability of radiography in shoulder trauma. Considerations on the use and choice of more radiographic projections]",
+     "authors": "Prato N, Berri L, et al.",
+     "journal": "Radiol Med",
+     "year": 1996,
+     "pmid": "8830350",
+     "supports": "A shoulder study needs at least two radiographs at right angles; lateral and oblique views showed injuries missed on the AP view.",
+     "read": "English abstract (via PubMed); article in Italian"
+    }
+   ],
+   "build": {
+    "cases": [
+     "hidden-depth"
+    ],
+    "slot": "reveal-after-found"
+   }
+  },
+  {
+   "id": "C2",
+   "topic": "supracondylar",
+   "location": "Review queue only (new case family)",
+   "proposed": "A supracondylar version of ‘Hidden depth’, using independently reviewed paediatric films in place of the schematic model.",
+   "uncertainty": "Needs cleared images, an anatomical model reviewed for age, and reviewed explanations. None exist in this build.",
+   "source": "None. No assets made or scaled.",
+   "recommendation": "Keep withheld until reviewed assets exist.",
+   "fallback": "Withheld. Geometry-only cases remain.",
+   "state": "withheld",
+   "hash": "c8e5d21bdb060d64866c7e0bd802b4ec11b37aa8d30ad674902b70b626743565"
+  },
+  {
+   "id": "C3",
+   "topic": "lateral condyle",
+   "location": "Review queue only",
+   "proposed": "A case showing that a fragment can look less displaced in one view than in another, built on reviewed films.",
+   "uncertainty": "No reviewed assets; which views are used locally is unknown [CONFIRM].",
+   "source": "None.",
+   "recommendation": "Keep withheld.",
+   "fallback": "Withheld.",
+   "state": "withheld",
+   "hash": "229ddb97af7ca586861ffee503ef52481faac6197d38036fba4c76ac261fec73"
+  },
+  {
+   "id": "C4",
+   "topic": "radial neck",
+   "location": "Review queue only",
+   "proposed": "A case on judging tilt of a short segment when the view is not square to the bend, built on reviewed films.",
+   "uncertainty": "No reviewed assets; no thresholds proposed or invented.",
+   "source": "None.",
+   "recommendation": "Keep withheld.",
+   "fallback": "Withheld.",
+   "state": "withheld",
+   "hash": "341ebb984fd9ac6650df50a8116a425d41bf1caaba1f25538c1049ba5a5aff89"
+  },
+  {
+   "id": "C5",
+   "topic": "Monteggia",
+   "location": "None in this build: no Monteggia case exists. Kept approved in the queue for a future reviewed case.",
+   "proposed": "Examiner note: check the radial head against the capitellum on every view, not only the one that looks normal.",
+   "uncertainty": "Standard teaching point, but wording and source unreviewed.",
+   "source": "See sources (abstracts read 27 Dec 2026; full texts not read)",
+   "recommendation": "Approve wording after a source is attached.",
+   "fallback": "Withheld; the current note stays geometric (‘a change along the line of sight is invisible’).",
+   "state": "approved",
+   "hash": "0bacadf998a26ba411bcb96c49c05f138926f29377ef885879dcf80ef49c5dca",
+   "approved_by": "Ashik",
+   "approved_on": "2026-12-27",
+   "approved_hash": "0bacadf998a26ba411bcb96c49c05f138926f29377ef885879dcf80ef49c5dca",
+   "sources": [
+    {
+     "title": "Tardy displacement of traumatic radial head dislocation in childhood",
+     "authors": "Weisman DS, Rang M, Cole WG",
+     "journal": "J Pediatr Orthop",
+     "year": 1999,
+     "doi": "10.1097/00004694-199907000-00020",
+     "pmid": "10413006",
+     "supports": "Radial head dislocations were overlooked on initial films; the authors conclude the radiocapitellar joint must be assessed at presentation and when the cast comes off.",
+     "read": "abstract (via PubMed)"
+    },
+    {
+     "title": "A line drawn along the radial shaft misses the capitellum in 16% of radiographs of normal elbows",
+     "authors": "Ramirez RN, Ryan DD, et al.",
+     "journal": "J Pediatr Orthop",
+     "year": 2014,
+     "doi": "10.1097/BPO.0000000000000199",
+     "pmid": "24787305",
+     "supports": "Caveat: the radiocapitellar line is checked on AP and lateral views but can miss the capitellum in normal elbows, so an abnormal line is suggestive, not proof.",
+     "read": "abstract (via PubMed)"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "topic": "normal development and positioning",
+   "location": "Review queue only",
+   "proposed": "No content proposed. Age, ossification and healing need independently reviewed assets; this build does not scale or interpolate the schematic model to imitate them. A positioning case (a turned limb changes the image) could use the existing ‘Axial rotation’ control once reviewed wording exists.",
+   "uncertainty": "Not started by design.",
+   "source": "None.",
+   "recommendation": "Keep withheld; decide whether to commission reviewed assets.",
+   "fallback": "Withheld.",
+   "state": "withheld",
+   "hash": "30ce870b25ae7aedbc6b8e76ca07890007b798dea95de2fbd1c22623fe34810d"
+  }
+ ]
+}

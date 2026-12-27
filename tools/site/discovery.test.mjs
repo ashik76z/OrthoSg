@@ -12,7 +12,7 @@ const walk = (d) => readdirSync(d).flatMap((n) => {
   if (/^(\.git|\.github|node_modules|tools|content|reports|fonts|img)$/.test(p)) return [];
   return statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
 });
-const all = walk("."), UNLISTED = /^(fellowship|slides|public)/;
+const all = walk("."), UNLISTED = /^(fellowship|slides|public|parallax)/;
 const pages = all.filter((f) => !UNLISTED.test(f) && f !== "404.html");
 const v = JSON.parse(rd("vercel.json"));
 const served = Object.fromEntries(v.rewrites.map((r) => [r.destination.slice(1), r.source.replace(/\/$/, "")]));
@@ -84,13 +84,13 @@ test("robots.txt opens the site to search and AI crawlers and does not point at 
   for (const b of ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot", "CCBot", "Bingbot"])
     assert.ok(r.includes(`User-agent: ${b}\nAllow: /\n`), b);
   assert.match(r, /^Sitemap: https:\/\/www\.orthosg\.org\/sitemap\.xml$/m);
-  assert.doesNotMatch(r, /Disallow|fellowship|slides/i);
+  assert.doesNotMatch(r, /Disallow|fellowship|slides|parallax/i);
 });
 
 test("unlisted pages carry noindex, nofollow in the page and in the response header; other hosts lead to www", () => {
   for (const f of all.filter((f) => UNLISTED.test(f))) assert.match(rd(f).split("</head>")[0], /<meta name="robots" content="noindex, nofollow">/, f);
   const robots = v.headers.filter((h) => h.headers.some((x) => x.key === "X-Robots-Tag" && x.value === "noindex, nofollow"));
-  assert.deepEqual(robots.map((h) => h.source), ["/(.*)", "/fellowship(.*)", "/slides(.*)"]);
+  assert.deepEqual(robots.map((h) => h.source), ["/(.*)", "/fellowship(.*)", "/slides(.*)", "/parallax(.*)"]);
   assert.equal(robots[0].has[0].value, ".*\\.vercel\\.app");
   assert.ok(!new RegExp(`^${robots[0].has[0].value}$`).test("www.orthosg.org"));
   const hosts = v.redirects.filter((r) => r.has);

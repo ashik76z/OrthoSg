@@ -12,7 +12,7 @@ const walk = (d, ext) => readdirSync(d).flatMap((n) => {
   if (/^(\.git|\.github|node_modules|tools|content|reports|fonts|img)$/.test(n)) return [];
   return statSync(p).isDirectory() ? walk(p, ext) : p.endsWith(ext) ? [p] : [];
 });
-const pages = walk(".", ".html").filter((f) => !f.startsWith("fellowship"));
+const pages = walk(".", ".html").filter((f) => !f.startsWith("fellowship") && !f.startsWith("parallax"));
 const OSG = () => { const w = {}; vm.runInNewContext(rd("site-data.js"), { window: w }); return w.OSG; };
 
 test("colour, type and shape names are defined once, in tokens.css, and every page loads it", () => {

@@ -1,0 +1,13 @@
+variable,type,values,notes
+study_id,text,P001…,no names; key held separately
+arm,category,interactive|static,from the concealed allocation list
+level,category,student|resident,stratification variable
+phase,category,baseline|immediate|delayed,delayed = four weeks after the session
+item_id,text,T…,authentic test item id from the review register
+item_family,text,F…,must not match any training family
+answer,category,item-specific,as written by the participant
+correct,binary,0|1,marked against the independent key
+confidence,category,guess|fairly-sure|certain,same scale as PARALLAX
+cant_tell_used,binary,0|1,chose "I can't tell from this view"
+cant_tell_warranted,binary,0|1,from the review register: one view cannot decide this item
+seconds,number,,time per item recorded by the facilitator

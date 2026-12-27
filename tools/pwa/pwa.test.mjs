@@ -11,7 +11,8 @@ const NEVER = JSON.parse(sw.match(/const NEVER = (\[.*\]);/)[1]);
 test('sw.js matches its generator', () => { execFileSync('node', ['tools/pwa/build.mjs', '--check']); });
 test('no draft, unlisted or analytics path is precached', () => {
   for (const u of PRE) assert.ok(!/fellowship|\/lab\/|\/tools|\/calc|\/viva|_vercel|\.html$/.test(u), u);
-  for (const p of ['/fellowship', '/lab/', '/tools', '/calc/', '/viva', '/_vercel/']) assert.ok(NEVER.includes(p), p);
+  for (const p of ['/fellowship', '/lab/', '/tools', '/calc/', '/viva', '/_vercel/', '/parallax']) assert.ok(NEVER.includes(p), p);
+  for (const u of PRE) assert.ok(!u.startsWith('/parallax'), u);
 });
 test('the fetch handler ignores draft pages and other sites, and serves the cache when offline', async () => {
   const handlers = {}, store = new Map(); let online = true;

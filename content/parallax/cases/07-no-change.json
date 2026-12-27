@@ -1,0 +1,139 @@
+{
+ "format": "parallax-case/1",
+ "id": "no-change",
+ "revision": 1,
+ "title": "No change (control)",
+ "concept": "control",
+ "order": 7,
+ "levels": [
+  "student",
+  "resident",
+  "faculty"
+ ],
+ "model": {
+  "id": "schematic-elbow",
+  "version": "1.0.0"
+ },
+ "start": {
+  "view": 0,
+  "mode": "projection"
+ },
+ "question": {
+  "kind": "toward",
+  "text": "Which lower segment moved towards you?",
+  "choices": [
+   {
+    "id": "A",
+    "text": "A"
+   },
+   {
+    "id": "B",
+    "text": "B"
+   },
+   {
+    "id": "neither",
+    "text": "Neither"
+   },
+   {
+    "id": "cant",
+    "text": "I can’t tell from this view"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "v1",
+   "label": "Identical pair",
+   "A": {},
+   "B": {}
+  },
+  {
+   "id": "v2",
+   "label": "Identical pair, both moved",
+   "A": {
+    "lateral": 0.2
+   },
+   "B": {
+    "lateral": 0.2
+   }
+  }
+ ],
+ "next_views": [
+  30,
+  60,
+  90
+ ],
+ "judgement": {
+  "text": "What would change your judgement?",
+  "choices": [
+   {
+    "id": "j1",
+    "text": "A different view in which depth becomes side-to-side",
+    "changes": true
+   },
+   {
+    "id": "j2",
+    "text": "A larger copy of the same view",
+    "changes": false
+   },
+   {
+    "id": "j3",
+    "text": "More contrast in the same view",
+    "changes": false
+   },
+   {
+    "id": "j4",
+    "text": "Nothing: this view settles it",
+    "changes": false
+   }
+  ]
+ },
+ "measure": {
+  "kind": "dx",
+  "model": "B",
+  "from": "upper end centre",
+  "to": "lower block centre",
+  "text": "Measure the side-to-side gap between the two marks on B."
+ },
+ "explain": {
+  "lost": "The front images match, as they would if one segment had moved in depth.",
+  "found": "At {theta}° they still match: the largest landmark difference is {shift} u. Nothing moved towards you."
+ },
+ "branches": {
+  "warranted-uncertainty": "Honest answer: in this view the two images are identical, so nothing here can decide it.",
+  "unsupported-guess": "The two images are identical in this view, so this answer cannot come from what you see. Keep it as a prediction and test it.",
+  "unwarranted-uncertainty": "The images differ in this view. Look again: the difference is there to be found.",
+  "correct": "This view shows why: compare the marked landmarks.",
+  "wrong": "Compare the marked landmarks, then turn the view again."
+ },
+ "prompts": {
+  "student": "Answer, then say how sure you are.",
+  "resident": "Choose the view that would expose a hidden depth change, if there were one.",
+  "examiner": [
+   "Which lower segment moved towards the viewer?",
+   "What view tests that?",
+   "They still match at 90°. What can you now conclude?"
+  ]
+ },
+ "discussion": [
+  "A control: identical models. ‘Neither’ is correct once a view at an angle has been seen; ‘I can’t tell’ is warranted only from the front."
+ ],
+ "evidence": {
+  "kind": "geometry",
+  "statement": "Feedback is computed from the model's own transforms and rendered images. No clinical claim is made.",
+  "citations": []
+ },
+ "rights": {
+  "assets": "Procedural geometry written for OrthoSG. No photographs, films or third-party images.",
+  "patient_data": "none",
+  "licence": "Same terms as the OrthoSG site"
+ },
+ "review": {
+  "state": "geometry-checked",
+  "clinical_content": false,
+  "approved_by": null,
+  "approved_on": null,
+  "approved_hash": null,
+  "note": "Schematic geometry only; checked by tools/parallax tests."
+ }
+}

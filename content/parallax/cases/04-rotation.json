@@ -1,0 +1,153 @@
+{
+ "format": "parallax-case/1",
+ "id": "rotation",
+ "revision": 1,
+ "title": "Turned about its own axis",
+ "concept": "rotation",
+ "order": 4,
+ "levels": [
+  "student",
+  "resident",
+  "faculty"
+ ],
+ "model": {
+  "id": "schematic-elbow",
+  "version": "1.0.0"
+ },
+ "start": {
+  "view": 0,
+  "mode": "projection"
+ },
+ "question": {
+  "kind": "difference",
+  "text": "What is different about B?",
+  "choices": [
+   {
+    "id": "turn",
+    "text": "B is turned about its own long axis"
+   },
+   {
+    "id": "lateral",
+    "text": "B has shifted sideways"
+   },
+   {
+    "id": "none",
+    "text": "Nothing"
+   },
+   {
+    "id": "cant",
+    "text": "I can’t tell from this view"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "v1",
+   "label": "First pair",
+   "A": {},
+   "B": {
+    "turn": 70
+   }
+  },
+  {
+   "id": "v2",
+   "label": "Turned the other way",
+   "A": {},
+   "B": {
+    "turn": -60
+   }
+  },
+  {
+   "id": "control",
+   "label": "Shifted, not turned",
+   "A": {},
+   "B": {
+    "lateral": 0.35
+   }
+  },
+  {
+   "id": "removed",
+   "label": "No change",
+   "A": {},
+   "B": {}
+  }
+ ],
+ "next_views": [
+  30,
+  60,
+  90
+ ],
+ "judgement": {
+  "text": "What would change your judgement?",
+  "choices": [
+   {
+    "id": "j1",
+    "text": "Seeing whether the two bars overlap or separate as the view turns",
+    "changes": true
+   },
+   {
+    "id": "j2",
+    "text": "A larger copy of the same view",
+    "changes": false
+   },
+   {
+    "id": "j3",
+    "text": "More contrast in the same view",
+    "changes": false
+   },
+   {
+    "id": "j4",
+    "text": "Nothing: this view settles it",
+    "changes": false
+   }
+  ]
+ },
+ "measure": {
+  "kind": "dx",
+  "model": "B",
+  "from": "lower far end",
+  "to": "lower bar, right, far end",
+  "text": "Measure the side-to-side gap between the far ends of B’s two bars."
+ },
+ "explain": {
+  "lost": "Turning the lower segment about its own axis changes how far apart its two bars appear. One view shows the narrowing but not which way the bars turned.",
+  "found": "Each bar end moved on a circle around the lower axis. The largest landmark shift at {theta}° is {shift} u."
+ },
+ "branches": {
+  "warranted-uncertainty": "Honest answer: in this view the two images are identical, so nothing here can decide it.",
+  "unsupported-guess": "The two images are identical in this view, so this answer cannot come from what you see. Keep it as a prediction and test it.",
+  "unwarranted-uncertainty": "The images differ in this view. Look again: the difference is there to be found.",
+  "correct": "This view shows why: compare the marked landmarks.",
+  "wrong": "Compare the marked landmarks, then turn the view again."
+ },
+ "prompts": {
+  "student": "Compare the gap between the two bars in A and B.",
+  "resident": "Which view would tell you the direction of the turn?",
+  "examiner": [
+   "The bars of B look closer together. What could cause that?",
+   "How would you tell a turn from a sideways shift?",
+   "What happens to the bar gap as the view turns?"
+  ]
+ },
+ "discussion": [
+  "A turn changes the spacing between parts of the same segment; a sideways shift moves the whole segment together."
+ ],
+ "evidence": {
+  "kind": "geometry",
+  "statement": "Feedback is computed from the model's own transforms and rendered images. No clinical claim is made.",
+  "citations": []
+ },
+ "rights": {
+  "assets": "Procedural geometry written for OrthoSG. No photographs, films or third-party images.",
+  "patient_data": "none",
+  "licence": "Same terms as the OrthoSG site"
+ },
+ "review": {
+  "state": "geometry-checked",
+  "clinical_content": false,
+  "approved_by": null,
+  "approved_on": null,
+  "approved_hash": null,
+  "note": "Schematic geometry only; checked by tools/parallax tests."
+ }
+}

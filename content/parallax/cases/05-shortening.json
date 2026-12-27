@@ -1,0 +1,145 @@
+{
+ "format": "parallax-case/1",
+ "id": "shortening",
+ "revision": 1,
+ "title": "Shortening",
+ "concept": "shortening",
+ "order": 5,
+ "levels": [
+  "student",
+  "resident",
+  "faculty"
+ ],
+ "model": {
+  "id": "schematic-elbow",
+  "version": "1.0.0"
+ },
+ "start": {
+  "view": 90,
+  "mode": "projection"
+ },
+ "question": {
+  "kind": "shorter",
+  "text": "Which lower segment has moved up towards the upper segment?",
+  "choices": [
+   {
+    "id": "A",
+    "text": "A"
+   },
+   {
+    "id": "B",
+    "text": "B"
+   },
+   {
+    "id": "neither",
+    "text": "Neither"
+   },
+   {
+    "id": "cant",
+    "text": "I can’t tell from this view"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "v1",
+   "label": "First pair",
+   "A": {},
+   "B": {
+    "shorten": 0.3
+   }
+  },
+  {
+   "id": "v2",
+   "label": "Sides swapped",
+   "A": {
+    "shorten": 0.4
+   },
+   "B": {}
+  },
+  {
+   "id": "removed",
+   "label": "No change",
+   "A": {},
+   "B": {}
+  }
+ ],
+ "next_views": [
+  0,
+  30,
+  60
+ ],
+ "judgement": {
+  "text": "What would change your judgement?",
+  "choices": [
+   {
+    "id": "j1",
+    "text": "A different view in which depth becomes side-to-side",
+    "changes": false
+   },
+   {
+    "id": "j2",
+    "text": "A larger copy of the same view",
+    "changes": false
+   },
+   {
+    "id": "j3",
+    "text": "More contrast in the same view",
+    "changes": false
+   },
+   {
+    "id": "j4",
+    "text": "Nothing: this view settles it",
+    "changes": true
+   }
+  ]
+ },
+ "measure": {
+  "kind": "dy",
+  "model": "changed",
+  "from": "upper end centre",
+  "to": "lower block centre",
+  "text": "Measure the up-and-down gap between the two marks on the changed model."
+ },
+ "explain": {
+  "lost": "Nothing was lost: shortening moves along y, the axis every view in this simulator shares.",
+  "found": "The joint gap narrows by the same {d} u at every view, including {theta}°."
+ },
+ "branches": {
+  "warranted-uncertainty": "Honest answer: in this view the two images are identical, so nothing here can decide it.",
+  "unsupported-guess": "The two images are identical in this view, so this answer cannot come from what you see. Keep it as a prediction and test it.",
+  "unwarranted-uncertainty": "The images differ in this view. Look again: the difference is there to be found.",
+  "correct": "This view shows why: compare the marked landmarks.",
+  "wrong": "Compare the marked landmarks, then turn the view again."
+ },
+ "prompts": {
+  "student": "These are side views. Compare the joint gaps.",
+  "resident": "Will another view add anything? Decide before you look.",
+  "examiner": [
+   "Which lower segment has moved up?",
+   "Would a second view change your answer?",
+   "Which changes survive every view about this axis, and why?"
+  ]
+ },
+ "discussion": [
+  "A change along the axis the camera turns about shows in every view. Uncertainty is not warranted here."
+ ],
+ "evidence": {
+  "kind": "geometry",
+  "statement": "Feedback is computed from the model's own transforms and rendered images. No clinical claim is made.",
+  "citations": []
+ },
+ "rights": {
+  "assets": "Procedural geometry written for OrthoSG. No photographs, films or third-party images.",
+  "patient_data": "none",
+  "licence": "Same terms as the OrthoSG site"
+ },
+ "review": {
+  "state": "geometry-checked",
+  "clinical_content": false,
+  "approved_by": null,
+  "approved_on": null,
+  "approved_hash": null,
+  "note": "Schematic geometry only; checked by tools/parallax tests."
+ }
+}

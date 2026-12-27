@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 const CHECK = process.argv.includes('--check');
 export const PAGES = { '/': 'index.html', '/atlas': 'atlas/index.html', '/finals': 'finals/index.html',
   ...Object.fromEntries(['elbow-ossification', 'salter-harris', 'gartland', 'ddh', 'perthes', 'scfe'].map((s) => ['/atlas/' + s, `atlas/${s}/index.html`])) };
-export const NEVER = ['/fellowship', '/lab/', '/tools', '/calc/', '/viva', '/_vercel/', '/sw.js'];
+export const NEVER = ['/fellowship', '/lab/', '/tools', '/calc/', '/viva', '/_vercel/', '/sw.js', '/parallax'];
 const fail = (m) => { console.error('pwa build: ' + m); process.exit(1); };
 const assets = new Set(['/manifest.webmanifest', '/favicon.svg', '/fonts/newsreader-latin-wght-normal.woff2', '/fonts/ibm-plex-sans-latin-wght-normal.woff2', '/fonts/ibm-plex-mono-latin-500-normal.woff2', '/fonts/ibm-plex-mono-latin-600-normal.woff2']);
 for (const [route, file] of Object.entries(PAGES)) {

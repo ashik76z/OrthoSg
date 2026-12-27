@@ -1,0 +1,149 @@
+{
+ "format": "parallax-case/1",
+ "id": "ambiguous",
+ "revision": 1,
+ "title": "Towards or away",
+ "concept": "ambiguity",
+ "order": 6,
+ "levels": [
+  "student",
+  "resident",
+  "faculty"
+ ],
+ "model": {
+  "id": "schematic-elbow",
+  "version": "1.0.0"
+ },
+ "start": {
+  "view": 0,
+  "mode": "projection"
+ },
+ "question": {
+  "kind": "bent-toward",
+  "text": "Which lower segment is bent towards you?",
+  "choices": [
+   {
+    "id": "A",
+    "text": "A"
+   },
+   {
+    "id": "B",
+    "text": "B"
+   },
+   {
+    "id": "neither",
+    "text": "Neither"
+   },
+   {
+    "id": "cant",
+    "text": "I can’t tell from this view"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "v1",
+   "label": "First pair",
+   "A": {
+    "bend": -20
+   },
+   "B": {
+    "bend": 20
+   }
+  },
+  {
+   "id": "v2",
+   "label": "Sides swapped",
+   "A": {
+    "bend": 18
+   },
+   "B": {
+    "bend": -18
+   }
+  },
+  {
+   "id": "removed",
+   "label": "Both straight",
+   "A": {},
+   "B": {}
+  }
+ ],
+ "next_views": [
+  30,
+  60,
+  90
+ ],
+ "judgement": {
+  "text": "What would change your judgement?",
+  "choices": [
+   {
+    "id": "j1",
+    "text": "A different view in which depth becomes side-to-side",
+    "changes": true
+   },
+   {
+    "id": "j2",
+    "text": "A larger copy of the same view",
+    "changes": false
+   },
+   {
+    "id": "j3",
+    "text": "More contrast in the same view",
+    "changes": false
+   },
+   {
+    "id": "j4",
+    "text": "Nothing: this view settles it",
+    "changes": false
+   }
+  ]
+ },
+ "measure": {
+  "kind": "angle",
+  "model": "B",
+  "from": "lower block centre",
+  "to": "lower far end",
+  "text": "Draw along B’s lower segment and read its angle from vertical."
+ },
+ "explain": {
+  "lost": "A bend towards you and the same bend away from you are mirror images in depth. From the front both foreshorten the lower segment by exactly the same amount, so the images match.",
+  "found": "At θ the far ends separate by {shift} u, and the direction tells you which way each segment bent."
+ },
+ "branches": {
+  "warranted-uncertainty": "Honest answer: in this view the two images are identical, so nothing here can decide it.",
+  "unsupported-guess": "The two images are identical in this view, so this answer cannot come from what you see. Keep it as a prediction and test it.",
+  "unwarranted-uncertainty": "The images differ in this view. Look again: the difference is there to be found.",
+  "correct": "This view shows why: compare the marked landmarks.",
+  "wrong": "Compare the marked landmarks, then turn the view again."
+ },
+ "prompts": {
+  "student": "Both images look the same. Is that enough to answer?",
+  "resident": "Two different shapes give this front image. Which view separates them?",
+  "examiner": [
+   "Both lower segments look shortened by the same amount. Are they the same shape?",
+   "What single view would separate them?",
+   "Why is the front image unable to tell towards from away?"
+  ]
+ },
+ "discussion": [
+  "Mirror-image depth produces identical projections. The warranted answer from the front is uncertainty."
+ ],
+ "evidence": {
+  "kind": "geometry",
+  "statement": "Feedback is computed from the model's own transforms and rendered images. No clinical claim is made.",
+  "citations": []
+ },
+ "rights": {
+  "assets": "Procedural geometry written for OrthoSG. No photographs, films or third-party images.",
+  "patient_data": "none",
+  "licence": "Same terms as the OrthoSG site"
+ },
+ "review": {
+  "state": "geometry-checked",
+  "clinical_content": false,
+  "approved_by": null,
+  "approved_on": null,
+  "approved_hash": null,
+  "note": "Schematic geometry only; checked by tools/parallax tests."
+ }
+}
