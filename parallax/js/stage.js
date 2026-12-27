@@ -157,7 +157,7 @@
       f.ov.addEventListener("pointerup", stop); f.ov.addEventListener("pointercancel", stop);
       f.frame.addEventListener("keydown", (ev) => {
         const M = S.measure; if (!M || M.model !== f.name) return;
-        const step = ev.shiftKey ? 0.01 : 0.05, moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+        const step = ev.shiftKey ? 0.01 : ev.ctrlKey || ev.metaKey || ev.altKey ? 0.5 : 0.05, moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
         M.keyboard = true;
         if (!M.cursor) M.cursor = { x: 0, y: 0 };
         if (moves[ev.key]) {

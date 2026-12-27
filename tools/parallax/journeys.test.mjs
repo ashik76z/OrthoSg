@@ -94,6 +94,9 @@ test("measuring after the reveal by keyboard: precision is reported apart from t
   key("n"); key("ArrowRight"); key("Enter");
   assert.match(d.querySelector(".px-mres").textContent, /You measured 0\.(55|65) u/);
   key("Delete"); assert.equal(d.querySelector(".px-mres").textContent, "");
+  // large steps with Ctrl, so a long line needs few presses
+  f.dispatchEvent(new Ev("keydown", { key: "Enter" })); for (let i = 0; i < 4; i++) f.dispatchEvent(new Ev("keydown", { key: "ArrowDown", ctrlKey: true })); f.dispatchEvent(new Ev("keydown", { key: "Enter" }));
+  assert.match(d.querySelector(".px-mres").textContent, /You measured 0\.00 u/, "a vertical 2 u line has no side-to-side gap");
   assert.deepEqual(p.errors, []);
 });
 

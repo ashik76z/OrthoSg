@@ -167,3 +167,13 @@ test("approved clinical lines: exact approved wording, sourced, hash-bound; any 
   const unsourced = JSON.parse(JSON.stringify(q)); unsourced.items[0].sources = [];
   assert.match(clinical(unsourced).problems.join(), /C1: approved without a source/);
 });
+
+test("images keep their shape: every rule that caps the frame's height also caps its width at the same ratio (found in the browser walk)", () => {
+  const css = rd("parallax/parallax.css");
+  for (const m of css.matchAll(/\.px-frame\{([^}]*)\}/g)) {
+    const h = m[1].match(/max-height:(\d+)vh/);
+    if (!h) continue;
+    assert.ok(m[1].includes(`max-width:calc(${h[1]}vh * 220 / 364)`) || new RegExp(`\\.px-frame\\{max-width:calc\\(${h[1]}vh \\* 220 / 364\\)`).test(css), `height cap ${h[1]}vh without a matching width cap`);
+  }
+  assert.match(css, /\.px-frame\{position:relative;aspect-ratio:220\/364/);
+});

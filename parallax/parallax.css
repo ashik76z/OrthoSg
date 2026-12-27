@@ -27,7 +27,7 @@
 .px-fig{margin:0;min-width:0}
 .px-framewrap{position:relative}
 .px-frame{position:relative;aspect-ratio:220/364;width:100%;max-height:62vh;margin:0 auto;border:1px solid var(--osg-dark-line);border-radius:4px;overflow:hidden;background:var(--osg-dark-2);touch-action:none}
-.px-pair .px-frame{max-width:calc(62vh * 220 / 364)}
+.px-frame{max-width:calc(62vh * 220 / 364)} /* keep the image's shape whenever height is the limit */
 .px-img,.px-ov{position:absolute;inset:0;width:100%;height:100%;display:block}
 .px-img{image-rendering:auto}
 .px-measuring{box-shadow:0 0 0 2px #ffd27a;cursor:crosshair}
@@ -100,7 +100,7 @@
 
 @media (max-width:900px){
   .px-work{grid-template-columns:1fr}
-  .px-frame{max-height:48vh}.px-pair .px-frame{max-width:calc(48vh * 220 / 364)}
+  .px-frame{max-height:48vh;max-width:calc(48vh * 220 / 364)}
   .px-wrap{width:calc(100% - 28px)}
   .px-shell .osg-bar{flex-wrap:wrap;gap:0 10px;width:calc(100% - 28px)}
   .px-nav{flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}
