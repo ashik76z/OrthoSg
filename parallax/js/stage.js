@@ -191,9 +191,10 @@
         cancelAnimationFrame && tween && cancelAnimationFrame(tween);
         const from = S.view, to = view;
         if (reduce() || !root.requestAnimationFrame || Math.abs(to - from) < 1) { S.view = to; draw("full"); done && done(); return; }
-        const t0 = performance.now(), dur = 520;
+        let t0 = null; const dur = 520;
         const stepFn = (now) => {
-          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          if (t0 == null) t0 = now; // start from the first frame's own clock, so the view never swings backwards
+          const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
           S.view = from + (to - from) * e;
           if (k < 1) { draw("quick"); tween = requestAnimationFrame(stepFn); } else { S.view = to; draw("full"); tween = 0; done && done(); }
         };

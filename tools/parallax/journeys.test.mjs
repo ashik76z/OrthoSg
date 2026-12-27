@@ -223,4 +223,12 @@ test("reduced motion: a view change jumps straight to the new angle; with motion
   moving.d.querySelectorAll("#lesson-viewctl button").find((b) => b.getAttribute("data-view") === "60").click(); moving.flush(200);
   assert.ok(moving.d._draws - m0 > 2, "animated frames");
   assert.match(moving.d.querySelector(".px-sr").textContent, /^View 60 degrees/);
+  // the tween never swings outside the range it travels (found in the browser walk: it dipped to -45 on the way to 90)
+  const seen = [];
+  const stage = moving.d.querySelector("#lesson-stage .px-kind");
+  const before = moving.d._draws;
+  moving.d.querySelectorAll("#lesson-viewctl button").find((b) => b.getAttribute("data-view") === "90").click();
+  for (let i = 0; i < 60; i++) { moving.flush(1); seen.push(+stage.textContent.match(/(-?\d+)°/)[1]); }
+  assert.ok(moving.d._draws > before);
+  assert.ok(seen.every((v) => v >= 60 && v <= 90), "view stays between 60° and 90°: " + seen.join(","));
 });
