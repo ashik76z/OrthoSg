@@ -94,7 +94,7 @@
   function rankViews(r, views) {
     const list = (views || r.case.next_views).map((v) => ({ view: v, shift: screenShift(r, v) }));
     const best = list.reduce((a, b) => (b.shift > a.shift + 1e-9 ? b : a), list[0]);
-    return { list, best: best.view };
+    return { list, best: best.shift > 1e-9 ? best.view : null };
   }
 
   // the "changed" model: whichever differs from the rest pose (B when both or neither)
