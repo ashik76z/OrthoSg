@@ -29,11 +29,12 @@ test("the exact banner sits in every PARALLAX page's own markup, visible, and no
   assert.match(rd("parallax/parallax.css"), /@media print\{[^]*\.px-shell\{position:static\}/);
 });
 
-test("unlisted: noindex in every page and in the response header, never cached offline, not deployed, not listed anywhere", () => {
+test("unlisted: noindex in every page and in the response header, never cached offline, not listed anywhere", () => {
   for (const p of PAGES) assert.match(rd(p).split("</head>")[0], /<meta name="robots" content="noindex, nofollow">/, p);
   const v = JSON.parse(rd("vercel.json"));
   assert.ok(v.headers.some((h) => h.source === "/parallax(.*)" && h.headers.some((x) => x.key === "X-Robots-Tag" && x.value === "noindex, nofollow")));
-  assert.ok(rd(".vercelignore").split(/\s+/).includes("parallax"), "kept out of every deployment until the owner removes this line");
+  // Owner said "merge" to "merged live at /parallax/" on 27 Dec 2026: served, but unlisted and noindexed (checked above and below).
+  assert.ok(!rd(".vercelignore").split(/\s+/).includes("parallax"), "served at /parallax/ by the owner's decision of 27 Dec 2026");
   const sw = rd("sw.js");
   assert.ok(JSON.parse(sw.match(/const NEVER = (\[.*\]);/)[1]).includes("/parallax"));
   assert.ok(!JSON.parse(sw.match(/const PRECACHE = (\[.*\]);/)[1]).some((u) => u.includes("parallax")));

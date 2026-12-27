@@ -19,7 +19,7 @@ for (const page of ["parallax/index.html", "parallax/examiner/index.html"]) {
   const p = join(out, page);
   writeFileSync(p, readFileSync(p, "utf8").replace('href="/" aria-label="OrthoSG home"', 'href="https://www.orthosg.org/" aria-label="OrthoSG home"'));
 }
-writeFileSync(join(out, "OPEN-ME.txt"), `PARALLAX standalone offline edition (private preview)
+writeFileSync(join(out, "OPEN-ME.txt"), `PARALLAX standalone offline edition (preview)
 
 Open parallax/index.html in a current browser (Chrome, Edge, Firefox or Safari). No server, no network, no install.
 The examiner view is parallax/examiner/index.html.
