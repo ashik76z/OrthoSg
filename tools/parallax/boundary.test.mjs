@@ -102,3 +102,42 @@ test("PARALLAX scripts parse and load in a fixed order that works from a file on
     assert.ok(existsSync(target), `${p}: ${m[1]} missing`);
   }
 });
+
+test("the standalone offline edition opens from disk: every file it refers to is inside it, and it runs with the network blocked", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { mkdtempSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { load } = await import("./fakedom.mjs");
+  const out = join(mkdtempSync(join(tmpdir(), "pxs-")), "parallax-offline");
+  execFileSync("node", ["tools/parallax/standalone.mjs", out], { cwd: ROOT });
+  for (const page of ["parallax/index.html", "parallax/examiner/index.html"]) {
+    const h = readFileSync(join(out, page), "utf8");
+    assert.ok(h.includes(BANNER), `${page}: banner offline`);
+    for (const m of h.matchAll(/(?:src|href)="([^"#?]+)/g)) {
+      if (m[1] === "https://www.orthosg.org/") continue; // brand link only; loads nothing
+      assert.ok(!/^[a-z]+:|^\//.test(m[1]), `${page}: ${m[1]} is not relative`);
+      assert.ok(existsSync(join(out, page, "..", m[1])), `${page}: ${m[1]} missing from the offline copy`);
+    }
+    const p = load(out, page);
+    assert.deepEqual(p.errors, [], `${page} runs offline with fetch, XHR and storage blocked`);
+  }
+  const tokens = readFileSync(join(out, "tokens.css"), "utf8");
+  for (const m of tokens.matchAll(/url\(([^)]+)\)/g)) assert.ok(existsSync(join(out, m[1])), m[1]);
+});
+
+test("accessibility basics: 44 px targets, visible focus, reduced motion, named controls, one h1, English (UK)", () => {
+  const css = rd("parallax/parallax.css");
+  for (const sel of [".px-btn{", ".px-choice{", ".px-nav a{"]) assert.match(css, new RegExp(sel.replace(/[.{]/g, (c) => "\\" + c) + "[^}]*min-height:44px"), sel);
+  assert.match(css, /:focus-visible[^{]*\{outline:3px solid/);
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)/);
+  assert.match(css, /\.px-choice:has\(input:focus-visible\)\{outline/);
+  for (const p of PAGES) {
+    const h = rd(p);
+    assert.match(h, /<html lang="en-GB">/); assert.equal((h.match(/<h1[ >]/g) || []).length, 1, `${p}: one h1`);
+    assert.match(h, /class="osg-skip" href="#main"/);
+    for (const b of h.matchAll(/<button([^>]*)>([^<]*)</g)) assert.ok(b[2].trim() || /aria-label="[^"]+"/.test(b[1]), `${p}: unnamed button`);
+    for (const i of h.matchAll(/<input([^>]*)>/g)) assert.ok(/aria-label=|type="(radio|checkbox)"/.test(i[1]) || /id="lab-slider"/.test(i[1]), `${p}: unnamed input ${i[0]}`);
+  }
+  assert.match(rd("parallax/js/stage.js"), /role: "img", "aria-label"/);
+  assert.match(rd("parallax/js/app.js"), /setAttribute\("aria-label", V\.label\)/, "the one-variable slider is named after its variable");
+});

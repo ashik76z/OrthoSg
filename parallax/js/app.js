@@ -371,7 +371,7 @@
         h("div", { class: "px-row" },
           quiet("Student lesson", () => open(c.id, "student")),
           quiet("Resident challenge", () => open(c.id, "resident")),
-          h("a", { class: "px-btn", href: `examiner/?case=${encodeURIComponent(c.id)}` }, "Faculty viva"))));
+          h("a", { class: "px-btn", href: `examiner/index.html?case=${encodeURIComponent(c.id)}` }, "Faculty viva"))));
     }
   }
 

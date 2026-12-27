@@ -47,7 +47,7 @@
       $("#ex-next").disabled = shown >= 3;
       $("#ex-next").textContent = shown >= 3 ? "All three prompts shown" : `Show prompt ${shown + 1} of 3`;
       notes();
-      const base = new URL("../", location.href).href.replace(/[?#].*$/, "");
+      const base = new URL("../index.html", location.href).href.replace(/[?#].*$/, "");
       $("#ex-link").textContent = learnerLink(base, c.id, pair);
     }
     function notes() {

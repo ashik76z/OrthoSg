@@ -33,6 +33,7 @@ test("opening lesson: front pair, hidden answer, separate confidence, second vie
   assert.ok(A.equals(B), "the two front projections match exactly");
   assert.deepEqual(p.panel().querySelectorAll("fieldset")[0].querySelectorAll("input").map((i) => i.value), ["A", "B", "neither", "cant"]);
   assert.match(d.querySelector(".px-sr").textContent, /identical/);
+  for (const c of d.querySelectorAll("#lesson-stage canvas.px-img")) assert.match(c.getAttribute("aria-label"), /^Model [AB]: schematic model · simulated projection seen from 0 degrees\.$/);
   // before the reveal nothing in the page gives the answer away
   const before = p.everything();
   for (const leak of ["Answer:", "towards you.", "depth of", "First pair", "0.60", "B moved", "lower centre"]) assert.ok(!before.includes(leak), "leaks: " + leak);
@@ -190,7 +191,7 @@ test("examiner: three progressive prompts, concealed notes, print sheet, learner
   d.querySelector("#ex-next").click(); assert.equal(visible(), 3); assert.equal(d.querySelector("#ex-next").disabled, true);
   const ps = d.querySelector("#ex-pair"); ps.value = 2; ps.dispatchEvent(new Ev("change")); p.flush();
   const link = d.querySelector("#ex-link").textContent;
-  assert.equal(link, "https://preview.invalid/parallax/?case=hidden-depth&pair=3");
+  assert.equal(link, "https://preview.invalid/parallax/index.html?case=hidden-depth&pair=3");
   const u = new URL(link);
   assert.deepEqual([...u.searchParams.keys()], ["case", "pair"]);
   assert.doesNotMatch(link, /reversed|removed|answer|score|progress|note|level|neither|#/i);
