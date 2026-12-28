@@ -9,7 +9,7 @@ const legacyPattern=new RegExp("/games/("+legacy.join("|")+")\\.html");
 test("Public discovery surfaces contain only the three featured drills",()=>{
  const data=JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/,""));
  assert.deepEqual(data.games.map(g=>g.slug).sort(),active.slice().sort());
- for(const f of ["index.html","about.html","games/index.html","sitemap.xml","site-data.js","finals/domains.js",...readdirSync("atlas").filter(s=>s!=="index.html"&&!s.includes(".")).map(s=>join("atlas",s,"index.html"))])assert.doesNotMatch(rd(f),legacyPattern,f);
+ for(const f of ["index.html","about.html","games/index.html","sitemap.xml","site-data.js","finals/domains.js"])assert.doesNotMatch(rd(f),legacyPattern,f);
  for(const s of legacy) {const h=rd("games/"+s+".html");assert.match(h,/<meta name="robots" content="noindex">/);assert.match(h,/Legacy learning simulation/)}
 });
 test("No game promotes a score to a professional grade",()=>{
@@ -18,7 +18,7 @@ test("No game promotes a score to a professional grade",()=>{
 test("Independent identity and privacy boundary",()=>{
  assert.match(rd("index.html"),/Edited by Ashik\./);
  // owner's instruction of 26 Dec 2026: credit "Ashik" only, no title and no affiliation, on every deployed page except the direct-only fellowship page
- const deployed=(d=".")=>readdirSync(d,{withFileTypes:true}).flatMap(e=>{const p=d==="."?e.name:`${d}/${e.name}`;if(e.isDirectory())return /^(\.git|\.github|node_modules|tools|content|reports|fonts|img|fellowship)$/.test(p)?[]:deployed(p);return /\.(html|js|json|xml|webmanifest|txt)$/.test(e.name)?[p]:[]});
+ const deployed=(d=".")=>readdirSync(d,{withFileTypes:true}).flatMap(e=>{const p=d==="."?e.name:`${d}/${e.name}`;if(e.isDirectory())return /^(\.git|\.github|node_modules|tools|content|reports|fonts|img|fellowship|_archive)$/.test(p)?[]:deployed(p);return /\.(html|js|json|xml|webmanifest|txt)$/.test(e.name)?[p]:[]});
  for(const f of deployed()) if(!/three|vendor|scfe3d/.test(f)) assert.doesNotMatch(rd(f),/A\/Prof|Assoc(iate)? Prof|Mohd Ashik|Zainuddin|Head of Orthopaedic|Head, Orthopaedic|Clinical Educator|\bKKH\b|SingHealth|Duke-NUS|\bNUS\b|MSK ACP|KK Women/,f);
  assert.match(rd("about.html"),/not affiliated with, sponsored by or endorsed by any/);
  assert.doesNotMatch(rd("index.html")+rd("about.html"),/href="\/fellowship/);
@@ -32,11 +32,7 @@ test("Reviewed viva bank includes the six approved additions; drafts stay exclud
  }
  const h=rd("viva/index.html");assert.match(h,/id="v-search"/);assert.doesNotMatch(h,/Not yet clinician-reviewed/);
 });
-test("Shorter reading: Atlas references, optional pyramid and one research selector",()=>{
- for(const slug of ["ddh","elbow-ossification","gartland","perthes","salter-harris","scfe"]){
-  const h=rd("atlas/"+slug+"/index.html");
-  assert.match(h,/<details class="atlas-reading"><summary><h2 id="refs">References<\/h2><\/summary>[\s\S]*?<ol class="refs">/);
- }
+test("Shorter reading: optional pyramid and one research selector",()=>{
  const lit=rd("literature/2026-12/index.html");
  // the pyramid shows levels of evidence, so it appears only for approved summaries, and then only on request
  assert.equal(lit.includes('class="w pyramid-disclosure"'),/class="paper" id="p-/.test(lit));
@@ -46,24 +42,19 @@ test("Shorter reading: Atlas references, optional pyramid and one research selec
  assert.match(rd("research/js/app.js"),/<select id="hub-type" name="hubtype" aria-describedby="hub-type-description">/);
 });
 
-test("Topic pathways are generated from approved registry entries and exact opt-in review links",()=>{
+test("Topic links are generated from approved registry entries and exact opt-in review links",()=>{
  const data=JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/,""));
  const bank=JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/,""));
  const approved=new Set(bank.cards.filter(c=>c.approved).map(c=>c.slug));
- const html=rd("atlas/index.html");
  assert.equal(data.topics.length,15);
  assert.equal(new Set(data.topics.map(t=>t.id)).size,data.topics.length);
  for(const t of data.topics){
-  assert.equal(t.href,"/atlas#pathway-"+t.id);
-  assert.ok(html.includes('id="pathway-'+t.id+'"'));
+  assert.equal(t.href,undefined,"topics have no page of their own");
   assert.ok(t.steps.length>=2);
   const v=t.steps.find(s=>s.kind==="Reviewed FRCS viva");
   if(v){const slug=new URL(v.href,"https://orthosg.org").searchParams.get("card");assert.ok(approved.has(slug));assert.ok(t.steps.some(s=>s.href==="/lab/weak-spots/?w="+encodeURIComponent("viva:"+slug)));}
   assert.ok(t.steps.every(s=>!s.href.includes("fellowship")));
  }
- assert.equal((html.match(/<li data-region=/g)||[]).length,7);
- assert.ok(rd("search.js").includes("t.title, t.href,"));
- assert.match(rd("index.html"),/href="\/atlas#pathways"/);
 });
 test("With an approved summary, the evidence pyramid is optional: inside a closed disclosure",async()=>{
  const {renderPage}=await import("../literature/lib.mjs");

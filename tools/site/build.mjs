@@ -1,6 +1,6 @@
 // OrthoSG shared data and generated blocks.
 // Reads one registry (content/site/registry.json) plus the files that already own their content:
-//   atlas/*/index.html (titles, descriptions, approval line), games/index.html (GAMES list),
+//   games/index.html (GAMES list),
 //   finals/index.html (formats and topics), content/literature/*.json (published papers),
 //   content/about/changelog.json (change log).
 // Writes:
@@ -15,8 +15,7 @@
 import { publicIssue } from "../literature/quarantine.mjs";
 import { lessonOf, renderLesson, renderTutor } from "./lessons.mjs";
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSync } from "node:fs";
-import { atlasPage, regionsFromIndex, articleIds, atlasCards } from "./atlas-pages.mjs";
-import { audit, human as approvalDate, load, statusLine } from "./approvals.mjs";
+import { audit, load, statusLine } from "./approvals.mjs";
 import { ENTITY, siteNode, editorNode, siteRef, editorRef, ldTag } from "./entity.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,22 +45,6 @@ if (approvalProblems.length) fail(`approval register\n- ${approvalProblems.join(
 const approvalOf = (id) => register.items.find((i) => i.id === id) ?? fail(`no approval record for ${id}`);
 
 // ---------- read the owning files ----------
-// Atlas: order from the Atlas index, details from each page
-const atlasOrder = [...rd("atlas/index.html").matchAll(/<li data-region="[a-z-]+"><a href="\/atlas\/([a-z0-9-]+)">/g)].map((m) => m[1]).filter((v, i, a) => a.indexOf(v) === i);
-const atlasDirs = readdirSync(join(ROOT, "atlas")).filter((d) => existsSync(join(ROOT, "atlas", d, "index.html")));
-for (const d of atlasDirs) if (!atlasOrder.includes(d)) fail(`atlas/${d} is not linked from atlas/index.html`);
-const atlas = atlasOrder.map((slug) => {
-  if (!atlasDirs.includes(slug)) fail(`atlas/index.html links /atlas/${slug}, which has no page`);
-  const h = rd(`atlas/${slug}/index.html`);
-  const title = dec((h.match(/<title>([^<]+?)\s*·\s*OrthoSG Atlas<\/title>/) ?? fail(`atlas/${slug}: title`))[1]);
-  const desc = dec((h.match(/<meta name="description" content="([^"]+)"/) ?? fail(`atlas/${slug}: description`))[1]);
-  const record = approvalOf(`atlas-${slug}`);
-  if (record.status === "withheld") fail(`atlas/${slug}: withheld, so it must not be listed`);
-  const approved = record.status === "approved" ? approvalDate(record.approved_on) : null;
-  const sections = articleIds(h, `atlas/${slug}/index.html`, fail).heads.filter((x) => x.id !== "refs").map((x) => ({ id: x.id, t: dec(x.t) }));
-  return { slug, href: `/atlas/${slug}`, title, desc, approved, sections };
-});
-
 // Games: the Arcade's own list
 const gsrc = (rd("games/index.html").match(/const GAMES=\[([\s\S]*?)\];/) ?? fail("games/index.html: GAMES list not found"))[1];
 const allGames = [...gsrc.matchAll(/\{([^{}]+)\}/g)].map((m) => {
@@ -110,7 +93,7 @@ for (const e of log) {
 if (log.length > 3) fail(`changelog: keep only the three most recent entries (found ${log.length}); older ones stay in the Git history`);
 
 // ---------- resolve the registry ----------
-const COUNTS = { atlas: atlas.length, games: games.length, finals: formats.length };
+const COUNTS = { games: games.length, finals: formats.length };
 const labels = reg.review_labels;
 const resources = reg.resources.filter((r) => r.visible !== false).map((r) => {
   for (const k of ["id", "title", "href", "intent", "summary", "review", "audience", "time"]) if (!r[k]) fail(`resource ${r.id}: ${k} missing`);
@@ -118,8 +101,7 @@ const resources = reg.resources.filter((r) => r.visible !== false).map((r) => {
   if (/\{count\}/.test(r.summary) && !COUNTS[r.count]) fail(`resource ${r.id}: summary needs a count source`);
   const summary = r.summary.replace("{count}", word(COUNTS[r.count] ?? 0));
   let links = r.links;
-  if (links === "atlas") links = atlas.map((a) => ({ label: a.title, href: a.href }));
-  else if (links === "games") links = [...games.slice(0, 4).map((g) => ({ label: g.name, href: `/games/${g.slug}.html` })), { label: `All practice drills`, href: "/games" }];
+  if (links === "games") links = [...games.slice(0, 4).map((g) => ({ label: g.name, href: `/games/${g.slug}.html` })), { label: `All practice drills`, href: "/games" }];
   else if (links === "literature") links = [
     { label: `${MONTH[+latestIssue.issue_month.slice(5) - 1]} ${latestIssue.issue_month.slice(0, 4)} issue`, href: `/literature/${latestIssue.issue_month}` },
     ...papers.filter((p) => p.issue === latestIssue.issue_month).slice(0, 3).map((p) => ({ label: p.title, href: p.href })),
@@ -128,14 +110,12 @@ const resources = reg.resources.filter((r) => r.visible !== false).map((r) => {
 });
 
 // journeys: only pages that exist
-const atlasBy = Object.fromEntries(atlas.map((a) => [a.slug, a]));
 const gameBy = Object.fromEntries(games.map((g) => [g.slug, g]));
 const vivaData = JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/, ""));
 const approvedVivaSlugs = new Set(vivaData.cards.filter(c => c.approved).map(c => c.slug));
 const topics = reg.topics.map((t) => {
   const steps = [];
-  for (const s of t.atlas ?? []) { const a = atlasBy[s] ?? fail(`topic ${t.id}: no atlas page ${s}`); steps.push({ kind: "Atlas", label: a.title, href: a.href }); }
-  if (t.lab) steps.push({ kind: "Practice lab", label: t.lab.startsWith("/lab/draw-the-line/") ? "Draw the line on real bone shapes" : "Rehearse pinning in situ", href: t.lab });
+  if (t.lab) steps.push({ kind: "Practice lab", label: "Draw the line on real bone shapes", href: t.lab });
   if (t.viva_card && !approvedVivaSlugs.has(t.viva_card)) fail(`topic ${t.id}: no reviewed viva ${t.viva_card}`);
   if (t.viva_card) steps.push({ kind: "Reviewed FRCS viva", label: vivaData.cards.find(c=>c.slug===t.viva_card).title, href: `/viva?card=${encodeURIComponent(t.viva_card)}` });
   if (t.finals_topic) steps.push({ kind: "Finals · AI practice", label: "Practise a spoken viva (unreviewed AI prompt)", href: vivaHref(t.finals_topic) });
@@ -147,13 +127,12 @@ const topics = reg.topics.map((t) => {
   for (const s of t.games ?? []) { const g = gameBy[s] ?? fail(`topic ${t.id}: no game ${s}`); steps.push({ kind: "Practice lab", label: g.name, href: `/games/${g.slug}.html` }); }
   if (t.viva_card) steps.push({ kind: "Review · optional", label: "Add to My weak spots", href: `/lab/weak-spots/?w=${encodeURIComponent("viva:"+t.viva_card)}` });
   if (steps.length < 2) fail(`topic ${t.id}: fewer than two destinations`);
-  return { id: t.id, title: t.title, href: `/atlas#pathway-${t.id}`, steps };
+  return { id: t.id, title: t.title, steps };
 });
-// lessons: one per topic with an approved viva card and a film or a lab; the same records feed the tutor view
-const lessons = reg.topics.map((t) => lessonOf(t, { atlasBy, cards: vivaData.cards, papers })).filter(Boolean);
+// lessons: one per topic with an approved viva card and a lab drill; the same records feed the tutor view
+const lessons = reg.topics.map((t) => lessonOf(t, { cards: vivaData.cards, papers })).filter(Boolean);
 for (const t of topics) { const L = lessons.find((x) => x.id === t.id); if (L) t.steps.unshift({ kind: "Lesson", label: `Do the ${L.steps.length + 1}-step lesson`, href: `/lesson/${L.id}/` }); }
 const heroTopic = topics.find((t) => t.id === reg.hero_topic) ?? fail("hero_topic not found");
-const film = atlas.filter((a) => !reg.daily.film_exclude.includes(a.slug));
 
 // every internal link must resolve to a file in this repository (or to the file a vercel.json rewrite serves)
 const REWRITES = Object.fromEntries((JSON.parse(rd("vercel.json")).rewrites ?? []).map((r) => [r.source.replace(/\/$/, "") || "/", r.destination]));
@@ -182,8 +161,6 @@ const data = {
   banner: BANNER, form: FORM,
   labels: Object.fromEntries(Object.entries(labels).map(([k, v]) => [k, v.label])),
   resources: resources.map(({ id, title, href, intent, summary, audience, time, review, review_after, preview, links }) => ({ id, title, href, intent, summary, audience, time, review, review_after: review_after ?? null, preview, links })),
-  atlas: atlas.map(({ slug, href, title, desc, sections }) => ({ slug, href, title, desc, sections })),
-  film: film.map((a) => a.slug),
   games: games.map(({ slug, name, desc }) => ({ slug, name, desc })),
   formats,
   viva: reg.daily.viva_topics.map((t) => ({ topic: t, href: vivaHref(t) })),
@@ -224,7 +201,7 @@ const splice = (text, name, body, file) => {
 const out = new Map();
 let home = rd("index.html");
 home = splice(home, "lesson", `  <h2 id="lesson-h">${esc(LESSON.title)}</h2>
-  <p>Read it, measure it, argue it, then check the evidence.</p>
+  <p>Measure it, argue it, then check the evidence.</p>
   <ol>
 ${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a href="${esc(x.href)}">${esc(x.label)}</a></li>`).join("\n")}
   </ol>${LESSON.hub ? `\n  <p><a class="ed-lesson-hub" href="${esc(LESSON.hub)}">Lesson overview, progress and tutor view</a></p>` : ""}`, "index.html");
@@ -257,11 +234,10 @@ out.set("about.html", about);
 out.set("site-data.js", dataJs);
 
 // ---------- search metadata ----------
-// Social cards and structured data for the Atlas and Arcade, and the whole sitemap, come from the same
-// lists as everything else, so a new Atlas page, game or literature issue is indexed without hand edits.
+// Social cards and structured data for the Practice Lab, and the whole sitemap, come from the same
+// lists as everything else, so a new game or literature issue is indexed without hand edits.
 const SITE = "https://www.orthosg.org";
 const OG_IMG = `${SITE}/og.png`;
-const iso = (d) => { const [day, mon, y] = d.split(" "); return `${y}-${pad(MON.indexOf(mon) + 1)}-${pad(+day)}`; };
 const metaOf = (h, re) => dec((h.replace(/<!-- site:seo:start[\s\S]*?site:seo:end -->/, "").match(re) ?? [])[1] ?? "");
 const card = (h, { title, desc, url, type = "website", needDesc }) => {
   const has = (p) => new RegExp(`<meta property="og:${p}"`).test(h.replace(/<!-- site:seo:start[\s\S]*?site:seo:end -->/, ""));
@@ -278,46 +254,9 @@ const card = (h, { title, desc, url, type = "website", needDesc }) => {
 };
 const seoPage = (file, html, body) => { const s = splice(html, "seo", body, file); out.set(file, s); };
 
-for (const a of atlas) {
-  const f = `atlas/${a.slug}/index.html`, h = rd(f), url = `${SITE}${a.href}`;
-  const ld = { "@context": "https://schema.org", "@type": ["MedicalWebPage", "LearningResource"], url, name: a.title, description: a.desc, inLanguage: "en-GB",
-    educationalLevel: dec((h.match(/<dt>Level<\/dt><dd>([^<]+)<\/dd>/) ?? fail(`${f}: no "Level" fact`))[1]),
-    // dates come only from the approval record; a page awaiting review states neither a date nor a reviewer
-    isAccessibleForFree: true, author: editorRef, ...(a.approved ? { dateModified: iso(a.approved), lastReviewed: iso(a.approved), reviewedBy: editorRef } : {}),
-    audience: { "@type": "Audience", audienceType: "Medical students and orthopaedic trainees" },
-    isPartOf: siteRef };
-  seoPage(f, h, `${card(h, { title: `${a.title} · OrthoSG Atlas`, desc: a.desc, url, type: "article" })}\n${ldTag(ld)}`);
-}
-// Atlas page furniture (breadcrumb, approval and references, contents, previous and next): tools/site/atlas-pages.mjs
-{
-  const regions = regionsFromIndex(rd("atlas/index.html"), fail);
-  atlas.forEach((a, i) => {
-    const f = `atlas/${a.slug}/index.html`;
-    if (!exists(`/img/atlas-${a.slug}.webp`)) fail(`atlas/index.html: /img/atlas-${a.slug}.webp (the card picture) is missing`);
-    out.set(f, atlasPage({ html: out.get(f) ?? rd(f), file: f, slug: a.slug, title: a.title, approved: a.approved, approval: statusLine(approvalOf(`atlas-${a.slug}`), rd), prev: atlas[i - 1], next: atlas[i + 1], region: regions[a.slug], splice, fail }));
-  });
-}
 // Section pages: a CollectionPage or LearningResource that lists only live, listed pages.
 const site = siteRef;
 const learners = { "@type": "Audience", audienceType: "Medical students and orthopaedic trainees" };
-{
-  const f = "atlas/index.html", h = rd(f), desc = metaOf(h, /<meta name="description" content="([^"]+)"/);
-  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: `${SITE}/atlas`, name: "OrthoSG Atlas", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site,
-    hasPart: atlas.map((a) => ({ "@type": "MedicalWebPage", name: a.title, url: `${SITE}${a.href}` })) };
-  seoPage(f, h, `${card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/), desc, url: `${SITE}/atlas` })}\n${ldTag(ld)}`);
-}
-{ // the Atlas cards' facts line, after the index's own search metadata
-  const pages = Object.fromEntries(atlas.map((a) => [a.slug, { html: out.get(`atlas/${a.slug}/index.html`), approved: a.approved }]));
-  out.set("atlas/index.html", atlasCards(out.get("atlas/index.html") ?? rd("atlas/index.html"), pages, fail));
-  const pathways = topics.map(t => `    <details class="topic-pathway" id="pathway-${esc(t.id)}" name="topic-pathways">
-      <summary>${esc(t.title)} <span>${t.steps.length} links</span></summary>
-      <ol>
-${t.steps.map(step=>`        <li><span>${esc(step.kind)}</span><a href="${esc(step.href)}">${esc(step.label)}</a></li>`).join("\n")}
-      </ol>
-    </details>`).join("\n");
-  out.set("atlas/index.html", splice(out.get("atlas/index.html"),"pathways",pathways,"atlas/index.html"));
-
-}
 {
   const f = "games/index.html", h = rd(f), desc = metaOf(h, /<meta name="description" content="([^"]+)"/);
   const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: `${SITE}/games`, name: "OrthoSG Practice Lab", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site,
@@ -362,9 +301,9 @@ const calcLive = calcs.filter((c) => c.record.status !== "withheld");
 for (const i of register.items.filter((x) => x.kind === "files")) out.set(i.page, splice(out.get(i.page) ?? rd(i.page), "review", `<p class="osg-review wrap">${statusLine(i, rd)}</p>`, i.page));
 
 for (const L of lessons) { out.set(`lesson/${L.id}/index.html`, renderLesson(L, SITE)); out.set(`lesson/${L.id}/tutor/index.html`, renderTutor(L, SITE)); }
-// sitemap: home, every visible resource (viva, tools and lab pages included; unlisted routes excluded), About, Atlas pages, games and published literature issues
+// sitemap: home, every visible resource (viva, tools and lab pages included; unlisted routes excluded), About, games and published literature issues
 const smap = [["/", null], ...resources.map((r) => [r.href, null]), ["/about.html", null],
-  ...atlas.map((a) => [a.href, a.approved ? iso(a.approved) : null]), ...lessons.flatMap((L) => [[`/lesson/${L.id}/`, null], [`/lesson/${L.id}/tutor/`, null]]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
+  ...lessons.flatMap((L) => [[`/lesson/${L.id}/`, null], [`/lesson/${L.id}/tutor/`, null]]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
   ...issues.map((d) => [`/literature/${d.issue_month}`, (d.reviewed_at ?? d.generated_at ?? "").slice(0, 10) || null])];
 const seen = new Set();
 const smapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -381,7 +320,7 @@ out.set("sitemap.xml", smapXml);
 // ---------- the shared shell on every public page ----------
 // Every public page carries the shared header, footer and exact banner; lesson pages also carry the route.
 // Literature pages are written by tools/literature/build.mjs from the same shell.mjs, so this only checks them.
-const SKIP = new Set([".git", ".github", "node_modules", "tools", "content", "fellowship", "parallax", "img", "fonts"]); // parallax: unlisted private preview, own checks in tools/parallax
+const SKIP = new Set([".git", ".github", "node_modules", "tools", "content", "_archive", "fellowship", "parallax", "img", "fonts"]); // parallax: unlisted private preview, own checks in tools/parallax
 const htmlFiles = (dir = "") => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) => {
   const rel = dir ? `${dir}/${d.name}` : d.name;
   if (d.isDirectory()) return SKIP.has(d.name) || d.name.startsWith(".") ? [] : htmlFiles(rel);
@@ -411,4 +350,4 @@ for (const [f, s] of out) {
   else { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); writeFileSync(join(ROOT, f), s); }
 }
 if (drift.length) fail(`out of date: ${drift.join(", ")}. Run node tools/site/build.mjs and commit.`);
-console.log(`${CHECK ? "check ok" : "built"}: ${[...out.keys()].join(", ")} | ${resources.length} resources, ${atlas.length} atlas pages, ${games.length} games, ${formats.length} finals formats, ${papers.length} papers, ${topics.length} topics, ${log.length} log entries`);
+console.log(`${CHECK ? "check ok" : "built"}: ${[...out.keys()].join(", ")} | ${resources.length} resources, ${games.length} games, ${formats.length} finals formats, ${papers.length} papers, ${topics.length} topics, ${log.length} log entries`);

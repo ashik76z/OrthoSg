@@ -18,7 +18,7 @@ const served = (re) => { const out = []; const walk = (d) => { for (const f of r
 
 test("every served page carries the exact safety banner in its own markup, outside noscript and hidden blocks", () => {
   const pages = served(/\.html$/);
-  assert.ok(pages.length >= 30);
+  assert.ok(pages.length >= 29);
   for (const p of pages) {
     const h = rd(p).replace(/<noscript>[\s\S]*?<\/noscript>/g, "").replace(/<template[\s\S]*?<\/template>/g, "");
     const m = h.match(new RegExp(`<([a-z]+)[^>]*>\\s*${BANNER.replace(/\./g, "\\.")}\\s*</\\1>`));

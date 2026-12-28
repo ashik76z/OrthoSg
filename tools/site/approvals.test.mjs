@@ -31,35 +31,17 @@ test("pending passes the build check but fails the release gate; withheld passes
 });
 test("each page shows exactly its own record, and only approved items name an approver", () => {
   for (const i of register.items) {
-    const page = i.kind === "atlas" ? rd(`atlas/${i.route.split("/").pop()}/index.html`) : rd(i.kind === "calc" ? "calc/index.html" : i.page);
+    const page = rd(i.kind === "calc" ? "calc/index.html" : i.page);
     assert.ok(page.includes(statusLine(i, rd)), i.id);
     if (i.status !== "approved") assert.doesNotMatch(statusLine(i, rd), /Approved for publication/);
     assert.ok(contentOf(i, rd).length > 200, i.id);
   }
 });
-test("no page claims a review its record does not hold", () => {
-  const { items } = JSON.parse(rd("content/site/approvals.json"));
-  for (const i of items.filter((x) => x.kind === "atlas")) {
-    const claims = /Approved for publication by Ashik,/.test(rd(`${i.route.slice(1)}/index.html`));
-    assert.equal(claims, i.status === "approved", i.id);
-  }
-});
-
 // ---- withdrawn wording (audit items 01 and 03) stays withdrawn everywhere ----
 test("the unconditional SCFE positioning and age-only DDH instructions are gone from every copy", () => {
-  for (const f of ["atlas/scfe/index.html", "calc/index.html", "calc/calc.js", "calc/rules.js", "lab/scfe-pinning/index.html", "site-data.js", "viva/cards.js", "games/ortho-connections.html"])
+  for (const f of ["calc/index.html", "calc/calc.js", "calc/rules.js", "site-data.js", "viva/cards.js", "games/ortho-connections.html"])
     assert.doesNotMatch(rd(f), /(always )?get a frog/i, f);
   // owner's choice of 25 Dec 2026: no lateral-view advice in the games either
   for (const f of ["games/ortho-connections.html", "games/night-float.html"]) assert.doesNotMatch(rd(f), /frog-leg (lateral )?(for a stable|if stable)|cross-table lateral for an unstable/i, f);
-  for (const f of ["atlas/ddh/index.html", "site-data.js"]) assert.doesNotMatch(rd(f), /ultrasound comes first|under six months, ultrasound/i, f);
-});
-
-// ---- elbow start age (audit item 14) ----
-test("elbow page: only a whole age from 0 to 16 in the link moves the slider", () => {
-  const h = rd("atlas/elbow-ossification/index.html");
-  const line = h.match(/const a0=.*/)[0];
-  const start = (q) => { const age = { value: 6 }; new Function("p", "age", line)(new URLSearchParams(q), age); return age.value; };
-  for (const q of ["", "age=", "age=abc", "age=-1", "age=17", "age=6.5", "age= 3", "age=1e1", "sex=m"]) assert.equal(start(q), 6, q);
-  for (const n of [0, 6, 16]) assert.equal(start(`age=${n}`), n);
-  assert.match(h, /id="age" type="range" min="0" max="16" step="1" value="6"/);
+  for (const f of ["viva/cards.js", "site-data.js"]) assert.doesNotMatch(rd(f), /ultrasound comes first|under six months, ultrasound/i, f);
 });

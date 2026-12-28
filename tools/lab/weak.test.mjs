@@ -168,11 +168,11 @@ test('calendar reminder is a daily 8 pm event that carries only the page address
   assert.ok(!/ATTENDEE|ORGANIZER|cobb/i.test(ics));
 });
 
-test('catalogue: all approved viva cards, 6 calculators, 6 drills, 1 simulator, valid and unique', () => {
+test('catalogue: all approved viva cards, 6 calculators, 6 drills, no simulator, valid and unique', () => {
   const n = (k) => C.items.filter((i) => i.kind === k).length;
   const bank=JSON.parse(readFileSync('viva/cards.js','utf8').split('window.VIVA = ')[1].trim().replace(/;$/,''));
   assert.deepEqual(C.items.filter(i=>i.kind==='viva').map(i=>[i.id,i.href]),bank.cards.map(c=>[c.slug,'/viva?card='+encodeURIComponent(c.slug)]));
-  assert.deepEqual([n('viva'), n('tool'), n('drill'), n('sim')], [bank.cards.length, 6, 6, 1]);
+  assert.deepEqual([n('viva'), n('tool'), n('drill'), n('sim')], [bank.cards.length, 6, 6, 0]);
   assert.ok(C.items.every((i) => W.validRef(i) && i.href.startsWith('/') && !i.href.startsWith('/fellowship')));
   assert.equal(new Set(C.items.map((i) => i.kind + ':' + i.id)).size, C.items.length);
 });

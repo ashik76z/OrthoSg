@@ -1,7 +1,7 @@
 // Asset budget and Radiology Darkroom checks (v2.0 build brief, "Performance & asset budgets" and "Design system").
 //   node --test tools/site/budget.test.mjs
 // 1. Landing and reading routes load no three.js or WebGL code, following every static script and import.
-//    3D routes (Atlas 3D figures, the two Lab drills, the 3D games) are allowed and listed, so a new one is a decision.
+//    3D routes (the Lab drill, the 3D games) are allowed and listed, so a new one is a decision.
 // 2. Radiograph and 3D frames use the darkroom surface, never pure black.
 // Zero dependencies. Reads files only; no network.
 import { test } from "node:test";
@@ -34,13 +34,13 @@ function eagerScripts(page) {
 const isWebGL = (p) => /three|scfe3d|stage3d|RoomEnvironment|OrbitControls/i.test(p) || /WebGLRenderer|getContext\(\s*['"]webgl/.test(rd(p));
 
 const READING = [
-  "index.html", "about.html", "404.html", "atlas/index.html", "atlas/ddh/index.html", "atlas/gartland/index.html",
-  "atlas/perthes/index.html", "atlas/salter-harris/index.html", "viva/index.html", "finals/index.html",
+  "index.html", "about.html", "404.html", "viva/index.html", "finals/index.html",
   "literature/index.html", "literature/2026-12/index.html", "research/index.html", "calc/index.html",
-  "games/index.html", "lab/weak-spots/index.html", "lab/draw-the-line/index.html", "lab/scfe-pinning/index.html",
+  "games/index.html", "lab/weak-spots/index.html", "lab/draw-the-line/index.html",
+  "lesson/supracondylar/index.html", "lesson/scoliosis/index.html",
 ];
 // pages whose purpose includes a 3D figure; three.js may load with the page
-const THREE_D = ["atlas/anatomy/index.html", "atlas/elbow-ossification/index.html", "atlas/scfe/index.html", "games/pavlik-fitter.html", "games/ponseti-sculptor.html"];
+const THREE_D = ["games/pavlik-fitter.html", "games/ponseti-sculptor.html"];
 
 test("landing and reading routes load 0 KB of three.js or WebGL code", () => {
   for (const page of READING) {
@@ -49,8 +49,8 @@ test("landing and reading routes load 0 KB of three.js or WebGL code", () => {
   }
 });
 
-test("the Lab drills fetch their 3D view only when the learner asks for it", () => {
-  for (const page of ["lab/draw-the-line/index.html", "lab/scfe-pinning/index.html"]) {
+test("the Lab drill fetches its 3D view only when the learner asks for it", () => {
+  for (const page of ["lab/draw-the-line/index.html"]) {
     assert.equal(eagerScripts(page).filter(isWebGL).length, 0, page);
   }
   assert.match(rd("lab/draw-the-line/ui.js"), /await import\('\/lab\/draw-the-line\/view3d\.js'\)/);
@@ -67,7 +67,7 @@ test("every page that loads three.js eagerly is on the 3D list", () => {
 
 test("radiograph and 3D frames use the darkroom surface, never pure black", () => {
   assert.match(rd("tokens.css"), /--osg-dark:#081923/i);
-  const frames = { "editorial.css": /\.ed-film\{[^}]*\}/, "lab/draw-the-line/drills.css": /[^}]*\{[^}]*\}/g, "lab/scfe-pinning/pinning.css": /[^}]*\{[^}]*\}/g };
+  const frames = { "editorial.css": /\.ed-film\{[^}]*\}/, "lab/draw-the-line/drills.css": /[^}]*\{[^}]*\}/g };
   for (const [file] of Object.entries(frames)) {
     const css = rd(file).replace(/@media print\{[\s\S]*?\}\}/g, "");
     for (const rule of css.match(/[^{}]+\{[^{}]*\}/g) ?? []) {

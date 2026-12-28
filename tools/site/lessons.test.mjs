@@ -20,21 +20,23 @@ const unesc = (s) => s.replace(/\s+/g, " ").trim();
 test("the elbow lesson is complete and the same system covers every supported topic", () => {
   assert.ok(ids.includes("supracondylar"));
   const el = rd("lesson/supracondylar/index.html");
-  for (const k of ["1 Film", "2 Measure", "3 Viva", "4 Source", "5 Review"]) assert.ok(el.includes(`<p class="ls-k">${k}</p>`), k);
+  for (const k of ["1 Measure", "2 Viva", "3 Source", "4 Review"]) assert.ok(el.includes(`<p class="ls-k">${k}</p>`), k);
   for (const t of reg.topics) {
     const card = viva.cards.find((c) => c.slug === t.viva_card && c.approved);
-    const supported = !!card && ((t.atlas ?? []).length > 0 || !!t.lab);
+    const supported = !!card && !!t.lab;
     assert.equal(ids.includes(t.id), supported, t.id);
   }
-  assert.ok(ids.length >= 5);
+  assert.deepEqual(ids, ["scoliosis", "supracondylar"]);
 });
 
 test("missing steps are omitted, never filled in", () => {
-  const sc = rd("lesson/scoliosis/index.html");           // scoliosis has a lab and a viva but no Atlas film
+  const sc = rd("lesson/scoliosis/index.html");           // scoliosis has a lab and a viva; no lesson has a film step
   assert.doesNotMatch(sc, /class="ls-k">\d Film/);
   assert.match(sc, /class="ls-k">1 Measure/);
   // an unapproved card gives no lesson at all
-  assert.equal(lessonOf({ id: "x", title: "X", atlas: ["gartland"], viva_card: "paediatric-elbow-fractures" }, { atlasBy: { gartland: { title: "G", href: "/atlas/gartland" } }, cards: viva.cards.map((c) => ({ ...c, approved: false })), papers: [] }), null);
+  assert.equal(lessonOf({ id: "x", title: "X", lab: "/lab/draw-the-line/", viva_card: "paediatric-elbow-fractures" }, { cards: viva.cards.map((c) => ({ ...c, approved: false })), papers: [] }), null);
+  // a topic with a viva but no drill gives no lesson either
+  assert.equal(lessonOf({ id: "x", title: "X", viva_card: "paediatric-elbow-fractures" }, { cards: viva.cards, papers: [] }), null);
 });
 
 test("every page carries the banner, the shared shell and links that resolve", () => {
@@ -53,7 +55,7 @@ test("simulations are labelled beside the exercise and never called a child's fi
   for (const id of ids) {
     const h = rd(`lesson/${id}/index.html`);
     const m = h.match(/<p class="ls-k">\d Measure<\/p>[\s\S]*?<p class="ls-note">([^<]+)<\/p>/);
-    if (m) assert.match(m[1], /^Simulated (film made from real adult bone shapes, not a child's radiograph|views of real adult bone shapes, not radiographs)\./, id);
+    if (m) assert.match(m[1], /^Simulated film made from real adult bone shapes, not a child's radiograph\./, id);
     assert.doesNotMatch(text(h), /authentic|real child('s)? (film|radiograph)/i, id);
   }
 });
@@ -90,7 +92,7 @@ test("the source step names the study year, never 'recent', and a withheld summa
 });
 
 test("renders the same way from the same records, so the tutor view and print copy never drift from the lesson", () => {
-  const L = lessonOf(reg.topics.find((t) => t.id === "supracondylar"), { atlasBy: { gartland: { title: "Gartland classification and the anterior humeral line", href: "/atlas/gartland" } }, cards: viva.cards, papers: [] });
+  const L = lessonOf(reg.topics.find((t) => t.id === "supracondylar"), { cards: viva.cards, papers: [] });
   assert.equal(renderLesson(L, "https://www.orthosg.org"), renderLesson(L, "https://www.orthosg.org"));
   assert.match(renderTutor(L, "https://www.orthosg.org"), /data-print hidden/);
 });

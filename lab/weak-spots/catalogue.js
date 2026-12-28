@@ -12,7 +12,6 @@
     .forEach(([id, label]) => items.push({ kind: 'tool', id, label, href: '/tools#' + id, draft: false }));
   [['klein', "Klein's line"], ['ahl', 'Anterior humeral line'], ['cobb', 'Cobb angle'], ['baumann', "Baumann's angle"], ['shenton', "Shenton's line"], ['critoe', 'CRITOE order']]
     .forEach(([id, label]) => items.push({ kind: 'drill', id, label, href: '/lab/draw-the-line/#' + id, draft: false }));
-  items.push({ kind: 'sim', id: 'scfe-pinning', label: 'SCFE pinning in situ', href: '/lab/scfe-pinning/', draft: false });
   const byKey = new Map(items.map((i) => [i.kind + ':' + i.id, i]));
   const api = { items, get: (r) => byKey.get(r.kind + ':' + r.id) || null };
   if (typeof module === 'object' && module.exports) module.exports = api;

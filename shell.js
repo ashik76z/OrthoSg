@@ -22,7 +22,7 @@
   });
 })();
 
-// Offline copy of the live Atlas and Finals pages (see /sw.js). Off on pages not served over https or localhost.
+// Offline copy of the live home and Finals pages (see /sw.js). Off on pages not served over https or localhost.
 (() => {
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
   if (!document.querySelector('link[rel="manifest"]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = '/manifest.webmanifest'; document.head.appendChild(l); }
