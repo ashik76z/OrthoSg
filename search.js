@@ -31,16 +31,11 @@
   const index = (OSG) => {
     if (items.length) return;
     const add = (group, t, h, s = '', m = '', extra = '') => items.push({ group, t, h, s, m, key: fold(`${t} ${s} ${m} ${extra}`), tk: fold(t) });
-    OSG.topics.forEach((t) => add('Topics', t.title, t.href, t.steps.map((s) => s.label).join(' · '), `${t.steps.length} linked pages`, t.steps.map((s) => s.kind).join(' ')));
     OSG.resources.forEach((r) => add('Resources', r.title, r.href, r.summary, OSG.labels[r.review], `${r.intent} ${r.audience}`));
-    OSG.atlas.forEach((a) => {
-      add('Atlas', a.title, a.href, a.desc, 'Atlas', 'radiograph film x-ray');
-      (a.sections || []).forEach((x) => { add('In Atlas pages', x.t, `${a.href}#${x.id}`, a.title, 'Section'); items[items.length - 1].parent = a.href; });
-    });
     OSG.formats.forEach((f) => add('Finals practice', f.name, f.href, f.for, 'Finals', 'prompt practice exam'));
     (OSG.vivaCards || []).forEach((v) => add('Viva cards', v.title, `/viva?card=${v.slug}`, 'Reviewed fictional viva station', 'FRCS viva', `viva oral station ${v.aliases.join(' ')}`));
     (OSG.tools || []).forEach((t) => add('Calculators', t.title, t.href, t.withheld ? 'Withheld until its scoring is clinically checked' : 'Teaching calculator', t.withheld ? 'Withheld' : 'Calculator', `calculator score rule tool`));
-    (OSG.drills || []).forEach((d) => add('Drills', d.title, d.href, '', 'Drill', `practice lab drill ${/pinning/i.test(d.title) ? 'pin fixation screw slipped epiphysis' : ''}`));
+    (OSG.drills || []).forEach((d) => add('Drills', d.title, d.href, '', 'Drill', 'practice lab drill'));
     OSG.viva.forEach((v) => add('Finals practice', `Spoken viva: ${v.topic}`, v.href, 'A five-minute viva prompt on this topic', 'Finals', 'viva oral'));
     OSG.games.forEach((g) => add('Practice Lab', g.name, `/games/${g.slug}.html`, g.desc, 'Game', 'game play arcade'));
     OSG.papers.forEach((p) => p.cited ? add('Literature', p.title, p.href, `${p.meta} · citation only, summary awaiting clinician approval`, 'Citation', `paper citation ${p.issue}`) : add('Literature', p.title, p.href, `${p.design} · level of evidence ${p.level}`, `Level ${p.level}`, `paper evidence ${p.issue}`));
@@ -91,7 +86,7 @@
     flush();
     return span;
   };
-  const ORDER = ['Topics', 'Lessons', 'Resources', 'Atlas', 'In Atlas pages', 'Viva cards', 'Calculators', 'Drills', 'Finals practice', 'Literature', 'Practice Lab', 'Research Studio', 'About OrthoSG'];
+  const ORDER = ['Lessons', 'Resources', 'Viva cards', 'Calculators', 'Drills', 'Finals practice', 'Literature', 'Practice Lab', 'Research Studio', 'About OrthoSG'];
 
   const lens = el('span', { 'aria-hidden': 'true' });
   lens.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -121,7 +116,7 @@
     const terms = q.split(/\s+/).filter(Boolean);
     const marks = [...new Set(terms.flatMap(alts))];
     let hits;
-    if (!terms.length) hits = items.filter((x) => x.group === 'Topics' || x.group === 'Resources');
+    if (!terms.length) hits = items.filter((x) => x.group === 'Resources');
     else {
       hits = items.map((x) => {
         let s = 0;
@@ -131,15 +126,10 @@
           s += as.some((a) => x.tk.startsWith(a)) ? 6 : as.some((a) => x.tk.includes(a)) ? 3 : 1;
           if (hit !== t) s -= 0.5;   // an exact word beats a synonym
         }
-        if (x.group === 'In Atlas pages') s -= 1;   // a whole page before one of its sections
         return { ...x, s2: s };
-      }).filter(Boolean).filter((x) => x.group !== 'In Atlas pages' || terms.some((t) => alts(t).some((a) => x.tk.includes(a))))
-        .sort((a, b) => b.s2 - a.s2).slice(0, 40);
-      // a section whose page is also a result is shown under that page, not on its own
-      const pageHits = new Map(hits.filter((x) => x.group === 'Atlas').map((x) => [x.h, x]));
-      hits = hits.filter((x) => { const p = x.parent && pageHits.get(x.parent); if (!p) return true; (p.kids = p.kids || []).push(x); return false; });
+      }).filter(Boolean).sort((a, b) => b.s2 - a.s2).slice(0, 40);
     }
-    if (!hits.length) { const none = el('p', { class: 'srch-none', text: 'Nothing matches. Try a region (elbow, hip) or a condition (DDH, Perthes), or browse: ' }); [['Atlas', '/atlas'], ['Topics', '/atlas#pathways'], ['Vivas', '/viva'], ['Calculators', '/tools']].forEach(([t, h], i) => { if (i) none.append(' · '); none.append(el('a', { href: h, text: t })); }); out.append(none); live.textContent = 'No results'; setActive(-1); return; }
+    if (!hits.length) { const none = el('p', { class: 'srch-none', text: 'Nothing matches. Try a region (elbow, hip) or a condition (DDH, Perthes), or browse: ' }); [['Vivas', '/viva'], ['Finals', '/finals'], ['Calculators', '/tools']].forEach(([t, h], i) => { if (i) none.append(' · '); none.append(el('a', { href: h, text: t })); }); out.append(none); live.textContent = 'No results'; setActive(-1); return; }
     const extra = terms.flatMap((t) => alts(t).filter((a) => a !== t));
     if (extra.length && hits.some((h) => !terms.every((t) => h.key.includes(t)))) out.append(el('p', { class: 'srch-also', text: `Also matching other names: ${[...new Set(extra)].slice(0, 4).join(', ')}` }));
     const byG = ORDER.map((g) => [g, hits.filter((h) => h.group === g)]).filter(([, v]) => v.length);
@@ -147,18 +137,13 @@
     let n = 0;
     for (const [g, v] of byG) {
       const gid = `srch-g-${n}`;
-      out.append(el('p', { class: 'srch-g', id: gid, text: terms.length ? g : g === 'Topics' ? 'Follow a topic' : 'Start with a resource' }));
+      out.append(el('p', { class: 'srch-g', id: gid, text: terms.length ? g : 'Start with a resource' }));
       const ul = el('ul', { role: 'group', 'aria-labelledby': gid });
       for (const h of v) {
         const a = el('a', { href: h.h, role: 'option', id: `srch-o-${n++}`, tabindex: '-1' }, [el('span', { class: 'srch-t' }, hl(h.t, marks)), el('span', { class: 'srch-m', text: h.m }), h.s ? el('span', { class: 'srch-s' }, hl(h.s, marks)) : null]);
         if (/^https?:/.test(h.h)) a.rel = 'noopener noreferrer';
         a.addEventListener('mousemove', (e) => { const k = `${e.clientX},${e.clientY}`; if (k === lastXY) return; lastXY = k; setActive(links.indexOf(a)); });
         ul.append(el('li', { role: 'presentation' }, a)); links.push(a);
-        for (const k of h.kids || []) {
-          const ka = el('a', { href: k.h, role: 'option', id: `srch-o-${n++}`, tabindex: '-1', class: 'srch-kid' }, [el('span', { class: 'srch-t' }, hl(k.t, marks)), el('span', { class: 'srch-m', text: 'Section' })]);
-          ka.addEventListener('mousemove', (e) => { const kk = `${e.clientX},${e.clientY}`; if (kk === lastXY) return; lastXY = kk; setActive(links.indexOf(ka)); });
-          ul.append(el('li', { role: 'presentation' }, ka)); links.push(ka);
-        }
       }
       out.append(ul);
     }

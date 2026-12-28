@@ -1,11 +1,10 @@
-// Writes sw.js: an offline copy of OrthoSG's live, reviewed pages (home, Atlas, Finals) and the files they load.
+// Writes sw.js: an offline copy of OrthoSG's live, reviewed pages (home, Finals) and the files they load.
 // The fellowship, lab, tools, calc and viva pages are never cached, whether or not they are listed.
 // Usage: node tools/pwa/build.mjs        (write)   node tools/pwa/build.mjs --check   (CI: fail if out of date)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const CHECK = process.argv.includes('--check');
-export const PAGES = { '/': 'index.html', '/atlas': 'atlas/index.html', '/finals': 'finals/index.html',
-  ...Object.fromEntries(['elbow-ossification', 'salter-harris', 'gartland', 'ddh', 'perthes', 'scfe'].map((s) => ['/atlas/' + s, `atlas/${s}/index.html`])) };
+export const PAGES = { '/': 'index.html', '/finals': 'finals/index.html' };
 export const NEVER = ['/fellowship', '/lab/', '/tools', '/calc/', '/viva', '/_vercel/', '/sw.js', '/parallax'];
 const fail = (m) => { console.error('pwa build: ' + m); process.exit(1); };
 const assets = new Set(['/manifest.webmanifest', '/favicon.svg', '/fonts/newsreader-latin-wght-normal.woff2', '/fonts/ibm-plex-sans-latin-wght-normal.woff2', '/fonts/ibm-plex-mono-latin-500-normal.woff2', '/fonts/ibm-plex-mono-latin-600-normal.woff2']);
@@ -33,10 +32,10 @@ const VERSION = '${VERSION}';
 const CACHE = 'osg-offline-' + VERSION;
 const PRECACHE = ${JSON.stringify(list, null, 0)};
 const NEVER = ${JSON.stringify(NEVER)};
-const KEEP = ['/atlas/', '/finals/', '/fonts/', '/img/'];
+const KEEP = ['/finals/', '/fonts/', '/img/'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('osg-offline-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
-const offline = () => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · OrthoSG</title><body style="font:16px/1.6 system-ui;max-width:36em;margin:3em auto;padding:0 1em"><p style="background:#101820;color:#f7f8f6;padding:7px 12px">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p><h1>You are offline</h1><p>This page has not been saved for offline use. The Atlas and Finals pages are, so try <a href="/atlas">the Atlas</a>.</p>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
+const offline = () => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · OrthoSG</title><body style="font:16px/1.6 system-ui;max-width:36em;margin:3em auto;padding:0 1em"><p style="background:#101820;color:#f7f8f6;padding:7px 12px">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p><h1>You are offline</h1><p>This page has not been saved for offline use. The homepage and Finals pages are, so try <a href="/finals">Finals practice</a>.</p>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
 self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || NEVER.some((p) => u.pathname.startsWith(p))) return;

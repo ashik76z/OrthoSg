@@ -128,9 +128,9 @@ if (want("baumann")) {
   figure("baumann", list.map((p) => ({ ...p, flip: true, mm: MM })), { shaft: [at(S, -45), at(S, 70)], physis: [{ x: r1(pb[0]), y: r1(pb[1]) }, { x: r1(pa[0]), y: r1(pa[1]) }], fracture: { x: r1(fr[0]), y: r1(fr[1]) } });
 }
 
-// ---------- the six centres: the same pieces as the elbow ossification page ----------
+// ---------- the six centres: the same pieces as the archived elbow ossification page ----------
 if (want("critoe")) {
-  const D = join(ROOT, "atlas", "elbow-ossification", "model"), { parts } = JSON.parse(readFileSync(join(D, "elbow.json"), "utf8")), buf = gunzipSync(readFileSync(join(D, "elbow.bin"))), MM = 3.1, M = {};
+  const D = join(ROOT, "_archive", "atlas", "site", "elbow-ossification", "model"), { parts } = JSON.parse(readFileSync(join(D, "elbow.json"), "utf8")), buf = gunzipSync(readFileSync(join(D, "elbow.bin"))), MM = 3.1, M = {};
   for (const p of parts) {
     const pos = [], idx = [], io = p.o + p.v * 6; let top = 0;
     for (let a = 0; a < 3; a++) { let q = 0; for (let k = 0; k < p.v; k++) { const j = p.o + a * p.v + k, z = buf[j] | (buf[j + p.v * 3] << 8); q += (z >>> 1) ^ -(z & 1); pos[k * 3 + a] = p.lo[a] + q * p.s; } }
@@ -163,7 +163,7 @@ if (want("cobb")) {
   figure("cobb", parts, { vertebrae: V }); for (const v of V) console.log(v.name, "gap", v.gap, JSON.stringify(v.sup), JSON.stringify(v.inf));
 }
 
-// ---------- hip pinning: head, femur and socket in the simulator's own frame (head centre at 0, x lateral, y up, z forward, head radius 22) ----------
+// ---------- hip pinning (archived simulator): head, femur and socket in the simulator's own frame (head centre at 0, x lateral, y up, z forward, head radius 22) ----------
 if (want("pin")) {
   const HEAD = [-87.28, -78.94, 811.33], K0 = 22 / 22.82, C = Math.cos(rad(17.03)), S = Math.sin(rad(17.03)); // the neck is brought from 45.84 to 28.81 degrees below horizontal, as if the leg were abducted 17 degrees
   const T = spin(HEAD, 3.76, 0, 1), V = ([x, y, z]) => { const a = (HEAD[0] - x) * K0, b = (z - HEAD[2]) * K0; return [a * C - b * S, a * S + b * C, (HEAD[1] - y) * K0]; };
@@ -177,8 +177,8 @@ if (want("pin")) {
     const m = reorder(m1.pos, idx), { bytes, lo, step } = pack(m), e = [0, 1, 2].map((k) => { const v = pts(m).map((p) => p[k]); return [Math.round(Math.min(...v)), Math.round(Math.max(...v))].join(".."); });
     console.log("pin", n, m.idx.length / 3, "triangles", e.join("  ")); list.push({ n, v: m.pos.length / 3, i: m.idx.length, o: off, lo: lo.map((x) => +x.toFixed(2)), s: +step.toPrecision(7) }); bin.push(bytes); off += bytes.length;
   }
-  writeFileSync(join(ROOT, "lab", "scfe-pinning", "bones.bin"), gzipSync(Buffer.concat(bin), { level: 9 }));
-  writeFileSync(join(ROOT, "lab", "scfe-pinning", "bones.json"), JSON.stringify({ source: "BodyParts3D 4.0, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Posed, divided and scaled by OrthoSG.", parts: list }));
+  writeFileSync(join(ROOT, "_archive", "scfe-pinning", "site", "bones.bin"), gzipSync(Buffer.concat(bin), { level: 9 }));
+  writeFileSync(join(ROOT, "_archive", "scfe-pinning", "site", "bones.json"), JSON.stringify({ source: "BodyParts3D 4.0, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International. Posed, divided and scaled by OrthoSG.", parts: list }));
 }
 
 const marks = JSON.stringify(figures);

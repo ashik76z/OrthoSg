@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--osg-serif);font-weight:400;margin:0;letter-spacing:-.
 .ed-lesson{border-top:1px solid var(--osg-line-2);padding-block:28px 8px}
 .ed-lesson h2,.ed-paths h2,.ed-more h2{font-size:clamp(26px,2.6vw,34px);line-height:1.15}
 .ed-lesson>p{margin:6px 0 18px;color:var(--osg-slate)}
-.ed-lesson ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.ed-lesson ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
 .ed-lesson li{border-top:2px solid var(--osg-teal);padding:10px 0 16px}
 .ed-lesson li a{display:block;min-height:44px;font:400 21px/1.25 var(--osg-serif);color:var(--osg-ink);text-decoration:none}
 .ed-lesson li a:hover{color:var(--osg-teal-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}

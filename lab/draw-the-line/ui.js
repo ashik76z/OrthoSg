@@ -412,8 +412,7 @@
     const s = D.SOURCES[k]; if (!s) return; const li = txt('li', s.cite + ' ');
     if (s.pmid) { const a = txt('a', `PMID ${s.pmid}`); a.href = `https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`; a.rel = 'noopener'; li.append(a); }
     if (s.doi) { if (s.pmid) li.append(' \u00b7 '); const a = txt('a', `doi:${s.doi}`); a.href = `https://doi.org/${s.doi}`; a.rel = 'noopener'; li.append(a); }
-    if (s.href) { const a = txt('a', 'Atlas page'); a.href = s.href; li.append(a); }
-    if (s.via) li.append(` (cited on ${s.via})`);
+    // drills.js also names the Atlas page behind a source (href, via). The Atlas is offline (see _archive/README.md), so neither is shown.
     ol.append(li);
   }));
   // a link such as /lab/draw-the-line/#ahl opens that drill

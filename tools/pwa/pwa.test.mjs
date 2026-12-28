@@ -23,17 +23,17 @@ test('the fetch handler ignores draft pages and other sites, and serves the cach
   vm.runInNewContext(sw, ctx);
   const ev = (url, mode = 'navigate') => { let p = null; handlers.fetch({ request: { url, method: 'GET', mode }, respondWith: (x) => (p = x) }); return p; };
   assert.equal(ev('https://www.orthosg.org/fellowship'), null);
-  assert.equal(ev('https://www.orthosg.org/lab/scfe-pinning/'), null);
-  assert.equal(ev('https://example.com/atlas'), null);
+  assert.equal(ev('https://www.orthosg.org/lab/draw-the-line/'), null);
+  assert.equal(ev('https://example.com/finals'), null);
   assert.equal(ev('https://www.orthosg.org/games/cast-patrol.html', 'no-cors'), null);
-  assert.match((await ev('https://www.orthosg.org/atlas/ddh')).body, /^net:/);
+  assert.match((await ev('https://www.orthosg.org/finals')).body, /^net:/);
   await new Promise((r) => setTimeout(r, 0));
   online = false;
-  assert.match((await ev('https://www.orthosg.org/atlas/ddh')).body, /^net:/, 'cached copy served offline');
+  assert.match((await ev('https://www.orthosg.org/finals')).body, /^net:/, 'cached copy served offline');
   assert.match((await ev('https://www.orthosg.org/research')).body, /You are offline/);
 });
-test('offline page carries the safety banner; manifest starts at the Atlas', () => {
+test('offline page carries the safety banner; manifest starts at the homepage', () => {
   assert.ok(sw.includes('Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.'));
   const m = JSON.parse(readFileSync('manifest.webmanifest', 'utf8'));
-  assert.equal(m.start_url, '/atlas'); assert.ok(!JSON.stringify(m).includes('fellowship'));
+  assert.equal(m.start_url, '/'); assert.ok(!JSON.stringify(m).includes('fellowship'));
 });

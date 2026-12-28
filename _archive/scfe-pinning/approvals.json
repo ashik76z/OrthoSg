@@ -1,0 +1,6 @@
+{
+  "_note": "Approval records as they stood at commit 5c7710c, moved out of content/site/approvals.json word for word when the section went offline. Not read by the build. Paths are the ones before the move.",
+  "items": [
+    { "id": "lab-scfe-pinning", "title": "SCFE pinning in situ", "route": "/lab/scfe-pinning/", "kind": "files", "files": ["lab/scfe-pinning/pinning.js", "lab/scfe-pinning/ui.js", "lab/scfe-pinning/film.js", "lab/scfe-pinning/bones.json"], "page": "lab/scfe-pinning/index.html", "status": "approved", "approver": "Ashik", "approved_on": "2026-12-25", "hash": "bdd4f49648a3657b", "evidence": "Owner's written reply of 25 Dec 2026 to the request to approve both redrawn Lab exercises for publishing (pull request 86, commit 9c62988): \"approve\"" }
+  ]
+}

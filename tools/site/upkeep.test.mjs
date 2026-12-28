@@ -7,11 +7,11 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const rd = (p) => readFileSync(join(ROOT, p), "utf8");
-const pages = readdirSync(ROOT, { recursive: true }).map(String).filter((f) => f.endsWith(".html") && !/^(node_modules|tools|lesson|parallax|\.)/.test(f));
+const pages = readdirSync(ROOT, { recursive: true }).map(String).filter((f) => f.endsWith(".html") && !/^(node_modules|tools|lesson|parallax|_archive|\.)/.test(f));
 
 // lesson pages are not counted yet; /parallax is an unlisted preview that sends nothing
 test("every page outside /lesson and /parallax counts visits once", () => {
-  assert.ok(pages.length > 25);
+  assert.ok(pages.length > 20);
   for (const f of pages) assert.equal(rd(f).split("/_vercel/insights/script.js").length, 2, f);
 });
 test("pages whose address can carry settings strip them before anything is sent", () => {

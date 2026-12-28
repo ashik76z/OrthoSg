@@ -7,8 +7,8 @@
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   let ls = null; try { ls = window.localStorage; } catch (e) { ls = null; }
   const st = W.store(ls || { getItem: () => null, setItem() { throw new Error('off'); }, removeItem() {} });
-  // a calculator that has left the site drops out of saved lists, backups and shared links
-  const live = (r) => r.kind !== 'tool' || !!C.get(r);
+  // a calculator or simulator that has left the site drops out of saved lists, backups and shared links
+  const live = (r) => !['tool', 'sim'].includes(r.kind) || !!C.get(r);
   const listed = (x) => ({ ...x, items: x.items.filter(live) });
   const load = () => listed(st.load());
   let state = load(), showAll = false, query = '';

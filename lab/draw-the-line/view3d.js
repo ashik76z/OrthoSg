@@ -5,8 +5,8 @@ import {
   WebGLRenderer, Scene, OrthographicCamera, Color, HemisphereLight, DirectionalLight, Group, Mesh, MeshStandardMaterial, Matrix4, Vector3,
   SRGBColorSpace, ACESFilmicToneMapping, DoubleSide,
 } from 'three';
-import { unpack, supported } from '/atlas/anatomy/model.js';
-import { OrbitControls } from '/atlas/anatomy/three/OrbitControls.js';
+import { unpack, supported } from '/lab/draw-the-line/model.js';
+import { OrbitControls } from '/lab/draw-the-line/three/OrbitControls.js';
 
 const BASE = '/lab/draw-the-line/bones/';
 const COLOUR = { pelvis: '#c4beb0', ulna: '#d6ceb8', epi: '#f0d6aa', distal: '#f0d6aa' };

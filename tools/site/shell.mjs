@@ -1,5 +1,5 @@
 // OrthoSG shared shell markup. One source for the safety banner, the main navigation and the search button,
-// used by tools/site/build.mjs (Atlas, Arcade, Finals, Research, 404, Home and About) and by
+// used by tools/site/build.mjs (Practice Lab, Finals, Research, 404, Home and About) and by
 // tools/literature/lib.mjs (Literature pages). Navigation entries live in content/site/registry.json ("nav").
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -18,7 +18,7 @@ export const NAV = (() => {
   return nav;
 })();
 
-// the nav section a page belongs to: "/atlas/scfe/index.html" -> "/atlas", "games/x.html" -> "/games"
+// the nav section a page belongs to: "literature/2026-12/index.html" -> "/literature"
 // pages served under another path by a vercel.json rewrite count under that path: "calc/index.html" -> "/tools"
 const SERVED_AS = Object.fromEntries((JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8")).rewrites ?? []).map((r) => [r.destination.replace(/^\/+/, ""), r.source.replace(/\/$/, "")]));
 export const sectionOf = (file) => {

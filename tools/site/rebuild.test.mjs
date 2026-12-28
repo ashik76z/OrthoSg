@@ -9,7 +9,7 @@ import vm from "node:vm";
 const rd = (f) => readFileSync(f, "utf8");
 const walk = (d, ext) => readdirSync(d).flatMap((n) => {
   const p = d === "." ? n : join(d, n);
-  if (/^(\.git|\.github|node_modules|tools|content|reports|fonts|img)$/.test(n)) return [];
+  if (/^(\.git|\.github|node_modules|tools|content|reports|fonts|img|_archive)$/.test(n)) return [];
   return statSync(p).isDirectory() ? walk(p, ext) : p.endsWith(ext) ? [p] : [];
 });
 const pages = walk(".", ".html").filter((f) => !f.startsWith("fellowship") && !f.startsWith("parallax"));
@@ -45,7 +45,7 @@ test("one header, footer, error link and responsibility link on every public pag
 
 test("site-wide search data covers vivas, calculators and drills by the names people type", () => {
   const O = OSG(), text = JSON.stringify([O.vivaCards, O.tools, O.drills, O.resources]).toLowerCase();
-  for (const q of ["ddh", "scfe", "sufe", "ctev", "lld", "kocher", "pinning"]) assert.ok(text.includes(q), q);
+  for (const q of ["ddh", "scfe", "sufe", "ctev", "lld", "kocher"]) assert.ok(text.includes(q), q);
   assert.ok(!O.tools.some((t) => t.withheld));
   assert.doesNotMatch(rd("site-data.js"), /fellowship/i);
 });
@@ -98,11 +98,11 @@ test("Research: exposure comes before outcome, and the page states that approval
   assert.match(rd("research/js/app.js"), /assuming approval or waiver is in place/);
 });
 
-test("the elbow lesson shows the same four steps on each page that carries it", () => {
+test("the elbow lesson shows the same three steps on each page that carries it", () => {
   const lesson = JSON.parse(rd("content/site/registry.json")).lesson;
   for (const s of lesson.steps.filter((x) => x.file)) {
     const nav = rd(s.file).match(/<nav class="osg-route"[\s\S]*?<\/nav>/)[0];
-    assert.match(nav, new RegExp(`Step ${lesson.steps.indexOf(s) + 1} of 4`));
+    assert.match(nav, new RegExp(`Step ${lesson.steps.indexOf(s) + 1} of 3`));
     for (const o of lesson.steps) if (o !== s) assert.ok(nav.includes(`href="${o.href}"`), `${s.file} -> ${o.href}`);
   }
 });
