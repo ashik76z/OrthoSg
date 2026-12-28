@@ -8,18 +8,15 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 // What each lab page itself says about its images, shown beside the step (never a claim that it is a child's film).
 const LAB_NOTE = {
   "/lab/draw-the-line/": "Simulated film made from real adult bone shapes, not a child's radiograph.",
-  "/lab/scfe-pinning/": "Simulated views of real adult bone shapes, not radiographs.",
 };
 export const LIMITS = "Educational use only. Practice scores do not establish clinical competence. Verify clinically important claims with primary sources, local guidance and supervision.";
 
 // The steps a topic supports, in lesson order. Missing steps are omitted, never filled in.
-export function lessonOf(t, { atlasBy, cards, papers }) {
+export function lessonOf(t, { cards, papers }) {
   const card = t.viva_card ? cards.find((c) => c.slug === t.viva_card && c.approved) : null;
   if (!card) return null;
   const steps = [];
-  const film = (t.atlas ?? []).map((s) => atlasBy[s]).find(Boolean);
-  if (film) steps.push({ kind: "Film", label: film.title, href: film.href, note: "Look at the film and decide what you see before you read the explanation." });
-  if (t.lab) steps.push({ kind: "Measure", label: t.lab.startsWith("/lab/draw-the-line/") ? "Draw the line yourself" : "Rehearse pinning in situ", href: t.lab,
+  if (t.lab) steps.push({ kind: "Measure", label: "Draw the line yourself", href: t.lab,
     note: [LAB_NOTE[Object.keys(LAB_NOTE).find((k) => t.lab.startsWith(k))], "Works with touch, a mouse or the keyboard."].filter(Boolean).join(" ") });
   if (steps.length === 0) return null;
   steps.push({ kind: "Viva", label: card.title, href: `/viva?card=${encodeURIComponent(card.slug)}`,
@@ -58,7 +55,7 @@ ${SHELL_ASSETS.join("\n")}
 </head>
 <body>
 <a class="osg-skip" href="#main">Skip to content</a>
-${shellHeader("/atlas")}
+${shellHeader(null)}
 <main id="main" class="ls">
 ${body}
 </main>
@@ -72,7 +69,7 @@ export function renderLesson(L, SITE) {
   const body = `<section class="ls-head">
   <p class="kicker">Lesson · ${steps.length} steps</p>
   <h1>${esc(L.title)}</h1>
-  <p class="ls-lede">One film, one measurement, one viva and the source behind it. Each step opens the page that teaches it.</p>
+  <p class="ls-lede">One measurement, one viva and the source behind it. Each step opens the page that teaches it.</p>
   <p class="ls-progress" data-ls-progress aria-live="polite">Progress is kept in this tab only and clears when you close it.</p>
   <div class="ls-bar" aria-hidden="true"><span data-ls-bar></span></div>
   <p class="ls-next"><a class="btn" data-ls-next href="${esc(steps[0].href)}">Start: ${esc(steps[0].kind.toLowerCase())}</a></p>
@@ -95,9 +92,9 @@ ${steps.map((s, i) => `  <li class="ls-step" data-step="${i}">
   </fieldset>
   <p>${esc(LIMITS)}</p>
   <p>Viva card: ${esc(L.card.title)}. Approved for publication by Ashik, ${esc(L.card.approved_on ?? "")}.</p>
-  <p class="ls-actions"><a href="/atlas#pathway-${esc(L.id)}">Back to the topic</a> <button type="button" class="link" data-ls-reset hidden>Repeat the lesson</button> <a href="/lesson/${esc(L.id)}/tutor/">Tutor view and print copy</a></p>
+  <p class="ls-actions"><button type="button" class="link" data-ls-reset hidden>Repeat the lesson</button> <a href="/lesson/${esc(L.id)}/tutor/">Tutor view and print copy</a></p>
 </section>`;
-  return page({ title: `${L.title}: lesson · OrthoSG`, desc: `A short lesson on ${L.title.toLowerCase()}: film, ${L.steps.some((s) => s.kind === "Measure") ? "measurement, " : ""}viva and source.`, canonical: `${SITE}/lesson/${L.id}/`, body });
+  return page({ title: `${L.title}: lesson · OrthoSG`, desc: `A short lesson on ${L.title.toLowerCase()}: measurement, viva and source.`, canonical: `${SITE}/lesson/${L.id}/`, body });
 }
 
 export function renderTutor(L, SITE) {

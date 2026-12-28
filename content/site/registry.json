@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Atlas pages, games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is deliberately unlisted (direct link only); never include it in public navigation, search or sitemap, and never cache it offline.",
+  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is deliberately unlisted (direct link only); never include it in public navigation, search or sitemap, and never cache it offline.",
   "entity": {
     "_note": "How OrthoSG describes itself, word for word, in the visible text, search description, sharing card and structured data of Home and About (tools/site/entity.mjs). Change it here only.",
     "name": "OrthoSG",
@@ -11,10 +11,6 @@
     }
   },
   "nav": [
-    {
-      "label": "Atlas",
-      "href": "/atlas"
-    },
     {
       "label": "FRCS & Viva",
       "href": "/viva"
@@ -59,20 +55,6 @@
     }
   },
   "resources": [
-    {
-      "id": "atlas",
-      "title": "Atlas",
-      "href": "/atlas",
-      "intent": "I want to read a radiograph.",
-      "summary": "Interactive reference pages for reading children’s radiographs. {count} so far.",
-      "count": "atlas",
-      "audience": "Students and trainees",
-      "time": "A few minutes a page",
-      "review": "ok",
-      "visible": true,
-      "preview": "/img/about-res-atlas.webp",
-      "links": "atlas"
-    },
     {
       "id": "finals",
       "title": "Finals practice",
@@ -158,18 +140,6 @@
       "summary": "Short drills on real bone shapes: Klein’s line, the anterior humeral line, the Cobb angle, Baumann’s angle, Shenton’s line and elbow ossification order.",
       "audience": "Students and trainees",
       "time": "About 60 seconds a drill",
-      "review": "form",
-      "visible": true,
-      "links": []
-    },
-    {
-      "id": "scfe-pinning",
-      "title": "SCFE pinning in situ",
-      "href": "/lab/scfe-pinning/",
-      "intent": "I want to rehearse pinning a slipped epiphysis.",
-      "summary": "Aim a guidewire on simulated AP and lateral views, advance it short of the joint, then screen the hip through an arc.",
-      "audience": "Orthopaedic trainees",
-      "time": "About 5 minutes a case",
       "review": "form",
       "visible": true,
       "links": []
@@ -273,11 +243,7 @@
     }
   ],
   "daily": {
-    "_note": "The Daily Round rotates by Singapore calendar day. Film: Atlas pages except those listed in film_exclude (the homepage opening already uses Gartland). Viva: a spoken-viva prompt on one of these finals topics; each must match a topic option on /finals exactly (checked by the build). Leave out the opening film's topic (supracondylar fractures) so the round does not repeat it.",
-    "film_exclude": [
-      "gartland",
-      "anatomy"
-    ],
+    "_note": "The Daily Round rotates by Singapore calendar day. Viva: a spoken-viva prompt on one of these finals topics; each must match a topic option on /finals exactly (checked by the build).",
     "viva_topics": [
       "the child with a limp",
       "transient synovitis versus septic arthritis of the hip",
@@ -299,10 +265,6 @@
       "_note": "A topic joins existing pages only. Each link must point to a page that exists; literature papers are matched automatically from published issues with the regular expression in 'papers'.",
       "id": "supracondylar",
       "title": "Supracondylar fractures",
-      "atlas": [
-        "gartland",
-        "elbow-ossification"
-      ],
       "finals_topic": "supracondylar fractures of the humerus in children",
       "papers": "supracondylar|gartland",
       "games": [
@@ -314,9 +276,6 @@
     {
       "id": "ddh",
       "title": "Developmental dysplasia of the hip",
-      "atlas": [
-        "ddh"
-      ],
       "finals_topic": "developmental dysplasia of the hip (DDH)",
       "papers": "\\bDDH\\b|dysplasia of the hip|Pavlik",
       "games": [],
@@ -325,9 +284,6 @@
     {
       "id": "perthes",
       "title": "Perthes disease",
-      "atlas": [
-        "perthes"
-      ],
       "finals_topic": "Perthes disease",
       "papers": "Perthes",
       "games": [],
@@ -336,22 +292,14 @@
     {
       "id": "scfe",
       "title": "Slipped capital femoral epiphysis",
-      "atlas": [
-        "scfe"
-      ],
       "finals_topic": "slipped capital femoral epiphysis (SCFE)",
       "papers": "\\bSCFE\\b|slipped capital",
       "games": [],
-      "viva_card": "slipped-capital-femoral-epiphysis",
-      "lab": "/lab/scfe-pinning/"
+      "viva_card": "slipped-capital-femoral-epiphysis"
     },
     {
       "id": "physis",
       "title": "Growth plate injuries",
-      "atlas": [
-        "salter-harris",
-        "elbow-ossification"
-      ],
       "finals_topic": "paediatric radius fractures",
       "papers": "Salter|physeal|physis",
       "games": [
@@ -362,7 +310,6 @@
     {
       "id": "clubfoot",
       "title": "Clubfoot",
-      "atlas": [],
       "finals_topic": "congenital talipes equinovarus (clubfoot)",
       "papers": "clubfoot|talipes|Ponseti",
       "games": [],
@@ -371,7 +318,6 @@
     {
       "id": "scoliosis",
       "title": "Adolescent idiopathic scoliosis",
-      "atlas": [],
       "finals_topic": "adolescent idiopathic scoliosis",
       "papers": "scoliosis",
       "games": [],
@@ -381,7 +327,6 @@
     {
       "id": "limb-alignment",
       "title": "Bow legs and limb alignment",
-      "atlas": [],
       "finals_topic": "genu varum",
       "papers": "genu varum|genu valgum|Blount",
       "games": [],
@@ -390,7 +335,6 @@
     {
       "id": "limp",
       "title": "The child with a limp",
-      "atlas": [],
       "finals_topic": "the child with a limp",
       "papers": "\\blimp\\b|septic arthritis|transient synovitis",
       "games": [
@@ -400,7 +344,6 @@
     {
       "id": "tibial-shaft",
       "title": "Paediatric tibial shaft fractures",
-      "atlas": [],
       "viva_card": "paediatric-tibial-shaft-fractures",
       "games": [],
       "papers": "tibial shaft|toddler fracture",
@@ -409,7 +352,6 @@
     {
       "id": "growing-knee",
       "title": "Fractures around the growing knee",
-      "atlas": [],
       "viva_card": "fractures-around-growing-knee",
       "games": [],
       "papers": "tibial tubercle|tibial eminence|patellar sleeve"
@@ -417,7 +359,6 @@
     {
       "id": "bone-tumours",
       "title": "Paediatric bone tumours",
-      "atlas": [],
       "viva_card": "paediatric-bone-tumours",
       "games": [],
       "papers": "bone tumour|bone tumor|sarcoma",
@@ -426,7 +367,6 @@
     {
       "id": "hand-differences",
       "title": "Congenital hand differences",
-      "atlas": [],
       "viva_card": "congenital-hand-differences",
       "games": [],
       "papers": "congenital hand|thumb hypoplasia",
@@ -435,7 +375,6 @@
     {
       "id": "cp-rehab",
       "title": "Cerebral palsy: orthoses and rehabilitation",
-      "atlas": [],
       "viva_card": "cerebral-palsy-orthoses-rehabilitation",
       "games": [],
       "papers": "cerebral palsy",
@@ -444,7 +383,6 @@
     {
       "id": "flexible-flatfoot",
       "title": "Flexible flatfoot and physiological variants",
-      "atlas": [],
       "viva_card": "physiological-variants-flexible-flatfoot",
       "games": [],
       "papers": "flatfoot|flat foot|physiological variant",
@@ -458,15 +396,9 @@
   },
   "lesson": {
     "_note": "One connected lesson. It only links pages that exist; each step's page shows the same list (tools/site/shell.mjs lessonRoute).",
-    "title": "The elbow lesson: one film, four steps",
+    "title": "The elbow lesson: three steps",
     "hub": "/lesson/supracondylar/",
     "steps": [
-      {
-        "kind": "Film",
-        "label": "Read the anterior humeral line",
-        "href": "/atlas/gartland",
-        "file": "atlas/gartland/index.html"
-      },
       {
         "kind": "Measure",
         "label": "Draw the line yourself",

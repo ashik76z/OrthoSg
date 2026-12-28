@@ -1,4 +1,4 @@
-// Mesh packing shared by the 3D builders. Read back by atlas/anatomy/model.js.
+// Mesh packing shared by the 3D builders. Read back by lab/draw-the-line/model.js.
 // 14-bit positions and indices, zigzag deltas, low bytes then high bytes; the caller gzips the result.
 const zz = (d) => (d << 1) ^ (d >> 31);
 const planes = (a) => { const b = Buffer.alloc(a.length * 2); a.forEach((v, i) => { if (v < 0 || v > 65535) throw new Error("delta overflow"); b[i] = v & 255; b[a.length + i] = v >> 8; }); return b; };

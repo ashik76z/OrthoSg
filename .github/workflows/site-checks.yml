@@ -1,9 +1,9 @@
 # Checks every pull request that touches the shared registry, the homepage, the About page or a page
-# whose list feeds them (Atlas, Arcade, Finals, Research), and the shared header, search and safety banner on every page. Free: GitHub-hosted runner, no secrets, no network.
+# whose list feeds them (Practice Lab, Finals, Research), and the shared header, search and safety banner on every page. Free: GitHub-hosted runner, no secrets, no network.
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "atlas/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "lit-archive.js", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/games/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", ".vercelignore"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "literature/**", "tools/literature/**", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "lit-archive.js", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/games/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", ".vercelignore"]
 permissions:
   contents: read
 jobs:
@@ -21,12 +21,8 @@ jobs:
         run: node tools/literature/build.mjs --check
       - name: "Literature: silence never publishes a summary (citations only until the exact wording is approved; 45-day archive line)"
         run: node --test tools/literature/release.test.mjs
-      - name: Atlas page furniture (breadcrumb, review line, contents, previous and next) behaves
-        run: node --test tools/site/atlas-pages.test.mjs
-      - name: "3D anatomy: models match their manifest, names unambiguous, source credited, limits stated"
-        run: node --test tools/atlas3d/anatomy.test.mjs
-      - name: "3D elbow: closed shapes, six centres, ages from the page, illustration labelled as such"
-        run: node --test tools/atlas3d/elbow.test.mjs
+      - name: "Archived sections stay offline: not deployed, not linked, and every internal link resolves"
+        run: node --test tools/site/archived.test.mjs
       - name: "Offline copy: only live pages cached, drafts and fellowship never, sw.js current"
         run: node --test tools/pwa/pwa.test.mjs
       - name: Weekly viva cards are valid, private, approval-gated and listed
@@ -39,8 +35,6 @@ jobs:
         run: node --test tools/feedback/digest.test.mjs
       - name: "My weak spots: scheduling, validation, opt-in storage and privacy"
         run: node --test tools/lab/weak.test.mjs
-      - name: "SCFE pinning simulator: geometry, scoring, sources and privacy"
-        run: node --test tools/lab/pinning.test.mjs
       - name: "Draw-the-line drills: geometry, scoring, sources and privacy"
         run: node --test tools/lab/drills.test.mjs
       - name: "Open-licence film shortlist: licences, credits, nothing approved or shown yet"
@@ -74,7 +68,7 @@ jobs:
       - name: "PARALLAX (unlisted private preview): geometry, cases, privacy boundary and every journey"
         run: node tools/parallax/build.mjs --check && node --test tools/parallax/engine.test.mjs tools/parallax/cases.test.mjs tools/parallax/boundary.test.mjs tools/parallax/journeys.test.mjs
       - name: Scripts parse
-        run: for f in week.js search.js shell.js lit-archive.js home.js lesson/lesson.js  site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/scfe-pinning/pinning.js lab/scfe-pinning/film.js lab/scfe-pinning/view3d.js lab/scfe-pinning/ui.js lab/draw-the-line/landmarks.js lab/draw-the-line/view3d.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js atlas/atlas-index.js atlas/atlas-page.js atlas/anatomy/anatomy3d.js atlas/anatomy/model.js atlas/elbow-ossification/elbow3d.js parallax/js/engine.js parallax/js/teach.js parallax/js/cases.js parallax/js/clinical.js parallax/js/practice.js parallax/js/stage.js parallax/js/app.js parallax/js/examiner.js; do node --check "$f"; done
+        run: for f in week.js search.js shell.js lit-archive.js home.js lesson/lesson.js  site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/draw-the-line/landmarks.js lab/draw-the-line/view3d.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js lab/draw-the-line/model.js parallax/js/engine.js parallax/js/teach.js parallax/js/cases.js parallax/js/clinical.js parallax/js/practice.js parallax/js/stage.js parallax/js/app.js parallax/js/examiner.js; do node --check "$f"; done
 
   # Separate on purpose: the site can be built and reviewed while clinical wording waits for approval,
   # but this job stays red until every published clinical item is approved for its exact revision.

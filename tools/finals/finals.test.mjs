@@ -36,9 +36,9 @@ test("topics named by the registry and homepage links are still on /finals", () 
 
 test("domain links resolve and never point at unlisted routes", () => {
   for (const d of ds) for (const l of d.links) {
-    assert.match(l.href, /^\/(atlas\/[a-z0-9-]+|games\/[a-z0-9-]+\.html)$/);
+    assert.match(l.href, /^\/games\/[a-z0-9-]+\.html$/);
     assert.ok(!/viva|fellowship/i.test(l.href));
-    const f = l.href.startsWith("/atlas/") ? join(ROOT, l.href, "index.html") : join(ROOT, l.href);
+    const f = join(ROOT, l.href);
     assert.ok(existsSync(f), `no file for ${l.href}`);
     assert.ok(l.label && l.label !== l.href.split("/").pop(), `no label for ${l.href}`);
   }

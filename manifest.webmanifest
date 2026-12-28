@@ -1,8 +1,8 @@
 {
   "name": "OrthoSG",
   "short_name": "OrthoSG",
-  "description": "Paediatric orthopaedic teaching: Atlas and Finals, with an offline copy for places with no signal.",
-  "start_url": "/atlas",
+  "description": "Paediatric orthopaedic teaching: vivas, line drills and Finals, with an offline copy of Finals for places with no signal.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f7f8f6",

@@ -19,7 +19,7 @@
   const legacy = location.hash.match(/^#finals-(\w+)$/);
   if (legacy) { const map = { sprint: 'sprint', sba: 'sba', osce: 'exam', imaging: 'imaging', viva: 'viva', plan: 'plan' }; location.replace(`/finals#${map[legacy[1]] || 'sprint'}`); return; }
 
-  // ---- the opening film and question (wording aligned with /atlas/gartland, approved 16 Dec 2026) ----
+  // ---- the opening film and question (wording approved 16 Dec 2026) ----
   const filmEl = $('#film'), stage = $('#fig-stage'), fb = $('#qa-fb');
   const film = UI && UI.film(filmEl, stage);
   const FB = {
@@ -63,8 +63,6 @@
   const fresh = (href) => !heroLinks.includes(href.split('?')[0]);
   const pickFrom = (arr, n) => { const ok = arr.filter((x) => fresh(x.href)); const use = ok.length ? ok : arr; return use[n % use.length]; };
   if (OSG) {
-    const atlas = OSG.film.map((s) => OSG.atlas.find((a) => a.slug === s)).filter(Boolean);
-    if (atlas.length) { const f = pickFrom(atlas, day); fill(item('film'), f.href, f.title, f.desc); }
     const v = OSG.viva[(day * 3 + 1) % OSG.viva.length];
     if (v) fill(item('viva'), v.href, `Spoken viva: ${v.topic}`);
     const g = pickFrom(OSG.games.map((x) => ({ ...x, href: `/games/${x.slug}.html` })), day * 5 + 2);
@@ -132,7 +130,7 @@
   }
 })();
 
-// Offline copy of the live Atlas and Finals pages (see /sw.js).
+// Offline copy of the live home and Finals pages (see /sw.js).
 (() => {
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
   if (!document.querySelector('link[rel="manifest"]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = '/manifest.webmanifest'; document.head.appendChild(l); }

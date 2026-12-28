@@ -1,4 +1,4 @@
-// Reads the packed 3D models (written by tools/atlas3d) into three.js geometry. Used by the 3D anatomy page and the elbow page.
+// Reads the packed 3D models (written by tools/atlas3d) into three.js geometry. Used by view3d.js.
 // Data axes: +x patient's left, -y front, +z up, millimetres. Scene axes: +X patient's left, +Y up, +Z front.
 import { BufferGeometry, BufferAttribute } from 'three';
 
