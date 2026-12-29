@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-29",
+      "type": "new",
+      "title": "First new game: Rat Sharpshooting",
+      "body": "A short 3D arcade game with wind-up tin rats and a cork popper, on the Games page. It is just for a break: nothing in it is teaching or assessment."
+    },
+    {
+      "date": "2026-12-29",
       "type": "improvement",
       "title": "Viva asks how sure you are first",
       "body": "Each viva now runs one question at a time. Say your answer, choose how sure you are, then open the evidence. The timer stays in view."
@@ -12,12 +18,6 @@
       "type": "editorial",
       "title": "Home is now a launchpad",
       "body": "Home opens straight onto Viva and Finals practice, the Research AI Playbook and the games page. Every other section is one tap away. The elbow radiograph has been taken off Home; the elbow lesson stays."
-    },
-    {
-      "date": "2026-12-29",
-      "type": "editorial",
-      "title": "Literature digest and practice games taken offline",
-      "body": "The monthly literature digest and the practice games have been taken off the site. New games are on the way. Viva cards, Finals practice, calculators, line drills and Research Studio stay."
     }
   ]
 }

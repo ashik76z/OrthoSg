@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", ".vercelignore"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", "tools/arcade/**", ".vercelignore"]
 permissions:
   contents: read
 jobs:
@@ -57,6 +57,10 @@ jobs:
         run: node --test tools/site/discovery.test.mjs
       - name: "Asset budget: no three.js on landing or reading routes; darkroom frames never pure black"
         run: node --test tools/site/budget.test.mjs
+      - name: "3D games: pinned library, nothing from outside, download and scene limits, opt-in best score"
+        run: node --test tools/arcade/arcade.test.mjs
+      - name: "Rat Sharpshooting: rules, scoring, controls, pause and 1,000 played games"
+        run: node --test tools/arcade/rats.test.mjs
       - name: "Lessons and tutor views: from approved cards only, missing steps omitted, progress in this tab only"
         run: node --test tools/site/lessons.test.mjs
       - name: "Safeguards: banner on every view (print, offline, error), identifier guard, nothing clinical sent"
@@ -64,7 +68,7 @@ jobs:
       - name: "PARALLAX (unlisted private preview): geometry, cases, privacy boundary and every journey"
         run: node tools/parallax/build.mjs --check && node --test tools/parallax/engine.test.mjs tools/parallax/cases.test.mjs tools/parallax/boundary.test.mjs tools/parallax/journeys.test.mjs
       - name: Scripts parse
-        run: for f in week.js search.js shell.js home.js lesson/lesson.js  site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/draw-the-line/landmarks.js lab/draw-the-line/view3d.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js lab/draw-the-line/model.js parallax/js/engine.js parallax/js/teach.js parallax/js/cases.js parallax/js/clinical.js parallax/js/practice.js parallax/js/stage.js parallax/js/app.js parallax/js/examiner.js; do node --check "$f"; done
+        run: for f in games/kit/*.js games/rat-sharpshooting/*.js week.js search.js shell.js home.js lesson/lesson.js  site-data.js finals/finals.js sw.js viva/viva.js viva/cards.js lab/weak-spots/weak.js lab/weak-spots/catalogue.js lab/weak-spots/ui.js lab/draw-the-line/landmarks.js lab/draw-the-line/view3d.js lab/draw-the-line/drills.js lab/draw-the-line/ui.js calc/rules.js calc/calc.js keep.js finals/domains.js lab/draw-the-line/model.js parallax/js/engine.js parallax/js/teach.js parallax/js/cases.js parallax/js/clinical.js parallax/js/practice.js parallax/js/stage.js parallax/js/app.js parallax/js/examiner.js; do node --check "$f"; done
 
   # Separate on purpose: the site can be built and reviewed while clinical wording waits for approval,
   # but this job stays red until every published clinical item is approved for its exact revision.
