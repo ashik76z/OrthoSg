@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // /finals topic domains. Reads content/finals/domains.json and writes:
 //   finals/index.html  the <select id="topic"> block, one <optgroup> per domain
-//   finals/domains.js  window.FINALS_DOMAINS, used to show Practice Lab links for the chosen topic's domain
+//   finals/domains.js  window.FINALS_DOMAINS: the topics, tiers and any site links of each domain
 // node tools/finals/build.mjs           write
 // node tools/finals/build.mjs --check   fail if the committed files differ (CI)
 // Free, no dependencies, no network.
@@ -44,7 +44,6 @@ export function load(root = ROOT) {
       if (seen.has(t)) errs.push(`topic "${t}" is in both ${seen.get(t)} and ${d.id}`);
       seen.set(t, d.id);
     }
-    for (const s of d.games ?? []) if (!existsSync(join(root, "games", `${s}.html`))) errs.push(`${d.id}: no game "${s}"`);
     const leak = JSON.stringify(d).match(LEAK);
     if (leak) errs.push(`${d.id}: contains "${leak[0]}"`);
     if (/fellowship|\/viva/i.test(JSON.stringify(d))) errs.push(`${d.id}: must not point to an unlisted route`);
@@ -56,17 +55,13 @@ export function load(root = ROOT) {
   for (const t of cant) if (!seen.has(t)) errs.push(`cant_miss names unknown topic "${t}"`);
   if (new Set(cant).size !== cant.length) errs.push("cant_miss lists a topic twice");
   if (errs.length) throw new Error(errs.join("\n"));
-  const gsrc = (read("games/index.html").match(/const GAMES=\[([\s\S]*?)\];/) ?? [, ""])[1];
-  const gameName = (s) => (gsrc.match(new RegExp(`s:"${s}"[^}]*?\\bn:"([^"]*)"`)) ?? [, s])[1];
   return ds.map((d) => ({
     id: d.id, title: d.title,
     // within a domain, higher-priority topics first; the order inside a tier is kept
     topics: TIERS.flatMap((tier) => d.topics.filter((t) => tiers[t] === tier)),
     tiers: Object.fromEntries(d.topics.map((t) => [t, tiers[t]])),
     cant_miss: d.topics.filter((t) => cant.includes(t)),
-    links: [
-      ...(d.games ?? []).map((s) => ({ kind: "Practice lab", label: gameName(s), href: `/games/${s}.html` })),
-    ],
+    links: [], // no domain has a related page on the site at present
   }));
 }
 

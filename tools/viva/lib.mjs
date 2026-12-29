@@ -160,7 +160,7 @@ export function loadCards(root) {
 }
 
 // ---- rotation, identical to the browser code in viva/viva.js ----
-// Singapore week number since the epoch; rolls over at Monday 08:00 SGT, which is Monday 00:00 UTC (same as the Arcade)
+// Singapore week number since the epoch; rolls over at Monday 08:00 SGT, which is Monday 00:00 UTC
 export const sgtWeek = (now) => Math.floor((now / 864e5 + 3) / 7);
 export const mondayOf = (w) => new Date((w * 7 - 3) * 864e5);
 // which syllabus week (1 to 13) and which card within it; extra cards for a week appear in later rounds

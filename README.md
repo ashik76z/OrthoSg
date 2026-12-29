@@ -2,12 +2,12 @@
 
 This repository contains the sole canonical OrthoSG public website at <https://www.orthosg.org/>.
 
-It is a static HTML, CSS and JavaScript site with no build step, package dependencies, tracking or internal data collection. The homepage links to FRCS/Viva, Finals, evidence digest, research, tools and Practice Lab.
+It is a static HTML, CSS and JavaScript site with no build step, package dependencies, tracking or internal data collection. The homepage links to FRCS/Viva, Finals, research, tools and the line drills.
 
 ## Files
 
 ```text
-index.html       Homepage: the opening film and question, the compact editorial homepage, learning journeys, expandable literature highlights
+index.html       Homepage: the opening film and question, the compact editorial homepage, the elbow lesson and this week’s viva
 about.html       compact owner and independence statement, review labels, expandable details
 home.css         Shared base (tokens, header, footer, search, film) and homepage styles; loaded by index and about
 home-motion.css/.js  Homepage motion only (off with reduced motion)
@@ -17,7 +17,7 @@ site-data.js     GENERATED runtime data for the Daily Round, journeys, previews 
 content/site/registry.json     Single source of truth: resources, visitor pathways, topic journeys, Daily Round viva topics, feedback form
 content/about/changelog.json   Change log: only the three most recent changes, shown on the homepage and About; older ones stay in Git history; each entry has a type
 tools/site/build.mjs           Builds site-data.js and the generated blocks of index.html and about.html; --check in CI
-_archive/                      Sections taken offline (Atlas, SCFE pinning simulator). Never deployed or linked; see _archive/README.md
+_archive/                      Sections taken offline (Atlas, SCFE pinning simulator, literature digest, practice games). Never deployed or linked; see _archive/README.md
 img/home-dark-*.webp|.jpg      Homepage opening plate (derived from the earlier homepage cover artwork)
 404.html, styles.css           Branded not-found page
 favicon.svg, og.png, og-home.jpg, sitemap.xml, robots.txt
@@ -29,9 +29,7 @@ favicon.svg, og.png, og-home.jpg, sitemap.xml, robots.txt
 
 | List | Owned by |
 |---|---|
-| Games | the `GAMES` list in `games/index.html` |
 | Finals formats and topics | `finals/index.html` |
-| Papers | published issues in `content/literature/*.json` |
 | Change log | `content/about/changelog.json` |
 
 Counts in summaries ("Eleven prompts") are written by the build from these files. The build fails if a link or anchor points nowhere, a topic has fewer than two destinations, a Finals topic is not on /finals, or anything links /fellowship.
@@ -39,17 +37,17 @@ Counts in summaries ("Eleven prompts") are written by the build from these files
 ### Add a resource, a topic journey or a viva topic
 
 1. Resource: add an entry to `resources` in the registry (with a 640 × 400 preview in `img/`). It appears in the homepage index, About chapter 04, the footer and search.
-2. Topic journey: add an entry to `topics` naming a reviewed viva card, a lab drill, a Finals topic, game slugs and a regular expression for paper titles. Papers join automatically as new digest issues are published.
+2. Topic journey: add an entry to `topics` naming a reviewed viva card, a lab drill or a Finals topic (at least two destinations). An optional `source` names the one paper its lesson ends on, as a citation only.
 3. Daily Round viva topic: add a topic exactly as written on /finals to `daily.viva_topics`.
 4. Run `node tools/site/build.mjs` and commit the regenerated `index.html`, `about.html` and `site-data.js`.
 
-New games need no registry change: add the game to the Practice Lab list, then rebuild. The literature workflows run the site build after each issue.
+`/games` is a noindex placeholder until new games are ready. It is deliberately not in the registry, navigation, search or sitemap. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
 
 ## Editorial maintenance
 - Review dates: every approved item in `content/site/approvals.json` has a `review_by` date, and viva cards take theirs from `viva_review` by rotation week. After that day the page says its review is overdue. No check fails and nothing is taken down.
-- Visit counts: every page except the lessons and the unlisted /parallax preview loads the host's counter. Lab, Viva, Tools and Games pages load `/visits.js` first, which removes anything after `?` or `#`.
+- Visit counts: every page except the lessons and the unlisted /parallax preview loads the host's counter. Lab, Viva and Tools pages load `/visits.js` first, which removes anything after `?` or `#`.
 - Keep Home and About compact; no new carousel, animation library or content feed. Preserve the existing clinical approval statements and sources.
-- The Practice Lab features three high-value drills. Seven discontinued discovery entries have archive:true; preserve their existing direct routes and noindex while evaluating consolidation. Never reuse game scores as professional grades.
+- Never reuse game scores as professional grades.
 - The FRCS index consumes the existing generated card bank; planned topics are labelled and not included in rotation until their questions, references and approval hashes have been reviewed. No private teaching schedules or affiliation references in public pages.
 - Run all existing checks and review browser/mobile interactions before deployment. No new dependency, analytics, paid API or backend.
 

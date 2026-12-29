@@ -11,11 +11,11 @@ const pages = readdirSync(ROOT, { recursive: true }).map(String).filter((f) => f
 
 // lesson pages are not counted yet; /parallax is an unlisted preview that sends nothing
 test("every page outside /lesson and /parallax counts visits once", () => {
-  assert.ok(pages.length > 20);
+  assert.ok(pages.length > 10);
   for (const f of pages) assert.equal(rd(f).split("/_vercel/insights/script.js").length, 2, f);
 });
 test("pages whose address can carry settings strip them before anything is sent", () => {
-  for (const f of pages.filter((p) => /^(calc|viva|lab|games)\//.test(p))) {
+  for (const f of pages.filter((p) => /^(calc|viva|lab)\//.test(p))) {
     const h = rd(f), a = h.indexOf("/visits.js");
     assert.ok(a > 0 && a < h.indexOf("/_vercel/insights/script.js"), f);
   }

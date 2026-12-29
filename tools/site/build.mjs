@@ -1,25 +1,23 @@
 // OrthoSG shared data and generated blocks.
 // Reads one registry (content/site/registry.json) plus the files that already own their content:
-//   games/index.html (GAMES list),
-//   finals/index.html (formats and topics), content/literature/*.json (published papers),
+//   finals/index.html (formats and topics),
 //   content/about/changelog.json (change log).
 // Writes:
 //   site-data.js                      runtime data for the Daily Round, journeys, previews and search
-//   index.html  shared header and footer (literature excerpts are managed separately)
+//   index.html  blocks: lesson, week, seo, entity
 //   about.html  block: log
 //   every public page: the shared header (safety banner, main navigation from registry "nav", search button)
 //                      via tools/site/shell.mjs; Home and About included, plus the shared footer and the lesson route
 //   node tools/site/build.mjs           write
 //   node tools/site/build.mjs --check   fail if anything committed differs from the data, or a link points nowhere (CI)
 // Zero dependencies (Node 20+). Fails closed.
-import { publicIssue } from "../literature/quarantine.mjs";
 import { lessonOf, renderLesson, renderTutor } from "./lessons.mjs";
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSync } from "node:fs";
 import { audit, load, statusLine } from "./approvals.mjs";
 import { ENTITY, siteNode, editorNode, siteRef, editorRef, ldTag } from "./entity.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BANNER, NAV, sectionOf, shellHeader, shellFooter, lessonRoute, LESSON, SHELL_ASSETS } from "./shell.mjs";
+import { BANNER, NAV, sectionOf, shellHeader, shellFooter, lessonRoute, LESSON, SHELL_ASSETS, EXT } from "./shell.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CHECK = process.argv.includes("--check");
@@ -32,7 +30,6 @@ const WORD = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Ei
 const word = (n) => WORD[n] ?? String(n);
 const pad = (n) => String(n).padStart(2, "0");
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const human = (d) => { const [y, m, day] = d.split("-").map(Number); return `${day} ${MON[m - 1]} ${y}`; };
 
 const reg = JSON.parse(rd("content/site/registry.json"));
@@ -45,17 +42,6 @@ if (approvalProblems.length) fail(`approval register\n- ${approvalProblems.join(
 const approvalOf = (id) => register.items.find((i) => i.id === id) ?? fail(`no approval record for ${id}`);
 
 // ---------- read the owning files ----------
-// Games: the Arcade's own list
-const gsrc = (rd("games/index.html").match(/const GAMES=\[([\s\S]*?)\];/) ?? fail("games/index.html: GAMES list not found"))[1];
-const allGames = [...gsrc.matchAll(/\{([^{}]+)\}/g)].map((m) => {
-  const f = (k) => (m[1].match(new RegExp(`\\b${k}:"([^"]*)"`)) ?? [])[1];
-  return { slug: f("s"), name: f("n"), desc: f("d"), kind: f("t"), review: /\breview:true/.test(m[1]), archive: /\barchive:true/.test(m[1]) };
-});
-const games = allGames.filter(g => !g.review && !g.archive);
-for (const g of games) { if (!g.slug || !g.name) fail("games: entry without s or n"); if (!existsSync(join(ROOT, "games", `${g.slug}.html`))) fail(`games: ${g.slug}.html missing`); }
-for (const f of readdirSync(join(ROOT, "games")).filter((f) => f.endsWith(".html") && f !== "index.html"))
-  if (!allGames.some((g) => `${g.slug}.html` === f)) fail(`games/${f} is not in the Arcade list`);
-
 // Finals: formats and the fixed topic list
 const fh = rd("finals/index.html");
 const formats = [...fh.matchAll(/id="t-([a-z]+)"[^>]*><span class="f-name">([^<]+)<\/span><span class="f-for">([^<]+)<\/span>/g)]
@@ -64,20 +50,6 @@ if (formats.length < 2) fail("finals/index.html: formats not found");
 const topicsAvail = new Set([...fh.matchAll(/<option(?: value="([^"]+)"[^>]*)?>([^<]+)<\/option>/g)].map((m) => dec(m[1] ?? m[2])));
 const vivaHref = (t) => { if (!topicsAvail.has(t)) fail(`finals topic not on /finals: "${t}"`); return `/finals?topic=${encodeURIComponent(t).replace(/%20/g, "+")}#viva`; };
 for (const t of reg.daily.viva_topics) vivaHref(t);
-
-// Literature: published issues only, newest first
-const litFiles = readdirSync(join(ROOT, "content/literature")).filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).sort().reverse();
-// Public view only: a paper whose summary is not approved for its exact wording appears as a citation (title, journal, year).
-const litRegister = JSON.parse(rd("content/site/approvals.json"));
-const issues = litFiles.map((f) => publicIssue(JSON.parse(rd(`content/literature/${f}`)), litRegister)).filter((d) => d.status === "published");
-const citeTitle = (t) => { const v = t.replace(/\.$/, "").split(/:\s/)[0]; return v.length > 90 ? v.slice(0, 88).replace(/\s\S*$/, "") + "…" : v; };
-const papers = issues.flatMap((d) => d.articles.map((a) => a.withheld
-  ? { pmid: a.pmid, title: citeTitle(a.title), full: a.title, level: null, design: null, meta: `${a.journal_abbrev} ${a.published_date.slice(0, 4)}`, year: a.published_date.slice(0, 4), cited: true,
-      issue: d.issue_month, href: `/literature/${d.issue_month}#p-${a.pmid}` }
-  : { pmid: a.pmid, title: a.home_title || a.title, full: a.title, level: a.level_of_evidence, design: a.study_design, meta: a.home_meta, year: a.published_date.slice(0, 4),
-      issue: d.issue_month, href: `/literature/${d.issue_month}#p-${a.pmid}` }));
-for (const p of papers) if (!existsSync(join(ROOT, "literature", p.issue, "index.html"))) fail(`literature/${p.issue}/ not built`);
-const latestIssue = issues[0];
 
 // Change log
 const { entries: log } = JSON.parse(rd("content/about/changelog.json"));
@@ -93,24 +65,18 @@ for (const e of log) {
 if (log.length > 3) fail(`changelog: keep only the three most recent entries (found ${log.length}); older ones stay in the Git history`);
 
 // ---------- resolve the registry ----------
-const COUNTS = { games: games.length, finals: formats.length };
+const COUNTS = { finals: formats.length };
 const labels = reg.review_labels;
 const resources = reg.resources.filter((r) => r.visible !== false).map((r) => {
   for (const k of ["id", "title", "href", "intent", "summary", "review", "audience", "time"]) if (!r[k]) fail(`resource ${r.id}: ${k} missing`);
   if (!labels[r.review]) fail(`resource ${r.id}: review "${r.review}" unknown`);
   if (/\{count\}/.test(r.summary) && !COUNTS[r.count]) fail(`resource ${r.id}: summary needs a count source`);
   const summary = r.summary.replace("{count}", word(COUNTS[r.count] ?? 0));
-  let links = r.links;
-  if (links === "games") links = [...games.slice(0, 4).map((g) => ({ label: g.name, href: `/games/${g.slug}.html` })), { label: `All practice drills`, href: "/games" }];
-  else if (links === "literature") links = [
-    { label: `${MONTH[+latestIssue.issue_month.slice(5) - 1]} ${latestIssue.issue_month.slice(0, 4)} issue`, href: `/literature/${latestIssue.issue_month}` },
-    ...papers.filter((p) => p.issue === latestIssue.issue_month).slice(0, 3).map((p) => ({ label: p.title, href: p.href })),
-  ];
+  const links = r.links;
   return { ...r, summary, links: links ?? [], count: COUNTS[r.count] ?? null };
 });
 
 // journeys: only pages that exist
-const gameBy = Object.fromEntries(games.map((g) => [g.slug, g]));
 const vivaData = JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/, ""));
 const approvedVivaSlugs = new Set(vivaData.cards.filter(c => c.approved).map(c => c.slug));
 const topics = reg.topics.map((t) => {
@@ -119,18 +85,12 @@ const topics = reg.topics.map((t) => {
   if (t.viva_card && !approvedVivaSlugs.has(t.viva_card)) fail(`topic ${t.id}: no reviewed viva ${t.viva_card}`);
   if (t.viva_card) steps.push({ kind: "Reviewed FRCS viva", label: vivaData.cards.find(c=>c.slug===t.viva_card).title, href: `/viva?card=${encodeURIComponent(t.viva_card)}` });
   if (t.finals_topic) steps.push({ kind: "Finals · AI practice", label: "Practise a spoken viva (unreviewed AI prompt)", href: vivaHref(t.finals_topic) });
-  if (t.papers) {
-    const re = new RegExp(t.papers, "i");
-    papers.filter((p) => re.test(p.full) || re.test(p.title)).slice(0, 2)
-      .forEach((p) => steps.push({ kind: p.cited ? `Literature · citation, ${p.year}` : `Literature · Level ${p.level}`, label: p.title, href: p.href }));
-  }
-  for (const s of t.games ?? []) { const g = gameBy[s] ?? fail(`topic ${t.id}: no game ${s}`); steps.push({ kind: "Practice lab", label: g.name, href: `/games/${g.slug}.html` }); }
   if (t.viva_card) steps.push({ kind: "Review · optional", label: "Add to My weak spots", href: `/lab/weak-spots/?w=${encodeURIComponent("viva:"+t.viva_card)}` });
   if (steps.length < 2) fail(`topic ${t.id}: fewer than two destinations`);
   return { id: t.id, title: t.title, steps };
 });
 // lessons: one per topic with an approved viva card and a lab drill; the same records feed the tutor view
-const lessons = reg.topics.map((t) => lessonOf(t, { cards: vivaData.cards, papers })).filter(Boolean);
+const lessons = reg.topics.map((t) => lessonOf(t, { cards: vivaData.cards })).filter(Boolean);
 for (const t of topics) { const L = lessons.find((x) => x.id === t.id); if (L) t.steps.unshift({ kind: "Lesson", label: `Do the ${L.steps.length + 1}-step lesson`, href: `/lesson/${L.id}/` }); }
 const heroTopic = topics.find((t) => t.id === reg.hero_topic) ?? fail("hero_topic not found");
 
@@ -161,11 +121,9 @@ const data = {
   banner: BANNER, form: FORM,
   labels: Object.fromEntries(Object.entries(labels).map(([k, v]) => [k, v.label])),
   resources: resources.map(({ id, title, href, intent, summary, audience, time, review, review_after, preview, links }) => ({ id, title, href, intent, summary, audience, time, review, review_after: review_after ?? null, preview, links })),
-  games: games.map(({ slug, name, desc }) => ({ slug, name, desc })),
   formats,
   viva: reg.daily.viva_topics.map((t) => ({ topic: t, href: vivaHref(t) })),
   lessons: lessons.map((L) => ({ id: L.id, title: L.title, href: `/lesson/${L.id}/`, tutor: `/lesson/${L.id}/tutor/`, steps: L.steps.length + 1, kinds: [...L.steps.map((s) => s.kind.toLowerCase()), "review"] })),
-  papers: papers.map(({ pmid, title, level, design, meta, cited, href, issue }) => (cited ? { pmid, title, meta, cited: true, href, issue } : { pmid, title, level, design, href, issue })),
   topics,
   vivaCycle: vivaData.cycle,
   vivaCards: vivaData.cards.map(({ slug, title, week, aliases }) => ({ slug, title, week, aliases })),
@@ -203,18 +161,12 @@ let home = rd("index.html");
 home = splice(home, "lesson", `  <h2 id="lesson-h">${esc(LESSON.title)}</h2>
   <p>Measure it, argue it, then check the evidence.</p>
   <ol>
-${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a href="${esc(x.href)}">${esc(x.label)}</a></li>`).join("\n")}
+${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a href="${esc(x.href)}"${EXT(x.href)}>${esc(x.label)}</a></li>`).join("\n")}
   </ol>${LESSON.hub ? `\n  <p><a class="ed-lesson-hub" href="${esc(LESSON.hub)}">Lesson overview, progress and tutor view</a></p>` : ""}`, "index.html");
 // this week: /week.js names the card and a related drill from site-data.js; these links stand on their own if it cannot
-const issueName = `${MONTH[+latestIssue.issue_month.slice(5) - 1]} ${latestIssue.issue_month.slice(0, 4)}`;
-home = splice(home, "games", `  <h2 id="games-h">Practice games</h2>
-  <ul>
-${games.map((g) => `    <li><h3><a href="/games/${g.slug}.html">${esc(g.name)}</a></h3><p>${esc(g.desc)}</p></li>`).join("\n")}
-  </ul>`, "index.html");
 home = splice(home, "week", `  <h2 id="week-h">This week</h2>
   <a id="wk-viva" href="/viva">This week’s viva</a>
-  <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>
-  <a href="/literature/${latestIssue.issue_month}">Latest digest: ${issueName}</a>`, "index.html");
+  <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>`, "index.html");
 const LD = "https://schema.org";
 const entityHead = (title, graph) => `<meta name="description" content="${esc(ENTITY.sentence)}">
 <meta property="og:title" content="${esc(title)}">
@@ -234,8 +186,7 @@ out.set("about.html", about);
 out.set("site-data.js", dataJs);
 
 // ---------- search metadata ----------
-// Social cards and structured data for the Practice Lab, and the whole sitemap, come from the same
-// lists as everything else, so a new game or literature issue is indexed without hand edits.
+// Structured data and the whole sitemap come from the same lists as everything else.
 const SITE = "https://www.orthosg.org";
 const OG_IMG = `${SITE}/og.png`;
 const metaOf = (h, re) => dec((h.replace(/<!-- site:seo:start[\s\S]*?site:seo:end -->/, "").match(re) ?? [])[1] ?? "");
@@ -258,12 +209,6 @@ const seoPage = (file, html, body) => { const s = splice(html, "seo", body, file
 const site = siteRef;
 const learners = { "@type": "Audience", audienceType: "Medical students and orthopaedic trainees" };
 {
-  const f = "games/index.html", h = rd(f), desc = metaOf(h, /<meta name="description" content="([^"]+)"/);
-  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", url: `${SITE}/games`, name: "OrthoSG Practice Lab", description: desc, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site,
-    hasPart: games.map((g) => ({ "@type": "LearningResource", learningResourceType: "Game", name: g.name, url: `${SITE}/games/${g.slug}.html` })) };
-  seoPage(f, h, `${card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/), desc, url: `${SITE}/games` })}\n${ldTag(ld)}`);
-}
-{
   const f = "finals/index.html", h = rd(f);
   const ld = { "@context": "https://schema.org", "@type": "LearningResource", url: `${SITE}/finals`, name: metaOf(h, /<meta property="og:title" content="([^"]+)"/) || "Orthopaedic finals practice prompts",
     description: metaOf(h, /<meta name="description" content="([^"]+)"/), learningResourceType: "Practice prompts", educationalLevel: "Undergraduate medical", inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, isPartOf: site };
@@ -273,12 +218,6 @@ const learners = { "@type": "Audience", audienceType: "Medical students and orth
   const f = "research/index.html", h = rd(f), r = resources.find((x) => x.href === "/research"), l = labels[r.review];
   seoPage(f, h, ldTag({ "@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], url: `${SITE}/research`, name: titleOf(h, f), description: metaOf(h, /<meta name="description" content="([^"]+)"/),
     creativeWorkStatus: `${l.label}. ${l.about}`, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, editor: editorRef, isPartOf: site }));
-}
-for (const g of games) {
-  const f = `games/${g.slug}.html`, h = rd(f);
-  const own = metaOf(h, /<meta name="description" content="([^"]+)"/);
-  const desc = own || `${g.desc} A paediatric orthopaedic learning drill from OrthoSG.`;
-  seoPage(f, h, card(h, { title: metaOf(h, /<title>([^<]+)<\/title>/) || `${g.name} · OrthoSG Arcade`, desc, url: `${SITE}/games/${g.slug}.html`, needDesc: !own }));
 }
 
 // Calculators: the list, the count and the review line on each come from the page's own sections and the register
@@ -297,14 +236,13 @@ const calcLive = calcs.filter((c) => c.record.status !== "withheld");
   }
   out.set(f, h);
 }
-// Drills and games: their review line
+// Drills: their review line
 for (const i of register.items.filter((x) => x.kind === "files")) out.set(i.page, splice(out.get(i.page) ?? rd(i.page), "review", `<p class="osg-review wrap">${statusLine(i, rd)}</p>`, i.page));
 
 for (const L of lessons) { out.set(`lesson/${L.id}/index.html`, renderLesson(L, SITE)); out.set(`lesson/${L.id}/tutor/index.html`, renderTutor(L, SITE)); }
-// sitemap: home, every visible resource (viva, tools and lab pages included; unlisted routes excluded), About, games and published literature issues
+// sitemap: home, every visible resource (viva, tools and lab pages included; unlisted routes excluded), About and the lessons
 const smap = [["/", null], ...resources.map((r) => [r.href, null]), ["/about.html", null],
-  ...lessons.flatMap((L) => [[`/lesson/${L.id}/`, null], [`/lesson/${L.id}/tutor/`, null]]), ...games.map((g) => [`/games/${g.slug}.html`, null]),
-  ...issues.map((d) => [`/literature/${d.issue_month}`, (d.reviewed_at ?? d.generated_at ?? "").slice(0, 10) || null])];
+  ...lessons.flatMap((L) => [[`/lesson/${L.id}/`, null], [`/lesson/${L.id}/tutor/`, null]])];
 const seen = new Set();
 const smapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by tools/site/build.mjs. Do not edit by hand. -->
@@ -319,7 +257,6 @@ out.set("sitemap.xml", smapXml);
 
 // ---------- the shared shell on every public page ----------
 // Every public page carries the shared header, footer and exact banner; lesson pages also carry the route.
-// Literature pages are written by tools/literature/build.mjs from the same shell.mjs, so this only checks them.
 const SKIP = new Set([".git", ".github", "node_modules", "tools", "content", "_archive", "fellowship", "parallax", "img", "fonts"]); // parallax: unlisted private preview, own checks in tools/parallax
 const htmlFiles = (dir = "") => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) => {
   const rel = dir ? `${dir}/${d.name}` : d.name;
@@ -336,7 +273,6 @@ for (const f of htmlFiles().sort()) {
   const route = lessonRoute(f);
   if (route) next = next.replace(ROUTE_RE, "").replace(/<footer class="osg-foot"/, () => `${route}\n<footer class="osg-foot"`);
   for (const a of SHELL_ASSETS) if (next.split(a).length !== 2) fail(`${f}: must load ${a} exactly once`);
-  if (f.startsWith("literature/")) { if (next !== h) fail(`${f}: shared header or footer out of date; run node tools/literature/build.mjs`); continue; }
   if (next !== h || out.has(f)) out.set(f, next);
   h = next;
   if (!h.includes(BANNER)) fail(`${f}: the safety banner is missing or altered`);
@@ -350,4 +286,4 @@ for (const [f, s] of out) {
   else { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); writeFileSync(join(ROOT, f), s); }
 }
 if (drift.length) fail(`out of date: ${drift.join(", ")}. Run node tools/site/build.mjs and commit.`);
-console.log(`${CHECK ? "check ok" : "built"}: ${[...out.keys()].join(", ")} | ${resources.length} resources, ${games.length} games, ${formats.length} finals formats, ${papers.length} papers, ${topics.length} topics, ${log.length} log entries`);
+console.log(`${CHECK ? "check ok" : "built"}: ${[...out.keys()].join(", ")} | ${resources.length} resources, ${formats.length} finals formats, ${topics.length} topics, ${log.length} log entries`);

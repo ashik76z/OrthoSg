@@ -1,7 +1,7 @@
 // Asset budget and Radiology Darkroom checks (v2.0 build brief, "Performance & asset budgets" and "Design system").
 //   node --test tools/site/budget.test.mjs
 // 1. Landing and reading routes load no three.js or WebGL code, following every static script and import.
-//    3D routes (the Lab drill, the 3D games) are allowed and listed, so a new one is a decision.
+//    3D routes (the Lab drill, any new 3D game) are allowed and listed, so a new one is a decision.
 // 2. Radiograph and 3D frames use the darkroom surface, never pure black.
 // Zero dependencies. Reads files only; no network.
 import { test } from "node:test";
@@ -35,12 +35,12 @@ const isWebGL = (p) => /three|scfe3d|stage3d|RoomEnvironment|OrbitControls/i.tes
 
 const READING = [
   "index.html", "about.html", "404.html", "viva/index.html", "finals/index.html",
-  "literature/index.html", "literature/2026-12/index.html", "research/index.html", "calc/index.html",
+  "research/index.html", "calc/index.html",
   "games/index.html", "lab/weak-spots/index.html", "lab/draw-the-line/index.html",
   "lesson/supracondylar/index.html", "lesson/scoliosis/index.html",
 ];
 // pages whose purpose includes a 3D figure; three.js may load with the page
-const THREE_D = ["games/pavlik-fitter.html", "games/ponseti-sculptor.html"];
+const THREE_D = [];
 
 test("landing and reading routes load 0 KB of three.js or WebGL code", () => {
   for (const page of READING) {
@@ -61,7 +61,7 @@ test("every page that loads three.js eagerly is on the 3D list", () => {
     .map((l) => l.replace(/<\/?loc>/g, "").replace("https://www.orthosg.org/", ""))
     .map((u) => (u === "" ? "index.html" : u.endsWith(".html") ? u : `${u.replace(/\/$/, "")}/index.html`))
     .filter((p) => existsSync(join(ROOT, p)) && statSync(join(ROOT, p)).isFile());
-  assert.ok(pages.length >= 15, `sitemap lists ${pages.length} pages`);
+  assert.ok(pages.length >= 11, `sitemap lists ${pages.length} pages`);
   for (const p of pages) if (eagerScripts(p).some(isWebGL)) assert.ok(THREE_D.includes(p), `${p} loads 3D code but is not on the 3D list`);
 });
 

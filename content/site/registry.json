@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Games, finals formats, literature papers and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is deliberately unlisted (direct link only); never include it in public navigation, search or sitemap, and never cache it offline.",
+  "_note": "Single source of truth for the OrthoSG resource inventory, visitor pathways, topic journeys, the main navigation (nav) and the shared footer. Finals formats and the change log are read from their own files by tools/site/build.mjs, so they are never listed twice. After editing, run: node tools/site/build.mjs (CI: --check). The fellowship page is deliberately unlisted (direct link only); never include it in public navigation, search or sitemap, and never cache it offline.",
   "entity": {
     "_note": "How OrthoSG describes itself, word for word, in the visible text, search description, sharing card and structured data of Home and About (tools/site/entity.mjs). Change it here only.",
     "name": "OrthoSG",
@@ -22,10 +22,6 @@
     {
       "label": "Tools",
       "href": "/tools"
-    },
-    {
-      "label": "Evidence",
-      "href": "/literature"
     },
     {
       "label": "Research",
@@ -157,19 +153,6 @@
       "links": []
     },
     {
-      "id": "literature",
-      "title": "Literature digest",
-      "href": "/literature",
-      "intent": "I want to see what’s new in the evidence.",
-      "summary": "A monthly digest of new paediatric orthopaedic papers, each citation checked against PubMed.",
-      "audience": "Clinicians and trainees",
-      "time": "About 2 minutes a paper",
-      "review": "auto",
-      "visible": true,
-      "preview": "/img/about-res-literature.webp",
-      "links": "literature"
-    },
-    {
       "id": "research",
       "title": "Research Studio",
       "href": "/research",
@@ -198,19 +181,6 @@
           "href": "/research#prompts"
         }
       ]
-    },
-    {
-      "id": "arcade",
-      "title": "Practice Lab",
-      "href": "/games",
-      "intent": "I want a quick pattern-recognition drill.",
-      "summary": "Three focused clinical pattern-recognition and recall drills; use the teaching tools for measurement practice.",
-      "audience": "Everyone",
-      "time": "A few minutes",
-      "review": "ok",
-      "visible": true,
-      "preview": "/img/about-res-arcade.webp",
-      "links": "games"
     },
     {
       "id": "fellowship",
@@ -262,65 +232,53 @@
   },
   "topics": [
     {
-      "_note": "A topic joins existing pages only. Each link must point to a page that exists; literature papers are matched automatically from published issues with the regular expression in 'papers'.",
+      "_note": "A topic joins existing pages only. Each link must point to a page that exists. 'source' names the paper a lesson ends on, as a citation only.",
       "id": "supracondylar",
       "title": "Supracondylar fractures",
       "finals_topic": "supracondylar fractures of the humerus in children",
-      "papers": "supracondylar|gartland",
-      "games": [
-        "fracture-or-physis"
-      ],
       "viva_card": "paediatric-elbow-fractures",
-      "lab": "/lab/draw-the-line/#ahl"
+      "lab": "/lab/draw-the-line/#ahl",
+      "source": {
+        "pmid": "43024746",
+        "year": "2026",
+        "title": "Safety and Clinical Impact of Emergency Department Closed Reduction for Gartland Type III Supracondylar Humerus Fractures",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/43024746/"
+      }
     },
     {
       "id": "ddh",
       "title": "Developmental dysplasia of the hip",
       "finals_topic": "developmental dysplasia of the hip (DDH)",
-      "papers": "\\bDDH\\b|dysplasia of the hip|Pavlik",
-      "games": [],
       "viva_card": "developmental-dysplasia-of-the-hip"
     },
     {
       "id": "perthes",
       "title": "Perthes disease",
       "finals_topic": "Perthes disease",
-      "papers": "Perthes",
-      "games": [],
       "viva_card": "perthes-disease"
     },
     {
       "id": "scfe",
       "title": "Slipped capital femoral epiphysis",
       "finals_topic": "slipped capital femoral epiphysis (SCFE)",
-      "papers": "\\bSCFE\\b|slipped capital",
-      "games": [],
       "viva_card": "slipped-capital-femoral-epiphysis"
     },
     {
       "id": "physis",
       "title": "Growth plate injuries",
       "finals_topic": "paediatric radius fractures",
-      "papers": "Salter|physeal|physis",
-      "games": [
-        "fracture-or-physis"
-      ],
       "viva_card": "paediatric-fracture-principles"
     },
     {
       "id": "clubfoot",
       "title": "Clubfoot",
       "finals_topic": "congenital talipes equinovarus (clubfoot)",
-      "papers": "clubfoot|talipes|Ponseti",
-      "games": [],
       "viva_card": "clubfoot"
     },
     {
       "id": "scoliosis",
       "title": "Adolescent idiopathic scoliosis",
       "finals_topic": "adolescent idiopathic scoliosis",
-      "papers": "scoliosis",
-      "games": [],
       "viva_card": "scoliosis",
       "lab": "/lab/draw-the-line/"
     },
@@ -328,64 +286,41 @@
       "id": "limb-alignment",
       "title": "Bow legs and limb alignment",
       "finals_topic": "genu varum",
-      "papers": "genu varum|genu valgum|Blount",
-      "games": [],
       "viva_card": "lower-limb-malalignment-principles"
-    },
-    {
-      "id": "limp",
-      "title": "The child with a limp",
-      "finals_topic": "the child with a limp",
-      "papers": "\\blimp\\b|septic arthritis|transient synovitis",
-      "games": [
-        "gait-detective"
-      ]
     },
     {
       "id": "tibial-shaft",
       "title": "Paediatric tibial shaft fractures",
       "viva_card": "paediatric-tibial-shaft-fractures",
-      "games": [],
-      "papers": "tibial shaft|toddler fracture",
       "finals_topic": "tibial shaft fractures in children"
     },
     {
       "id": "growing-knee",
       "title": "Fractures around the growing knee",
-      "viva_card": "fractures-around-growing-knee",
-      "games": [],
-      "papers": "tibial tubercle|tibial eminence|patellar sleeve"
+      "viva_card": "fractures-around-growing-knee"
     },
     {
       "id": "bone-tumours",
       "title": "Paediatric bone tumours",
       "viva_card": "paediatric-bone-tumours",
-      "games": [],
-      "papers": "bone tumour|bone tumor|sarcoma",
       "finals_topic": "bone tumours: examination and plain radiographs"
     },
     {
       "id": "hand-differences",
       "title": "Congenital hand differences",
       "viva_card": "congenital-hand-differences",
-      "games": [],
-      "papers": "congenital hand|thumb hypoplasia",
       "finals_topic": "congenital hand differences"
     },
     {
       "id": "cp-rehab",
       "title": "Cerebral palsy: orthoses and rehabilitation",
       "viva_card": "cerebral-palsy-orthoses-rehabilitation",
-      "games": [],
-      "papers": "cerebral palsy",
       "finals_topic": "cerebral palsy"
     },
     {
       "id": "flexible-flatfoot",
       "title": "Flexible flatfoot and physiological variants",
       "viva_card": "physiological-variants-flexible-flatfoot",
-      "games": [],
-      "papers": "flatfoot|flat foot|physiological variant",
       "finals_topic": "pes planus (flat foot)"
     }
   ],
@@ -415,7 +350,7 @@
       {
         "kind": "Source",
         "label": "Read the 2026 source paper",
-        "href": "/literature/2026-12#p-43024746"
+        "href": "https://pubmed.ncbi.nlm.nih.gov/43024746/"
       }
     ]
   }
