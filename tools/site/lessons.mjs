@@ -1,8 +1,8 @@
 // OrthoSG lessons: one reusable lesson for each supported topic, and a ten-minute tutor view with a clean print copy,
-// all from the same records (content/site/registry.json topics, viva/cards.js, the public literature view).
+// all from the same records (content/site/registry.json topics, viva/cards.js).
 // It never writes clinical wording of its own: every clinical sentence is copied from an approved viva card or guide,
 // and a step without an approved source is left out. Used by tools/site/build.mjs.
-import { shellHeader, shellFooter, SHELL_ASSETS } from "./shell.mjs";
+import { shellHeader, shellFooter, SHELL_ASSETS, EXT } from "./shell.mjs";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // What each lab page itself says about its images, shown beside the step (never a claim that it is a child's film).
@@ -12,7 +12,7 @@ const LAB_NOTE = {
 export const LIMITS = "Educational use only. Practice scores do not establish clinical competence. Verify clinically important claims with primary sources, local guidance and supervision.";
 
 // The steps a topic supports, in lesson order. Missing steps are omitted, never filled in.
-export function lessonOf(t, { cards, papers }) {
+export function lessonOf(t, { cards }) {
   const card = t.viva_card ? cards.find((c) => c.slug === t.viva_card && c.approved) : null;
   if (!card) return null;
   const steps = [];
@@ -21,14 +21,13 @@ export function lessonOf(t, { cards, papers }) {
   if (steps.length === 0) return null;
   steps.push({ kind: "Viva", label: card.title, href: `/viva?card=${encodeURIComponent(card.slug)}`,
     note: card.guide?.approved ? "Answer aloud first. The answer guide stays hidden until you ask for it." : "Answer aloud first, then check yourself against the card's reading list. This card has no answer guide yet." });
-  const re = t.papers ? new RegExp(t.papers, "i") : null;
-  const paper = re ? papers.find((p) => re.test(p.full) || re.test(p.title)) : null;
+  const paper = t.source ?? null; // one named paper, as a citation only
   const refs = (card.references ?? []).filter((r) => r.url || r.doi);
   if (paper || refs.length) {
     const lead = refs.find((r) => r.kind === "landmark") ?? refs[0];
     steps.push(paper
-      ? { kind: "Source", label: paper.cited ? `Read the ${paper.year} paper: ${paper.title}` : `Weigh the ${paper.year} ${String(paper.design).toLowerCase()}: ${paper.title}`, href: paper.href,
-          note: paper.cited ? "Citation only: its summary is withheld until a clinician approves the exact wording. Open the full text from the citation." : "Read the limitations before the finding." }
+      ? { kind: "Source", label: `Read the ${paper.year} paper: ${paper.title}`, href: paper.href,
+          note: "Citation only, on PubMed: OrthoSG has no summary of this paper. Open the full text from the citation." }
       : { kind: "Source", label: lead.label, href: lead.url ?? `https://doi.org/${lead.doi}`, note: "From the approved viva card's reading list." });
   }
   return { id: t.id, title: t.title, card, steps, refs, paper };
@@ -77,7 +76,7 @@ export function renderLesson(L, SITE) {
 <ol class="ls-steps" data-ls="${esc(L.id)}">
 ${steps.map((s, i) => `  <li class="ls-step" data-step="${i}">
     <p class="ls-k">${i + 1} ${esc(s.kind)}</p>
-    <h2><a href="${esc(s.href)}">${esc(s.label)}</a></h2>
+    <h2><a href="${esc(s.href)}"${EXT(s.href)}>${esc(s.label)}</a></h2>
     <p class="ls-note">${esc(s.note)}</p>
     <button type="button" class="ls-done" data-done="${i}" aria-pressed="false" hidden>Mark as done</button>
   </li>`).join("\n")}
@@ -137,7 +136,7 @@ ${refsFor(q).length ? `      <details class="ls-ans"><summary>Evidence linked to
 </section>
 <section aria-labelledby="ev-h">
   <h2 id="ev-h">Evidence discussion</h2>
-  ${L.paper ? `<p><a href="${esc(L.paper.href)}">${esc(L.paper.full.replace(/\.$/, ""))}</a> (${esc(L.paper.year)}). ${L.paper.cited ? "Citation only: the digest summary is withheld until a clinician approves its exact wording, so discuss it from the full text." : ""}</p>` : ""}
+  ${L.paper ? `<p><a href="${esc(L.paper.href)}"${EXT(L.paper.href)}>${esc(L.paper.title)}</a> (${esc(L.paper.year)}). Citation only: OrthoSG has no summary of this paper, so discuss it from the full text.</p>` : ""}
   <p>Ask: what was the design, who was studied, and what can it not tell us? Then: would this change what you do on call, and why not?</p>
 </section>
 <section class="ls-finish" aria-labelledby="lim-h">

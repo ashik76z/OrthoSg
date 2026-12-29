@@ -4,20 +4,20 @@
     {
       "date": "2026-12-29",
       "type": "editorial",
+      "title": "Literature digest and practice games taken offline",
+      "body": "The monthly literature digest and the practice games have been taken off the site. New games are on the way. Viva cards, Finals practice, calculators, line drills and Research Studio stay."
+    },
+    {
+      "date": "2026-12-29",
+      "type": "editorial",
       "title": "Atlas and SCFE pinning taken offline",
-      "body": "The Atlas pages, the SCFE pinning simulator and the four lessons built on Atlas pages have been taken off the site. Viva cards, Finals practice, calculators, line drills and practice games stay."
+      "body": "The Atlas pages, the SCFE pinning simulator and the four lessons built on Atlas pages have been taken off the site. Viva cards, Finals practice, calculators and line drills stay."
     },
     {
       "date": "2026-12-25",
       "type": "improvement",
       "title": "Lab figures drawn from real bones",
       "body": "The six line drills now use real adult bone shapes instead of line drawings, and the reference lines are measured from the same bones. Each line drill can be turned in 3D and has a simulated film look. Growth plates, fractures and slips are still placed by hand."
-    },
-    {
-      "date": "2026-12-22",
-      "type": "improvement",
-      "title": "Arcade games sharpened",
-      "body": "Night Float bleeps now arrive without a priority label in Standard and Hard, so learners triage for themselves. Gait Detective picks the left or right leg at random each round. On phones, film captions sit clear of the images and Cobb Angle Sniper is larger and easier to tap."
     }
   ]
 }

@@ -62,12 +62,7 @@ test("the same sentence describes OrthoSG in the text, description and sharing c
   for (const f of all) assert.doesNotMatch(rd(f), /chatgpt\.com\/g\/|custom GPT/i, f);
 });
 
-test("the digest and Research state their review status in structured data", () => {
-  const lit = lds("literature/index.html")[0].creativeWorkStatus;
-  // since 26 Dec 2026: citations are released automatically, summaries only on approval of their exact wording
-  assert.match(lit, /^Citations only, checked against PubMed and Crossref\. Summaries are withheld until a clinician approves the exact wording\.$|approved by a clinician for this exact wording/);
-  assert.doesNotMatch(rd("literature/index.html"), /checked automatically; not individually reviewed by a clinician/);
-  assert.ok(rd("literature/index.html").split("<main")[1].includes(lit));
+test("Research states its review status in structured data", () => {
   assert.match(lds("research/index.html")[0].creativeWorkStatus, /^Formative guidance/);
 });
 
@@ -99,7 +94,5 @@ test("unlisted pages carry noindex, nofollow in the page and in the response hea
 test("the teaching text and references stand in the HTML without scripts", () => {
   const text = (h) => h.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const main = (f) => (rd(f).match(/<main[\s\S]*?<\/main>/) ?? [""])[0];
-  for (const g of ["ortho-connections", "fracture-or-physis", "gait-detective"]) assert.ok(main("games/index.html").includes(`/games/${g}.html`), g);
-  assert.match(main("literature/2026-12/index.html"), /pubmed\.ncbi\.nlm\.nih\.gov\/43159339/);
   assert.ok(text(main("research/index.html")).length > 10000);
 });

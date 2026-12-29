@@ -76,13 +76,13 @@ test("the strip list catches institutions, rooms, people, dates and times, and s
   assert.ok(validate(c).length >= 3);
 });
 
-test("the page is listed and indexable and uses the same rotation as the Arcade", () => {
+test("the page is listed and indexable and keeps its week boundary: Monday 08:00 in Singapore", () => {
   const page = rd("viva/index.html");
   assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
   assert.ok(page.includes("Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data."));
   for (const f of ["sitemap.xml", "site-data.js", "index.html"]) assert.match(rd(f), /\/viva\b/, f);
-  const arcade = rd("games/index.html").match(/function sgtWeek\(\)\{[^}]+\}/)[0];
-  assert.ok(rd("viva/viva.js").includes(arcade), "viva.js sgtWeek must match the Arcade's");
+  assert.ok(rd("viva/viva.js").includes("function sgtWeek(){return Math.floor((Date.now()/864e5+3)/7)}"), "viva.js sgtWeek must match tools/viva/lib.mjs");
+  assert.ok(rd("week.js").includes("Math.floor((Date.now() / 864e5 + 3) / 7)"), "week.js must name the same card as /viva");
   assert.equal(rd("viva/cards.js").includes("approval"), false, "the approval block is not published");
 });
 

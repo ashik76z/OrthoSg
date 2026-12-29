@@ -1,19 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
 const rd=f=>readFileSync(f,"utf8");
-const active=["ortho-connections","fracture-or-physis","gait-detective"];
-const legacy=["cast-patrol","c-arm-sniper","night-float","cobb-angle-sniper","axis-hunter","ponseti-sculptor","pavlik-fitter"];
-const legacyPattern=new RegExp("/games/("+legacy.join("|")+")\\.html");
-test("Public discovery surfaces contain only the three featured drills",()=>{
+test("Search data and the topic list carry no archived games or papers",()=>{
  const data=JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/,""));
- assert.deepEqual(data.games.map(g=>g.slug).sort(),active.slice().sort());
- for(const f of ["index.html","about.html","games/index.html","sitemap.xml","site-data.js","finals/domains.js"])assert.doesNotMatch(rd(f),legacyPattern,f);
- for(const s of legacy) {const h=rd("games/"+s+".html");assert.match(h,/<meta name="robots" content="noindex">/);assert.match(h,/Legacy learning simulation/)}
-});
-test("No game promotes a score to a professional grade",()=>{
- for(const f of readdirSync("games").filter(f=>f.endsWith(".html")))assert.doesNotMatch(rd("games/"+f),/const R=\["Medical student","House officer"/);
+ assert.equal(data.games,undefined);assert.equal(data.papers,undefined);
+ assert.doesNotMatch(JSON.stringify(data),/Practice Lab|Literature digest|Ortho Connections|Fracture or Physis|Gait Detective/);
+ assert.doesNotMatch(rd("finals/domains.js"),/"links":\[\{/);
 });
 test("Independent identity and privacy boundary",()=>{
  assert.match(rd("index.html"),/Edited by Ashik\./);
@@ -32,12 +25,7 @@ test("Reviewed viva bank includes the six approved additions; drafts stay exclud
  }
  const h=rd("viva/index.html");assert.match(h,/id="v-search"/);assert.doesNotMatch(h,/Not yet clinician-reviewed/);
 });
-test("Shorter reading: optional pyramid and one research selector",()=>{
- const lit=rd("literature/2026-12/index.html");
- // the pyramid shows levels of evidence, so it appears only for approved summaries, and then only on request
- assert.equal(lit.includes('class="w pyramid-disclosure"'),/class="paper" id="p-/.test(lit));
- assert.match(lit,/<details class="method-disclosure">/);
- assert.doesNotMatch(lit,/requestAnimationFrame\(tick\)/);
+test("Shorter reading: one research selector",()=>{
  assert.doesNotMatch(rd("research/index.html"),/On behalf of the Paediatric Orthopaedics research team/);
  assert.match(rd("research/js/app.js"),/<select id="hub-type" name="hubtype" aria-describedby="hub-type-description">/);
 });
@@ -46,7 +34,7 @@ test("Topic links are generated from approved registry entries and exact opt-in 
  const data=JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/,""));
  const bank=JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/,""));
  const approved=new Set(bank.cards.filter(c=>c.approved).map(c=>c.slug));
- assert.equal(data.topics.length,15);
+ assert.equal(data.topics.length,14);
  assert.equal(new Set(data.topics.map(t=>t.id)).size,data.topics.length);
  for(const t of data.topics){
   assert.equal(t.href,undefined,"topics have no page of their own");
@@ -55,17 +43,4 @@ test("Topic links are generated from approved registry entries and exact opt-in 
   if(v){const slug=new URL(v.href,"https://orthosg.org").searchParams.get("card");assert.ok(approved.has(slug));assert.ok(t.steps.some(s=>s.href==="/lab/weak-spots/?w="+encodeURIComponent("viva:"+slug)));}
   assert.ok(t.steps.every(s=>!s.href.includes("fellowship")));
  }
-});
-test("With an approved summary, the evidence pyramid is optional: inside a closed disclosure",async()=>{
- const {renderPage}=await import("../literature/lib.mjs");
- const {litRevision,publicIssue}=await import("../literature/quarantine.mjs");
- const a={id:"x",pmid:"41000001",doi:"10.1000/x1",title:"A synthetic trial.",authors_short:"Test A et al.",journal_abbrev:"J Test",published_date:"2027-01-02",
-  subspecialty_tags:["Trauma"],study_design:"RCT",level_of_evidence:"I",loe_source:"assigned",sample_size:"40 children",pico:{population:"p",intervention:"i",comparator:"c",outcome:"o"},
-  monday_clinic_takeaway:"In this synthetic trial the authors report a synthetic finding for testing only.",key_limitations:["Synthetic"],flags:[],home_title:"Synthetic",home_meta:"RCT, 40 children",home_finding:"A synthetic finding written for the test fixture only, not real."};
- const cites=[1,2].map(i=>({id:"c"+i,pmid:"4100000"+(i+1),doi:"10.1000/c"+i,title:"Citation "+i+".",authors_short:"Cite B et al.",journal_abbrev:"J Test",published_date:"2027-01"}));
- const issue={issue_month:"2027-01",status:"published",review_type:"clinician",reviewed_by:"r",reviewed_at:"2027-01-06T02:00:00Z",generated_at:"2027-01-03T02:00:00Z",audit_metadata:{window_from:"2026-12-10",window_to:"2027-01-02",candidates_fetched:20,dropped_count:0},articles:[a,...cites]};
- const reg={approver:"Ashik",items:[{id:"lit-2027-01-41000001",kind:"literature",status:"approved",approver:"Ashik",approved_on:"2027-01-06",hash:litRevision(a)}]};
- const h=renderPage([issue],publicIssue(issue,reg),{canonical:"https://www.orthosg.org/literature/2027-01"});
- assert.match(h,/<details class="w pyramid-disclosure"><summary>/);
- assert.ok(!/pyramid-disclosure" open/.test(h));
 });

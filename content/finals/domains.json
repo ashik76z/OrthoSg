@@ -1,5 +1,5 @@
 {
-  "_note": "The 13 generic domains for /finals. Every topic on the page appears here exactly once; topic text must not change, because links elsewhere name topics by their exact text. Practice Lab links must name pages that exist. tools/finals/build.mjs writes the topic list into finals/index.html and finals/domains.js. Each topic has a priority tier in \"tiers\", taken from the original /finals topic list: \"must know, must see\", \"must know, good to see\" or \"good to know\". \"cant_miss\" lists time-critical topics a safe junior must not miss (editorial, for clinical review); they are flagged and suggested first.",
+  "_note": "The 13 generic domains for /finals. Every topic on the page appears here exactly once; topic text must not change, because links elsewhere name topics by their exact text. tools/finals/build.mjs writes the topic list into finals/index.html and finals/domains.js. Each topic has a priority tier in \"tiers\", taken from the original /finals topic list: \"must know, must see\", \"must know, good to see\" or \"good to know\". \"cant_miss\" lists time-critical topics a safe junior must not miss (editorial, for clinical review); they are flagged and suggested first.",
   "domains": [
     {
       "id": "intro",
@@ -15,8 +15,7 @@
         "revision joint arthroplasty",
         "corrective osteotomy",
         "arthroscopic procedures"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "paediatric",
@@ -46,10 +45,6 @@
         "Marfan syndrome",
         "arthrogryposis",
         "osteogenesis imperfecta"
-      ],
-      "games": [
-        "fracture-or-physis",
-        "gait-detective"
       ]
     },
     {
@@ -82,8 +77,7 @@
         "brachial plexus injury",
         "Dupuytren contracture",
         "hydrocortisone and lignocaine injection"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "trauma",
@@ -108,8 +102,7 @@
         "delayed union",
         "non-union",
         "minimally invasive fracture surgery"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "knee",
@@ -126,8 +119,7 @@
         "Baker’s cyst",
         "complex knee deformity",
         "knee and ankle ligament reconstruction"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "oncology",
@@ -140,8 +132,7 @@
         "principles of biopsy for musculoskeletal tumours",
         "primary tumours of the spine",
         "limb salvage surgery for malignancy"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "foot-ankle",
@@ -158,8 +149,7 @@
         "toe infections",
         "pilon fracture",
         "posterior tibial tendon dysfunction"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "hip",
@@ -176,8 +166,7 @@
         "hip abductor and adductor strain",
         "snapping hip",
         "surgical techniques for avascular necrosis"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "infection",
@@ -191,8 +180,7 @@
         "antibiotic prophylaxis after joint replacement",
         "implant infection",
         "surgical management of osteomyelitis"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "lumbar",
@@ -208,8 +196,7 @@
         "thoracic disc prolapse",
         "senile kyphosis",
         "principles of spinal decompression, fusion and instrumentation"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "cervical",
@@ -219,8 +206,7 @@
         "cervical radiculopathy",
         "cervical myelopathy",
         "whiplash cervical spine injury"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "spine-trauma",
@@ -233,8 +219,7 @@
         "pathological spine fracture",
         "spinal epidural abscess",
         "spinal osteomyelitis"
-      ],
-      "games": []
+      ]
     },
     {
       "id": "shoulder",
@@ -255,8 +240,7 @@
         "olecranon bursitis",
         "elbow dislocation",
         "adult elbow fractures"
-      ],
-      "games": []
+      ]
     }
   ],
   "tiers": {
