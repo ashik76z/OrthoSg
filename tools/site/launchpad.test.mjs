@@ -1,0 +1,35 @@
+// node --test tools/site/launchpad.test.mjs : Home is a launchpad. Every public section is one tap away, and offline or unlisted sections are not shown.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const rd = (f) => readFileSync(f, "utf8");
+const main = (f) => rd(f).match(/<main[\s\S]*?<\/main>/)[0].replace(/<!--[\s\S]*?-->/g, "");
+const paths = (h) => [...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1].split(/[?#]/)[0]);
+const OFF = /\/(literature|fellowship|slides|parallax|atlas)\b/;
+
+test("the three cards lead Home and open their sections directly", () => {
+  const h = main("index.html"), cards = h.slice(h.indexOf("ed-launch"), h.indexOf("ed-more"));
+  assert.deepEqual([...cards.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]), ["Viva &amp; Finals Practice", "Research AI Playbook", "3D Arcade Games"]);
+  for (const p of ["/viva", "/finals", "/research", "/games"]) assert.ok(paths(cards).includes(p), p);
+});
+
+test("every page in the sitemap is a direct link in the body of Home; tutor views open from their lesson", () => {
+  const on = paths(main("index.html")), pages = [...rd("sitemap.xml").matchAll(/<loc>https:\/\/www\.orthosg\.org([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(pages.length > 8);
+  for (const p of pages) {
+    if (p === "/") continue;
+    if (p.endsWith("/tutor/")) { assert.ok(paths(main(p.slice(1).replace("tutor/", "index.html"))).includes(p), p); continue; }
+    assert.ok(on.includes(p), `${p} is not linked from Home`);
+  }
+});
+
+test("offline and unlisted sections are absent from the menu, footer, sitemap, Home and About", () => {
+  for (const f of ["index.html", "about.html", "sitemap.xml"]) assert.doesNotMatch(rd(f), OFF, f);
+});
+
+test("Home stays short: no pictures or lists of papers in its body", () => {
+  const h = main("index.html"), words = h.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  assert.doesNotMatch(h, /<(img|figure|picture|video)\b/);
+  assert.ok(words <= 200, `${words} words`);
+});

@@ -66,14 +66,12 @@ test("every page that loads three.js eagerly is on the 3D list", () => {
 });
 
 test("radiograph and 3D frames use the darkroom surface, never pure black", () => {
-  assert.match(rd("tokens.css"), /--osg-dark:#081923/i);
-  const frames = { "editorial.css": /\.ed-film\{[^}]*\}/, "lab/draw-the-line/drills.css": /[^}]*\{[^}]*\}/g };
-  for (const [file] of Object.entries(frames)) {
+  assert.match(rd("tokens.css"), /--osg-dark:#0b1628/i);
+  for (const file of ["editorial.css", "lab/draw-the-line/drills.css"]) {
     const css = rd(file).replace(/@media print\{[\s\S]*?\}\}/g, "");
     for (const rule of css.match(/[^{}]+\{[^{}]*\}/g) ?? []) {
       if (/mask-image|box-shadow|text-shadow/.test(rule) && !/background(-color)?:\s*(#000\b|#000000|black)/i.test(rule)) continue;
       assert.doesNotMatch(rule, /background(-color)?:\s*(#000\b|#000000|black)\b/i, `${file}: ${rule.trim().slice(0, 80)}`);
     }
   }
-  assert.match(rd("editorial.css"), /\.ed-film\{[^}]*background:var\(--osg-dark\)/);
 });

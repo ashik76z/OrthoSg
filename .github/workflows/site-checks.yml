@@ -19,6 +19,8 @@ jobs:
         run: node tools/site/build.mjs --check
       - name: "Archived sections stay offline: not deployed, not linked, nothing auto-publishes, and every internal link resolves"
         run: node --test tools/site/archived.test.mjs
+      - name: "Home is a launchpad: every public section one tap away, offline and unlisted sections absent"
+        run: node --test tools/site/launchpad.test.mjs
       - name: "Offline copy: only live pages cached, drafts and fellowship never, sw.js current"
         run: node --test tools/pwa/pwa.test.mjs
       - name: Weekly viva cards are valid, private, approval-gated and listed
