@@ -161,3 +161,35 @@ test("every approved topic is listed in the page before JavaScript runs, and com
   for (const [q, slug] of [["ddh", "developmental-dysplasia-of-the-hip"], ["scfe", "slipped-capital-femoral-epiphysis"], ["sufe", "slipped-capital-femoral-epiphysis"], ["ctev", "clubfoot"], ["lld", "leg-length-discrepancy"], ["nai", "non-accidental-injury"], ["oi", "osteogenesis-imperfecta"], ["cp", "cerebral-palsy-assessment"], ["acl", "paediatric-acl-injury"], ["aars", "torticollis"]])
     assert.ok(find(q).includes(slug), q);
 });
+
+test("the evidence stays closed until the learner says how sure they are, one prompt at a time", () => {
+  const js = rd("viva/viva.js");
+  assert.match(js, /open\.hidden = true;\n[^]*open\.append\(check\(t\), markRow\(i, label\(i\)\)\);/, "evidence, guide and marks start closed");
+  assert.match(js, /if \(sure\[i\]\) return;/, "the first choice stands");
+  assert.match(js, /box\.hidden = i > 0;/); assert.match(js, /if \(!last\) steps\[i \+ 1\]\.hidden = false;/);
+  assert.equal(js.match(/\bcheck\(t\)/g).length, 1, "nothing else opens a prompt's evidence");
+  assert.match(rd("viva/index.html"), /<div class="v-dist" id="v-dist-box" hidden>/);
+});
+
+test("the exam angle and the common unsafe answer wait for all six answers", () => {
+  const page = rd("viva/index.html"), js = rd("viva/viva.js");
+  assert.match(page, /<details class="v-drawer" id="v-evidence" hidden>/);
+  assert.match(page, /<div id="v-end" hidden>[^]*id="v-angle"[^]*id="v-trap"[^]*?<\/div>/);
+  assert.match(js, /if \(last\) \{ \$\("v-wait"\)\.hidden = true; \$\("v-end"\)\.hidden = false; \}/);
+});
+
+test("how sure the learner was is never stored, and reviews are dated in Singapore", () => {
+  const js = rd("viva/viva.js");
+  const stored = js.match(/kept\[card\.slug\] = \{([^}]*)\}/)[1];
+  assert.deepEqual([...stored.matchAll(/(?:^|, )\s*(\w+): /g)].map((m) => m[1]), ["on", "marks", "reflect", "unsafe", "due"]);
+  assert.doesNotMatch(stored, /sure/);
+  assert.doesNotMatch(js, /new Date\(\)\.toISOString/, "a UTC day is the day before until 08:00 in Singapore");
+  const sgtDay = new Function(`return ${js.match(/const sgtDay = (.*);\n/)[1]}`)();
+  assert.equal(sgtDay(DATE("2026-12-29T00:01:00+08:00")), "2026-12-29"); assert.equal(sgtDay(DATE("2026-12-29T23:59:00+08:00")), "2026-12-29");
+});
+
+test("the learner chooses the assistant: the same three addresses as /finals, and nothing is sent from the page", () => {
+  const at = (p) => [...rd(p).matchAll(/<a href="(https:\/\/(?:chatgpt\.com|claude\.ai|gemini\.google\.com)\/[^"]*)" target="_blank" rel="noopener noreferrer">(\w+)<\/a>/g)].map((m) => `${m[2]} ${m[1]}`).sort();
+  assert.equal(at("viva/index.html").length, 3); assert.deepEqual(at("viva/index.html"), at("finals/index.html"));
+  assert.doesNotMatch(rd("viva/viva.js"), /\bfetch\(|XMLHttpRequest|sendBeacon/);
+});

@@ -14,8 +14,22 @@
 .v-qs li{margin:0 0 14px;padding-left:4px}
 .v-qs .v-type{display:block;font:700 12px/1.4 var(--sans);color:var(--muted)}
 .v-dist{padding:16px 20px;border:1px dashed var(--amber);border-radius:12px}
-.v-tools{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin:24px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
-.v-timer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.v-timer{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 16px;padding:8px 0;border-bottom:1px solid var(--line);background:var(--paper)}
+.v-timer.on{position:sticky;top:var(--v-top,0);z-index:5}
+.v-hint,.v-done{margin:0;font-size:15px;color:var(--muted)}
+.v-done{flex-basis:100%;font-weight:600;color:var(--osg-bad)}.v-done:empty{display:none}
+#v-start{min-width:104px}
+/* how sure are you: chosen before the evidence opens */
+.v-sure{margin:8px 0 4px}.v-sure p{margin:0 0 6px}.v-dist .v-sure p{font:400 17px/1.5 var(--sans)}.v-sure .v-src,.v-dist .v-sure .v-src{font-size:14px;color:var(--muted)}
+.v-sure-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.v-sure .v-btn{border-color:var(--osg-control)}
+.v-sure .v-btn[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);cursor:default}
+.v-sure .v-btn:disabled{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
+.v-sure .v-btn.alt:not(:disabled):not([aria-pressed=true]):hover{background:var(--teal-soft);color:var(--teal-ink)}
+.v-talk{margin-top:18px}.v-talk h3{margin:0 0 6px;font:700 16px var(--sans)}.v-talk p{margin:0 0 8px}
+.v-ask{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:6px}
+.v-ask a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--teal-ink);text-underline-offset:4px}
+.v-refs li{scroll-margin-top:210px}
 .v-clock{font:700 28px/1 var(--sans);font-variant-numeric:tabular-nums;min-width:3.2em}
 .v-clock.end{color:#b3261e}
 .v-btn{min-height:44px;padding:0 20px;border-radius:var(--osg-r);border:0;background:var(--teal);color:#fff;font:700 15px var(--sans);cursor:pointer}
@@ -58,8 +72,9 @@
 .v-guide{margin:8px 0;padding:10px 14px;border-left:3px solid var(--amber);background:#fff8ec;border-radius:0 10px 10px 0}.v-guide p{margin:4px 0}
 .v-due{font-weight:700;color:var(--teal-ink)}
 .v-all .v-tag.due{color:#7a4a05;font-weight:700}
+@media(max-width:860px){.v-timer.on .v-mode,.v-timer.on .v-hint{display:none}}
 @media(max-width:700px){.v-card{padding:20px 18px;border-radius:var(--osg-r)}}
-@media print{.osg-shell .osg-bar,.v-tools,.v-all,.v-mark,.v-result,.foot nav{display:none}.v-drawer{display:block}}
+@media print{.osg-shell .osg-bar,.v-timer,.v-sure,.v-talk,.v-all,.v-mark,.v-result,.foot nav{display:none}.v-drawer{display:block}}
 
 #v-search{display:block;width:min(100%,34rem);padding:.8rem 1rem;font:inherit;border:1px solid #859d94;border-radius:4px;background:white;margin:.3rem 0} .v-planned li{padding:.35rem 0} #v-all-h{scroll-margin-top:130px}
 
