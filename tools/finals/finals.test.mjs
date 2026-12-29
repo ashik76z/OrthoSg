@@ -79,3 +79,10 @@ test("can't-miss topics are real topics, flagged in the dropdown and suggested f
   assert.match(selectHtml(ds), /compartment syndrome · must see · can’t miss<\/option>/);
   assert.match(rd("finals/finals.js"), /can’t-miss topic not yet practised/);
 });
+
+test("on a narrow screen every practice format stays in view, none hidden in a sideways strip", () => {
+  const css = rd("finals/finals.css"), narrow = css.match(/@media\(max-width:900px\)\{([\s\S]*?)\n\}/)[1];
+  assert.match(narrow, /\.js \.formats\{display:grid/);
+  assert.doesNotMatch(css, /overflow-x:auto/);
+  assert.equal((page.match(/role="tab"/g) ?? []).length, 11);
+});
