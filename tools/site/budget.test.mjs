@@ -36,7 +36,7 @@ const isWebGL = (p) => /three|scfe3d|stage3d|RoomEnvironment|OrbitControls/i.tes
 const READING = [
   "index.html", "about.html", "404.html", "viva/index.html", "finals/index.html",
   "research/index.html", "calc/index.html",
-  "games/index.html", "games/rat-sharpshooting/index.html", "lab/weak-spots/index.html", "lab/draw-the-line/index.html",
+  "games/index.html", "games/rat-sharpshooting/index.html", "games/comet-reef/index.html", "lab/weak-spots/index.html", "lab/draw-the-line/index.html",
   "lesson/supracondylar/index.html", "lesson/scoliosis/index.html",
 ];
 // pages whose purpose includes a 3D figure; three.js may load with the page
@@ -59,7 +59,7 @@ test("the Lab drill fetches its 3D view only when the learner asks for it", () =
 test("a game fetches its 3D code only when the player taps Play", () => {
   const run = rd("games/kit/run.js");
   assert.match(run, /await Promise\.all\(\[cfg\.load\(\), layoutOnly \? null : import\('\.\/stage\.js'\)\]\)/);
-  assert.match(rd("games/rat-sharpshooting/main.js"), /load: \(\) => import\('\.\/scene\.js'\)/);
+  for (const g of ["rat-sharpshooting", "comet-reef"]) assert.match(rd(`games/${g}/main.js`), /load: \(\) => import\('\.\/scene\.js'\)/);
 });
 
 test("every page that loads three.js eagerly is on the 3D list", () => {

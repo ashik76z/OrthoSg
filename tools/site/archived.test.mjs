@@ -33,12 +33,14 @@ test("no served file names an archived address: pages, scripts, styles, search d
   assert.doesNotMatch(rd("lab/draw-the-line/ui.js"), /\bs\.(href|via)\b(?! *,)/, "the drill must not link to the archived page");
 });
 
-test("the ten old games stay offline, and only Home and the games themselves link to /games", () => {
+test("the ten old games stay offline, and only Home, search and the games themselves lead to /games", () => {
   const old = readdirSync(join(ROOT, "_archive/games/site")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => f.replace(".html", ""));
   assert.equal(old.length, 10);
   for (const g of old) { assert.match(`/games/${g}.html`, GONE, g); for (const p of [`games/${g}.html`, `games/${g}`]) assert.ok(!existsSync(join(ROOT, p)), p); }
-  assert.match(rd("games/index.html"), /<meta name="robots" content="noindex">/);
-  for (const f of text.filter((x) => x !== "index.html" && !x.startsWith("games/"))) assert.doesNotMatch(rd(f), /["'`(]\/games\b|orthosg\.org\/games\b/, f);
+  // the Games page may be found by search; the games themselves are reached through it
+  assert.doesNotMatch(rd("games/index.html"), /noindex/); assert.match(rd("sitemap.xml"), /orthosg\.org\/games</); assert.doesNotMatch(rd("sitemap.xml"), /\/games\//);
+  for (const p of ["index.html", "about.html", "viva/index.html"]) assert.doesNotMatch(rd(p).match(/<header[\s\S]*?<\/header>/)[0] + rd(p).match(/<footer[\s\S]*?<\/footer>/)[0], /\/games/, `${p}: menu and footer hold teaching pages only`);
+  for (const f of text.filter((x) => !["index.html", "sitemap.xml", "site-data.js"].includes(x) && !x.startsWith("games/"))) assert.doesNotMatch(rd(f), /["'`(]\/games\b|orthosg\.org\/games\b/, f);
 });
 
 test("nothing publishes by itself: no scheduled workflow, none that can write to the repository, no literature job", () => {

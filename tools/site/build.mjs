@@ -134,6 +134,7 @@ const data = {
     { label: "Research prompt library", href: "/research#prompts" }, { label: "Plan the months ahead", href: "/research#planner" },
     { label: "Research integrity and identifiers", href: "/research#integrity" }, { label: "Statistics helper", href: "/research#stats" },
   ],
+  play: { title: reg.play.title, href: reg.play.href, summary: reg.play.summary },
   about: [
     { label: "What OrthoSG is", href: "/about.html#ch2" }, { label: "The editor", href: "/about.html#ch3" },
     { label: "How content is checked", href: "/about.html#ch6" }, { label: "Change log", href: "/about.html#ch7" },
@@ -243,7 +244,7 @@ for (const i of register.items.filter((x) => x.kind === "files")) out.set(i.page
 
 for (const L of lessons) { out.set(`lesson/${L.id}/index.html`, renderLesson(L, SITE)); out.set(`lesson/${L.id}/tutor/index.html`, renderTutor(L, SITE)); }
 // sitemap: home, every visible resource (viva, tools and lab pages included; unlisted routes excluded), About and the lessons
-const smap = [["/", null], ...resources.map((r) => [r.href, null]), ["/about.html", null],
+const smap = [["/", null], ...resources.map((r) => [r.href, null]), ["/about.html", null], [reg.play.href, null],
   ...lessons.flatMap((L) => [[`/lesson/${L.id}/`, null], [`/lesson/${L.id}/tutor/`, null]])];
 const seen = new Set();
 const smapXml = `<?xml version="1.0" encoding="UTF-8"?>

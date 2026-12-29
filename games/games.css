@@ -57,6 +57,17 @@ html:not(.gm-on) .gm-sight{display:none}
 .gm-wait{position:absolute;inset:0;display:grid;place-items:center;margin:0}
 .gm-count{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:8px 14px;background:rgb(11 22 40 / .88);border-radius:var(--osg-r);white-space:nowrap}
 
+/* Comet Reef: power-up countdown and thumb buttons */
+.gm-power{position:absolute;left:50%;top:112px;transform:translateX(-50%);margin:0;pointer-events:none;border-color:var(--osg-teal)}
+.gm-power b{font-size:16px;color:var(--osg-teal-light)}
+@media(min-width:760px){.gm-power{top:64px}}
+.gm-pad{position:absolute;left:0;right:0;bottom:0;display:none;gap:12px;padding:0 max(14px,env(safe-area-inset-right)) max(16px,calc(env(safe-area-inset-bottom) + 8px)) max(14px,env(safe-area-inset-left));pointer-events:none}
+html.gm-touch.gm-live .gm-pad{display:flex}
+.gm-pad button{pointer-events:auto;width:72px;height:72px;display:grid;place-items:center;border:2px solid var(--osg-control);border-radius:14px;background:rgb(11 22 40 / .8);color:#fff;font:600 18px/1 var(--osg-sans);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;padding:0}
+.gm-pad .gm-fire{margin-left:auto;width:96px;background:var(--osg-teal);border-color:var(--osg-teal-light)}
+.gm-pad button.down{background:var(--osg-teal-ink);border-color:#fff}
+@media(max-width:340px){.gm-pad button{width:60px;height:64px}.gm-pad .gm-fire{width:80px}}
+
 /* start, pause and end */
 .gm-panel{position:absolute;inset:0;display:grid;justify-items:center;align-items:safe center;overflow:auto;padding:16px;background:rgb(11 22 40 / .72)}
 .gm-box{width:min(560px,100%);background:var(--osg-dark);border:1px solid var(--osg-dark-line);border-top:3px solid var(--osg-teal);border-radius:var(--osg-r);padding:clamp(18px,3vw,30px)}
