@@ -1,4 +1,4 @@
-// Direct-link-only fellowship: no indexing, public discovery or offline copy.
+// Direct-link-only fellowship: no indexing, public discovery or offline copy. Also: the selector's content, the FAQ and what stays off the page.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -34,4 +34,20 @@ ok('no public discovery links, no offline copy or alternate route', () => {
   assert.ok(JSON.parse(sw.match(/const NEVER = (\[.*\]);/)[1]).includes('/fellowship'));
   assert.ok(!JSON.parse(sw.match(/const PRECACHE = (\[.*\]);/)[1]).some(p => p.startsWith('/fellowship')));
 });
-console.log(n + ' of 6 pass');
+ok('both lengths and both tracks stand in the page itself, so all four combinations can be read without scripts', () => {
+  const table = (id) => { const t = page.match(new RegExp(`<table class="t" id="${id}">([^]*?)</table>`))[1]; return [...t.matchAll(/<tr><th scope="row">([^<]+)<\/th><td[^>]*>([^]*?)<\/td><td[^>]*>([^]*?)<\/td><\/tr>/g)].map((m) => m.slice(1)); };
+  const len = table('t-len'), track = table('t-track');
+  assert.deepEqual(len.map((r) => r[0]), ['What you build', 'In theatre', 'Formal reviews', 'Research']);
+  assert.deepEqual(track.map((r) => r[0]), ['Focus', 'Clinics', 'Theatre']);
+  for (const r of [...len, ...track]) assert.ok(r[1].length > 20 && r[2].length > 20 && r[1] !== r[2], r[0]);
+  for (const v of ['6', '12', 'General', 'Subspecialty', 'Foot and Ankle / Lower Limb Deformity', 'Spine Surgery', 'Sports, Arthroscopy and Joint Preservation']) assert.ok(page.includes(`value="${v}"`), v);
+});
+ok('eleven answers, and old links still land', () => {
+  assert.equal(page.match(/<details[^>]*><summary>/g).length, 11);
+  for (const id of ['overview', 'choose', 'tracks', 'pathway', 'research', 'faq', 'apply']) assert.equal(page.split(`id="${id}"`).length, 2, id);
+});
+ok('no staff phone numbers, month tiles, on-call list or scenarios', () => {
+  assert.doesNotMatch(page, /href="tel:|\+65|\b[3689]\d{3}[ -]?\d{4}\b/);
+  assert.doesNotMatch(page, /data-m=|class="rail"|03:00|compartment syndrome|Readiness/i);
+});
+console.log(n + ' of 9 pass');

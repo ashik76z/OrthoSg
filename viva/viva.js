@@ -2,7 +2,9 @@
 // One card a week, changing at Monday 08:00 Singapore time; the same rotation as tools/viva/lib.mjs.
 // Self-marking: prompts with an approved marking guide use the closed 4 to 8 scale; every other prompt gets a
 // source-based reflection (covered, partly, missed) and no predicted mark. Entries stay in memory unless the learner ticks
-// "Keep my answers check on this device"; then only {slug: {on, marks, reflect, unsafe, due}} is kept in localStorage.
+// "Keep my reviews on this device"; then only {slug: {on, marks, reflect, unsafe, due}} is kept in localStorage.
+// One prompt at a time: saying how sure you are opens that prompt's evidence and the next prompt. How sure you were stays in
+// memory for one line in the review and is never stored.
 (() => {
   const V = window.VIVA; if (!V || !V.cards || !V.cards.length) return;
   const $ = (id) => document.getElementById(id);
@@ -11,6 +13,8 @@
   function sgtWeek(){return Math.floor((Date.now()/864e5+3)/7)}
   const mondayOf = (w) => new Date((w * 7 - 3) * 864e5);
   const fmt = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore" });
+  // the calendar day in Singapore (UTC+8 all year), so a review saved before 08:00 is not dated the day before
+  const sgtDay = (t) => new Date(+t + 288e5).toISOString().slice(0, 10);
   const byWeek = V.cards.reduce((o, c) => ((o[c.week] = o[c.week] || []).push(c), o), {});
   function pick(w) {
     const slot = ((w % V.cycle) + V.cycle) % V.cycle, round = Math.floor(w / V.cycle), list = byWeek[slot + 1] || [];
@@ -76,12 +80,13 @@
   // references, numbered once; each prompt links to the ones that support it
   const refs = $("v-refs"), num = new Map();
   card.references.forEach((r, i) => num.set(r, i + 1));
+  const label = (i) => (i === 5 ? "the distinction question" : `question ${i + 1}`);
   const refsFor = (t) => card.references.filter((r) => (r.for || []).includes(t));
   const KIND = { landmark: "Landmark study", systematic_review: "Systematic review", guideline: "Guideline", review: "Review", topic_page: "Topic page", primary_study: "Clinical study" };
   const TARGET = (t) => t === "distinction" ? "distinction" : `Q${t.slice(1)}`;
   if (!card.references.length) refs.append(el("li", "No verified references listed yet."));
   card.references.forEach((r, i) => {
-    const li = el("li"); li.id = `ref-${i + 1}`;
+    const li = el("li"); li.id = `ref-${i + 1}`; li.value = i + 1; li.hidden = true;
     if (r.kind) li.append(el("span", KIND[r.kind] || r.kind, "v-kind"));
     if (r.strength === "partial") li.append(el("span", "Partial support", "v-kind partial"));
     const a = el("a", r.label); a.href = r.url; a.rel = "noopener noreferrer"; li.append(a);
@@ -89,6 +94,10 @@
     if (r.support) li.append(el("p", r.support, "v-shows"));
     if (r.for && r.for.length) li.append(el("p", `Supports ${r.for.map(TARGET).join(", ")}`, "v-for"));
     refs.append(li);
+  });
+  // a reference shows once a prompt it supports has been answered; one tied to no prompt waits for the last answer
+  const showRefs = () => card.references.forEach((r, i) => {
+    $(`ref-${i + 1}`).hidden = !(sure.every(Boolean) || TARGETS.some((t, n) => sure[n] && (r.for || []).includes(t)));
   });
   const evidence = (t) => {
     const list = refsFor(t); if (!list.length) return null;
@@ -102,7 +111,7 @@
   };
 
   // marks for this card: five questions plus the distinction question
-  const marks = Array(6).fill(null), reflect = Array(6).fill(null);
+  const marks = Array(6).fill(null), reflect = Array(6).fill(null), sure = Array(6).fill(null);
   const reflectRow = (i, label) => {
     const fs = el("fieldset", null, "v-mark v-reflect"); fs.append(el("legend", `Against the sources, ${label}`));
     REFLECT.forEach(([key, name]) => {
@@ -126,7 +135,7 @@
   const frameKey = (x, i) => (x.type === "basic_science" ? "basic_science" : i === 0 ? "opening" : i === 1 ? "core" : "management");
   // after an attempt: what the checked sources say about this prompt, to calibrate the self-mark
   const check = (t) => {
-    const d = el("details", null, "v-frame v-check"); d.append(el("summary", "Check against the evidence (after you answer)"));
+    const d = el("details", null, "v-frame v-check"); d.append(el("summary", "Check against the evidence")); d.open = true;
     const list = refsFor(t);
     if (!list.length) d.append(el("p", "No checked source covers this prompt yet. Use the answer framework to review your structure, and note what you still need to look up."));
     list.forEach((r) => { if (r.support) { const p = el("p"); p.append(el("strong", `[${num.get(r)}] `), document.createTextNode(r.support + (r.strength === "partial" ? " (partial support)" : ""))); d.append(p); } else d.append(el("p", `[${num.get(r)}] ${r.label}: no summary yet; open the source.`)); });
@@ -145,24 +154,52 @@
   };
   const frame = (type) => { const d = el("details", null, "v-frame"); d.append(el("summary", "Answer framework"), el("p", FRAME[type])); return d; };
 
+  // "how sure are you?" comes before the evidence: the first choice opens it, brings in the next prompt and then stands
+  const SURE = [["guessing", "Guessing"], ["fairly", "Fairly sure"], ["certain", "Certain"]];
+  const steps = [];
+  const step = (box, i) => {
+    const t = TARGETS[i], last = i === TARGETS.length - 1;
+    const ask = el("div", null, "v-sure"), q = el("p", "Before you check: how sure are you of that answer?", "v-sure-q"); q.id = `v-sure-${i}`;
+    const row = el("div", null, "v-sure-row"); row.setAttribute("role", "group"); row.setAttribute("aria-labelledby", q.id);
+    const hint = el("p", last ? "Choose one to open the evidence and finish the station." : "Choose one to open the evidence and the next question.", "v-src");
+    const open = el("div", null, "v-open"); open.hidden = true;
+    const ev = evidence(t); if (ev) open.append(ev);
+    open.append(check(t), markRow(i, label(i)));
+    SURE.forEach(([key, name]) => {
+      const b = el("button", name, "v-btn alt"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        if (sure[i]) return;
+        sure[i] = key; b.setAttribute("aria-pressed", "true");
+        [...row.children].forEach((x) => { if (x !== b) x.disabled = true; });
+        hint.hidden = true; open.hidden = false;
+        if (!last) steps[i + 1].hidden = false;
+        $("v-evidence").hidden = false; showRefs();
+        if (last) { $("v-wait").hidden = true; $("v-end").hidden = false; }
+        $("v-said").textContent = last ? "Evidence open. That was the last answer." : `Evidence open. Next: ${label(i + 1)}.`;
+      });
+      row.append(b);
+    });
+    ask.append(q, row, hint);
+    box.append(ask, open); box.hidden = i > 0; steps[i] = box;
+  };
+
   const qs = $("v-qs");
   card.questions.forEach((x, i) => {
     const li = el("li");
     li.append(el("span", `${STAGE[i]} · ${x.type === "basic_science" ? "Basic science" : "Clinical"}`, "v-type"), el("p", x.prompt, "v-prompt"));
-    const ev = evidence(`q${i + 1}`); if (ev) li.append(ev);
-    li.append(frame(frameKey(x, i)), check(`q${i + 1}`), markRow(i, `question ${i + 1}`));
+    li.append(frame(frameKey(x, i)));
+    step(li, i);
     qs.append(li);
   });
   $("v-dist").textContent = card.distinction;
-  const dbox = $("v-dist-box"), dev = evidence("distinction");
-  if (dev) dbox.append(dev);
-  dbox.append(frame("distinction"), check("distinction"), markRow(5, "the distinction question"));
+  const dbox = $("v-dist-box");
+  dbox.append(frame("distinction"));
+  step(dbox, 5);
   $("v-trap").textContent = card.safety_trap;
 
   const summary = $("v-summary"), START = summary.textContent, keep = $("v-keep"), forget = $("v-forget"), unsafe = $("v-unsafe");
   unsafe.addEventListener("change", () => { summarise(); });
   const addDays = (n) => new Date(Date.now() + n * 864e5);
-  const label = (i) => (i === 5 ? "the distinction question" : `question ${i + 1}`);
   // days until the next attempt: the shortest gap any answer asks for
   const gap = () => {
     const days = [];
@@ -180,6 +217,9 @@
     const low = marks.map((m, i) => [m, i]).filter(([m]) => m != null).reduce((x, y) => (!x || y[0] < x[0] ? y : x), null);
     if (low) out.push(`Lowest self-mark: ${label(low[1])} (${low[0]}).`);
     const again = reflect.map((r, i) => [r, i]).filter(([r]) => r === "missed" || r === "partly").map(([, i]) => label(i));
+    // certain and wrong is the answer to go back to first: the one most worth it, lowest mark before a miss
+    const slip = sure.map((s, i) => ({ i, n: s !== "certain" ? 9 : marks[i] === 4 ? 0 : reflect[i] === "missed" ? 1 : marks[i] === 5 ? 2 : 9 })).sort((x, y) => x.n - y.n)[0];
+    if (slip.n < 9) out.push(`You were certain about ${label(slip.i)} but ${marks[slip.i] != null ? `marked it ${marks[slip.i]}` : "missed it"}. Start there next time.`);
     if (again.length) out.push(`Go back to the sources for ${again.join(", ")}.`);
     out.push(`Try this card again in ${days} days, on ${fmt(addDays(days))}.`);
     summary.textContent = out.join(" ");
@@ -188,7 +228,7 @@
   function store() {
     const days = gap(); if (days == null) return;
     kept = kept || {};
-    kept[card.slug] = { on: new Date().toISOString().slice(0, 10), marks: marks.slice(), reflect: reflect.slice(), unsafe: unsafe.checked, due: addDays(days).toISOString().slice(0, 10) };
+    kept[card.slug] = { on: sgtDay(Date.now()), marks: marks.slice(), reflect: reflect.slice(), unsafe: unsafe.checked, due: sgtDay(addDays(days)) };
     save(kept); list();
   }
   keep.checked = !!kept;
@@ -210,7 +250,7 @@
   const rows = [...document.querySelectorAll("#v-list li")].map((li) => ({ li, card: V.cards.find((c) => c.slug === li.dataset.slug) })).filter((r) => r.card);
   const fold = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2019']/g, "'").replace(/\bpediatric/g, "paediatric");
   function list() {
-    const today = new Date().toISOString().slice(0, 10), words = fold($("v-search").value).split(/[\s,]+/).filter(Boolean);
+    const today = sgtDay(Date.now()), words = fold($("v-search").value).split(/[\s,]+/).filter(Boolean);
     const hit = (c) => { const t = fold([c.title, c.slug.replace(/-/g, " "), c.exam_angle, ...c.aliases].join(" ")); return words.every((x) => t.includes(x)); };
     const found = rows.filter((r) => hit(r.card)).length;
     let due = 0;
@@ -227,19 +267,29 @@
   list();
   $("v-search").addEventListener("input", () => { $("v-index-list").open = true; list(); });
 
-  // timer: 60 s a question or a 5-minute station
-  let total = 60, left = 60, tick = null;
-  const clock = $("v-clock"), start = $("v-start");
-  const show = () => { clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; clock.classList.toggle("end", left === 0); };
+  // timer: 60 s a question or a 5-minute station, counted against the real time so a locked phone cannot slow it
+  let total = 60, left = 60e3, end = 0, tick = null;
+  const clock = $("v-clock"), start = $("v-start"), bar = $("v-timer"), done = $("v-done"), head = document.querySelector(".osg-shell");
+  const show = () => { const s = Math.ceil(left / 1000); clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; clock.classList.toggle("end", left === 0); };
   const stop = () => { clearInterval(tick); tick = null; start.textContent = "Start"; };
+  const beat = () => {
+    if (!tick) return;
+    left = Math.max(0, end - Date.now()); show();
+    if (!left) { stop(); done.textContent = "Time is up. Finish your sentence, then say how sure you are."; }
+  };
+  // from Start to Reset the bar stays in view, just under the site header
+  const under = () => { if (head) bar.style.setProperty("--v-top", `${head.offsetHeight}px`); };
+  const reset = () => { stop(); left = total * 1000; done.textContent = ""; bar.classList.remove("on"); show(); };
   start.addEventListener("click", () => {
-    if (tick) { stop(); start.textContent = "Resume"; return; }
-    if (!left) left = total;
-    start.textContent = "Pause";
-    tick = setInterval(() => { left--; show(); if (left <= 0) { stop(); $("v-done").textContent = "Time is up."; } }, 1000);
+    if (tick) { beat(); if (tick) { stop(); start.textContent = "Resume"; } return; }
+    if (!left) left = total * 1000;
+    done.textContent = ""; end = Date.now() + left; tick = setInterval(beat, 250);
+    start.textContent = "Pause"; under(); bar.classList.add("on"); show();
   });
-  $("v-reset").addEventListener("click", () => { stop(); left = total; $("v-done").textContent = ""; show(); });
-  document.querySelectorAll('input[name="v-mode"]').forEach((r) => r.addEventListener("change", () => { stop(); total = left = +r.value; show(); }));
+  $("v-reset").addEventListener("click", reset);
+  document.addEventListener("visibilitychange", beat);
+  addEventListener("resize", under);
+  document.querySelectorAll('input[name="v-mode"]').forEach((r) => r.addEventListener("change", () => { total = +r.value; reset(); }));
   show();
 
   // the examiner prompt: same questions, the approved guide where there is one, and only the card's checked references

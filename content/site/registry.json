@@ -190,23 +190,19 @@
       "title": "Clinical Fellowship",
       "href": "/fellowship",
       "intent": "I want to train in paediatric orthopaedics as a fellow.",
-      "summary": "The KKH Paediatric Orthopaedics Clinical Fellowship: 6 or 12 months, two tracks, a month-by-month pathway, research deliverables and how to enquire.",
+      "summary": "The KKH Paediatric Orthopaedics Clinical Fellowship: choose 6 or 12 months and a general or subspecialty track, read the FAQ and enquire.",
       "audience": "Orthopaedic doctors",
-      "time": "About 10 minutes to read",
+      "time": "About 5 minutes to read",
       "review": "ok",
       "visible": false,
       "links": [
         {
-          "label": "Tracks",
-          "href": "/fellowship#tracks"
+          "label": "Choose a length and track",
+          "href": "/fellowship#choose"
         },
         {
-          "label": "Month-by-month pathway",
-          "href": "/fellowship#pathway"
-        },
-        {
-          "label": "Research deliverables",
-          "href": "/fellowship#research"
+          "label": "FAQ",
+          "href": "/fellowship#faq"
         },
         {
           "label": "Enquire",
