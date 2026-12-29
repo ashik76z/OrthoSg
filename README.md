@@ -7,7 +7,7 @@ It is a static HTML, CSS and JavaScript site with no build step, package depende
 ## Files
 
 ```text
-index.html       Homepage: the opening film and question, the compact editorial homepage, the elbow lesson and this week’s viva
+index.html       Homepage: a launchpad. Three cards (Viva & Finals, Research, Games) and a generated list of every other section
 about.html       compact owner and independence statement, review labels, expandable details
 home.css         Shared base (tokens, header, footer, search, film) and homepage styles; loaded by index and about
 home-motion.css/.js  Homepage motion only (off with reduced motion)
@@ -18,7 +18,7 @@ content/site/registry.json     Single source of truth: resources, visitor pathwa
 content/about/changelog.json   Change log: only the three most recent changes, shown on the homepage and About; older ones stay in Git history; each entry has a type
 tools/site/build.mjs           Builds site-data.js and the generated blocks of index.html and about.html; --check in CI
 _archive/                      Sections taken offline (Atlas, SCFE pinning simulator, literature digest, practice games). Never deployed or linked; see _archive/README.md
-img/home-dark-*.webp|.jpg      Homepage opening plate (derived from the earlier homepage cover artwork)
+img/home-hero-bone*              Homepage band artwork (the owner’s Canva design)
 404.html, styles.css           Branded not-found page
 favicon.svg, og.png, og-home.jpg, sitemap.xml, robots.txt
 ```
@@ -36,12 +36,12 @@ Counts in summaries ("Eleven prompts") are written by the build from these files
 
 ### Add a resource, a topic journey or a viva topic
 
-1. Resource: add an entry to `resources` in the registry (with a 640 × 400 preview in `img/`). It appears in the homepage index, About chapter 04, the footer and search.
+1. Resource: add an entry to `resources` in the registry (with a 640 × 400 preview in `img/`). It appears in the list on Home (with its `short` line), the footer and search.
 2. Topic journey: add an entry to `topics` naming a reviewed viva card, a lab drill or a Finals topic (at least two destinations). An optional `source` names the one paper its lesson ends on, as a citation only.
 3. Daily Round viva topic: add a topic exactly as written on /finals to `daily.viva_topics`.
 4. Run `node tools/site/build.mjs` and commit the regenerated `index.html`, `about.html` and `site-data.js`.
 
-`/games` is a noindex placeholder until new games are ready. It is deliberately not in the registry, navigation, search or sitemap. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
+`/games` is a noindex placeholder until new games are ready. Only the Games card on Home links to it; it is deliberately not in the registry, navigation, search or sitemap. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
 
 ## Editorial maintenance
 - Keep Home and About compact; no new carousel, animation library or content feed. Preserve the existing clinical approval statements and sources.

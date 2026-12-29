@@ -9,9 +9,9 @@
 @font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{
   --osg-paper:#f8f7f3;--osg-surface:#fff;--osg-ink:#102a36;--osg-slate:#526570;
-  --osg-teal:#007c78;--osg-teal-ink:#005f5c;--osg-teal-soft:#e1efec;--osg-teal-light:#7fd3cc;
+  --osg-teal:#087f78;--osg-teal-ink:#005f5c;--osg-teal-soft:#e1efec;--osg-teal-light:#7fd3cc;
   --osg-copper:#b85c38;--osg-copper-ink:#94462a;--osg-copper-soft:#f7eae3;--osg-copper-light:#eab292;
-  --osg-dark:#081923;--osg-dark-2:#11262f;--osg-dark-line:#2b414c;--osg-on-dark:#e9eff1;--osg-on-dark-muted:#a8bac3;
+  --osg-dark:#0b1628;--osg-dark-2:#11262f;--osg-dark-line:#2b414c;--osg-on-dark:#e9eff1;--osg-on-dark-muted:#a8bac3;
   --osg-line:#dcdbd2;--osg-line-2:#c3c6c0;--osg-control:#75868e;
   --osg-focus:#1f5fd0;--osg-focus-dark:#9ec1ff;
   --osg-ok:#1f7a45;--osg-bad:#a8352a;--osg-bad-soft:#f8e7e4;--osg-amber:#d99025;--osg-amber-ink:#805010;--osg-amber-soft:#fbf1e1;
