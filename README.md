@@ -41,7 +41,7 @@ Counts in summaries ("Eleven prompts") are written by the build from these files
 3. Daily Round viva topic: add a topic exactly as written on /finals to `daily.viva_topics`.
 4. Run `node tools/site/build.mjs` and commit the regenerated `index.html`, `about.html` and `site-data.js`.
 
-`/games` lists the 3D games (see below). Only the Games card on Home links to it; it is deliberately not in the registry, navigation, search or sitemap. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
+`/games` lists the 3D games (see below). It is in site search and the sitemap (registry `play`), and Home's Games card links to it. It is deliberately not in the menu, the footer or Home's list of sections, which hold teaching pages. The two game pages are noindex. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
 
 ## 3D games
 

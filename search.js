@@ -39,6 +39,7 @@
     OSG.viva.forEach((v) => add('Finals practice', `Spoken viva: ${v.topic}`, v.href, 'A five-minute viva prompt on this topic', 'Finals', 'viva oral'));
     (OSG.lessons || []).forEach((l) => { add('Lessons', `${l.title}: lesson`, l.href, `${l.steps} steps: ${(l.kinds || []).join(', ')}`, 'Lesson', 'lesson course pathway learn'); add('Lessons', `${l.title}: tutor view`, l.tutor, 'Ten-minute tutor plan and print copy', 'Tutor', 'tutor teach print plan'); });
     OSG.research.forEach((r) => add('Research Studio', r.label, r.href, '', 'Research', 'research project study'));
+    if (OSG.play) add('Games', OSG.play.title, OSG.play.href, OSG.play.summary, 'Just for fun', 'game games arcade play rat comet');
     OSG.about.forEach((r) => add('About OrthoSG', r.label, r.href, '', 'About', 'about editor review checked feedback error'));
   };
 
@@ -84,7 +85,7 @@
     flush();
     return span;
   };
-  const ORDER = ['Lessons', 'Resources', 'Viva cards', 'Calculators', 'Drills', 'Finals practice', 'Research Studio', 'About OrthoSG'];
+  const ORDER = ['Lessons', 'Resources', 'Viva cards', 'Calculators', 'Drills', 'Finals practice', 'Research Studio', 'About OrthoSG', 'Games'];
 
   const lens = el('span', { 'aria-hidden': 'true' });
   lens.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';

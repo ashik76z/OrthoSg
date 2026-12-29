@@ -211,6 +211,12 @@
       ]
     }
   ],
+  "play": {
+    "_note": "The games. Listed in site search and the sitemap only: never in the menu, the footer's Learn list or Home's list, which hold teaching pages.",
+    "title": "3D Arcade Games",
+    "href": "/games",
+    "summary": "Rat Sharpshooting and Comet Reef: two short games, just for fun"
+  },
   "daily": {
     "_note": "The Daily Round rotates by Singapore calendar day. Viva: a spoken-viva prompt on one of these finals topics; each must match a topic option on /finals exactly (checked by the build).",
     "viva_topics": [
