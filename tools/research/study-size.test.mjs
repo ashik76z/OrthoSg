@@ -27,12 +27,18 @@ test('every number in the words is the number the model gives', () => {
   for (const say of [`(P = ${f(s(12).p)})`, `(P = ${s(64).p.toFixed(3)})`, `${f(s(64).ma)} m and ${f(s(64).mb)} m`, `measured gap is ${f(s(64).gap)} m`, `from ${f(s(64).lo)} m to ${f(s(64).hi)} m`,
     `less than a centimetre (P = ${s(51).p.toFixed(3)})`, `At 50 it crosses (P = ${f(s(50).p)})`, `At 12 throws the measured gap is ${f(s(12).gap)} m`, `${h(64).found} of the 100 teams find`, `With 12, only ${h(12).found} do. The other ${100 - h(12).found}`,
     `In ${h(12).wrongWay} of them`, `it is ${pc(M.power(64))} at 64 throws of each fold and ${pc(M.power(12))} at 12`, `a gap of ${f(h(12).meanFound)} m`, `less than ${f(h(12).minFound)} m`, `averaged ${f(h(64).meanFound)} m`, `interval from ${f(s(12).lo)} m to ${f(s(12).hi)} m`]) assert.ok(text.includes(say), say);
+  assert.ok(text.includes(`With 12 throws, ${h(12).found} of our 100 teams found the gap`)); near(h(12).meanFound / 0.5, 2, 0.15, 'about twice the truth');
   assert.ok(s(51).lo > 0 && s(51).lo < 0.01);
   const need = (d) => { let n = 2; while (M.power(n, d) < 0.8) n++; return n; };
   for (const [d, n] of [['1.00', 17], ['0.50', 64], ['0.25', 253]]) { assert.equal(need(+d), n); assert.ok(html.includes(`<td>${d} m</td><td>${n}</td>`), d); }
 });
 
 test('still figures and results table are current', () => { execFileSync('node', ['tools/research/study-size.build.mjs', '--check']); assert.equal(html.match(/<figure class="ss-still">/g).length, 5); });
+
+test('the aim and the question open the page, and the answer and takeaways close it', () => {
+  const at = ['<h1', 'What this example shows', 'The question to answer', 'class="ss-reports"', 'id="before"', 'id="takeaways"', 'The answer.', 'id="notes"'].map((k) => html.indexOf(k));
+  assert.ok(at.every((v, i) => v > 0 && (!i || v > at[i - 1])), at.join()); assert.equal(html.match(/<ol class="ss-take">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 5);
+});
 
 test('made-up data is said plainly, and nothing clinical is taught', () => {
   assert.match(text, /The study is made up/); assert.match(text, /No planes were thrown and no people were studied/); assert.match(text, /No statistician has reviewed the wording/);
