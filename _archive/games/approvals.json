@@ -1,0 +1,8 @@
+{
+  "_note": "Approval records as they stood at commit 583361c, moved out of content/site/approvals.json word for word when the section went offline. Not read by the build. Paths are the ones before the move.",
+  "items": [
+    { "id": "game-ortho-connections", "title": "Ortho Connections", "route": "/games/ortho-connections.html", "kind": "files", "files": [], "page": "games/ortho-connections.html", "status": "approved", "approver": "Ashik", "approved_on": "2026-12-25", "hash": "0f129bcc6942c5b6", "evidence": "Owner's written reply of 25 Dec 2026 to the request to approve the SCFE and DDH wording, two drills and three games: \"yes\". Revision 0f129bcc6942c5b6 (SCFE group explanation cut to \"Image both hips.\", lateral-view advice removed): owner's written reply \"1,2\" of 25 Dec 2026, 21:57 SGT, choosing to take the lateral-view advice out of Ortho Connections and Night Float" },
+    { "id": "game-fracture-or-physis", "title": "Fracture or Physis?", "route": "/games/fracture-or-physis.html", "kind": "files", "files": [], "page": "games/fracture-or-physis.html", "status": "approved", "approver": "Ashik", "approved_on": "2026-12-25", "hash": "18b31629c68329f3", "evidence": "Owner's written reply of 25 Dec 2026 to the request to approve the SCFE and DDH wording, two drills and three games: \"yes\"" },
+    { "id": "game-gait-detective", "title": "Gait Detective", "route": "/games/gait-detective.html", "kind": "files", "files": [], "page": "games/gait-detective.html", "status": "approved", "approver": "Ashik", "approved_on": "2026-12-25", "hash": "68aa4fb9c0853d66", "evidence": "Owner's written reply of 25 Dec 2026 to the request to approve the SCFE and DDH wording, two drills and three games: \"yes\"" }
+  ]
+}

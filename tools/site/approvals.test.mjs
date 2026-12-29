@@ -39,9 +39,7 @@ test("each page shows exactly its own record, and only approved items name an ap
 });
 // ---- withdrawn wording (audit items 01 and 03) stays withdrawn everywhere ----
 test("the unconditional SCFE positioning and age-only DDH instructions are gone from every copy", () => {
-  for (const f of ["calc/index.html", "calc/calc.js", "calc/rules.js", "site-data.js", "viva/cards.js", "games/ortho-connections.html"])
+  for (const f of ["calc/index.html", "calc/calc.js", "calc/rules.js", "site-data.js", "viva/cards.js"])
     assert.doesNotMatch(rd(f), /(always )?get a frog/i, f);
-  // owner's choice of 25 Dec 2026: no lateral-view advice in the games either
-  for (const f of ["games/ortho-connections.html", "games/night-float.html"]) assert.doesNotMatch(rd(f), /frog-leg (lateral )?(for a stable|if stable)|cross-table lateral for an unstable/i, f);
   for (const f of ["viva/cards.js", "site-data.js"]) assert.doesNotMatch(rd(f), /ultrasound comes first|under six months, ultrasound/i, f);
 });

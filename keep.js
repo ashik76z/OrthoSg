@@ -1,4 +1,4 @@
-// OrthoSG opt-in "keep my progress on this device" (calculators, Draw the line, SCFE pinning; the Arcade uses the same switch).
+// OrthoSG opt-in "keep my progress on this device" (calculators and Draw the line).
 // Off by default. Nothing is written until the learner ticks the box; unticking deletes everything kept.
 // Kept data stays in this browser's localStorage and is never sent anywhere.
 (function () {

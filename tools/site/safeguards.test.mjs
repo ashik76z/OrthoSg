@@ -18,7 +18,7 @@ const served = (re) => { const out = []; const walk = (d) => { for (const f of r
 
 test("every served page carries the exact safety banner in its own markup, outside noscript and hidden blocks", () => {
   const pages = served(/\.html$/);
-  assert.ok(pages.length >= 29);
+  assert.ok(pages.length >= 17);
   for (const p of pages) {
     const h = rd(p).replace(/<noscript>[\s\S]*?<\/noscript>/g, "").replace(/<template[\s\S]*?<\/template>/g, "");
     const m = h.match(new RegExp(`<([a-z]+)[^>]*>\\s*${BANNER.replace(/\./g, "\\.")}\\s*</\\1>`));
@@ -28,8 +28,7 @@ test("every served page carries the exact safety banner in its own markup, outsi
 });
 
 test("no print style hides the banner", () => {
-  const sheets = [...served(/\.css$/).map((p) => [p, rd(p)]), ...served(/\.html$/).map((p) => [p, (rd(p).match(/<style[^>]*>[\s\S]*?<\/style>/g) ?? []).join("\n")]),
-    ["tools/literature/lib.mjs", rd("tools/literature/lib.mjs")]];
+  const sheets = [...served(/\.css$/).map((p) => [p, rd(p)]), ...served(/\.html$/).map((p) => [p, (rd(p).match(/<style[^>]*>[\s\S]*?<\/style>/g) ?? []).join("\n")])];
   for (const [p, css] of sheets) for (const block of css.matchAll(/@media print\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g)) for (const rule of block[1].matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     if (!/display\s*:\s*none|visibility\s*:\s*hidden/.test(rule[2])) continue;
     for (const sel of rule[1].split(",").map((s) => s.trim())) {

@@ -1,5 +1,5 @@
 // Acceptance checks for the 25 Dec 2026 audit work items that no other suite covers:
-// tokens, shared shell, search names, exam routes, storage, literature links and response headers.
+// tokens, shared shell, search names, exam routes, storage and response headers.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
@@ -59,29 +59,9 @@ test("/frcs and /about lead to real pages without a loop; headers are set and th
   assert.ok(h["Content-Security-Policy-Report-Only"] && !h["Content-Security-Policy"]);
 });
 
-test("the digest index points to dated issues, keeps old paper links working and has its own canonical", () => {
-  const idx = rd("literature/index.html"), issue = rd("literature/2026-12/index.html");
-  const canon = (h) => h.match(/<link rel="canonical" href="([^"]+)"/)[1];
-  assert.notEqual(canon(idx), canon(issue));
-  for (const id of ["43159339", "43024746", "43037963", "43012677", "43059626"]) {
-    assert.ok(idx.includes(`id="p-${id}"`) && idx.includes(`href="/literature/2026-12#p-${id}"`), id);
-    assert.ok(issue.includes(`id="p-${id}"`), id);
-  }
-});
-
-test("a new issue gets its own page; the archive link and older papers stay put", async () => {
-  const { renderIndex } = await import("../literature/lib.mjs");
-  const dec = JSON.parse(rd("content/literature/2026-12.json")), jan = structuredClone(dec);
-  jan.issue_month = "2027-01"; jan.articles.forEach((a, i) => { a.pmid = String(50000000 + i); });
-  const h = renderIndex([jan, dec], { canonical: "https://www.orthosg.org/literature" });
-  assert.ok(h.includes('href="/literature/2027-01"') && h.includes('href="/literature/2026-12#p-43159339"'));
-  assert.ok(h.indexOf("January 2027") < h.indexOf("December 2026"));
-});
-
-test("Finals and the digest store nothing until the learner asks", () => {
-  const f = rd("finals/finals.js"), l = rd("tools/literature/lib.mjs");
+test("Finals stores nothing until the learner asks", () => {
+  const f = rd("finals/finals.js");
   assert.match(f, /if \(keeping\(\)\) localStorage\.setItem/);
-  assert.match(l, /if\(keep\.checked\)localStorage\.setItem/);
 });
 
 test("Finals prompts give no rating without an answer and claim no official mark", () => {

@@ -34,9 +34,9 @@ test("missing steps are omitted, never filled in", () => {
   assert.doesNotMatch(sc, /class="ls-k">\d Film/);
   assert.match(sc, /class="ls-k">1 Measure/);
   // an unapproved card gives no lesson at all
-  assert.equal(lessonOf({ id: "x", title: "X", lab: "/lab/draw-the-line/", viva_card: "paediatric-elbow-fractures" }, { cards: viva.cards.map((c) => ({ ...c, approved: false })), papers: [] }), null);
+  assert.equal(lessonOf({ id: "x", title: "X", lab: "/lab/draw-the-line/", viva_card: "paediatric-elbow-fractures" }, { cards: viva.cards.map((c) => ({ ...c, approved: false })) }), null);
   // a topic with a viva but no drill gives no lesson either
-  assert.equal(lessonOf({ id: "x", title: "X", viva_card: "paediatric-elbow-fractures" }, { cards: viva.cards, papers: [] }), null);
+  assert.equal(lessonOf({ id: "x", title: "X", viva_card: "paediatric-elbow-fractures" }, { cards: viva.cards }), null);
 });
 
 test("every page carries the banner, the shared shell and links that resolve", () => {
@@ -81,18 +81,20 @@ test("the learner page holds no answers; the tutor page copies the approved card
   }
 });
 
-test("the source step names the study year, never 'recent', and a withheld summary is said to be withheld", () => {
+test("the source step names the study year, never 'recent', and a paper without a summary says so", () => {
   for (const id of ids) {
     const h = rd(`lesson/${id}/index.html`), m = h.match(/<p class="ls-k">\d Source<\/p>\s*<h2><a href="([^"]+)">([^<]+)<\/a><\/h2>\s*<p class="ls-note">([^<]+)/);
     if (!m) continue;
     assert.doesNotMatch(m[2], /\brecent\b/i, id);
-    if (m[1].startsWith("/literature/")) { assert.match(m[2], /\b(19|20)\d\d\b/, id); assert.match(m[3], /Citation only|limitations/, id); }
+    const src = reg.topics.find((t) => t.id === id).source;
+    if (src) { assert.equal(m[1], `https://pubmed.ncbi.nlm.nih.gov/${src.pmid}/`, id); assert.match(m[2], /\b(19|20)\d\d\b/, id); assert.match(m[3], /^Citation only/, id); }
   }
+  assert.equal(reg.lesson.steps.at(-1).href, reg.topics.find((t) => t.id === "supracondylar").source.href, "the route and the lesson end on the same paper");
   assert.doesNotMatch(JSON.stringify(reg.lesson), /recent/i);
 });
 
 test("renders the same way from the same records, so the tutor view and print copy never drift from the lesson", () => {
-  const L = lessonOf(reg.topics.find((t) => t.id === "supracondylar"), { cards: viva.cards, papers: [] });
+  const L = lessonOf(reg.topics.find((t) => t.id === "supracondylar"), { cards: viva.cards });
   assert.equal(renderLesson(L, "https://www.orthosg.org"), renderLesson(L, "https://www.orthosg.org"));
   assert.match(renderTutor(L, "https://www.orthosg.org"), /data-print hidden/);
 });
@@ -119,12 +121,11 @@ test("progress stays in this tab: sessionStorage only, Repeat clears it, print o
   assert.equal(store.size, 0); assert.equal(els["[data-ls-next]"].href, "/s0");
 });
 
-test("search finds every lesson and its tutor view, and literature citations without levels", () => {
+test("search finds every lesson and its tutor view", () => {
   const data = JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/, ""));
   assert.deepEqual(data.lessons.map((l) => l.id).sort(), ids);
   for (const l of data.lessons) assert.ok(existsSync(join(ROOT, l.href, "index.html")) && existsSync(join(ROOT, l.tutor, "index.html")), l.id);
   const s = rd("search.js");
   assert.match(s, /OSG\.lessons \|\| \[\]\)\.forEach/);
   assert.match(s, /const ORDER = \[[^\]]*'Lessons'/, "a group missing from ORDER is never shown");
-  for (const p of data.papers.filter((x) => x.cited)) assert.ok(!("level" in p) && !("design" in p), p.pmid);
 });

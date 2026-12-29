@@ -1,5 +1,5 @@
 // How OrthoSG names itself and its editor in structured data. One source: content/site/registry.json ("entity").
-// Used by tools/site/build.mjs and tools/literature/lib.mjs. States no affiliation, award or qualification.
+// Used by tools/site/build.mjs. States no affiliation, award or qualification.
 import { readFileSync } from "node:fs";
 
 export const ENTITY = JSON.parse(readFileSync(new URL("../../content/site/registry.json", import.meta.url), "utf8")).entity;

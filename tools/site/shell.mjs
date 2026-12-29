@@ -1,6 +1,5 @@
 // OrthoSG shared shell markup. One source for the safety banner, the main navigation and the search button,
-// used by tools/site/build.mjs (Practice Lab, Finals, Research, 404, Home and About) and by
-// tools/literature/lib.mjs (Literature pages). Navigation entries live in content/site/registry.json ("nav").
+// used by tools/site/build.mjs for every public page. Navigation entries live in content/site/registry.json ("nav").
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +17,7 @@ export const NAV = (() => {
   return nav;
 })();
 
-// the nav section a page belongs to: "literature/2026-12/index.html" -> "/literature"
+// the nav section a page belongs to: "research/index.html" -> "/research"
 // pages served under another path by a vercel.json rewrite count under that path: "calc/index.html" -> "/tools"
 const SERVED_AS = Object.fromEntries((JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8")).rewrites ?? []).map((r) => [r.destination.replace(/^\/+/, ""), r.source.replace(/\/$/, "")]));
 export const sectionOf = (file) => {
@@ -28,6 +27,9 @@ export const sectionOf = (file) => {
 
 const SEARCH_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 export const SEARCH_BUTTON = (cls) => `<button type="button" class="${cls}" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">${SEARCH_ICON}<span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>`;
+
+// a link off the site carries rel, as elsewhere
+export const EXT = (href) => (/^https?:/.test(href) ? ' rel="noopener noreferrer"' : "");
 
 // the shared header for every section page
 export const shellHeader = (current) => `<header class="osg-shell">
@@ -78,7 +80,7 @@ export const lessonRoute = (file) => {
   <div class="osg-route-in">
     <h2 id="osg-route-h">${esc(LESSON.title)}</h2>
     <p>Step ${at + 1} of ${LESSON.steps.length}.${LESSON.steps[at + 1] ? ` Next: ${esc(LESSON.steps[at + 1].kind.toLowerCase())}.` : ""}</p>
-    <ol>${LESSON.steps.map((s, i) => `<li${i === at ? ' aria-current="step"' : i === at + 1 ? ' class="next"' : ""}><small>${i + 1} ${esc(s.kind)}</small>${i === at ? `<b>${esc(s.label)}</b>` : `<a href="${esc(s.href)}">${esc(s.label)}</a>`}</li>`).join("")}</ol>${LESSON.hub ? `
+    <ol>${LESSON.steps.map((s, i) => `<li${i === at ? ' aria-current="step"' : i === at + 1 ? ' class="next"' : ""}><small>${i + 1} ${esc(s.kind)}</small>${i === at ? `<b>${esc(s.label)}</b>` : `<a href="${esc(s.href)}"${EXT(s.href)}>${esc(s.label)}</a>`}</li>`).join("")}</ol>${LESSON.hub ? `
     <p class="osg-route-hub"><a href="${esc(LESSON.hub)}">Lesson overview, progress and tutor view</a></p>` : ""}
   </div>
 </nav>`;
