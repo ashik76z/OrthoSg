@@ -25,9 +25,10 @@ html:not(.ss-js) .ss-stage{display:none}html:not(.ss-js) .ss-wrap{display:block;
 #main h3{font:600 16px/1.4 var(--osg-sans);margin:28px 0 6px}
 #main p{margin:0 0 1.05em;max-width:34em}
 #main .ss-lead{font-size:1.16em;line-height:1.5}
-.ss-aim{border:1px solid var(--osg-line);border-left:3px solid var(--osg-teal);background:var(--osg-teal-soft);border-radius:var(--osg-r);padding:16px 18px;margin:0 0 26px;max-width:36em}
+.ss-aim{border:1px solid var(--osg-line);border-left:3px solid var(--osg-teal);background:var(--osg-teal-soft);border-radius:var(--osg-r);padding:16px 18px;margin:26px 0;max-width:36em}
 #main .ss-aim h2{font:600 14px/1.4 var(--osg-sans);letter-spacing:0;color:var(--osg-teal-ink);margin:0 0 2px}#main .ss-aim p{font:400 17px/1.5 var(--osg-sans);margin:0 0 12px}#main .ss-aim p:last-child{font-size:15px;margin:0}.ss-aim a{color:var(--osg-teal-ink)}
 .ss-take{margin:0;padding-left:1.4em;max-width:34em}.ss-take li{margin-bottom:16px;padding-left:4px}.ss-take b{font-weight:600}
+#main .ss-next{border-left:3px solid var(--osg-teal);background:var(--osg-teal-soft);border-radius:var(--osg-r);padding:14px 18px;margin:26px 0 0;max-width:34em}
 .ss-reports{margin:26px 0;padding:0;list-style:none;border-top:1px solid var(--osg-line)}
 .ss-reports li{border-bottom:1px solid var(--osg-line);padding:14px 0;max-width:34em}
 .ss-reports b{display:block;font:600 14px/1.4 var(--osg-sans);color:var(--osg-slate)}

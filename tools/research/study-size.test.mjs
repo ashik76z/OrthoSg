@@ -35,8 +35,8 @@ test('every number in the words is the number the model gives', () => {
 
 test('still figures and results table are current', () => { execFileSync('node', ['tools/research/study-size.build.mjs', '--check']); assert.equal(html.match(/<figure class="ss-still">/g).length, 5); });
 
-test('the aim and the question open the page, and the answer and takeaways close it', () => {
-  const at = ['<h1', 'What this example shows', 'The question to answer', 'class="ss-reports"', 'id="before"', 'id="takeaways"', 'The answer.', 'id="notes"'].map((k) => html.indexOf(k));
+test('the puzzle comes first, then the aim and question; the answer, takeaways and one question to use close it', () => {
+  const at = ['<h1', 'class="ss-reports"', 'What this example shows', 'The question to answer', 'id="before"', 'id="takeaways"', 'The answer.', 'how big a difference could this study have missed?', 'id="notes"'].map((k) => html.indexOf(k));
   assert.ok(at.every((v, i) => v > 0 && (!i || v > at[i - 1])), at.join()); assert.equal(html.match(/<ol class="ss-take">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 5);
 });
 
