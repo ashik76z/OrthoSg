@@ -24,7 +24,7 @@ html.gm-on .osg-bar,html.gm-on .osg-foot{display:none}
 html.gm-on .osg-shell{border-bottom:0}
 
 /* score bar: solid enough to read over any scene */
-.gm-hud{position:absolute;inset:0;pointer-events:none;padding:10px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template:"score tools" auto "wave wave" auto "." 1fr/1fr auto;gap:8px;font-variant-numeric:tabular-nums}
+.gm-hud{align-items:start;position:absolute;inset:0;pointer-events:none;padding:10px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template:"score tools" auto "wave wave" auto ". ." 1fr/1fr auto;gap:8px;font-variant-numeric:tabular-nums}
 .gm-chip{background:rgb(11 22 40 / .86);border:1px solid var(--osg-dark-line);border-radius:var(--osg-r);padding:5px 12px;min-height:44px;display:inline-flex;align-items:center;gap:10px}
 .gm-chip small{font-size:13px;color:var(--osg-on-dark-muted)}
 .gm-chip b{font:600 20px/1 var(--osg-mono);color:#fff}
@@ -42,6 +42,7 @@ html.gm-on .osg-shell{border-bottom:0}
 
 .gm-sight{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;color:#fff;filter:drop-shadow(0 0 2px var(--osg-dark)) drop-shadow(0 0 1px var(--osg-dark))}
 .gm-sight.wait{opacity:.55}
+html:not(.gm-on) .gm-sight{display:none}
 .gm-live .gm-view{cursor:none}
 .gm-pop{position:absolute;transform:translate(-50%,-50%);font:600 19px/1 var(--osg-mono);color:#fff;text-shadow:0 0 5px var(--osg-dark),0 1px 2px var(--osg-dark);pointer-events:none;opacity:0}
 .gm-pop.on{animation:gm-pop .8s ease-out}
