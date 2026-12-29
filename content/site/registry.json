@@ -211,6 +211,13 @@
       ]
     }
   ],
+  "essay": {
+    "_note": "The interactive essay under Research. Linked from the Research page (by hand), Home's list, site search and the sitemap; not in the menu or footer.",
+    "title": "The difference that went missing",
+    "href": "/research/study-size/",
+    "short": "Why a small study can miss a real difference",
+    "summary": "Interactive essay on study size: sample size, power, P values and confidence intervals"
+  },
   "play": {
     "_note": "The games. Listed in site search and the sitemap only: never in the menu, the footer's Learn list or Home's list, which hold teaching pages.",
     "title": "3D Arcade Games",

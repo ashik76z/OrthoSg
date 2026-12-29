@@ -46,9 +46,10 @@ test('made-up data is said plainly, and nothing clinical is taught', () => {
   assert.doesNotMatch(main, /\b(patients?|fractures?|surgery|surgical|treatments?|diagnos\w*|X-rays?|radiograph\w*|dose|hospital)\b/i);
 });
 
-test('the page is unlisted, self-contained and stores nothing', () => {
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-  for (const f of ['sitemap.xml', 'site-data.js', 'sw.js', 'index.html', 'about.html', 'research/index.html']) assert.doesNotMatch(rd(f), /study-size/, f);
+test('the page is linked from Research, Home, search and the sitemap, is self-contained and stores nothing', () => {
+  assert.doesNotMatch(html, /noindex/);
+  for (const f of ['sitemap.xml', 'site-data.js', 'index.html', 'research/index.html']) assert.equal(rd(f).match(/\/research\/study-size\//g)?.length, 1, f);
+  for (const f of ['index.html', 'viva/index.html']) for (const t of ['header', 'footer']) assert.doesNotMatch(rd(f).match(new RegExp(`<${t}[\\s\\S]*?</${t}>`))[0], /study-size/, `${f} ${t}`);
   for (const f of ['data.js', 'model.js', 'scene.js', 'app.js']) assert.doesNotMatch(rd(DIR + f), /localStorage|sessionStorage|document\.cookie|fetch\(|import\(|https?:/, f);
   const out = [...html.matchAll(/<a href="(https?:[^"]+)"/g)].map((m) => m[1]); assert.equal(out.filter((u) => u.startsWith('https://doi.org/')).length, 5);
   assert.ok(S.throws.length === 200);
