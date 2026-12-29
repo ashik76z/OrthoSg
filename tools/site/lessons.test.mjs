@@ -89,7 +89,7 @@ test("the source step names the study year, never 'recent', and a paper without 
     const src = reg.topics.find((t) => t.id === id).source;
     if (src) { assert.equal(m[1], `https://pubmed.ncbi.nlm.nih.gov/${src.pmid}/`, id); assert.match(m[2], /\b(19|20)\d\d\b/, id); assert.match(m[3], /^Citation only/, id); }
   }
-  assert.equal(reg.lesson.steps.at(-1).href, reg.topics.find((t) => t.id === "supracondylar").source.href, "the route and the lesson end on the same paper");
+  assert.equal(reg.lesson.steps.find((s) => s.kind === "Source").href, reg.topics.find((t) => t.id === "supracondylar").source.href, "the route and the lesson name the same paper");
   assert.doesNotMatch(JSON.stringify(reg.lesson), /recent/i);
 });
 

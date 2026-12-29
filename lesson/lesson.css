@@ -1,5 +1,6 @@
 /* OrthoSG lessons and tutor views. Values from /tokens.css. One clear next action, visible progress, restrained motion. */
 .ls{width:min(860px,calc(100% - 40px));margin:0 auto;padding:clamp(24px,4vw,48px) 0 64px;color:var(--osg-ink)}
+body{margin:0;background:var(--osg-paper);color:var(--osg-ink);font:400 17px/1.6 var(--osg-sans)}
 .ls h1{font:400 clamp(32px,4.4vw,50px)/1.1 var(--osg-serif);margin:6px 0 0}
 .ls h2{font:400 24px/1.25 var(--osg-serif);margin:0}
 .ls-lede{font-size:19px;color:var(--osg-slate);max-width:60ch;margin:14px 0 0}

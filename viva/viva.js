@@ -156,7 +156,15 @@
 
   // "how sure are you?" comes before the evidence: the first choice opens it, brings in the next prompt and then stands
   const SURE = [["guessing", "Guessing"], ["fairly", "Fairly sure"], ["certain", "Certain"]];
-  const steps = [];
+  const steps = [], reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  // "Next question" brings the next prompt up under the site header (and the timer, when it is running) and moves focus to it.
+  // It moves only when pressed, and jumps instead of scrolling when reduced motion is on.
+  const goTo = (box) => {
+    const h = (e) => (e ? e.offsetHeight : 0), bar = $("v-timer");
+    const over = h(document.querySelector(".osg-shell")) + (bar.classList.contains("on") ? h(bar) : 0) + 16;
+    scrollTo({ top: box.getBoundingClientRect().top + scrollY - over, behavior: reduced.matches ? "auto" : "smooth" });
+    box.tabIndex = -1; box.focus({ preventScroll: true });
+  };
   const step = (box, i) => {
     const t = TARGETS[i], last = i === TARGETS.length - 1;
     const ask = el("div", null, "v-sure"), q = el("p", "Before you check: how sure are you of that answer?", "v-sure-q"); q.id = `v-sure-${i}`;
@@ -165,6 +173,9 @@
     const open = el("div", null, "v-open"); open.hidden = true;
     const ev = evidence(t); if (ev) open.append(ev);
     open.append(check(t), markRow(i, label(i)));
+    const go = el("button", last ? "Go to your review" : "Next question", "v-btn v-next"); go.type = "button";
+    go.addEventListener("click", () => goTo(last ? document.querySelector(".v-result") : steps[i + 1]));
+    open.append(go);
     SURE.forEach(([key, name]) => {
       const b = el("button", name, "v-btn alt"); b.type = "button"; b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => {
@@ -186,7 +197,7 @@
   const qs = $("v-qs");
   card.questions.forEach((x, i) => {
     const li = el("li");
-    li.append(el("span", `${STAGE[i]} · ${x.type === "basic_science" ? "Basic science" : "Clinical"}`, "v-type"), el("p", x.prompt, "v-prompt"));
+    li.append(el("span", `Question ${i + 1} of ${TARGETS.length} · ${STAGE[i]} · ${x.type === "basic_science" ? "Basic science" : "Clinical"}`, "v-type"), el("p", x.prompt, "v-prompt"));
     li.append(frame(frameKey(x, i)));
     step(li, i);
     qs.append(li);

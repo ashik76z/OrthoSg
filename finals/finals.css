@@ -65,9 +65,10 @@ html:not(.js) .actions{display:none}
 
 @media(max-width:900px){
   .js .builder{grid-template-columns:1fr}
-  .js .formats{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #2a3a55;padding:0;scrollbar-width:none}
-  .formats button{border-left:0;border-bottom:3px solid transparent;white-space:nowrap;padding:12px 16px}
-  .formats button[aria-selected=true]{border-bottom-color:var(--amber)}
+  /* every format stays in view: a grid of names, not a strip that hides most of them off the side */
+  .js .formats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-right:0;border-bottom:1px solid #2a3a55;padding:6px 0}
+  .formats button{align-content:center;padding:6px 12px}
+  .f-name{font-size:15px;line-height:1.3}
   .f-for{display:none}
   .habits{grid-template-columns:1fr;gap:24px}
 }
