@@ -9,7 +9,9 @@ sitemap; `tools/site/archived.test.mjs` checks that. The repository is public, s
 | SCFE pinning simulator | `/lab/scfe-pinning/` | 29 Dec 2026 | `5c7710c` |
 | Literature digest | `/literature` and `/literature/2026-12` | 29 Dec 2026 | `583361c` |
 | Practice games | `/games` and its ten games | 29 Dec 2026 | `583361c` |
+| Elbow radiograph on Home | the opening of `/` | 29 Dec 2026 | `040bcda` |
 
+- `home`: the radiograph that opened Home, with its credit, licence and the markup that showed it.
 - `atlas/site`: the pages as they were. `atlas/lessons`: the four generated lessons and tutor views that opened on an Atlas page.
 - `atlas/tools`, `scfe-pinning/pinning.test.mjs`: builders and tests. They keep their old relative paths, so they run only after a restore.
 - `literature/site`, `content`, `tools`: the pages, their data, and the builder with its runbook. `literature/workflows`: the sign-off and checking jobs, inactive here.

@@ -4,7 +4,7 @@
 //   content/about/changelog.json (change log).
 // Writes:
 //   site-data.js                      runtime data for the Daily Round, journeys, previews and search
-//   index.html  blocks: lesson, week, seo, entity
+//   index.html  blocks: week, more, seo, entity
 //   about.html  block: log
 //   every public page: the shared header (safety banner, main navigation from registry "nav", search button)
 //                      via tools/site/shell.mjs; Home and About included, plus the shared footer and the lesson route
@@ -135,7 +135,7 @@ const data = {
     { label: "Research integrity and identifiers", href: "/research#integrity" }, { label: "Statistics helper", href: "/research#stats" },
   ],
   about: [
-    { label: "Why OrthoSG exists", href: "/about.html#ch2" }, { label: "The editor", href: "/about.html#ch3" },
+    { label: "What OrthoSG is", href: "/about.html#ch2" }, { label: "The editor", href: "/about.html#ch3" },
     { label: "How content is checked", href: "/about.html#ch6" }, { label: "Change log", href: "/about.html#ch7" },
     { label: "Report an error or suggest a topic", href: FORM },
   ],
@@ -158,15 +158,17 @@ const splice = (text, name, body, file) => {
 
 const out = new Map();
 let home = rd("index.html");
-home = splice(home, "lesson", `  <h2 id="lesson-h">${esc(LESSON.title)}</h2>
-  <p>Measure it, argue it, then check the evidence.</p>
-  <ol>
-${LESSON.steps.map((x, i) => `    <li><small>${i + 1} ${esc(x.kind)}</small><a href="${esc(x.href)}"${EXT(x.href)}>${esc(x.label)}</a></li>`).join("\n")}
-  </ol>${LESSON.hub ? `\n  <p><a class="ed-lesson-hub" href="${esc(LESSON.hub)}">Lesson overview, progress and tutor view</a></p>` : ""}`, "index.html");
-// this week: /week.js names the card and a related drill from site-data.js; these links stand on their own if it cannot
-home = splice(home, "week", `  <h2 id="week-h">This week</h2>
-  <a id="wk-viva" href="/viva">This week’s viva</a>
-  <a id="wk-drill" href="/lab/draw-the-line/">Drill: Draw the line</a>`, "index.html");
+// this week: /week.js names the card from site-data.js; the link stands on its own if it cannot
+home = splice(home, "week", `    <p><a id="wk-viva" href="/viva">This week’s viva</a></p>`, "index.html");
+// everything the three cards do not link: each visible resource, each lesson and About, so a new section cannot be left off Home
+const CARDS = new Set(["/viva", "/finals", "/research"]);
+const more = [...resources.filter((r) => !CARDS.has(r.href)).map((r) => ({ label: r.title, short: r.short ?? fail(`resource ${r.id}: short missing (the line beside it on Home)`), href: r.href })),
+  ...lessons.map((L) => ({ label: `Lesson: ${L.title}`, short: `${word(L.steps.length + 1)} steps`, href: `/lesson/${L.id}/` })),
+  { label: "About OrthoSG", short: "Who runs it and how content is checked", href: "/about.html" }];
+home = splice(home, "more", `  <h2 id="more-h">Everything else</h2>
+  <ul>
+${more.map((m) => `    <li><a href="${esc(m.href)}">${esc(m.label)}</a> <span>${esc(m.short)}</span></li>`).join("\n")}
+  </ul>`, "index.html");
 const LD = "https://schema.org";
 const entityHead = (title, graph) => `<meta name="description" content="${esc(ENTITY.sentence)}">
 <meta property="og:title" content="${esc(title)}">
@@ -174,7 +176,7 @@ const entityHead = (title, graph) => `<meta name="description" content="${esc(EN
 ${ldTag({ "@context": LD, "@graph": graph })}`;
 const titleOf = (h, f) => dec((h.match(/<title>([^<]+)<\/title>/) ?? fail(`${f}: title`))[1]);
 home = splice(home, "seo", entityHead(titleOf(home, "index.html"), [siteNode, editorNode]), "index.html");
-home = splice(home, "entity", `    <p class="ed-owner">${esc(ENTITY.sentence)} No account needed. <a href="/about.html#ch3">Who is responsible for this site</a></p>`, "index.html");
+home = splice(home, "entity", `  <p>${esc(ENTITY.sentence)} <a href="/about.html#ch3">Who is responsible for this site</a></p>`, "index.html");
 out.set("index.html", home);
 
 let about = rd("about.html");

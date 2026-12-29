@@ -33,12 +33,12 @@ test("no served file names an archived address: pages, scripts, styles, search d
   assert.doesNotMatch(rd("lab/draw-the-line/ui.js"), /\bs\.(href|via)\b(?! *,)/, "the drill must not link to the archived page");
 });
 
-test("/games is a placeholder only: noindex, one file, and nothing on the site points to it", () => {
+test("/games is a placeholder only: noindex, one file, and only Home links to it", () => {
   assert.deepEqual(readdirSync(join(ROOT, "games")), ["index.html"]);
   const h = rd("games/index.html");
   assert.match(h, /<meta name="robots" content="noindex">/);
   assert.doesNotMatch(h, /<script>|<canvas|GAMES/);
-  for (const f of text.filter((x) => x !== "games/index.html")) assert.doesNotMatch(rd(f), /["'`(]\/games\b|orthosg\.org\/games\b/, f);
+  for (const f of text.filter((x) => !["games/index.html", "index.html"].includes(x))) assert.doesNotMatch(rd(f), /["'`(]\/games\b|orthosg\.org\/games\b/, f);
 });
 
 test("nothing publishes by itself: no scheduled workflow, none that can write to the repository, no literature job", () => {
