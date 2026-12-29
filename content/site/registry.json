@@ -343,7 +343,7 @@
   },
   "lesson": {
     "_note": "One connected lesson. It only links pages that exist; each step's page shows the same list (tools/site/shell.mjs lessonRoute).",
-    "title": "The elbow lesson: three steps",
+    "title": "The elbow lesson: four steps",
     "hub": "/lesson/supracondylar/",
     "steps": [
       {
@@ -363,6 +363,11 @@
         "kind": "Source",
         "label": "Read the 2026 source paper",
         "href": "https://pubmed.ncbi.nlm.nih.gov/43024746/"
+      },
+      {
+        "kind": "Review",
+        "label": "Add this viva to My weak spots",
+        "href": "/lab/weak-spots/?w=viva%3Apaediatric-elbow-fractures"
       }
     ]
   }
