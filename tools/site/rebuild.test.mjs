@@ -78,11 +78,14 @@ test("Research: exposure comes before outcome, and the page states that approval
   assert.match(rd("research/js/app.js"), /assuming approval or waiver is in place/);
 });
 
-test("the elbow lesson shows the same three steps on each page that carries it", () => {
+test("the elbow lesson shows the same four steps, in the lesson page's own order, on each page that carries it", () => {
   const lesson = JSON.parse(rd("content/site/registry.json")).lesson;
+  const own = [...rd("lesson/supracondylar/index.html").matchAll(/<p class="ls-k">\d (\w+)<\/p>/g)].map((m) => m[1]);
+  assert.deepEqual(lesson.steps.map((x) => x.kind), own, "the lesson page and the step list agree");
+  assert.match(rd("lesson/supracondylar/index.html"), new RegExp(`Lesson · ${own.length} steps`));
   for (const s of lesson.steps.filter((x) => x.file)) {
     const nav = rd(s.file).match(/<nav class="osg-route"[\s\S]*?<\/nav>/)[0];
-    assert.match(nav, new RegExp(`Step ${lesson.steps.indexOf(s) + 1} of 3`));
+    assert.match(nav, new RegExp(`Step ${lesson.steps.indexOf(s) + 1} of ${own.length}`));
     for (const o of lesson.steps) if (o !== s) assert.ok(nav.includes(`href="${o.href}"`), `${s.file} -> ${o.href}`);
   }
 });

@@ -193,3 +193,12 @@ test("the learner chooses the assistant: the same three addresses as /finals, an
   assert.equal(at("viva/index.html").length, 3); assert.deepEqual(at("viva/index.html"), at("finals/index.html"));
   assert.doesNotMatch(rd("viva/viva.js"), /\bfetch\(|XMLHttpRequest|sendBeacon/);
 });
+
+test("the learner always sees which of the six questions they are on, and one press leads to the next", () => {
+  const js = rd("viva/viva.js");
+  assert.match(js, /`Question \$\{i \+ 1\} of \$\{TARGETS\.length\} · /);
+  assert.match(rd("viva/index.html"), /id="v-dist-box" hidden><span class="v-label">Question 6 of 6 · For distinction</);
+  assert.match(js, /"Go to your review" : "Next question"/);
+  assert.match(js, /behavior: reduced\.matches \? "auto" : "smooth"/, "no scrolling movement when reduced motion is on");
+  assert.equal(js.match(/\bgoTo\(/g).length, 1, "the page moves only when the button is pressed");
+});
