@@ -25,7 +25,9 @@ A PubMed URL must match its PMID. Never add a DOI or PMID from memory.
 
 ## Self-marking
 
-Learners mark each answer on the closed 4 to 8 viva scale. The lowest mark sets when to try the card again (4: 2 days, 5: 4, 6: 7, 7: 14, 8: 28). Marks stay in memory unless the learner ticks "Keep my marks on this device"; then only card slug, date, marks and due date are kept in localStorage. Nothing leaves the browser.
+Prompts open one at a time. The learner answers aloud and says how sure they are (guessing, fairly sure, certain); that opens the evidence for that prompt and shows the next one. The exam angle and the common unsafe answer wait until all six are answered. How sure they were is used for one line in the review ("You were certain about question 2 but marked it 5") and is never stored.
+
+Learners mark each answer on the closed 4 to 8 viva scale. The lowest mark sets when to try the card again (4: 2 days, 5: 4, 6: 7, 7: 14, 8: 28). Marks stay in memory unless the learner ticks "Keep my reviews on this device"; then only card slug, date (Singapore), marks and due date are kept in localStorage. Unticking deletes the reviews of every card. Nothing leaves the browser.
 
 ## Marking guides (pilot)
 

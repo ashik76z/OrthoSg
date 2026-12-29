@@ -37,7 +37,7 @@
 <main id="main">
 <section class="wrap intro" aria-labelledby="title">
   <h1 id="title">Paediatric viva practice</h1>
-  <p class="lede">Fictional FRCS (Tr &amp; Orth) stations. Answer aloud, then check the evidence.</p>
+  <p class="lede">Fictional FRCS (Tr &amp; Orth) stations. Answer aloud, say how sure you are, then check the evidence.</p>
   <p class="v-jump"><a href="#v-all-h">Find another topic</a></p>
 </section>
 <div class="wrap v-layout">
@@ -46,42 +46,55 @@
   <p class="v-kicker" id="v-week">Weekly viva card</p>
   <h2 id="v-title"></h2>
   <div class="v-stem"><span class="v-label">Case</span><p id="v-stem"></p></div>
+  <div class="v-timer" id="v-timer" role="group" aria-label="Timer">
+    <span class="v-clock" id="v-clock" aria-live="off">1:00</span>
+    <button type="button" class="v-btn" id="v-start">Start</button>
+    <button type="button" class="v-btn alt" id="v-reset">Reset</button>
+    <label class="v-mode"><input type="radio" name="v-mode" value="60" checked> 60 s a question</label>
+    <label class="v-mode"><input type="radio" name="v-mode" value="300"> 5 min station</label>
+    <p class="v-hint">Start the clock and answer aloud.</p>
+    <p class="v-done" id="v-done" role="status"></p>
+  </div>
   <p class="v-status" id="v-status"></p>
   <p class="v-feedback" id="v-feedback"></p>
+  <ol class="v-qs" id="v-qs"></ol>
+  <div class="v-dist" id="v-dist-box" hidden><span class="v-label">For distinction</span><p id="v-dist"></p></div>
   <details class="v-scale" id="v-scale-box">
     <summary>The 4 to 8 scale used with marking guides</summary>
     <p>The exit viva runs about five minutes a topic and climbs from an opening question to core competence, then to higher-order discussion. A closed scale is used for each answer:</p>
     <dl id="v-scale"></dl>
     <p class="v-src">Scale and structure as described in <a href="https://assets.cambridge.org/97811087/22155/excerpt/9781108722155_excerpt.pdf" rel="noopener noreferrer">Postgraduate Orthopaedics (Cambridge University Press), sample chapter</a>. Descriptors here are our summary, not the official wording. This card cannot predict an exam result.</p>
   </details>
-  <ol class="v-qs" id="v-qs"></ol>
-  <div class="v-dist" id="v-dist-box"><span class="v-label">For distinction</span><p id="v-dist"></p></div>
-  <div class="v-tools" role="group" aria-label="Practice tools">
-    <div class="v-timer">
-      <span class="v-clock" id="v-clock" aria-live="off">1:00</span>
-      <button type="button" class="v-btn" id="v-start">Start</button>
-      <button type="button" class="v-btn alt" id="v-reset">Reset</button>
-      <label class="v-mode"><input type="radio" name="v-mode" value="60" checked> 60 s a question</label>
-      <label class="v-mode"><input type="radio" name="v-mode" value="300"> 5 min station</label>
-      <span class="v-sr" id="v-done" aria-live="polite"></span>
-    </div>
-    <button type="button" class="v-btn alt" id="v-copy">Copy examiner prompt</button>
-    <span class="v-sr" id="v-copied" aria-live="polite"></span>
-  </div>
   <section class="v-result" aria-labelledby="v-result-h">
     <h3 id="v-result-h">Your review</h3>
     <p id="v-summary" aria-live="polite">Review each answer after you give it. The weakest one sets when to try this card again.</p>
     <label class="v-keep"><input type="checkbox" id="v-unsafe"> I said something unsafe (our own study flag: try again in 2 days)</label>
-    <label class="v-keep"><input type="checkbox" id="v-keep"> Keep my review on this device (stored only in this browser)</label>
-    <button type="button" class="v-btn alt" id="v-forget" hidden>Forget my review</button>
+    <label class="v-keep"><input type="checkbox" id="v-keep"> Keep my reviews on this device, for all cards (stored only in this browser). Unticking deletes them all.</label>
+    <button type="button" class="v-btn alt" id="v-forget" hidden>Forget all my viva reviews</button>
   </section>
-  <details class="v-drawer" id="v-evidence">
+  <section class="v-talk" aria-labelledby="v-talk-h">
+    <h3 id="v-talk-h">Want to talk it through?</h3>
+    <p>Copy the examiner prompt, then paste it into a new chat in the assistant you prefer:</p>
+    <div class="v-ask">
+      <button type="button" class="v-btn alt" id="v-copy">Copy examiner prompt</button>
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+      <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a>
+      <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
+    </div>
+    <span class="v-sr" id="v-copied" aria-live="polite"></span>
+    <p class="v-src">These are separate from OrthoSG, and their answers are not reviewed here. Never enter patient details.</p>
+  </section>
+  <details class="v-drawer" id="v-evidence" hidden>
     <summary>After you answer: exam angle, safety trap and references</summary>
-    <p class="v-angle"><span class="v-label">Exam angle</span> <span id="v-angle"></span></p>
-    <p><span class="v-label">Common unsafe answer</span> <span id="v-trap"></span></p>
+    <p id="v-wait">The exam angle and the common unsafe answer appear after your sixth answer.</p>
+    <div id="v-end" hidden>
+      <p class="v-angle"><span class="v-label">Exam angle</span> <span id="v-angle"></span></p>
+      <p><span class="v-label">Common unsafe answer</span> <span id="v-trap"></span></p>
+    </div>
     <p class="v-src">Each reference was opened and checked against the question it supports. &ldquo;Partial&rdquo; means it supports part of the question only. Summaries are ours, not the authors&rsquo;.</p>
     <ol id="v-refs" class="v-refs"></ol>
   </details>
+<p class="v-sr" id="v-said" role="status"></p>
 </article><section class="v-all" aria-labelledby="v-all-h">
   <h2 id="v-all-h">Find a reviewed topic</h2>
   <label for="v-search">Search paediatric viva topics</label>
