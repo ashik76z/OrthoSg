@@ -7,7 +7,7 @@ It is a static HTML, CSS and JavaScript site with no build step, package depende
 ## Files
 
 ```text
-index.html       Homepage: a launchpad. Three cards (Viva & Finals, Research, Games) and a generated list of every other section
+index.html       Homepage: a launchpad. Three cards (Viva & Finals, Research, 3D games) and a generated list of every other section
 about.html       compact owner and independence statement, review labels, expandable details
 home.css         Shared base (tokens, header, footer, search, film) and homepage styles; loaded by index and about
 home-motion.css/.js  Homepage motion only (off with reduced motion)
@@ -41,7 +41,17 @@ Counts in summaries ("Eleven prompts") are written by the build from these files
 3. Daily Round viva topic: add a topic exactly as written on /finals to `daily.viva_topics`.
 4. Run `node tools/site/build.mjs` and commit the regenerated `index.html`, `about.html` and `site-data.js`.
 
-`/games` is a noindex placeholder until new games are ready. Only the Games card on Home links to it; it is deliberately not in the registry, navigation, search or sitemap. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
+`/games` lists the 3D games (see below). Only the Games card on Home links to it; it is deliberately not in the registry, navigation, search or sitemap. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
+
+## 3D games
+
+Just for fun: no teaching, no clinical words, no assessment. Everything is drawn and sounded in code, with no model, picture or sound files.
+
+- `games/<game>/rules.js`: the whole game as plain calculation, in fixed steps of 1/60 s. `scene.js`: models and light. `controls.js`: mouse, touch, keys. `main.js`: score bar, words, sounds.
+- `games/kit/`: what games share. `run.js` (start, loop, pause, end), `stage.js` (renderer, lowers its resolution on slow devices), `build.js`, `sound.js`, `best.js` (the only file that stores anything, after a tick), `selfcheck.js`.
+- `games/three/`: a small build of Three.js r187. Its README says how it is made; `tools/arcade/bundle.json` records its fingerprint.
+- `#check` on a game's address offers a one-minute self-check of frame rate and errors (shown by default on previews). `#layout` runs a game without drawing, to test the page in a browser that has no 3D graphics.
+- `node --test tools/arcade/*.test.mjs` plays the rules and presses the page's buttons. How a game looks, sounds and feels still needs a person.
 
 ## Editorial maintenance
 - Keep Home and About compact; no new carousel, animation library or content feed. Preserve the existing clinical approval statements and sources.

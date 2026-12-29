@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Rat Sharpshooting · OrthoSG</title>
+  <link rel="canonical" href="https://www.orthosg.org/games/rat-sharpshooting/">
+  <meta name="description" content="A short 3D arcade game: fire corks at wind-up tin rats in a toy workshop. Just for fun.">
+  <meta name="robots" content="noindex"><meta name="theme-color" content="#0b1628">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/editorial.css">
+  <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/search.css">
+  <script src="/shell.js" defer></script>
+  <script src="/search.js" defer></script>
+  <script src="/_vercel/insights/script.js" defer></script>
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/games/games.css">
+  <script src="/games/rat-sharpshooting/main.js" type="module"></script>
+</head>
+<body>
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/viva">FRCS &amp; Viva</a><a href="/finals">Finals</a><a href="/tools">Tools</a><a href="/research">Research</a><a href="/about.html">About</a></nav>
+    <button type="button" class="find osg-find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+  </div>
+</header>
+<main id="main" class="gm">
+<section class="gm-stage" id="stage" aria-label="Rat Sharpshooting">
+  <div class="gm-view" id="view" tabindex="-1" role="application" aria-label="Game area. Arrow keys aim, Space shoots, P pauses."></div>
+  <div class="gm-hud" id="hud" hidden>
+    <div class="gm-chip gm-score"><small>Score</small><b id="h-score">0</b><span class="gm-by" id="h-by"></span></div>
+    <div class="gm-chip gm-wave"><span id="h-wave">Wave 1</span><span id="h-hits">0 of 8</span><span id="h-time">30 s</span><i id="h-bar"></i></div>
+    <div class="gm-tools">
+      <button type="button" data-do="mute" aria-pressed="false" aria-label="Sound is on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button>
+      <button type="button" data-do="pause" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    </div>
+  </div>
+  <svg class="gm-sight" id="sight" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="23" cy="23" r="14"/><path d="M23 3v11M23 32v11M3 23h11M32 23h11"/><circle cx="23" cy="23" r="1.5" fill="currentColor"/></svg>
+  <p class="gm-toast" id="toast" aria-hidden="true"></p>
+  <p class="gm-say" id="say" role="status"></p>
+  <p class="gm-wait" id="loading" hidden>Loading the 3D scene</p>
+  <p class="gm-count" id="t-check" hidden></p>
+
+  <div class="gm-panel" id="p-start">
+    <div class="gm-box">
+      <h1>Rat Sharpshooting</h1>
+      <p>Wind-up tin rats have the run of the toy workshop. Knock them down with your cork popper.</p>
+      <h3>How to play</h3>
+      <ul class="gm-keys">
+        <li><b>Aim:</b> move the mouse, or use the arrow keys</li>
+        <li><b>Shoot:</b> click, or press <kbd>Space</kbd></li>
+        <li><b>Pause:</b> <kbd>P</kbd> or <kbd>Esc</kbd></li>
+      </ul>
+      <ul class="gm-taps">
+        <li><b>Shoot:</b> tap a rat</li>
+        <li><b>Careful aim:</b> drag the sight, then lift your finger</li>
+      </ul>
+      <ul>
+        <li><b>Each wave:</b> hit the number shown in 30 seconds</li>
+        <li><b>Points:</b> grey 100, copper 200, brass 500. Hits in a row multiply them</li>
+      </ul>
+      <p id="start-best"></p>
+      <noscript><p>This game needs JavaScript, which is switched off in this browser.</p></noscript>
+      <div class="gm-acts"><button type="button" class="gm-main" data-do="play" data-first>Play</button><a href="/games">All games</a><button type="button" data-do="check" hidden>Run self-check (1 minute)</button></div>
+      <p class="gm-note">Just for fun. Nothing here is teaching or assessment. Play is visual, so it can’t be followed with a screen reader; menus and scores can.</p>
+    </div>
+  </div>
+
+  <div class="gm-panel" id="p-none" hidden>
+    <div class="gm-box">
+      <h2>Rat Sharpshooting</h2>
+      <p>This game needs 3D graphics (WebGL), which this browser has switched off or does not support. An up-to-date browser on another device should work.</p>
+      <div class="gm-acts"><a class="gm-main" href="/games" data-first>All games</a></div>
+    </div>
+  </div>
+
+  <div class="gm-panel" id="p-pause" hidden>
+    <div class="gm-box">
+      <h2>Paused</h2>
+      <p id="pause-note"></p>
+      <div class="gm-acts"><button type="button" class="gm-main" data-do="resume" data-first>Resume</button><button type="button" data-do="restart">Restart</button></div>
+      <div class="gm-acts"><button type="button" data-do="mute" aria-pressed="false"><span id="mute-word">Sound: on</span></button><button type="button" data-do="calm" aria-pressed="false">Less motion: off</button><a href="/games">Quit to games</a></div>
+      <p class="gm-note gm-keys">Keys: <kbd>P</kbd> or <kbd>Esc</kbd> pauses and resumes, <kbd>M</kbd> switches the sound.</p>
+    </div>
+  </div>
+
+  <div class="gm-panel" id="p-end" hidden>
+    <div class="gm-box">
+      <h2 id="end-title">Game over</h2>
+      <p class="gm-total" id="end-score">0</p>
+      <dl class="gm-sum"><dt>Best score</dt><dd id="end-best">0</dd><dt>Wave reached</dt><dd id="end-wave"></dd><dt>Accuracy</dt><dd id="end-accuracy"></dd><dt>Longest run of hits</dt><dd id="end-run"></dd></dl>
+      <label class="gm-save"><input type="checkbox" id="save"> Save my best scores on this device</label>
+      <p class="gm-note">Stored only in this browser. Untick to delete them.</p>
+      <div class="gm-acts"><button type="button" class="gm-main" data-do="again" data-first>Play again</button><a href="/games">All games</a></div>
+    </div>
+  </div>
+
+  <div class="gm-panel" id="p-check" hidden>
+    <div class="gm-box">
+      <h2 id="check-title">Self-check</h2>
+      <table><tbody id="check-rows"></tbody></table>
+      <p class="gm-note" id="check-notes"></p>
+      <p class="gm-note">Low Power Mode halves the frame rate on some phones. Nothing here is sent anywhere.</p>
+      <div class="gm-acts"><button type="button" class="gm-main" data-do="back" data-first>Back to the start</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/research">Research</a></li><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2026 OrthoSG. Edited by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>
+</body></html>

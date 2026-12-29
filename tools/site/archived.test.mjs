@@ -13,7 +13,7 @@ const served = []; (function walk(d) { for (const f of readdirSync(d)) { const p
 const text = served.filter((f) => /\.(html|js|css|json|xml|txt|webmanifest)$/.test(f) && !/\/(three|vendor)\//.test(f));
 
 // address on the site -> why it is offline (_archive/README.md)
-const GONE = /\/atlas(?![a-z0-9_-])|\/lab\/scfe-pinning|\/lesson\/(ddh|perthes|physis|scfe)\b|\/literature(?![a-z0-9_-])|\/games\/[a-z0-9]|lit-archive|\/img\/(atlas-|literature-hero|(about-res|home-spot)-(atlas|literature|arcade))/;
+const GONE = /\/atlas(?![a-z0-9_-])|\/lab\/scfe-pinning|\/lesson\/(ddh|perthes|physis|scfe)\b|\/literature(?![a-z0-9_-])|\/games\/(axis-hunter|c-arm-sniper|cast-patrol|cobb-angle-sniper|fracture-or-physis|gait-detective|night-float|ortho-connections|pavlik-fitter|ponseti-sculptor|assets|img)\b|lit-archive|\/img\/(atlas-|literature-hero|(about-res|home-spot)-(atlas|literature|arcade))/;
 // the drill's source list names the Atlas page it was approved with; ui.js does not show the address
 const NAMED = { "lab/draw-the-line/drills.js": "href: '/atlas/ddh'" };
 
@@ -33,12 +33,12 @@ test("no served file names an archived address: pages, scripts, styles, search d
   assert.doesNotMatch(rd("lab/draw-the-line/ui.js"), /\bs\.(href|via)\b(?! *,)/, "the drill must not link to the archived page");
 });
 
-test("/games is a placeholder only: noindex, one file, and only Home links to it", () => {
-  assert.deepEqual(readdirSync(join(ROOT, "games")), ["index.html"]);
-  const h = rd("games/index.html");
-  assert.match(h, /<meta name="robots" content="noindex">/);
-  assert.doesNotMatch(h, /<script>|<canvas|GAMES/);
-  for (const f of text.filter((x) => !["games/index.html", "index.html"].includes(x))) assert.doesNotMatch(rd(f), /["'`(]\/games\b|orthosg\.org\/games\b/, f);
+test("the ten old games stay offline, and only Home and the games themselves link to /games", () => {
+  const old = readdirSync(join(ROOT, "_archive/games/site")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => f.replace(".html", ""));
+  assert.equal(old.length, 10);
+  for (const g of old) { assert.match(`/games/${g}.html`, GONE, g); for (const p of [`games/${g}.html`, `games/${g}`]) assert.ok(!existsSync(join(ROOT, p)), p); }
+  assert.match(rd("games/index.html"), /<meta name="robots" content="noindex">/);
+  for (const f of text.filter((x) => x !== "index.html" && !x.startsWith("games/"))) assert.doesNotMatch(rd(f), /["'`(]\/games\b|orthosg\.org\/games\b/, f);
 });
 
 test("nothing publishes by itself: no scheduled workflow, none that can write to the repository, no literature job", () => {
