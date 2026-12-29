@@ -53,6 +53,13 @@ Just for fun: no teaching, no clinical words, no assessment. Everything is drawn
 - `#check` on a game's address offers a one-minute self-check of frame rate and errors (shown by default on previews). `#layout` runs a game without drawing, to test the page in a browser that has no 3D graphics.
 - `node --test tools/arcade/*.test.mjs` plays the rules and presses the page's buttons. How a game looks, sounds and feels still needs a person.
 
+## Study-size essay (unlisted)
+
+`/research/study-size/` is an interactive essay on how study size decides whether a real difference gets seen. The data are simulated and nothing in it is clinical. It is noindex and nothing links to it until the owner decides where it belongs.
+
+- `model.js` does the statistics, `scene.js` draws, `app.js` handles the controls, `data.js` holds the simulated throws. No library, no storage, no requests.
+- After changing any of them, run `node tools/research/study-size.build.mjs` to redraw the still figures and table, then `node --test tools/research/study-size.test.mjs`.
+
 ## Editorial maintenance
 - Keep Home and About compact; no new carousel, animation library or content feed. Preserve the existing clinical approval statements and sources.
 - Never reuse game scores as professional grades.
