@@ -288,14 +288,23 @@
   // one calculator open at a time; the address decides which, so links and Back keep working
   const sections = [...document.querySelectorAll('.c-calc')];
   const tabs = [...document.querySelectorAll('.c-tabs a')];
+  const onward = el('a', '', 'osg-continue');
+  document.querySelector('.c-panels').append(onward);
   function select() {
     const h = C.parseHash(location.hash);
     const id = h && sections.some((s) => s.id === h.id) ? h.id : sections[0].id;
     sections.forEach((s) => { s.hidden = s.id !== id; });
     tabs.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    const next = tabs[tabs.findIndex(a => a.hash === `#${id}`) + 1];
+    onward.href = next ? next.getAttribute('href') : '/finals';
+    onward.textContent = next ? `Next calculator: ${next.textContent.trim()} →` : 'Next activity: Finals practice →';
   }
   select();
-  window.addEventListener('hashchange', () => { select(); });
+  window.addEventListener('hashchange', () => {
+    select();
+    const active = sections.find(s => !s.hidden), heading = active?.querySelector('h2');
+    if (heading) { heading.tabIndex = -1; active.scrollIntoView({ block: 'start' }); heading.focus({ preventScroll: true }); }
+  });
 
   const calcs = new Map();
   document.querySelectorAll('.c-form').forEach((form) => {

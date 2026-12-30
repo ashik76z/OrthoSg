@@ -106,3 +106,19 @@
 .v-card .v-status{margin:0 0 8px}
 .v-feedback{font-weight:400;color:var(--osg-slate)}
 @media(max-width:860px){main .intro:has(+.v-layout){padding-block:22px 0}.v-layout{margin-top:10px}.intro .v-jump{margin:0}}
+
+@media(max-width:860px){
+  main .intro:has(+.v-layout){padding-block:10px 0}
+  main .intro:has(+.v-layout) h1{font-size:clamp(28px,5vw,34px);line-height:1.08}
+  main .intro:has(+.v-layout) .lede{font-size:15px;line-height:1.4;margin:6px 0 0}
+  .intro .v-jump a{min-height:44px;font-size:15px}
+  .v-layout{margin-top:4px}
+  .v-card{padding:14px 16px;min-height:0}
+  .v-card h2{font-size:clamp(23px,4.8vw,28px);line-height:1.12;margin:2px 0 8px}
+  .v-kicker{margin-bottom:4px}
+  .v-timer{margin:0 0 10px;gap:4px 8px;padding:4px 0}
+  .v-clock{min-width:2.5em;font-size:26px}
+  .v-card .v-stem{margin:0 0 12px;padding:12px 14px}
+  .v-stem p{font-size:17px;line-height:1.45}
+  .v-hint,.v-mode{font-size:14px}
+}

@@ -58,6 +58,21 @@
   const btnCheck = $('dl-check'), btnNext = $('dl-next'), btnHint = $('dl-hint'), btnShow = $('dl-show');
   const loupe = $('dl-loupe'), note = $('dl-note'), score = $('dl-score'), tallyBody = $('dl-tally-body');
 
+  // Task first: move existing controls, not the exercise content or scoring. DOM order is also keyboard order.
+  const work = document.querySelector('.dl-work'), pick = document.querySelector('.dl-pick'), bar = document.querySelector('.dl-bar');
+  work.prepend(prompt, bar); work.after(pick);
+  pick.id = 'drill-choices';
+  // Deep links still resolve to the task, not the relocated chooser.
+  pick.querySelectorAll('[data-drill]').forEach(b => {
+    const anchor = document.createElement('span'); anchor.id = b.id; b.removeAttribute('id');
+    anchor.className = 'dl-anchor'; anchor.setAttribute('aria-hidden', 'true'); work.before(anchor);
+  });
+  const showTask = () => { prompt.tabIndex = -1; prompt.scrollIntoView({ block: 'start' }); prompt.focus({ preventScroll: true }); };
+  const choose = document.createElement('a'); choose.href = '#drill-choices'; choose.className = 'dl-browse';
+  choose.textContent = 'All six drills'; document.querySelector('.intro .lede').append(' · ', choose);
+  const onward = document.createElement('a'); onward.className = 'osg-continue'; onward.href = '/viva';
+  onward.textContent = 'Next activity: Viva →'; pick.after(onward);
+
   const NAMES = { klein: 'Klein\u2019s line', ahl: 'Anterior humeral line', cobb: 'Cobb angle', baumann: 'Baumann\u2019s angle', shenton: 'Shenton\u2019s line', critoe: 'CRITOE order' };
   const NEED_LINES = { klein: 1, ahl: 1, cobb: 2, baumann: 2, shenton: 0, critoe: 0 };
   let drill = 'klein', seed = 1, level = 'standard', sc = null, bsc = null, lines = [], arc = null, tapOrder = [], state = 'draw', film = false;
@@ -403,7 +418,7 @@
 
   btnCheck.addEventListener('click', () => { if (state === 'draw') check(); });
   btnNext.addEventListener('click', () => { seed += 1; start(); });
-  document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => { drill = b.dataset.drill; seed = 1 + Math.floor(Math.random() * 100000); history.replaceState(null, '', `#${drill}`); start(); }));
+  document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => { drill = b.dataset.drill; seed = 1 + Math.floor(Math.random() * 100000); history.replaceState(null, '', `#${drill}`); start(); showTask(); }));
   document.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => setLevel(b.dataset.level)));
   document.querySelectorAll('[data-look]').forEach((b) => b.addEventListener('click', () => setLook(b.dataset.look)));
 

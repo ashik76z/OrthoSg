@@ -45,11 +45,21 @@ test("all three rats appear: grey and copper within the first waves, one brass o
 test("1,000 played games end properly: no stuck wave, no invalid number, never more rats than the wave allows", () => {
   let steps = 0;
   for (let seed = 1; seed <= 1000; seed++) {
-    const s = R.newGame(seed, { aspect: seed % 2 ? 0.62 : 1.9, wave: 1 + (seed % 14) }); let aim = still, i = 0; const start = s.wave;
+    const s = R.newGame(seed, { aspect: seed % 2 ? 0.62 : 1.9, wave: 1 + (seed % R.LAST_WAVE) }); let aim = still, i = 0; const start = s.wave;
     for (; s.phase !== "over" && s.wave < start + 2; i++) { assert.ok(i < 80 * 60, `seed ${seed} is stuck`); aim = R.demo(s, aim, 0.1 * (seed % 7)); if (seed % 3 === 0 && i % 40) aim.fire = false; R.step(s, aim); if (i % 30 === 0) { assert.ok(s.rats.filter((r) => r.kind !== "bonus").length <= s.view); assert.ok([s.score, s.time, ...s.rats.flatMap((r) => [r.x, r.speed])].every(Number.isFinite), `seed ${seed}`); } }
     steps += i;
   }
   assert.ok(steps > 100000);
+});
+
+test("the tenth wave finishes the run exactly once; fast and bonus waves have distinct modifiers", () => {
+  assert.equal(R.LAST_WAVE, 10); assert.equal(R.newGame(1, { wave: 999 }).wave, 10); assert.ok(R.waveSpec(4).fast > R.waveSpec(5).fast);
+  assert.equal(R.waveSpec(5).theme, "Bonus crossing");
+  const s = lone(); s.wave = R.LAST_WAVE; s.waveHits = s.need - 1; s.waveShots = s.need - 1;
+  assert.ok(R.step(s, aimAt(s, s.rats[0])).some(e => e.t === "clear"));
+  let events = []; for (let i = 0; i < 180; i++) events.push(...R.step(s, still));
+  assert.equal(s.phase, "over"); assert.equal(s.wave, R.LAST_WAVE);
+  assert.equal(events.filter(e => e.t === "over" && e.won).length, 1);
 });
 
 test("the same seed plays the same game, and turning a phone keeps it going", () => {

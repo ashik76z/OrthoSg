@@ -40,3 +40,18 @@ test("Home stays short: no pictures or lists of papers in its body", () => {
   assert.doesNotMatch(h, /<(img|figure|picture|video)\b/);
   assert.ok(words <= 200, `${words} words`);
 });
+
+test("practice routes: one visible task action, complete chooser, and continuation", () => {
+  const line = rd("lab/draw-the-line/index.html"), dl = rd("lab/draw-the-line/ui.js"), viva = rd("viva/index.html"), calc = rd("calc/index.html"), calcJs = rd("calc/calc.js");
+  assert.match(line, /<a href="\/lab\/draw-the-line\/" aria-current="page">Draw the line<\/a>/);
+  assert.equal((line.match(/data-drill="/g) || []).length, 6);
+  assert.match(dl, /work\.prepend\(prompt, bar\); work\.after\(pick\)/);
+  assert.match(dl, /anchor\.id = b\.id; b\.removeAttribute\('id'\)/);
+  assert.match(dl, /start\(\); showTask\(\)/);
+  assert.ok(viva.indexOf('id="v-start"') < viva.indexOf('id="v-stem"'));
+  assert.match(viva, /class="osg-continue" href="\/tools"/);
+  const tabs = calc.match(/<nav class="c-tabs"[\s\S]*?<\/nav>/)[0];
+  assert.equal((tabs.match(/href="#/g) || []).length, 7);
+  assert.match(calcJs, /Next calculator:/);
+  for (const game of ["rat-sharpshooting", "comet-reef"]) assert.match(rd(`games/${game}/index.html`), /href="\/lab\/draw-the-line\/#ahl">Back to practice/);
+});
