@@ -50,10 +50,15 @@ test("site-wide search data covers vivas, calculators and drills by the names pe
   assert.doesNotMatch(rd("site-data.js"), /fellowship/i);
 });
 
-test("/frcs and /about lead to real pages without a loop; headers are set and the content policy only reports", () => {
+test("FRCS, About and plural Fellowship addresses lead to real pages without a loop; headers are set and the content policy only reports", () => {
   const v = JSON.parse(rd("vercel.json"));
   const to = Object.fromEntries(v.redirects.filter((r) => !r.has).map((r) => [r.source, r.destination]));
-  assert.deepEqual(to, { "/frcs": "/viva", "/about": "/about.html" });
+  assert.deepEqual(to, { "/frcs": "/viva", "/about": "/about.html", "/fellowships": "/fellowship", "/fellowships/": "/fellowship" });
+  assert.ok(existsSync("fellowship/index.html"));
+  for (const source of ["/fellowships", "/fellowships/"]) {
+    assert.equal(v.redirects.find((r) => r.source === source).permanent, true);
+    assert.ok(v.headers.some((h) => h.source === "/fellowship(.*)" && h.headers.some((x) => x.key === "X-Robots-Tag" && x.value === "noindex, nofollow")));
+  }
   const h = Object.fromEntries(v.headers[0].headers.map((x) => [x.key, x.value]));
   assert.equal(h["X-Content-Type-Options"], "nosniff");
   assert.ok(h["Content-Security-Policy-Report-Only"] && !h["Content-Security-Policy"]);
