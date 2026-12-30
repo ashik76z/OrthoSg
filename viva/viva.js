@@ -254,6 +254,12 @@
   // the elbow lesson is shown only when its own card is open
   const lesson = document.querySelector(".osg-route[data-card]");
   if (lesson) lesson.hidden = lesson.dataset.card !== card.slug;
+  // on that card the way on at the end is the lesson's next step
+  const nextStep = lesson && !lesson.hidden && lesson.querySelector("li.next a");
+  if (nextStep) {
+    const on = $("v-onward"); on.href = nextStep.getAttribute("href"); on.rel = "noopener noreferrer";
+    on.textContent = `Next step: ${nextStep.textContent.charAt(0).toLowerCase()}${nextStep.textContent.slice(1)}\u00a0→`;
+  }
 
   // all cards are listed in the page itself; this filters them and, with a kept record, shows what is due
   const rows = [...document.querySelectorAll("#v-list li")].map((li) => ({ li, card: V.cards.find((c) => c.slug === li.dataset.slug) })).filter((r) => r.card);
@@ -292,8 +298,12 @@
   start.addEventListener("click", () => {
     if (tick) { beat(); if (tick) { stop(); start.textContent = "Resume"; } return; }
     if (!left) left = total * 1000;
+    const fresh = left === total * 1000;
     done.textContent = ""; end = Date.now() + left; tick = setInterval(beat, 250);
     start.textContent = "Pause"; under(); bar.classList.add("on"); show();
+    // the clock starts on a question the reader can see: the case with question 1 under it, or later the question now open
+    const now = steps.findIndex((b, i) => !b.hidden && !sure[i]);
+    if (fresh && now >= 0) goTo(now ? steps[now] : document.querySelector(".v-stem"));
   });
   $("v-reset").addEventListener("click", reset);
   document.addEventListener("visibilitychange", beat);
