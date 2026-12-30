@@ -514,3 +514,21 @@ test("Epiphysiodesis: the page offers fictional presets only, with no free entry
   assert.equal(C.EPI_PRESETS.length, 3);
   for (const p of C.EPI_PRESETS) assert.equal(C.epiphysiodesisTiming(p.values).valid, T, p.id);
 });
+
+test("each calculator ends on a link to the next, and the last goes on to the drills", () => {
+  const S = [...page.matchAll(/<section class="wrap c-calc" id="([a-z-]+)"[\s\S]*?<\/section>/g)], ids = S.map((m) => m[1]);
+  assert.equal(ids.length, 7);
+  const names = Object.fromEntries([...page.matchAll(/<li><a href="#([a-z-]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]));
+  S.forEach((m, i) => {
+    const on = m[0].match(/<p class="c-on"><a class="[^"]+" href="([^"]+)">Next: ([^<]+)<\/a><\/p>\n<!-- site:next-[a-z-]+:end -->\n<\/section>$/);
+    assert.ok(on, `${m[1]}: no Next at its end`);
+    assert.deepEqual([on[1], on[2]], ids[i + 1] ? [`#${ids[i + 1]}`, names[ids[i + 1]]] : ["/lab/draw-the-line/", "Draw the line"]);
+  });
+});
+
+test("on a phone one drop-down, made from the list itself, names every calculator", () => {
+  const js = readFileSync(join(ROOT, "calc/calc.js"), "utf8"), css = readFileSync(join(ROOT, "calc/calc.css"), "utf8");
+  assert.match(js, /tabs\.forEach\(\(a\) => \{ const o = el\('option', tidy\(a\.textContent\)\); o\.value = a\.hash;/);
+  assert.match(css, /\.js \.c-tabs ul\{display:none\}/, "without scripting the list itself stays");
+  assert.doesNotMatch(css, /overflow-x:auto/, "no strip that hides most of them off the side");
+});

@@ -117,7 +117,7 @@
 /* phone layout: long legends sit above the fieldset box instead of breaking its border */
 @media (max-width:520px){.c-form legend,.c-xform legend{float:left;width:100%;padding:0 0 6px;line-height:1.3}.c-form legend+*,.c-xform legend+*{clear:both}}
 
-/* one calculator at a time: the list stays beside it on wide screens and scrolls sideways on a phone */
+/* one calculator at a time: the list stays beside it on wide screens and becomes a drop-down on a phone */
 .c-intro{padding-bottom:0}
 .c-layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px 40px;align-items:start;margin-top:20px;margin-bottom:32px}
 .c-tabs ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--osg-line-2)}
@@ -132,8 +132,8 @@
 .c-presets{display:grid;gap:0}
 @media(max-width:860px){
   .c-layout{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
-  .c-tabs{margin-inline:-18px;overflow-x:auto}
-  .c-tabs ul{display:flex;width:max-content;padding:0 18px;border:0;gap:4px}
-  .c-tabs a{white-space:nowrap;border:1px solid var(--osg-line-2);border-radius:var(--osg-r);padding:8px 12px}
-  .c-tabs a[aria-current]{box-shadow:inset 0 -3px 0 var(--osg-teal)}
+  .js .c-tabs{min-height:44px}.js .c-tabs ul{display:none}
 }
+.c-on{margin:20px 0 0}.c-on a{display:inline-flex;align-items:center;text-decoration:none}
+.c-calc h2:focus{outline:none}
+@media print{.c-on,.osg-jump{display:none!important}}

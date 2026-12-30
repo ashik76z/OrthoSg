@@ -5,7 +5,7 @@
 .dl-btn.alt{background:var(--paper);color:var(--ink);border-color:var(--osg-control)}
 .dl-btn.alt[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
 .dl-btn:disabled{opacity:.55;cursor:default}
-.dl-prompt{max-width:48em;margin:6px 0 12px}
+.dl-prompt{max-width:48em}
 .dl-stage{position:relative;aspect-ratio:1;background:#0b0e14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
 .dl-svg{display:block;width:100%;height:auto;user-select:none}
 /* figure pieces are pictures; these shapes only carry taps and highlights */
@@ -86,15 +86,45 @@ path.dl-glow{fill:none}
 .dl-turn .dl-note{margin:0;flex:1 1 220px}
 .dl-left{min-width:0}
 .dl-about{margin:8px 0}
-/* figure and controls side by side on wide screens; on a phone the controls follow the figure in the flow, never over it */
-.dl-work{display:grid;grid-template-columns:minmax(0,620px) minmax(280px,1fr);gap:20px 36px;align-items:start}
-.dl-side .dl-prompt{margin-top:0;font:400 21px/1.4 var(--osg-serif)}
+/* figure and controls side by side on wide screens. The page runs choose, instruction, figure, controls, and so do reading and tab order */
+.dl-work{display:grid;grid-template-columns:minmax(0,620px) minmax(280px,1fr);grid-template-rows:auto auto 1fr;gap:12px 36px;align-items:start}
+.dl-work .dl-pick{grid-column:1/-1;margin:0}
+.dl-prompt{grid-area:2/2;margin:0;font:400 21px/1.4 var(--osg-serif)}
+.dl-left{grid-area:2/1/span 2}.dl-side{grid-area:3/2}.dl-side .dl-bar{margin-top:0}
+.dl-h-hit{fill:transparent}.dl-top .dl-h-hit{pointer-events:all;cursor:grab}
+a.dl-btn{display:inline-flex;align-items:center;text-decoration:none}.dl-bar [hidden]{display:none}
 .dl-options{border-top:1px solid var(--osg-line);margin-top:12px}
 .dl-options summary{min-height:44px;padding:10px 0;font-weight:600;font-size:15px}
-@media(max-width:860px){.dl-work{grid-template-columns:1fr;gap:12px}.dl-stage{max-width:100%}}
 @media(max-width:640px){
-  .dl-pick{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:4px 18px}.dl-pick .dl-btn{flex:none}
   .dl-tally{font-size:13px}.dl-tally th,.dl-tally td{white-space:normal;padding:6px 5px;vertical-align:top}
 }
-/* phones: the question comes straight after the figure, then the 3D button */
-@media (max-width:860px){.dl-left{display:contents}.dl-turn{order:3}}
+/* phones: the task fills the first screen. One drop-down, the instruction, the figure at the size that is left, and the button bar always in view.
+   --dl-text is the height of the instruction (ui.js), so a long one gives a smaller figure, not a hidden one.
+   The words that come back (.dl-out) sit straight under the figure. ui.js uses the first condition too (stacked). */
+@media (max-width:860px),(max-height:500px){
+  .js .dl-pick .dl-btn{display:none}
+  main .dl-intro{padding:8px 0 0}main .dl-intro h1{font-size:24px;line-height:28px}.dl-intro .lede{margin:2px 0 0;font-size:14px;line-height:20px}
+  .dl{margin-top:8px}
+  .dl-prompt{font:400 16px/1.4 var(--sans)}
+  .dl-side .dl-bar{gap:8px;margin:0;padding:8px 0;box-shadow:0 -1px 0 var(--osg-line)}.dl-bar .dl-btn{padding:8px 12px;font-size:15px}
+  .dl-bar.done .dl-answers,.dl-out:empty{display:none}
+  .dl-out{min-height:0}
+  .dl-turn{margin:0}.dl-turn .dl-btn{scroll-margin-bottom:76px}
+}
+@media (max-width:860px) and (min-height:501px),(max-width:599px){
+  .dl-work{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .dl-left,.dl-side{display:contents}
+  .dl-stage{max-width:min(100%,max(215px,calc(100vh - var(--dl-text,67px) - 296px)));max-width:min(100%,max(215px,calc(100svh - var(--dl-text,67px) - 296px)));margin-inline:auto;flex:none}
+  .dl-out{order:1}.dl-turn{order:2}.dl-bar{order:3}.dl-score,.dl-options{order:4}
+}
+/* a phone held sideways: the figure takes the height, the rest sits beside it */
+@media (max-height:500px) and (min-width:600px){
+  .dl-intro .lede{display:none}.dl-prompt{font-size:14px;line-height:1.35}
+  .dl-work{grid-template-columns:max(200px,calc(100vh - 140px)) minmax(0,1fr);grid-template-columns:max(200px,calc(100svh - 140px)) minmax(0,1fr);gap:8px 20px}
+  .dl-stage{max-width:100%}
+  .dl-left{grid-area:1/1/span 3}.dl-work .dl-pick{grid-area:1/2}
+}
+@media (max-width:860px) and (max-height:600px){.dl-intro .lede{display:none}.dl-prompt{font-size:15px;line-height:1.35}}
+/* a very small window, as when a page is magnified: nothing stays fixed over the text */
+@media (max-width:599px) and (max-height:420px){.dl-bar{position:static}}
+@media print{.dl-bar,.dl-pick,.dl-turn{display:none}}

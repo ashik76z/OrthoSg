@@ -293,9 +293,22 @@
     const id = h && sections.some((s) => s.id === h.id) ? h.id : sections[0].id;
     sections.forEach((s) => { s.hidden = s.id !== id; });
     tabs.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    jump.value = `#${id}`;
+    return sections.find((s) => s.id === id);
   }
+  // on a phone the list is one drop-down that names every calculator, made from the links so the list is written once
+  const jump = el('select'), jumpLabel = el('label', 'Calculator', 'osg-jump');
+  tabs.forEach((a) => { const o = el('option', tidy(a.textContent)); o.value = a.hash; jump.append(o); });
+  jumpLabel.append(jump); document.querySelector('.c-tabs')?.prepend(jumpLabel);
+  jump.addEventListener('change', () => { location.hash = jump.value; });
   select();
-  window.addEventListener('hashchange', () => { select(); });
+  // a link at the foot of one calculator opens the next from its top, with focus on its heading
+  window.addEventListener('hashchange', () => {
+    const was = sections.find((s) => !s.hidden), now = select();
+    if (now === was || now.getBoundingClientRect().top >= 0) return;
+    now.scrollIntoView();
+    const h = now.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
+  });
 
   const calcs = new Map();
   document.querySelectorAll('.c-form').forEach((form) => {

@@ -241,6 +241,8 @@ const calcLive = calcs.filter((c) => c.record.status !== "withheld");
   h = splice(h, "calc-nav", `  <ul>${calcs.map((c) => `<li><a href="#${c.id}">${esc(c.record.title)}${c.record.status === "withheld" ? " <small>withheld</small>" : ""}</a></li>`).join("")}</ul>`, f);
   for (const c of calcs) {
     h = splice(h, `review-${c.id}`, `  <p class="osg-review">${statusLine(c.record, rd)}</p>`, f);
+    const on = calcs[calcs.indexOf(c) + 1], to = on ? { href: `#${on.id}`, label: on.record.title } : NAV.find((n) => n.href === "/lab/draw-the-line/") ?? fail("no page to go on to after the last calculator");
+    h = splice(h, `next-${c.id}`, `  <p class="c-on"><a class="c-btn c-btn-main" href="${esc(to.href)}">Next: ${esc(to.label)}</a></p>`, f);
     h = h.replace(new RegExp(`(<section class="wrap c-calc" id="${c.id}")(?: data-review="[a-z]+")?`), `$1 data-review="${c.record.status}"`);
   }
   out.set(f, h);

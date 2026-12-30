@@ -22,7 +22,7 @@ export const NAV = (() => {
 const SERVED_AS = Object.fromEntries((JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8")).rewrites ?? []).map((r) => [r.destination.replace(/^\/+/, ""), r.source.replace(/\/$/, "")]));
 export const sectionOf = (file) => {
   const p = SERVED_AS[file.replace(/^\/+/, "")] ?? "/" + file.replace(/^\/+/, "").replace(/(^|\/)index\.html$/, "").replace(/\/$/, "");
-  return NAV.find((n) => p === n.href || p.startsWith(n.href.replace(/\.html$/, "") + "/"))?.href ?? null;
+  return NAV.find((n) => p === n.href.replace(/(.)\/$/, "$1") || p.startsWith(n.href.replace(/\.html$|\/$/, "") + "/"))?.href ?? null;
 };
 
 const SEARCH_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -76,7 +76,8 @@ export const LESSON = JSON.parse(readFileSync(join(ROOT, "content/site/registry.
 export const lessonRoute = (file) => {
   const at = LESSON.steps.findIndex((s) => s.file === file);
   if (at < 0) return null;
-  return `<nav class="osg-route" aria-labelledby="osg-route-h"${LESSON.steps[at].card ? ` data-card="${esc(LESSON.steps[at].card)}" hidden` : ""}>
+  const drill = LESSON.steps[at].href.split("#")[1]; // the drill this step opens, so the page can offer the next step when it is finished
+  return `<nav class="osg-route" aria-labelledby="osg-route-h"${drill ? ` data-from="${esc(drill)}"` : ""}${LESSON.steps[at].card ? ` data-card="${esc(LESSON.steps[at].card)}" hidden` : ""}>
   <div class="osg-route-in">
     <h2 id="osg-route-h">${esc(LESSON.title)}</h2>
     <p>Step ${at + 1} of ${LESSON.steps.length}.${LESSON.steps[at + 1] ? ` Next: ${esc(LESSON.steps[at + 1].kind.toLowerCase())}.` : ""}</p>

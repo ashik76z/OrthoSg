@@ -49,17 +49,22 @@
   const labels = svgEl('g', { class: 'dl-labels', 'aria-hidden': 'true' }, back); // never mirrored, so the words read
 
   // ---------- the drawing layer ----------
-  const svg = svgEl('svg', { viewBox: '0 0 400 400', class: 'dl-svg dl-top', role: 'img', 'aria-labelledby': 'dl-svg-t' }, host);
+  const svg = svgEl('svg', { viewBox: '0 0 400 400', class: 'dl-svg dl-top', role: 'group', 'aria-labelledby': 'dl-svg-t' }, host);
   const title = svgEl('title', { id: 'dl-svg-t' }, svg);
   const glowG = svgEl('g', { class: 'dl-glowg', 'aria-hidden': 'true' }, svg);
   const overlay = svgEl('g', { class: 'dl-ref' }, svg);
   const ink = svgEl('g', { class: 'dl-ink' }, svg);
   const out = $('dl-out'), prompt = $('dl-prompt'), answers = $('dl-answers');
-  const btnCheck = $('dl-check'), btnNext = $('dl-next'), btnHint = $('dl-hint'), btnShow = $('dl-show');
+  const btnCheck = $('dl-check'), btnNext = $('dl-next'), btnHint = $('dl-hint'), btnShow = $('dl-show'), linkOn = $('dl-on'), bar = document.querySelector('.dl-bar'), work = $('dl-work');
   const loupe = $('dl-loupe'), note = $('dl-note'), score = $('dl-score'), tallyBody = $('dl-tally-body');
 
   const NAMES = { klein: 'Klein\u2019s line', ahl: 'Anterior humeral line', cobb: 'Cobb angle', baumann: 'Baumann\u2019s angle', shenton: 'Shenton\u2019s line', critoe: 'CRITOE order' };
   const NEED_LINES = { klein: 1, ahl: 1, cobb: 2, baumann: 2, shenton: 0, critoe: 0 };
+  // on a phone the drills are one drop-down that names all six, made from the buttons so the list is written once
+  const drillButtons = [...document.querySelectorAll('[data-drill]')], jump = document.createElement('select');
+  jump.id = 'dl-jump';
+  { const l = txt('label', 'Drill', 'osg-jump'); for (const b of drillButtons) { const o = txt('option', b.textContent); o.value = b.dataset.drill; jump.append(o); } l.append(jump); document.querySelector('.dl-pick').prepend(l); }
+  const stacked = window.matchMedia('(max-width:860px) and (min-height:501px),(max-width:599px)'); // the same words as in drills.css
   let drill = 'klein', seed = 1, level = 'standard', sc = null, bsc = null, lines = [], arc = null, tapOrder = [], state = 'draw', film = false;
   // opt-in: the tally can be kept on this device (window.OSGKeep, off by default); only known drills and plain counts are read back
   const KEEP = window.OSGKeep;
@@ -83,10 +88,12 @@
 
   // ---------- handles: draggable by pointer or keyboard ----------
   function makeHandle(obj, key, label, onMove) {
+    const hit = svgEl('circle', { r: 24, class: 'dl-h-hit' }); ink.prepend(hit); // unseen, wider than the handle, so a fingertip finds it on a small figure; under every handle, so it never covers one
     const hc = svgEl('circle', { r: 13, class: 'dl-h-case' }, ink); // dark ring keeps the handle visible on pale bone
     const h = svgEl('circle', { r: 11, class: 'dl-h', tabindex: 0, role: 'slider', 'aria-label': `${label}. Arrow keys move it; hold Shift for larger steps.`, 'aria-valuetext': '' }, ink);
-    const sync = () => { h.setAttribute('cx', obj[key].x); h.setAttribute('cy', obj[key].y); hc.setAttribute('cx', obj[key].x); hc.setAttribute('cy', obj[key].y); h.setAttribute('aria-valuetext', `x ${Math.round(obj[key].x)}, y ${Math.round(obj[key].y)}`); onMove(); };
-    h.addEventListener('pointerdown', (e) => { if (state !== 'draw') return; h.setPointerCapture(e.pointerId); h.dataset.drag = '1'; h.dataset.touch = e.pointerType === 'touch' ? '1' : ''; });
+    const sync = () => { for (const c of [hit, hc, h]) { c.setAttribute('cx', obj[key].x); c.setAttribute('cy', obj[key].y); } h.setAttribute('aria-valuetext', `x ${Math.round(obj[key].x)}, y ${Math.round(obj[key].y)}`); onMove(); };
+    const grab = (e) => { if (state !== 'draw') return; h.setPointerCapture(e.pointerId); h.dataset.drag = '1'; h.dataset.touch = e.pointerType === 'touch' ? '1' : ''; };
+    h.addEventListener('pointerdown', grab); hit.addEventListener('pointerdown', grab);
     h.addEventListener('pointermove', (e) => { if (!h.dataset.drag) return; obj[key] = clamp(toSvg(e)); sync(); showLoupe(e, obj[key], h.dataset.touch); });
     const end = () => { delete h.dataset.drag; hideLoupe(); };
     h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
@@ -229,20 +236,23 @@
     drawLabels(lab); prompt.textContent = p; title.textContent = `${p} ${lab.say}`;
     for (let i = 0; i < NEED_LINES[drill]; i++) lines.push(makeLine({ x: 40, y: 330 - i * 40 }, { x: 140, y: 330 - i * 40 }, i));
     if (drill === 'shenton') arc = makeArc();
-    btnCheck.hidden = drill === 'critoe'; btnCheck.disabled = false; btnNext.hidden = true;
+    btnCheck.hidden = drill === 'critoe'; btnCheck.disabled = false; btnNext.hidden = true; linkOn.hidden = true; bar.classList.remove('done');
     btnCheck.textContent = drill === 'shenton' ? 'Check my arc' : 'Check my lines';
-    btnHint.disabled = false; btnHint.textContent = 'Hint'; btnShow.disabled = false;
-    document.querySelectorAll('[data-drill]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drill === drill)));
+    btnHint.hidden = btnShow.hidden = false; btnHint.disabled = false; btnHint.textContent = 'Hint';
+    drillButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drill === drill)));
+    jump.value = drill;
     renderTally();
   }
   function choices(opts, cb) {
     answers.replaceChildren();
     for (const o of opts) { const b = txt('button', LABEL[o] || o, 'dl-btn alt'); b.type = 'button'; b.addEventListener('click', () => { answers.querySelectorAll('button').forEach((x) => (x.disabled = true)); cb(o); }); answers.append(b); }
-    const first = answers.querySelector('button'); if (first) first.focus();
+    const first = answers.querySelector('button'); if (first) first.focus({ preventScroll: true });
+    if (!stacked.matches) showOut();
   }
   const LABEL = { intersects: 'It meets the epiphysis', misses: 'It misses', anterior: 'Anterior third', middle: 'Middle third', posterior: 'Posterior third', intact: 'Intact', broken: 'Broken' };
   const READ_OPTS = { klein: ['intersects', 'misses'], ahl: ['anterior', 'middle', 'posterior', 'misses'], shenton: ['intact', 'broken'] };
-  function lockAids() { btnHint.disabled = true; btnShow.disabled = true; }
+  // a spent button leaves the bar, so the bar holds only what can be pressed now
+  function lockAids() { btnCheck.hidden = btnHint.hidden = btnShow.hidden = true; }
 
   // record an attempt unless the figure was shown; a shown figure was recorded when Show me was pressed
   function record(pass, angleError = null) {
@@ -251,7 +261,7 @@
   }
 
   function check() {
-    close3d(); state = 'done'; btnCheck.disabled = true; lockAids();
+    close3d(); state = 'done'; lockAids();
     const L = lines.map((l) => [l.a, l.b]), t = tolNow();
     if (drill === 'klein' || drill === 'ahl') {
       const r = D.scoreLine(L[0], sc.ref, t); refLine(sc.ref);
@@ -310,7 +320,34 @@
     if (mode === 'shown') add('Shown figure: not counted in your tally.');
     record(right && linePass, angleError); next();
   }
-  function next() { btnNext.hidden = false; btnNext.focus(); }
+  // ---------- the end of a drill: one way on, and the same drill again beside it ----------
+  // The way on is the lesson's next step when this drill is that lesson's own (the list under the page names both), then the next drill, then the viva.
+  const lesson = document.querySelector('.osg-route[data-from]'), order = Object.keys(NAMES);
+  function wayOn() {
+    const step = lesson && lesson.dataset.from === drill ? lesson.querySelector('li.next a') : null;
+    if (step) return [step.getAttribute('href'), step.textContent.charAt(0).toLowerCase() + step.textContent.slice(1)];
+    const k = order[order.indexOf(drill) + 1];
+    return k ? [`#${k}`, NAMES[k]] : ['/viva', 'this week\u2019s viva'];
+  }
+  function next() {
+    const [href, name] = wayOn();
+    linkOn.href = href; linkOn.textContent = `Next: ${name}`;
+    linkOn.hidden = btnNext.hidden = false; btnNext.textContent = 'Another figure';
+    bar.classList.add('done'); linkOn.focus({ preventScroll: true }); showOut();
+  }
+  // on a phone the words sit under the figure: bring them up over the button bar when something is added
+  const behavior = () => (reducedMotion() ? 'auto' : 'smooth');
+  function showOut() {
+    if (!stacked.matches) { bar.scrollIntoView({ block: 'nearest', behavior: behavior() }); return; }
+    out.style.scrollMarginBottom = `${bar.offsetHeight + 8}px`; out.scrollIntoView({ block: 'nearest', behavior: behavior() });
+  }
+  new ResizeObserver(() => work.style.setProperty('--dl-text', `${prompt.offsetHeight}px`)).observe(prompt);
+  // a new figure: back up to the instruction if it has scrolled away, and move focus to it when the button that was pressed has gone
+  function toTask(focus) {
+    const shell = document.querySelector('.osg-shell');
+    if (prompt.getBoundingClientRect().top < (shell ? shell.offsetHeight : 0)) work.scrollIntoView({ block: 'start', behavior: behavior() });
+    if (focus) { prompt.tabIndex = -1; prompt.focus({ preventScroll: true }); }
+  }
 
   // ---------- hints: tier 1 words, tier 2 highlight ----------
   btnHint.addEventListener('click', () => {
@@ -318,13 +355,13 @@
     close3d(); hintTier += 1; if (mode === 'scored') mode = 'hinted';
     if (hintTier === 1) { add(`Hint: ${D.hintText(drill)}`); btnHint.textContent = 'Stronger hint'; }
     else { glow(D.hintGlow(sc, tapOrder)); add(drill === 'critoe' ? 'Glowing: the next centre in the usual order.' : 'Glowing: the structure to draw along.'); btnHint.disabled = true; }
-    add('This figure will be recorded as hinted.');
+    add('This figure will be recorded as hinted.'); showOut();
   });
 
   // ---------- Show me: worked demonstration, step by step ----------
   btnShow.addEventListener('click', () => {
     if (state !== 'draw') return;
-    close3d(); state = 'demo'; mode = 'shown'; lockAids(); btnCheck.hidden = true;
+    close3d(); state = 'demo'; mode = 'shown'; lockAids();
     tally = D.recordAttempt(tally, drill, { mode: 'shown' }); keepTally(); renderTally();
     ink.replaceChildren(); glowG.replaceChildren();
     const steps = D.demoSteps(sc), still = reducedMotion();
@@ -341,6 +378,7 @@
         if (READ_OPTS[drill]) { add('Now read the figure. Your answer is not counted.'); choices(READ_OPTS[drill], (a) => reveal(a, {})); }
         else { state = 'done'; next(); }
       }
+      showOut();
     };
     if (still) steps.forEach((_, i) => run(i));
     else steps.forEach((_, i) => timers.push(setTimeout(() => run(i), i * 1400)));
@@ -402,8 +440,10 @@
   });
 
   btnCheck.addEventListener('click', () => { if (state === 'draw') check(); });
-  btnNext.addEventListener('click', () => { seed += 1; start(); });
-  document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => { drill = b.dataset.drill; seed = 1 + Math.floor(Math.random() * 100000); history.replaceState(null, '', `#${drill}`); start(); }));
+  btnNext.addEventListener('click', () => { seed += 1; start(); toTask(true); });
+  const choose = (k) => { drill = k; seed = 1 + Math.floor(Math.random() * 100000); history.replaceState(null, '', `#${drill}`); start(); toTask(false); };
+  drillButtons.forEach((b) => b.addEventListener('click', () => choose(b.dataset.drill)));
+  jump.addEventListener('change', () => choose(jump.value));
   document.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => setLevel(b.dataset.level)));
   document.querySelectorAll('[data-look]').forEach((b) => b.addEventListener('click', () => setLook(b.dataset.look)));
 
@@ -416,9 +456,9 @@
     ol.append(li);
   }));
   // a link such as /lab/draw-the-line/#ahl opens that drill
-  const fromHash = () => { const h = location.hash.slice(1); return NEED_LINES[h] !== undefined && h !== drill ? h : null; };
+  const fromHash = () => { const h = location.hash.slice(1) || 'klein'; return NEED_LINES[h] !== undefined && h !== drill ? h : null; };
   drill = fromHash() || drill;
-  addEventListener('hashchange', () => { const h = fromHash(); if (h) { drill = h; start(); } });
+  addEventListener('hashchange', () => { const h = fromHash(); if (h) { drill = h; start(); toTask(true); } });
   setLook('bone');
   setLevel('standard');
   start();

@@ -200,5 +200,15 @@ test("the learner always sees which of the six questions they are on, and one pr
   assert.match(rd("viva/index.html"), /id="v-dist-box" hidden><span class="v-label">Question 6 of 6 · For distinction</);
   assert.match(js, /"Go to your review" : "Next question"/);
   assert.match(js, /behavior: reduced\.matches \? "auto" : "smooth"/, "no scrolling movement when reduced motion is on");
-  assert.equal(js.match(/\bgoTo\(/g).length, 1, "the page moves only when the button is pressed");
+  assert.equal(js.match(/\bgoTo\(/g).length, 2, "the page moves only when Next question or Start is pressed");
+});
+
+test("Start brings up the question now open, and a finished viva offers one way on", () => {
+  const js = rd("viva/viva.js"), page = rd("viva/index.html"), css = rd("viva/viva.css");
+  assert.match(js, /const fresh = left === total \* 1000;/, "Resume leaves the page where it is");
+  assert.match(js, /if \(fresh && now >= 0\) goTo\(steps\[now\]\);/);
+  assert.match(css, /\.v-timer:not\(\.on\)\{position:sticky;bottom:0/, "on a phone Start is in view while the case is read");
+  assert.match(page, /<p class="v-on" id="v-on" hidden><\/p>\s*<\/section>/, "the way on closes the review and is hidden until the last answer");
+  assert.match(js, /if \(last\) wayOn\(\);/);
+  assert.match(js, /lesson\.querySelector\("li\.next a"\)/, "the lesson's own list names the next step");
 });

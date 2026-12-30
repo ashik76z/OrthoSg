@@ -494,3 +494,32 @@ test("picture and score cannot drift apart: a piece and its landmark move by the
     const b = D.baumann(s), bp = by(b); assert.ok(sameSeg(b.shaft, FIG.baumann.shaft.map((q) => D.mpt(bp.shaft, q)))); assert.ok(sameSeg(b.physis, FIG.baumann.physis.map((q) => D.mpt(bp.cap, q))));
   }
 });
+
+// ---------- the task first, one way on, every drill named ----------
+const ui = readFileSync(join(ROOT, "lab/draw-the-line/ui.js"), "utf8"), css = readFileSync(join(ROOT, "lab/draw-the-line/drills.css"), "utf8");
+test("page order: choose, instruction, figure, then the buttons, so reading and tab order match the screen", () => {
+  const at = ['class="dl-pick"', 'id="dl-prompt"', 'id="dl-stage"', 'id="dl-3d"', 'id="dl-check"', 'id="dl-on"', 'id="dl-next"', 'class="dl-options"'].map((s) => page.indexOf(s));
+  assert.ok(at.every((n, i) => n > 0 && (i === 0 || n > at[i - 1])), at.join());
+  assert.match(css, /\.dl-bar\{[^}]*position:sticky;bottom:0/, "the button bar stays in view");
+});
+
+test("the figure is a group, not a picture, because its handles are controls", () => {
+  assert.match(ui, /class: 'dl-svg dl-top', role: 'group', 'aria-labelledby': 'dl-svg-t'/);
+  assert.doesNotMatch(ui, /role: 'img'/);
+});
+
+test("a finished drill offers one main way on: the lesson's next step, the next drill, then the viva", () => {
+  assert.match(page, /<nav class="osg-route"[^>]* data-from="ahl"/, "the lesson says which drill is its own");
+  assert.match(ui, /lesson\.dataset\.from === drill \? lesson\.querySelector\('li\.next a'\)/);
+  assert.match(ui, /return k \? \[`#\$\{k\}`, NAMES\[k\]\] : \['\/viva', /);
+  assert.match(page, /<a class="dl-btn" id="dl-on" href="\/viva" hidden><\/a>\s*<button type="button" class="dl-btn alt" id="dl-next" hidden>/, "one main button, the other quieter");
+});
+
+test("on a phone one drop-down, made from the buttons, names all six drills; nothing is typed", () => {
+  assert.equal([...page.matchAll(/data-drill="/g)].length, 6);
+  assert.match(ui, /for \(const b of drillButtons\) \{ const o = txt\('option', b\.textContent\); o\.value = b\.dataset\.drill;/);
+  assert.match(css, /\.js \.dl-pick \.dl-btn\{display:none\}/);
+  assert.doesNotMatch(ui, /createElement\('(input|textarea)'\)/);
+  const words = ui.match(/matchMedia\('(\(max-width:860px\)[^']+)'\)/)[1];
+  assert.ok(css.includes(`@media ${words}{`), "script and stylesheet agree on when the page is stacked");
+});

@@ -98,3 +98,14 @@ test("the elbow lesson shows the same four steps, in the lesson page's own order
     for (const o of lesson.steps) if (o !== s) assert.ok(nav.includes(`href="${o.href}"`), `${s.file} -> ${o.href}`);
   }
 });
+
+test("the main menu holds Draw the line on every public page, marked as current on its own page", () => {
+  const want = ["/viva", "/finals", "/lab/draw-the-line/", "/tools", "/research", "/about.html"];
+  for (const f of pages) {
+    const nav = rd(f).match(/<nav class="osg-nav"[\s\S]*?<\/nav>/)[0];
+    assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), want, f);
+    const cur = [...nav.matchAll(/href="([^"]+)" aria-current="page"/g)].map((m) => m[1]);
+    const own = { "viva/index.html": "/viva", "finals/index.html": "/finals", "lab/draw-the-line/index.html": "/lab/draw-the-line/", "calc/index.html": "/tools", "research/index.html": "/research", "about.html": "/about.html" }[f];
+    assert.deepEqual(cur, own ? [own] : [], f);
+  }
+});

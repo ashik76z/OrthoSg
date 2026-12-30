@@ -154,6 +154,7 @@
 
   // "how sure are you?" comes before the evidence: the first choice opens it, brings in the next prompt and then stands
   const SURE = [["guessing", "Guessing"], ["fairly", "Fairly sure"], ["certain", "Certain"]];
+  const lesson = document.querySelector(".osg-route[data-card]");
   const steps = [], reduced = matchMedia("(prefers-reduced-motion: reduce)");
   // "Next question" brings the next prompt up under the site header (and the timer, when it is running) and moves focus to it.
   // It moves only when pressed, and jumps instead of scrolling when reduced motion is on.
@@ -162,6 +163,16 @@
     const over = h(document.querySelector(".osg-shell")) + (bar.classList.contains("on") ? h(bar) : 0) + 16;
     scrollTo({ top: box.getBoundingClientRect().top + scrollY - over, behavior: reduced.matches ? "auto" : "smooth" });
     box.tabIndex = -1; box.focus({ preventScroll: true });
+  };
+  // a finished viva offers one way on: the lesson's next step when this is that lesson's card, otherwise the next card in the list
+  const wayOn = () => {
+    const go = (href, text, cls) => { const a = el("a", text, cls); a.href = href; if (/^https?:/.test(href)) a.rel = "noopener noreferrer"; $("v-on").append(a); };
+    const own = lesson && lesson.dataset.card === card.slug ? lesson.querySelector("li.next a") : null;
+    const all = [...document.querySelectorAll("#v-list li")], at = all.findIndex((li) => li.dataset.slug === card.slug), after = all[(at + 1) % all.length];
+    const title = V.cards.find((c) => c.slug === after.dataset.slug).title;
+    if (own) go(own.getAttribute("href"), `Next: ${own.textContent.charAt(0).toLowerCase()}${own.textContent.slice(1)}`, "v-btn");
+    go(after.querySelector("a").getAttribute("href"), own ? `Another card: ${title}` : `Next card: ${title}`, own ? "v-btn alt" : "v-btn");
+    $("v-on").hidden = false;
   };
   const step = (box, i) => {
     const t = TARGETS[i], last = i === TARGETS.length - 1;
@@ -184,6 +195,7 @@
         if (!last) steps[i + 1].hidden = false;
         $("v-evidence").hidden = false; showRefs();
         if (last) { $("v-wait").hidden = true; $("v-end").hidden = false; }
+        if (last) wayOn();
         $("v-said").textContent = last ? "Evidence open. That was the last answer." : `Evidence open. Next: ${label(i + 1)}.`;
       });
       row.append(b);
@@ -252,7 +264,6 @@
   document.title = `${card.title} · Weekly viva card · OrthoSG`;
   $("v-card").removeAttribute("data-loading");
   // the elbow lesson is shown only when its own card is open
-  const lesson = document.querySelector(".osg-route[data-card]");
   if (lesson) lesson.hidden = lesson.dataset.card !== card.slug;
 
   // all cards are listed in the page itself; this filters them and, with a kept record, shows what is due
@@ -292,8 +303,12 @@
   start.addEventListener("click", () => {
     if (tick) { beat(); if (tick) { stop(); start.textContent = "Resume"; } return; }
     if (!left) left = total * 1000;
+    const fresh = left === total * 1000;
     done.textContent = ""; end = Date.now() + left; tick = setInterval(beat, 250);
     start.textContent = "Pause"; under(); bar.classList.add("on"); show();
+    // the clock starts on a question the reader can see: the one now open for an answer
+    const now = steps.findIndex((b, i) => !b.hidden && !sure[i]);
+    if (fresh && now >= 0) goTo(steps[now]);
   });
   $("v-reset").addEventListener("click", reset);
   document.addEventListener("visibilitychange", beat);
