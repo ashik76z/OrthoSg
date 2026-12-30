@@ -7,7 +7,7 @@ export const SECTORS = ['wheel', 'ribbon', 'fan', 'spiral', 'gate'];
 export const COMET = 500, CHUNKS = 24, REEF_Z = -3.3, POWER_TIME = 8, LIVES = 3;
 const FAST = 0.13, SLOW = 0.32;
 
-export const waveSpec = (n) => ({ count: Math.min(12 + 2 * n, 30), drift: Math.min(0.17 + 0.018 * n, 0.42), pace: Math.min(0.9 + 0.06 * n, 1.7), fireEvery: Math.max(0.5, 2.1 - 0.13 * n), boltSpeed: Math.min(4.6 + 0.25 * n, 8.5), diveEvery: Math.max(2.4, 7.5 - 0.5 * n) });
+export const waveSpec = (n) => n === 1 ? { count: 10, drift: 0.14, pace: 0.78, fireEvery: 3.1, boltSpeed: 3.7, diveEvery: 8 } : n === 2 ? { count: 12, drift: 0.17, pace: 0.9, fireEvery: 2.55, boltSpeed: 4.15, diveEvery: 7.5 } : ({ count: Math.min(12 + 2 * n, 30), drift: Math.min(0.17 + 0.018 * n, 0.42), pace: Math.min(0.9 + 0.06 * n, 1.7), fireEvery: Math.max(0.5, 2.1 - 0.13 * n), boltSpeed: Math.min(4.6 + 0.25 * n, 8.5), diveEvery: Math.max(2.4, 7.5 - 0.5 * n) });
 export const sectorOf = (n) => SECTORS[(n - 1) % SECTORS.length];
 /** the rail bends away at its ends */
 export const rail = (x) => -0.022 * x * x;
@@ -33,7 +33,7 @@ export function chunkAt(s, reef, i) { const k = s.H / 6, col = i % 6, row = Math
 
 function nextWave(s) {
   s.wave++; Object.assign(s, waveSpec(s.wave), { sector: sectorOf(s.wave), phase: 'ready', clock: 1.6, t: 0, cz: -21, bolts: [], fireIn: 2.2, diveIn: 5 });
-  const bells = s.wave < 2 ? 0 : Math.min(1 + Math.floor(s.wave / 2), 7), thorns = Math.min(3 + s.wave, 12);
+  const bells = s.wave < 3 ? 0 : Math.min(1 + Math.floor(s.wave / 2), 7), thorns = s.wave === 1 ? 2 : s.wave === 2 ? 3 : Math.min(3 + s.wave, 12);
   s.foes = Array.from({ length: s.count }, (_, i) => { const kind = i * 7 % s.count < bells ? 'bell' : i * 7 % s.count < bells + thorns ? 'thorn' : 'ray'; const [x, z] = slot(s.sector, i, s.count, 0, s.H); return { id: s.nextId++, i, kind, hp: KINDS[kind].hits, x, z: s.cz + z, ox: x, oz: s.cz + z, mode: 'group', hurt: 0, t: s.rnd() * 6 }; });
 }
 

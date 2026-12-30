@@ -2,20 +2,20 @@
 // Distances are in metres. The player stands at x 0, looking along -z. Aim runs from -1 to 1 across and up the view.
 import { STEP, clamp, random } from '../kit/util.js';
 export { STEP };
-export const WAVE_TIME = 30, COOLDOWN = 0.25, EYE = 1.55;
+export const WAVE_TIME = 30, COOLDOWN = 0.25, EYE = 1.55, LAST_WAVE = 10;
 // three shelves, near to far. y is their height on a wide screen, tall on an upright phone, where they spread out to use the space
 export const SHELVES = [{ z: -4.6, y: 0.3, tall: -0.3 }, { z: -6.5, y: 1.05, tall: 1 }, { z: -8.4, y: 1.85, tall: 2.35 }];
 export const POINTS = { standard: 100, fast: 200, bonus: 500 };
 export const KINDS = { crate: [0.66, 0.6], tin: [0.46, 0.5], books: [0.62, 0.36], drum: [0.62, 0.46] };
 const EDGE = 3.4, BODY = [0.36, 0.24], RISE = 0.24, COVER_FRONT = 0.34;
 
-export const waveSpec = (n) => ({ need: n <= 10 ? 6 + 2 * n : 16 + n, view: Math.min(2 + Math.floor((n - 1) / 2), 6), speed: Math.min(1.2 * 1.08 ** (n - 1), 2.4), fast: Math.min(0.1 + 0.04 * (n - 1), 0.4) });
+export const waveSpec = (n) => ({ need: n <= LAST_WAVE ? 6 + 2 * n : 16 + n, view: Math.min(2 + Math.floor((n - 1) / 2), 6), speed: Math.min(1.2 * 1.08 ** (n - 1), 2.4), fast: Math.min(0.1 + 0.04 * (n - 1) + ([4, 7].includes(n) ? 0.12 : 0), 0.4), theme: n === LAST_WAVE ? 'Final wave' : [4, 7].includes(n) ? 'Fast lane' : [5, 9].includes(n) ? 'Bonus crossing' : '' });
 export const multiplier = (run) => (run >= 14 ? 4 : run >= 8 ? 3 : run >= 4 ? 2 : 1);
 /** how much the view takes in: a narrow phone sees less width, so the gallery narrows with it */
 export function lens(aspect) { const v = clamp(0.46 / aspect, Math.tan(23 * Math.PI / 180), 0.82); return { v, h: v * aspect }; }
 
 export function newGame(seed = 1, { aspect = 1.6, wave = 1 } = {}) {
-  const s = { rnd: random(seed), wave: wave - 1, score: 0, run: 0, bestRun: 0, shots: 0, hits: 0, phase: 'ready', clock: 0, time: WAVE_TIME, rats: [], covers: [], cool: 0, nextId: 1, waveRun: 0, waveShots: 0, waveHits: 0, seconds: 0 };
+  const s = { rnd: random(seed), wave: clamp(Math.trunc(wave) || 1, 1, LAST_WAVE) - 1, score: 0, run: 0, bestRun: 0, shots: 0, hits: 0, phase: 'ready', clock: 0, time: WAVE_TIME, rats: [], covers: [], cool: 0, nextId: 1, waveRun: 0, waveShots: 0, waveHits: 0, seconds: 0 };
   setView(s, aspect); nextWave(s); return s;
 }
 export function setView(s, aspect) {
@@ -27,7 +27,7 @@ export function setView(s, aspect) {
 function place(s, c) { const L = s.limit[c.shelf], k = clamp(L / EDGE, 0.7, 1), [w, h] = KINDS[c.kind]; c.x = c.at * L; c.w = w * k; c.h = h * k; }
 
 function nextWave(s) {
-  s.wave++; Object.assign(s, waveSpec(s.wave), { phase: 'ready', clock: 1.4, time: WAVE_TIME, rats: [], waveShots: 0, waveHits: 0, waveRun: s.run, spawnIn: 0, bonusAt: 8 + s.rnd() * 14, bonusDone: false });
+  s.wave++; Object.assign(s, waveSpec(s.wave), { phase: 'ready', clock: 1.4, time: WAVE_TIME, rats: [], waveShots: 0, waveHits: 0, waveRun: s.run, spawnIn: 0, bonusAt: [5, 9].includes(s.wave) ? 4 + s.rnd() * 4 : 8 + s.rnd() * 14, bonusDone: false });
   const names = Object.keys(KINDS); s.covers = [];
   SHELVES.forEach((_, shelf) => {
     for (const at of shelf ? [-0.62, 0, 0.62] : [-0.5, 0.45]) {
@@ -65,7 +65,10 @@ export function step(s, input) {
   for (const r of s.rats) r.ox = r.x;
   if (s.phase === 'over') return seen;
   if (s.phase === 'ready') { if ((s.clock -= STEP) <= 0) { s.phase = 'play'; seen.push({ t: 'go' }); } return seen; }
-  if (s.phase === 'clear') { move(s); if ((s.clock -= STEP) <= 0) { nextWave(s); seen.push({ t: 'wave', wave: s.wave, need: s.need }); } return seen; }
+  if (s.phase === 'clear') { move(s); if ((s.clock -= STEP) <= 0) {
+    if (s.wave >= LAST_WAVE) { s.phase = 'over'; seen.push({ t: 'over', won: true, score: s.score, wave: s.wave, accuracy: s.shots ? Math.round(100 * s.hits / s.shots) : 0, run: s.bestRun }); }
+    else { nextWave(s); seen.push({ t: 'wave', wave: s.wave, need: s.need, theme: s.theme }); }
+  } return seen; }
 
   s.time = Math.max(0, s.time - STEP); move(s);
   s.spawnIn -= STEP;

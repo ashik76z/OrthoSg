@@ -137,3 +137,9 @@
   .c-tabs a{white-space:nowrap;border:1px solid var(--osg-line-2);border-radius:var(--osg-r);padding:8px 12px}
   .c-tabs a[aria-current]{box-shadow:inset 0 -3px 0 var(--osg-teal)}
 }
+
+@media(max-width:860px){
+  .c-tabs{margin-inline:0;overflow:visible}
+  .c-tabs ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:auto;padding:0;gap:6px}
+  .c-tabs a{white-space:normal;min-height:48px;padding:8px 10px;overflow-wrap:break-word}
+}
