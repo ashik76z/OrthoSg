@@ -93,7 +93,7 @@ export function run(cfg) {
   const muted = (m) => { sound.setMuted(m); for (const b of document.querySelectorAll('[data-do="mute"]')) { b.setAttribute('aria-pressed', m); b.setAttribute('aria-label', m ? 'Sound is off' : 'Sound is on'); } $('mute-word').textContent = m ? 'Sound: off' : 'Sound: on'; };
   const soften = (c) => { calm = c; world?.calm(c); root.classList.toggle('gm-calm', c); const b = button('calm'); b.setAttribute('aria-pressed', c); b.textContent = c ? 'Less motion: on' : 'Less motion: off'; };
   const does = {
-    play: () => open('play'), again: () => open('play'), check: () => { listen(); open('check'); }, pause: () => pause(), resume, mute: () => {const m=!sound.isMuted(); muted(m); globalThis.OSGArcadePrefs?.writeMute(m)}, calm: () => soften(!calm),
+    play: () => open('play'), again: () => open('play'), check: () => { listen(); open('check'); }, pause: () => pause(), resume, mute: () => muted(!sound.isMuted()), calm: () => soften(!calm),
     restart: () => { if (!asked && !button('resume').hidden) { asked = true; label('restart', 'Restart and lose this score?'); return; } if (!stage) { mode = 'start'; } open('play'); },
     back: () => { set('start', 'start'); },
   };
@@ -111,7 +111,7 @@ export function run(cfg) {
   wish.addEventListener('change', (e) => soften(e.matches));
 
   // ---------- opening ----------
-  soften(calm); muted(globalThis.OSGArcadePrefs?.readMute() ?? true); $('start-best').textContent = best(cfg.id) ? `Your best score: ${number(best(cfg.id))}` : '';
+  soften(calm); muted(false); $('start-best').textContent = best(cfg.id) ? `Your best score: ${number(best(cfg.id))}` : '';
   if (location.hash === '#check' || location.hostname.endsWith('.vercel.app')) { listen(); button('check').hidden = false; }
   if (layoutOnly) { set('start', 'start'); return; }
   import('./support.js').then(({ canDraw }) => { if (canDraw()) set('start', 'start'); else set('none', 'none'); });

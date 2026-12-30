@@ -6,7 +6,7 @@
 .dl-btn.alt[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
 .dl-btn:disabled{opacity:.55;cursor:default}
 .dl-prompt{max-width:48em;margin:6px 0 12px}
-.dl-stage{position:relative;aspect-ratio:1;background:#0b0f14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
+.dl-stage{position:relative;aspect-ratio:1;background:#0b0e14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
 .dl-svg{display:block;width:100%;height:auto;user-select:none}
 /* figure pieces are pictures; these shapes only carry taps and highlights */
 .dl-cartilage{opacity:.42}
@@ -131,5 +131,3 @@ path.dl-glow{fill:none}
   .dl-stage{max-width:100%}
   .dl-work>.dl-prompt{font:500 15px/1.35 var(--osg-sans)}
 }
-
-.dl-3d,.dl-3d canvas{touch-action:none;background:#0b0f14}
