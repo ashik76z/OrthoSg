@@ -3,6 +3,9 @@
 // learner copies it or downloads a backup file.
 (function () {
   const W = window.OSG_WEAK, C = window.OSG_WEAK_CAT; if (!W || !C) return;
+  // the visit count gets this page's address only: a share link lists topics, so that part is cut off first
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', (e) => ({ ...e, url: e.url.split(/[?#]/)[0] }));
   const $ = (id) => document.getElementById(id);
   const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   let ls = null; try { ls = window.localStorage; } catch (e) { ls = null; }

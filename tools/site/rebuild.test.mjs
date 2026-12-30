@@ -50,7 +50,7 @@ test("site-wide search data covers vivas, calculators and drills by the names pe
   assert.doesNotMatch(rd("site-data.js"), /fellowship/i);
 });
 
-test("FRCS, About and plural Fellowship addresses lead to real pages without a loop; headers are set and the content policy only reports", () => {
+test("FRCS, About and plural Fellowship addresses lead to real pages without a loop; headers are set and the content policy is enforced", () => {
   const v = JSON.parse(rd("vercel.json"));
   const to = Object.fromEntries(v.redirects.filter((r) => !r.has).map((r) => [r.source, r.destination]));
   assert.deepEqual(to, { "/frcs": "/viva", "/about": "/about.html", "/fellowships": "/fellowship", "/fellowships/": "/fellowship" });
@@ -61,7 +61,11 @@ test("FRCS, About and plural Fellowship addresses lead to real pages without a l
   }
   const h = Object.fromEntries(v.headers[0].headers.map((x) => [x.key, x.value]));
   assert.equal(h["X-Content-Type-Options"], "nosniff");
-  assert.ok(h["Content-Security-Policy-Report-Only"] && !h["Content-Security-Policy"]);
+  assert.ok(h["Content-Security-Policy"] && !h["Content-Security-Policy-Report-Only"]);
+  const csp = Object.fromEntries(h["Content-Security-Policy"].split("; ").map((d) => [d.split(" ")[0], d.split(" ").slice(1).join(" ")]));
+  // everything comes from this site: no outside address, and no eval
+  assert.doesNotMatch(h["Content-Security-Policy"], /https?:|\*|unsafe-eval/);
+  assert.deepEqual([csp["default-src"], csp["connect-src"], csp["font-src"], csp["object-src"], csp["base-uri"], csp["frame-ancestors"]], ["'self'", "'self'", "'self'", "'none'", "'self'", "'none'"]);
 });
 
 test("Finals stores nothing until the learner asks", () => {

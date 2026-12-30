@@ -4,6 +4,9 @@
 (() => {
   const C = window.OSG_CALC;
   if (!C) return;
+  // the visit count gets this page's address only: the hash can hold a set-up (what was ticked), so it is cut off first
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', (e) => ({ ...e, url: e.url.split(/[?#]/)[0] }));
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const put = (out, ...nodes) => out.replaceChildren(...nodes);
   const tidy = (s) => s.replace(/\s+/g, ' ').trim();

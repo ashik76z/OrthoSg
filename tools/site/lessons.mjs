@@ -51,6 +51,7 @@ ${robots}<meta property="og:type" content="website">
 ${SHELL_ASSETS.join("\n")}
 <link rel="stylesheet" href="/lesson/lesson.css">
 <script src="/lesson/lesson.js" defer></script>
+<script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
 <a class="osg-skip" href="#main">Skip to content</a>
