@@ -26,7 +26,7 @@
 .v-sure .v-btn[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);cursor:default}
 .v-sure .v-btn:disabled{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
 .v-sure .v-btn.alt:not(:disabled):not([aria-pressed=true]):hover{background:var(--teal-soft);color:var(--teal-ink)}
-.v-next{margin-top:14px}.v-qs li:focus,.v-dist:focus,.v-result:focus{outline:none}
+.v-next{margin-top:14px}.v-stem:focus,.v-qs li:focus,.v-dist:focus,.v-result:focus{outline:none}
 .v-talk{margin-top:18px}.v-talk h3{margin:0 0 6px;font:700 16px var(--sans)}.v-talk p{margin:0 0 8px}
 .v-ask{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:6px}
 .v-ask a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--teal-ink);text-underline-offset:4px}

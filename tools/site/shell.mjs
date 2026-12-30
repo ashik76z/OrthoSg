@@ -42,7 +42,7 @@ export const shellHeader = (current) => `<header class="osg-shell">
   </div>
 </header>`;
 
-// one footer for every public page: the learning sections, the policy, how to report an error, and the exact banner
+// one footer for every public page: the learning sections, the policy, how to report an error, and the report link
 export const shellFooter = (() => {
   const reg = JSON.parse(readFileSync(join(ROOT, "content/site/registry.json"), "utf8"));
   const learn = [...NAV.filter((n) => n.href !== "/about.html"), ...reg.resources.filter((r) => r.visible !== false && !NAV.some((n) => n.href === r.href)).map((r) => ({ label: r.title, href: r.href }))];
@@ -59,7 +59,6 @@ export const shellFooter = (() => {
       </nav>
       <div>
         <h2>Use with care</h2>
-        <p class="safety">${BANNER}</p>
         <a class="osg-fix" href="${esc(reg.feedback.form)}" rel="noopener noreferrer">Report an error or suggest a topic</a>
       </div>
     </div>
@@ -76,7 +75,8 @@ export const LESSON = JSON.parse(readFileSync(join(ROOT, "content/site/registry.
 export const lessonRoute = (file) => {
   const at = LESSON.steps.findIndex((s) => s.file === file);
   if (at < 0) return null;
-  return `<nav class="osg-route" aria-labelledby="osg-route-h"${LESSON.steps[at].card ? ` data-card="${esc(LESSON.steps[at].card)}" hidden` : ""}>
+  const drill = LESSON.steps[at].href.split("#")[1]; // the drill this step opens, so the page can offer the next step when it is finished
+  return `<nav class="osg-route" aria-labelledby="osg-route-h"${drill ? ` data-from="${esc(drill)}"` : ""}${LESSON.steps[at].card ? ` data-card="${esc(LESSON.steps[at].card)}" hidden` : ""}>
   <div class="osg-route-in">
     <h2 id="osg-route-h">${esc(LESSON.title)}</h2>
     <p>Step ${at + 1} of ${LESSON.steps.length}.${LESSON.steps[at + 1] ? ` Next: ${esc(LESSON.steps[at + 1].kind.toLowerCase())}.` : ""}</p>

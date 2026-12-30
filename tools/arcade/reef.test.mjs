@@ -76,7 +76,7 @@ test("the same seed plays the same game; turning a phone keeps the craft on the 
 test("page: keys and thumb buttons move and fire together; pausing lets go of everything", async () => {
   const p = await openPage("comet-reef", { touch: true });
   try {
-    await p.press("play"); await p.run(2.5); let n = p.heard.length; p.key(" "); await p.run(1); assert.ok(p.heard.length >= n + 3, "holding Space keeps firing"); p.up(" ");
+    await p.press("play"); await p.run(2.5); assert.equal(p.heard.length,0,"first visit is muted"); p.key("m"); let n = p.heard.length; p.key(" "); await p.run(1); assert.ok(p.heard.length >= n + 3, "holding Space keeps firing"); p.up(" ");
     const pad = (name, type, id) => { const b = p.doc.querySelector(`[data-hold="${name}"]`); const e = { type, bubbles: true, target: b, pointerId: id, preventDefault() {} }; b.dispatchEvent(e); };
     pad("left", "pointerdown", 1); pad("fire", "pointerdown", 2); n = p.heard.length; await p.run(1); assert.ok(p.heard.length >= n + 3); assert.ok(p.doc.querySelector('[data-hold="left"]').classList.contains("down"));
     p.key("p"); assert.ok(p.open("p-pause")); assert.ok(!p.doc.querySelector('[data-hold="left"]').classList.contains("down")); p.key("p"); n = p.heard.length; await p.run(0.5); assert.ok(p.heard.length <= n + 2, "nothing is still held");

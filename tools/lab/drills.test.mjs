@@ -494,3 +494,18 @@ test("picture and score cannot drift apart: a piece and its landmark move by the
     const b = D.baumann(s), bp = by(b); assert.ok(sameSeg(b.shaft, FIG.baumann.shaft.map((q) => D.mpt(bp.shaft, q)))); assert.ok(sameSeg(b.physis, FIG.baumann.physis.map((q) => D.mpt(bp.cap, q))));
   }
 });
+
+// ---------- the end of a drill ----------
+const ui = readFileSync(join(ROOT, "lab/draw-the-line/ui.js"), "utf8");
+test("the figure is a group, not a picture, because its handles are controls", () => {
+  assert.match(ui, /class: 'dl-svg dl-top', role: 'group', 'aria-labelledby': 'dl-svg-t'/);
+  assert.doesNotMatch(ui, /role: 'img'/);
+});
+
+test("a finished drill shows the way on beside Next figure: the lesson's next step for its own drill, otherwise the viva page", () => {
+  assert.match(page, /<nav class="osg-route"[^>]* data-from="ahl"/, "the lesson says which drill is its own");
+  assert.match(page, /<li class="next"><small>2 Viva<\/small><a href="\/viva\?card=paediatric-elbow-fractures">/);
+  assert.match(ui, /onward\.href = own \? step\.getAttribute\('href'\) : '\/viva';/);
+  assert.match(ui, /function next\(\) \{ btnNext\.hidden = false; wayOn\(true\); btnNext\.focus\(\); \}/);
+  assert.match(ui, /function lockAids\(\) \{ btnCheck\.hidden = btnHint\.hidden = btnShow\.hidden = true; \}/, "spent buttons leave the bar");
+});
