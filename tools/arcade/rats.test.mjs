@@ -81,7 +81,7 @@ test("page: Play starts it, P pauses it, time stands still, Restart asks once, a
 test("page: mouse, touch and keyboard all aim and shoot; the site search stays shut; mute is silent", async () => {
   const p = await openPage("rat-sharpshooting", { touch: true });
   try {
-    await p.press("play"); await p.run(2); const x = () => parseFloat(p.$("sight").style.left), y = () => parseFloat(p.$("sight").style.top), shots = () => p.heard.length;
+    await p.press("play"); await p.run(2); assert.equal(p.heard.length,0,"first visit is muted"); p.key("m"); const x = () => parseFloat(p.$("sight").style.left), y = () => parseFloat(p.$("sight").style.top), shots = () => p.heard.length;
     p.point("pointermove", 300, 140); await p.run(0.05); assert.ok(Math.abs(x() - 80) < 0.1 && Math.abs(y() - 25) < 0.1);
     let n = shots(); p.point("pointerdown", 300, 140); await p.run(0.05); assert.ok(shots() > n, "click shoots"); await p.run(0.4);
     const t = { pointerType: "touch", pointerId: 5 }; p.point("pointerdown", 100, 280, t); p.point("pointermove", 150, 280, t); await p.run(0.05); assert.ok(Math.abs(x() - 40) < 0.1); assert.ok(y() < 40, "the sight sits above the finger");

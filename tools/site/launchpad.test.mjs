@@ -35,10 +35,10 @@ test("offline and unlisted sections are absent from the menu, footer, sitemap, H
   for (const f of ["index.html", "about.html", "sitemap.xml"]) assert.doesNotMatch(rd(f), OFF, f);
 });
 
-test("Home stays short: no pictures or lists of papers in its body", () => {
+test("Home stays short: one licensed reference film and no media carousel", () => {
   const h = main("index.html"), words = h.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
-  assert.doesNotMatch(h, /<(img|figure|picture|video)\b/);
-  assert.ok(words <= 200, `${words} words`);
+  assert.equal((h.match(/<img\b/g)||[]).length,1); assert.match(h,/home-elbow-xray-kilborn\.jpg/); assert.match(h,/CC BY-SA 4\.0/); assert.doesNotMatch(h, /<(picture|video)\b/);
+  assert.ok(words <= 230, `${words} words`);
 });
 
 test("practice routes: one visible task action, complete chooser, and continuation", () => {
