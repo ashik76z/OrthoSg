@@ -10,16 +10,16 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f7f8f6">
 <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <style>
 @font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Manrope";src:url(/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700;font-display:swap}
 :root{--ink:#0B1628;--bg:#f7f8f6;--paper:#fff;--line:#d9dfe0;--mute:#4c5966;--teal:#087F78;--teal2:#06615c;--soft:#e3f1ef;--peach:#fbefe3;--pd:#6b3a06;
- --serif:"Newsreader",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+ --serif:"Newsreader",Georgia,serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:150px}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--teal2)}a:hover{color:var(--ink)}
 h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.2;margin:0}
@@ -74,14 +74,13 @@ footer .w{padding-top:32px;padding-bottom:32px}footer p{margin:0 0 6px}
  .facts{grid-template-columns:minmax(0,1fr)}.facts dd{border-top:0;padding-top:0}.facts dt{padding-bottom:2px}
  .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html:not(.js) .t,.t tbody,.t tr,.t th,.t td,.t caption{display:block}.js .t{display:none}.t tr{border:1px solid var(--line);padding:10px 14px}.t th,.t td{border:0;padding:2px 0}.t td::before{content:attr(data-l) ": ";font-weight:600}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{header nav,.pick,.acts,.ask,.safety+.safety{display:none!important}header{position:static;border:0}body{background:#fff}.safety,footer{background:#fff;color:#000}.card{break-inside:avoid}footer a{color:#000}}
+@media print{header nav,.pick,.acts,.ask{display:none!important}header{position:static;border:0}body{background:#fff}.safety,footer{background:#fff;color:#000}.card{break-inside:avoid}footer a{color:#000}}
 </style>
 <script src="/_vercel/insights/script.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-<p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
 <p class="safety">Programme information for prospective Clinical Fellows, not an offer of a place. Do not include patient details in your enquiry.</p>
 <div class="w hd">
 <a class="brand" href="#overview"><span class="osg" aria-hidden="true">ortho<i>SG</i></span>KKH Paediatric Orthopaedics <span>· Clinical Fellowship</span></a>

@@ -62,6 +62,26 @@ test("the same sentence describes OrthoSG in the text, description and sharing c
   for (const f of all) assert.doesNotMatch(rd(f), /chatgpt\.com\/g\/|custom GPT/i, f);
 });
 
+test("Viva describes itself as a set of practice cards for trainees, in the page's own words", () => {
+  const [ld, ...more] = lds("viva/index.html"), h = rd("viva/index.html");
+  assert.equal(more.length, 0);
+  assert.deepEqual([ld["@type"], ld.url, ld.learningResourceType, ld.audience.audienceType], ["LearningResource", canonical("viva/index.html")[0], "Viva practice cards", "Orthopaedic trainees"]);
+  assert.ok(h.includes(`<meta name="description" content="${ld.description}">`));
+});
+
+test("every public page and Fellowship report a visit, once; a set-up or a shared list in the address is cut off first", () => {
+  const TAG = '<script src="/_vercel/insights/script.js" defer></script>';
+  for (const f of all.filter((f) => !f.startsWith("parallax"))) assert.equal(rd(f).split("/_vercel/insights").length, 2, f), assert.ok(rd(f).includes(TAG), f);
+  for (const [page, js] of [["calc/index.html", "calc/calc.js"], ["lab/weak-spots/index.html", "lab/weak-spots/ui.js"]]) {
+    assert.ok(rd(page).indexOf(`/${js}"`) < rd(page).indexOf(TAG), `${page}: ${js} must run before the visit count`);
+    const w = {}, src = rd(js).match(/ {2}window\.va = [^\n]+\n {2}window\.va\('beforeSend'[^\n]+\n/)[0];
+    new Function("window", src)(w);
+    const [kind, clean] = w.vaq[0];
+    assert.equal(kind, "beforeSend");
+    assert.deepEqual(clean({ type: "pageview", url: "https://www.orthosg.org/x?w=viva:a#kocher?fever=1" }), { type: "pageview", url: "https://www.orthosg.org/x" }, js);
+  }
+});
+
 test("Research states its review status in structured data", () => {
   assert.match(lds("research/index.html")[0].creativeWorkStatus, /^Formative guidance/);
 });
@@ -81,9 +101,12 @@ test("unlisted pages carry noindex, nofollow in the page and in the response hea
   assert.equal(robots[0].has[0].value, ".*\\.vercel\\.app");
   assert.ok(!new RegExp(`^${robots[0].has[0].value}$`).test("www.orthosg.org"));
   const hosts = v.redirects.filter((r) => r.has);
-  assert.deepEqual(hosts.map((r) => r.has[0].value), ["orthosg\\.org", "ortho-sg\\.vercel\\.app"]);
+  assert.deepEqual(hosts.map((r) => r.has[0].value), ["orthosg\\.org", "ortho-sg\\.vercel\\.app", "hub\\.orthosg\\.org"]);
   for (const r of hosts) {
-    assert.deepEqual([r.source, r.destination, r.statusCode], ["/:path*", "https://www.orthosg.org/:path*", 301]);
+    // every address on the retired hub leads to Home; "/(.*)" also matches the bare address, which "/:path*" does not
+    // (the other two hosts are already redirected by their Vercel domain setting)
+    const [from, to] = r.has[0].value.startsWith("hub") ? ["/(.*)", ""] : ["/:path*", ":path*"];
+    assert.deepEqual([r.source, r.destination, r.statusCode], [from, `https://www.orthosg.org/${to}`, 301]);
     assert.ok(!new RegExp(`^${r.has[0].value}$`).test("www.orthosg.org"), "would loop");
   }
   // Vercel publishes only public/ when that folder exists, which would take the rest of the site offline
