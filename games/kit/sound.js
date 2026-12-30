@@ -1,5 +1,5 @@
 // Sound effects made in the browser. No files, no music. Silent until the player taps Play.
-let ctx = null, out = null, noise = null, muted = true;
+let ctx = null, out = null, noise = null, muted = false;
 export const isMuted = () => muted;
 export function setMuted(m) { muted = m; if (out) out.gain.setTargetAtTime(m ? 0 : 0.5, ctx.currentTime, 0.01); }
 export function wake() {

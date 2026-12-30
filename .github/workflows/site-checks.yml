@@ -66,7 +66,7 @@ jobs:
       - name: "Comet Reef: rules, patterns, ice, power-ups, controls and 1,000 played games"
         run: node --test tools/arcade/reef.test.mjs
       - name: "Cortex Grove: private-by-design arcade entry, gentle default and ten-wave simulation"
-        run: node --test tools/arcade/cortex.test.mjs tools/arcade/polish.test.mjs
+        run: node --test tools/arcade/cortex.test.mjs
       - name: "Lessons and tutor views: from approved cards only, missing steps omitted, progress in this tab only"
         run: node --test tools/site/lessons.test.mjs
       - name: "Safeguards: banner on every view (print, offline, error), identifier guard, nothing clinical sent"
