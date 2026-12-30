@@ -206,7 +206,7 @@ test("the learner always sees which of the six questions they are on, and one pr
 test("Start brings up the question now open, and the elbow lesson's card goes on to the lesson's next step", () => {
   const js = rd("viva/viva.js");
   assert.match(js, /const fresh = left === total \* 1000;/, "Resume leaves the page where it is");
-  assert.match(js, /if \(fresh && now >= 0\) goTo\(steps\[now\]\);/);
+  assert.match(js, /if \(fresh && now >= 0\) goTo\(now \? steps\[now\] : document\.querySelector\("\.v-stem"\)\);/, "question 1 comes up with its case, so the case is never skipped");
   assert.match(rd("viva/index.html"), /<a class="osg-continue" href="\/tools" id="v-onward">/, "every other card keeps its own way on");
   assert.match(js, /lesson && !lesson\.hidden && lesson\.querySelector\("li\.next a"\)/, "the lesson's own list names the next step");
 });

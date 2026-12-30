@@ -301,9 +301,9 @@
     const fresh = left === total * 1000;
     done.textContent = ""; end = Date.now() + left; tick = setInterval(beat, 250);
     start.textContent = "Pause"; under(); bar.classList.add("on"); show();
-    // the clock starts on a question the reader can see: the one now open for an answer
+    // the clock starts on a question the reader can see: the case with question 1 under it, or later the question now open
     const now = steps.findIndex((b, i) => !b.hidden && !sure[i]);
-    if (fresh && now >= 0) goTo(steps[now]);
+    if (fresh && now >= 0) goTo(now ? steps[now] : document.querySelector(".v-stem"));
   });
   $("v-reset").addEventListener("click", reset);
   document.addEventListener("visibilitychange", beat);
