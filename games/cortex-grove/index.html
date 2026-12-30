@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="/ui.css">
 <script src="/shell.js" defer></script>
 <script src="/search.js" defer></script>
-<script src="/games/kit/prefs.js"></script>
 <script src="/_vercel/insights/script.js" defer></script>
 <style>
 #cortex-grove{color-scheme:dark;--bg:#0a1720;--panel:#10252c;--ink:#ebf6e8;--muted:#a9c4b9;--mint:#8cf4bd;--lime:#d9f89e;--gold:#ffd28b;--line:#315044;--red:#ffb1a2;--shadow:0 18px 48px #020a1080;font:16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -234,46 +233,7 @@
 #cortex-grove .fx-particle, #cortex-grove .fx-tracer, #cortex-grove .fx-ring, #cortex-grove .fx-damage, #cortex-grove .fx-splash{display:none!important}}
 
 
-#cortex-grove .overlay{z-index:200;top:var(--osg-h,100px)}#cortex-grove .modal{max-height:calc(100dvh - var(--osg-h,100px) - 36px)}#cortex-grove .wrap{padding-block:0 12px}#cortex-grove .head{padding-top:15px}#cortex-grove .foot{padding-bottom:24px}#cortex-grove .head h1,#cortex-grove .side h2,#cortex-grove .modal h2{color:var(--ink)}#cortex-grove .modal a{color:#09251c}#cortex-grove .card{box-shadow:none}
-
-/* Keep the game controls in view, especially for a one-handed phone session. */
-#cortex-grove .game{grid-template-areas:"hud hud" "field side";grid-template-columns:minmax(0,1fr) 262px;gap:8px}
-#cortex-grove .hud{grid-area:hud;position:sticky;top:0;z-index:10;height:44px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 4px;margin:0;background:#0b0f14;border:1px solid var(--line);border-radius:10px}
-#cortex-grove .field{grid-area:field}
-#cortex-grove .side{grid-area:side}
-#cortex-grove .hud .metric{padding:0 4px;border:0;background:none;min-width:0;flex:1;text-align:center}
-#cortex-grove .hud .metric strong{font-size:clamp(13px,3vw,18px);line-height:1.05;white-space:nowrap}
-#cortex-grove .hud .metric span{font-size:9px;letter-spacing:0}
-#cortex-grove .hud button,#cortex-grove .cg-back{height:44px;width:44px;min-width:44px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--ink)}
-#cortex-grove .cg-game-name{font-size:12px}
-#cortex-grove #sound[aria-pressed=false] .cg-sound-on,#cortex-grove #sound[aria-pressed=true] .cg-sound-off{display:none}
-html.cg-playing .osg-bar{display:none}
-html.cg-playing #cortex-grove .head{display:none}
-html.cg-playing #cortex-grove .game{padding-top:4px}
-html.cg-playing #cortex-grove .hud{top:var(--osg-h,28px)}
-#cortex-grove .foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:6px}
-#cortex-grove .board-wrap{touch-action:manipulation}
-#cortex-grove .cell{min-height:44px;touch-action:manipulation}
-#cortex-grove .card{touch-action:manipulation}
-@media(max-width:850px){
- #cortex-grove .game{grid-template-columns:minmax(0,1fr);grid-template-areas:"hud" "side" "field";gap:6px}
- #cortex-grove .side{padding:6px}
- #cortex-grove .side>.eyebrow,#cortex-grove .side>h2{display:none}
- #cortex-grove .cards{gap:3px}
- #cortex-grove .card{min-height:48px;padding:3px;column-gap:3px;grid-template-columns:30px minmax(0,1fr)}
- #cortex-grove .card .sprite{width:30px;height:30px}
- #cortex-grove .card b{font-size:10px}
- #cortex-grove .selection{min-height:0;padding-top:4px;margin-top:4px}
- #cortex-grove .selection p{font-size:11px;line-height:1.25}
- #cortex-grove .side-actions{margin-top:3px}
- #cortex-grove .side-actions button{min-height:44px}
- #cortex-grove .status{font-size:11px;min-height:0;margin:3px 0 0}
- #cortex-grove .board{min-height:235px;aspect-ratio:6/4.25}
- #cortex-grove .coach{margin-bottom:5px;min-height:44px}
- #cortex-grove .field{padding:5px}
-}
-@media(max-width:360px){#cortex-grove .hud{gap:0;padding:0}#cortex-grove .cg-game-name{font-size:10px}#cortex-grove .hud .metric span{font-size:8px}#cortex-grove .hud .metric strong{font-size:12px}}
-@media(max-height:500px) and (min-width:500px){#cortex-grove .game{grid-template-areas:"hud hud" "field side";grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}#cortex-grove .board{min-height:235px;aspect-ratio:6/4.25}}
+#cortex-grove .overlay{z-index:200}#cortex-grove .wrap{padding-block:0 12px}#cortex-grove .head{padding-top:15px}#cortex-grove .foot{padding-bottom:24px}#cortex-grove .head h1,#cortex-grove .side h2,#cortex-grove .modal h2{color:var(--ink)}#cortex-grove .modal a{color:#09251c}#cortex-grove .card{box-shadow:none}
 </style></head><body>
 <!-- Original fantasy character atlas, embedded for offline play. -->
 <a class="osg-skip" href="#main">Skip to content</a>
@@ -282,21 +242,21 @@ html.cg-playing #cortex-grove .hud{top:var(--osg-h,28px)}
   <div class="osg-bar">
     <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
     <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/lab/draw-the-line/">Draw the line</a><a href="/viva">FRCS &amp; Viva</a><a href="/finals">Finals</a><a href="/tools">Tools</a><a href="/research">Research</a><a href="/lab/weak-spots/">My weak spots</a><a href="/about.html">About</a></nav>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/lab/draw-the-line/">Draw the line</a><a href="/viva">FRCS &amp; Viva</a><a href="/finals">Finals</a><a href="/tools">Tools</a><a href="/research">Research</a><a href="/about.html">About</a></nav>
     <button type="button" class="find osg-find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
   </div>
 </header>
 <main id="main"><div id="cortex-grove">
 <div class="wrap"><div class="head"><div><div class="eyebrow">Just for fun · No accounts</div><h1>Cortex <em>Grove</em></h1><p>The Night Shift. A little garden, a lot of chaos. Hold the line until dawn.</p></div><div class="night" aria-hidden="true">☾<small>10 WAVES</small></div></div>
-<div class="game" aria-label="Cortex Grove game"><div class="hud"><a class="cg-back" href="/games/" aria-label="Back to arcade"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 5-7 7 7 7M6 12h13"/></svg></a><b class="cg-game-name">Grove</b><div class="metric energy"><strong id="energy">150</strong><span>Glow</span></div><div class="metric"><strong id="wave">1 / 10</strong><span>Wave</span></div><div class="metric hearts"><strong id="hearts">5</strong><span>Lives</span></div><button id="sound" aria-pressed="false" aria-label="Sound off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="cg-sound-on" d="M16 8a6 6 0 0 1 0 8"/><path class="cg-sound-off" d="m16 9 5 6m0-6-5 6"/></svg><span class="sr" id="sound-label">Sound off</span></button><button class="btn" id="pause" disabled aria-label="Pause"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div><aside class="side" aria-label="Defenders"><div class="eyebrow">Your crew</div><h2>Choose a defender</h2><div class="cards" id="cards"></div><div class="selection"><b id="selected-name">Coral Spire</b><p id="selected-desc">Steady ranged damage.</p></div><div class="side-actions"><button id="recycle" aria-pressed="false">Recycle plot</button><button id="intense" aria-pressed="false">FX: gentle</button></div><p class="status" id="status" aria-live="polite">Tap a card to choose, then a plot.</p></aside><section class="field" aria-label="Playing field">
-
+<div class="game" aria-label="Cortex Grove game"><section class="field" aria-label="Playing field">
+<div class="hud"><div class="metric energy"><strong id="energy">150</strong><span>Glow</span></div><div class="metric"><strong id="wave">1 / 10</strong><span>Wave</span></div><div class="metric hearts"><strong id="hearts">5</strong><span>Lives</span></div><button class="btn" id="pause" disabled>Pause</button></div>
 <div class="wave-strip" id="wave-strip" aria-hidden="true"></div>
 <div class="coach"><div><b id="wave-title">Quiet Start</b><p id="briefing">Choose a defender; tap an empty plot to place it.</p></div><button class="primary" id="launch" hidden>Start wave</button></div>
 <div class="board-wrap"><div class="board" id="board" aria-label="Five lanes, six plots per lane"></div><div class="actors" id="actors" aria-hidden="true"></div></div>
 <div class="board-explain"><span>← Gate · Gold outlines: threatened lanes</span><span>Invaders →</span></div>
-</section></div>
+</section><aside class="side" aria-label="Defenders"><div class="eyebrow">Your crew</div><h2>Choose a defender</h2><div class="cards" id="cards"></div><div class="selection"><b id="selected-name">Coral Spire</b><p id="selected-desc">Steady ranged damage.</p></div><div class="side-actions"><button id="recycle" aria-pressed="false">Recycle plot</button><button id="sound" aria-pressed="true">Sound on</button><button id="intense" aria-pressed="false">FX: gentle</button></div><p class="status" id="status" aria-live="polite">Tap a card to choose, then a plot.</p></aside></div>
 <details class="details"><summary>Meet the invaders and learn the rules</summary><p>Each invader has a tell: the Pager Gremlin briefly jams a nearby defender, and the Burrow Mite slips past one blocker. Tessa links touching defenders. Spend wisely, build overlapping defences and adapt to each wave. This is a strategy game, not medical teaching or assessment.</p><div class="details-grid" id="enemy-guide"></div></details>
-</div><div class="wrap foot"><p>Just for fun. Nothing here is teaching or assessment.</p><p>Original fantasy game · Adjustable fictional creature effects · No game scores or personal data saved; sound preference stays on this device · <a href="/lab/draw-the-line/#ahl">Return to practice</a></p><p><a href="/games/">Back to arcade</a></p></div>
+</div><div class="wrap foot"><p>Just for fun. Nothing here is teaching or assessment.</p><p>Original fantasy game · Adjustable fictional creature effects · No game scores or personal data saved · <a href="/lab/draw-the-line/#ahl">Return to practice</a></p><p><a href="/games/">Back to arcade</a></p></div>
 
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal"><div id="modal-content"></div></div></div><div class="sr" aria-live="polite" id="announce"></div><noscript><p class="wrap">Cortex Grove needs JavaScript to play. <a href="/games/">Back to arcade</a>.</p></noscript></div></main>
 <footer class="osg-foot" id="site-foot">
@@ -312,6 +272,7 @@ html.cg-playing #cortex-grove .hud{top:var(--osg-h,28px)}
       </nav>
       <div>
         <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
         <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
       </div>
     </div>
@@ -415,7 +376,7 @@ globalThis.Grove={ROWS,COLS,LAST,DT,DEF,EN,WAVES,newGame,place,recycle,startWave
 (() => {
 'use strict';
 const G=Grove,$=id=>document.getElementById(id),sprite=(id)=>'<span class="sprite" data-sprite="'+id+'" aria-hidden="true"></span>';
-let s=G.newGame(0),chosen='spike',recycling=false,muted=(globalThis.OSGArcadePrefs?.readMute() ?? true),intense=false,paused=false,ended=false,playing=false,ctx=null,raf=0,last=0,acc=0,renderAt=0,lastStatus='',focusBefore=null;const cells=[],actors=new Map,buttons={},fx=$('actors'),board=$('board');
+let s=G.newGame(0),chosen='spike',recycling=false,muted=false,intense=false,paused=false,ended=false,playing=false,ctx=null,raf=0,last=0,acc=0,renderAt=0,lastStatus='',focusBefore=null;const cells=[],actors=new Map,buttons={},fx=$('actors'),board=$('board');
 const say=t=>{$('status').textContent=t};const announce=t=>{$('announce').textContent=t};
 let noiseBuffer=null;const lastSfx={};const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function wakeSound(){if(muted)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();if(!noiseBuffer){const n=Math.floor(ctx.sampleRate*.55);noiseBuffer=ctx.createBuffer(1,n,ctx.sampleRate);const a=noiseBuffer.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1}}catch{muted=true;$('sound').textContent='Sound off';$('sound').setAttribute('aria-pressed','false')}}
@@ -443,7 +404,7 @@ for(let r=0;r<G.ROWS;r++)for(let c=0;c<G.COLS;c++){
  board.append(b);cells.push(b);
 }
 for(const [id,d] of Object.entries(G.DEF)){
- const b=document.createElement('button');b.type='button';b.className='card';b.innerHTML=sprite(id)+'<b>'+d.name+'</b><small><span aria-hidden="true">◈ </span>'+d.cost+'</small>';b.setAttribute('aria-label',d.name+' '+d.cost+' Glow, '+d.role);b.setAttribute('aria-pressed',String(id===chosen));b.addEventListener('click',()=>{chosen=id;recycling=false;renderSelection();say('Place '+d.name+' on an empty plot.');});$('cards').append(b);buttons[id]=b;
+ const b=document.createElement('button');b.type='button';b.className='card';b.innerHTML=sprite(id)+'<b>'+d.name+'</b><small>◈ '+d.cost+'</small>';b.setAttribute('aria-label',d.name+', '+d.role+', '+d.cost+' Glow');b.setAttribute('aria-pressed',String(id===chosen));b.addEventListener('click',()=>{chosen=id;recycling=false;renderSelection();say('Place '+d.name+' on an empty plot.');});$('cards').append(b);buttons[id]=b;
 }
 for(const [id,d] of Object.entries(G.EN)){$('enemy-guide').insertAdjacentHTML('beforeend','<div class="enemy-item">'+sprite(id)+'<div><b>'+d.name+'</b><p>'+d.desc+'</p></div></div>')}
 for(let i=0;i<G.LAST;i++)$('wave-strip').append(document.createElement('span'));
@@ -488,17 +449,16 @@ function render(){
 }
 function loop(now){if(!playing||paused||ended){raf=0;return}if(!last)last=now;acc+=Math.min((now-last)/1000,.35);last=now;while(acc>=G.DT){G.update(s);acc-=G.DT}if(now-renderAt>45){render();renderAt=now}if(!ended)raf=requestAnimationFrame(loop)}
 function startLoop(){cancelAnimationFrame(raf);last=acc=renderAt=0;raf=requestAnimationFrame(loop)}
-function setOverlay(html){focusBefore=document.activeElement;$('modal-content').innerHTML=html;$('overlay').hidden=false;const b=$('modal-content').querySelector('button,a');b?.focus({preventScroll:true});board.inert=true;$('cards').inert=true}
-function hideOverlay(){ $('overlay').hidden=true;board.inert=false;$('cards').inert=false;focusBefore?.focus?.({preventScroll:true}); }
-function briefing(){setOverlay('<div class="eyebrow">Night shift briefing</div><h2 id="modal-title">Hold the grove<br>until dawn.</h2><div class="hero-art">'+sprite('moss')+sprite('corty')+sprite('spike')+sprite('tessa')+'</div><p>Choose defenders, protect five lanes and survive ten waves.</p><div class="brief"><div><span>01</span><div><b>Build</b><small>Choose a defender; tap a plot. Mossy makes Glow.</small></div></div><div><span>02</span><div><b>Connect</b><small>Tessa buffs her neighbours. Corty protects the team.</small></div></div><div><span>03</span><div><b>Adapt</b><small>Read the incoming lanes. Stop the Titan at dawn.</small></div></div></div><button class="primary" id="play">Start your shift →</button><p class="small">Five lives, ten waves. Starts muted; choose sound in the HUD. Gentle effects are on by default. Optional intense effects include stylised fantasy creature splatter.</p>');$('play').addEventListener('click',()=>newRun(false))}
-function newRun(rotate=true){document.documentElement.classList.add('cg-playing');wakeSound();fxParent.classList.remove('dawn');cancelAnimationFrame(raf);s=G.newGame(rotate?(s.seed+1)%5:0);playing=true;ended=false;paused=false;chosen='spike';recycling=false;clearEffects();hideOverlay();render();say('Start by placing a Spire in each threatened lane. Add Mossy for more Glow.');$('launch').focus({preventScroll:true});startLoop()}
+function setOverlay(html){focusBefore=document.activeElement;$('modal-content').innerHTML=html;$('overlay').hidden=false;const b=$('modal-content').querySelector('button,a');b?.focus();board.inert=true;$('cards').inert=true}
+function hideOverlay(){ $('overlay').hidden=true;board.inert=false;$('cards').inert=false;focusBefore?.focus?.(); }
+function briefing(){setOverlay('<div class="eyebrow">Night shift briefing</div><h2 id="modal-title">Hold the grove<br>until dawn.</h2><div class="hero-art">'+sprite('moss')+sprite('corty')+sprite('spike')+sprite('tessa')+'</div><p>Choose defenders, protect five lanes and survive ten waves.</p><div class="brief"><div><span>01</span><div><b>Build</b><small>Choose a defender; tap a plot. Mossy makes Glow.</small></div></div><div><span>02</span><div><b>Connect</b><small>Tessa buffs her neighbours. Corty protects the team.</small></div></div><div><span>03</span><div><b>Adapt</b><small>Read the incoming lanes. Stop the Titan at dawn.</small></div></div></div><button class="primary" id="play">Start your shift →</button><p class="small">Five lives, ten waves. Sound starts when you play. Gentle effects are on by default. Optional intense effects include stylised fantasy creature splatter.</p>');$('play').addEventListener('click',()=>newRun(false))}
+function newRun(rotate=true){wakeSound();fxParent.classList.remove('dawn');cancelAnimationFrame(raf);s=G.newGame(rotate?(s.seed+1)%5:0);playing=true;ended=false;paused=false;chosen='spike';recycling=false;clearEffects();hideOverlay();render();say('Start by placing a Spire in each threatened lane. Add Mossy for more Glow.');$('launch').focus();startLoop()}
 function togglePause(){if(!playing||ended||s.phase==='ready')return;if(paused){paused=false;hideOverlay();render();startLoop();return}paused=true;cancelAnimationFrame(raf);render();setOverlay('<div class="eyebrow">Break time</div><h2 id="modal-title">Take a breath.</h2><p>Your grove is paused. Pick up exactly where you left off.</p><div class="actions"><button class="primary" id="resume">Resume</button><button id="restart">New shift</button></div>');$('resume').addEventListener('click',togglePause);$('restart').addEventListener('click',()=>newRun())}
-function showEnd(won){if(ended)return;document.documentElement.classList.remove('cg-playing');ended=true;playing=false;cancelAnimationFrame(raf);const m=Math.floor(s.total/60),sec=Math.floor(s.total%60).toString().padStart(2,'0');setOverlay('<div class="eyebrow">'+(won?'Dawn · Run complete':'Shift ended')+'</div><h2 id="modal-title">'+(won?'You held the line.':'A new dawn awaits.')+'</h2><div class="hero-art">'+sprite(won?'corty':'moss')+sprite(won?'tessa':'flex')+sprite(won?'prism':'spike')+'</div><p>'+(won?'The Night Shift Titan is down. Every little choice added up.':'The grove has weathered another storm. Learn from the weakest link and try again.')+'</p><div class="scoreboard"><div><strong>'+s.stats.cleared+'/10</strong><span>Waves cleared</span></div><div><strong>'+s.stats.kills+'</strong><span>Invaders stopped</span></div><div><strong>'+m+':'+sec+'</strong><span>Shift time</span></div></div><div class="tip"><b>One strategy insight</b><br>'+G.insight(s)+'</div><div class="actions"><button class="primary" id="again">Play again</button><a class="primary" style="display:grid;place-items:center;text-decoration:none" href="/lab/draw-the-line/#ahl">Back to practice</a></div><p class="small">No score saved. Sound choice stays on this device.</p>');$('again').addEventListener('click',()=>newRun())}
+function showEnd(won){if(ended)return;ended=true;playing=false;cancelAnimationFrame(raf);const m=Math.floor(s.total/60),sec=Math.floor(s.total%60).toString().padStart(2,'0');setOverlay('<div class="eyebrow">'+(won?'Dawn · Run complete':'Shift ended')+'</div><h2 id="modal-title">'+(won?'You held the line.':'A new dawn awaits.')+'</h2><div class="hero-art">'+sprite(won?'corty':'moss')+sprite(won?'tessa':'flex')+sprite(won?'prism':'spike')+'</div><p>'+(won?'The Night Shift Titan is down. Every little choice added up.':'The grove has weathered another storm. Learn from the weakest link and try again.')+'</p><div class="scoreboard"><div><strong>'+s.stats.cleared+'/10</strong><span>Waves cleared</span></div><div><strong>'+s.stats.kills+'</strong><span>Invaders stopped</span></div><div><strong>'+m+':'+sec+'</strong><span>Shift time</span></div></div><div class="tip"><b>One strategy insight</b><br>'+G.insight(s)+'</div><div class="actions"><button class="primary" id="again">Play again</button><a class="primary" style="display:grid;place-items:center;text-decoration:none" href="/lab/draw-the-line/#ahl">Back to practice</a></div><p class="small">No score saved. Just you, the grove and a better next run.</p>');$('again').addEventListener('click',()=>newRun())}
 $('launch').addEventListener('click',()=>{if(playing&&!paused){G.startWave(s);render();say('Wave underway. Place new defenders whenever you have enough Glow.')}});$('pause').addEventListener('click',togglePause);$('recycle').addEventListener('click',()=>{if(!playing||paused||ended)return;recycling=!recycling;renderSelection();say(recycling?'Tap an occupied plot to recover half its cost.':'Choose a defender, then an empty plot.')});
-function showMute(){const label=muted?'Sound off':'Sound on';$('sound-label').textContent=label;$('sound').setAttribute('aria-label',label);$('sound').setAttribute('aria-pressed',String(!muted))}
-$('sound').addEventListener('click',()=>{muted=!muted;globalThis.OSGArcadePrefs?.writeMute(muted);if(!muted){wakeSound();sfx('place')}showMute()});
+$('sound').addEventListener('click',()=>{muted=!muted;if(!muted){wakeSound();sfx('place')} $('sound').textContent=muted?'Sound off':'Sound on';$('sound').setAttribute('aria-pressed',String(!muted))});
 $('intense').addEventListener('click',()=>{intense=!intense;$('intense').textContent=intense?'FX: intense':'FX: gentle';$('intense').setAttribute('aria-pressed',String(intense));if(!intense)fx.querySelectorAll('.fx-splash,.fx-particle').forEach(e=>e.remove());say(intense?'Intense fantasy creature effects enabled.':'Gentle effects enabled: no splatter.')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused&&s.phase!=='ready')togglePause()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&playing&&!ended){e.preventDefault();togglePause()}if(e.key==='Tab'&&!$('overlay').hidden){const fs=[...$('modal-content').querySelectorAll('button,a')];if(!fs.length)return;if(e.shiftKey&&document.activeElement===fs[0]){e.preventDefault();fs.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===fs.at(-1)){e.preventDefault();fs[0].focus()}}});
-showMute();render();briefing();
+render();briefing();
 })();
 </script></body></html>

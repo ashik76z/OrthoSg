@@ -55,13 +55,13 @@ test("text colours reach 4.5:1 on the panels, and buttons use the site's teal", 
   assert.ok(ratio("#ffffff", T["--osg-teal"]) >= 4.5); const css = rd("games/games.css"); assert.match(css, /\.gm-main\{background:var\(--osg-teal\)/); assert.doesNotMatch(css, /[^-]color:var\(--osg-teal\)/);
 });
 
-test("each game page: hidden from search engines, just for fun, no 3D code before Play, storage only in the two designated helpers, banner kept", () => {
+test("each game page: hidden from search engines, just for fun, no 3D code before Play, storage in one place, banner kept", () => {
   for (const g of GAMES) {
     const h = rd(`games/${g}/index.html`); assert.match(h, /<meta name="robots" content="noindex">/); assert.match(h, /Just for fun\. Nothing here is teaching or assessment/); assert.match(h, /<noscript>/); assert.match(h, /needs 3D graphics \(WebGL\)/);
     assert.doesNotMatch(h, /three-games|<img|<picture/); assert.doesNotMatch(rd(`games/${g}/main.js`), /^import .*(three|scene|stage)/m); assert.ok(rd("games/index.html").includes(`href="/games/${g}/"`), g);
   }
   assert.doesNotMatch(rd("games/kit/run.js"), /^import .*(three|stage)/m);
-  for (const f of own.filter((f) => /\.(js|html)$/.test(f) && !["games/kit/best.js","games/kit/prefs.js"].includes(f))) assert.doesNotMatch(rd(f), /localStorage|sessionStorage|indexedDB|document\.cookie/, f);
+  for (const f of own.filter((f) => /\.(js|html)$/.test(f) && f !== "games/kit/best.js")) assert.doesNotMatch(rd(f), /localStorage|sessionStorage|indexedDB|document\.cookie/, f);
   const css = rd("games/games.css"); for (const [, sel, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (/display:none|visibility:hidden/.test(body)) assert.doesNotMatch(sel, /osg-banner|osg-shell\s*$/, sel);
 });
 

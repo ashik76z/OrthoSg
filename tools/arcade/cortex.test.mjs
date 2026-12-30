@@ -10,7 +10,7 @@ const ctx = {}; runInNewContext(source('engine'),ctx); const G = ctx.Grove;
 test('Cortex Grove is reached only through the arcade, with gentle effects by default',()=>{
   assert.match(html,/<meta name="robots" content="noindex">/);
   assert.match(html,/id="intense" aria-pressed="false">FX: gentle/);
-  assert.match(source('ui'),/muted=\(globalThis\.OSGArcadePrefs\?\.readMute\(\) \?\? true\),intense=false/);
+  assert.match(source('ui'),/muted=false,intense=false/);
   assert.match(source('ui'),/if\(!ended&&intense\)/);
   assert.match(html,/Optional intense effects include stylised fantasy creature splatter/);
   assert.match(html,/Just for fun\. Nothing here is teaching or assessment/);
