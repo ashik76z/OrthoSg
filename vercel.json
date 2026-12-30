@@ -41,6 +41,16 @@
       "source": "/about",
       "destination": "/about.html",
       "permanent": false
+    },
+    {
+      "source": "/fellowships",
+      "destination": "/fellowship",
+      "permanent": true
+    },
+    {
+      "source": "/fellowships/",
+      "destination": "/fellowship",
+      "permanent": true
     }
   ],
   "headers": [

@@ -8,10 +8,17 @@ const main = (f) => rd(f).match(/<main[\s\S]*?<\/main>/)[0].replace(/<!--[\s\S]*
 const paths = (h) => [...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1].split(/[?#]/)[0]);
 const OFF = /\/(literature|fellowship|slides|parallax|atlas)\b/;
 
-test("the three cards lead Home and open their sections directly", () => {
-  const h = main("index.html"), cards = h.slice(h.indexOf("ed-launch"), h.indexOf("ed-more"));
-  assert.deepEqual([...cards.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]), ["Viva &amp; Finals Practice", "Research AI Playbook", "3D Arcade Games"]);
-  for (const p of ["/viva", "/finals", "/research", "/games"]) assert.ok(paths(cards).includes(p), p);
+test("the line drill is the sole primary action; the other tracks and arcade remain reachable", () => {
+  const h = main("index.html"), hero = h.slice(h.indexOf("ed-hero"), h.indexOf("ed-launch"));
+  const tracks = h.slice(h.indexOf("ed-launch"), h.indexOf("ed-more"));
+  const primary = [...h.matchAll(/<a class="ed-primary" href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(primary, ["/lab/draw-the-line/#ahl"]);
+  assert.ok(paths(hero).includes("/viva"));
+  assert.deepEqual([...tracks.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(m => m[1]), ["Practise for your next exam", "Turn a question into a study"]);
+  for (const p of ["/viva", "/finals", "/research"]) assert.ok(paths(tracks).includes(p), p);
+  assert.ok(!paths(hero + tracks).includes("/games"));
+  assert.equal(paths(h).filter(p => p === "/games").length, 1);
+  assert.ok(paths(h.slice(h.indexOf('class="wrap ed-break"'))).includes("/games"));
 });
 
 test("every page in the sitemap is a direct link in the body of Home; tutor views open from their lesson", () => {

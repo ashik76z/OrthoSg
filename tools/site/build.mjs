@@ -162,13 +162,13 @@ const out = new Map();
 let home = rd("index.html");
 // this week: /week.js names the card from site-data.js; the link stands on its own if it cannot
 home = splice(home, "week", `    <p><a id="wk-viva" href="/viva">This week’s viva</a></p>`, "index.html");
-// everything the three cards do not link: each visible resource, each lesson and About, so a new section cannot be left off Home
-const CARDS = new Set(["/viva", "/finals", "/research"]);
-const more = [...resources.filter((r) => !CARDS.has(r.href)).map((r) => ({ label: r.title, short: r.short ?? fail(`resource ${r.id}: short missing (the line beside it on Home)`), href: r.href })),
+// Everything the practice tracks do not link: every other visible resource, lesson and About.
+const TRACKS = new Set(["/lab/draw-the-line/", "/viva", "/finals", "/research"]);
+const more = [...resources.filter((r) => !TRACKS.has(r.href)).map((r) => ({ label: r.title, short: r.short ?? fail(`resource ${r.id}: short missing (the line beside it on Home)`), href: r.href })),
   ...lessons.map((L) => ({ label: `Lesson: ${L.title}`, short: `${word(L.steps.length + 1)} steps`, href: `/lesson/${L.id}/` })),
   { label: reg.essay.title, short: reg.essay.short, href: reg.essay.href },
   { label: "About OrthoSG", short: "Who runs it and how content is checked", href: "/about.html" }];
-home = splice(home, "more", `  <h2 id="more-h">Everything else</h2>
+home = splice(home, "more", `  <h2 id="more-h">More learning resources</h2>
   <ul>
 ${more.map((m) => `    <li><a href="${esc(m.href)}">${esc(m.label)}</a> <span>${esc(m.short)}</span></li>`).join("\n")}
   </ul>`, "index.html");
