@@ -22,7 +22,7 @@ export const NAV = (() => {
 const SERVED_AS = Object.fromEntries((JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8")).rewrites ?? []).map((r) => [r.destination.replace(/^\/+/, ""), r.source.replace(/\/$/, "")]));
 export const sectionOf = (file) => {
   const p = SERVED_AS[file.replace(/^\/+/, "")] ?? "/" + file.replace(/^\/+/, "").replace(/(^|\/)index\.html$/, "").replace(/\/$/, "");
-  return NAV.find((n) => p === n.href || p.startsWith(n.href.replace(/\.html$/, "") + "/"))?.href ?? null;
+  return NAV.find((n) => { const href = n.href.replace(/\/$/, ""); return p === href || p.startsWith(href.replace(/\.html$/, "") + "/"); })?.href ?? null;
 };
 
 const SEARCH_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';

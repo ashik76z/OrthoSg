@@ -78,8 +78,8 @@ export function run(cfg) {
     if (mode !== 'play') return; set('over', null); input.release();
     const first = best(cfg.id) === 0, beaten = record(cfg.id, e.score);
     endTimer = setTimeout(() => {
-      halt(); $('end-title').textContent = beaten && !first ? 'New best score' : 'Game over'; $('end-score').textContent = number(e.score); $('end-best').textContent = number(best(cfg.id));
-      cfg.summary(e, (id, text) => { $(id).textContent = text; }); $('save').checked = saving(); set('end', 'end'); say(`Game over. Score ${number(e.score)}. ${$('end-title').textContent === 'New best score' ? 'New best score.' : ''}`);
+      halt(); $('end-title').textContent = e.won ? 'All 10 waves cleared' : beaten && !first ? 'New best score' : 'Game over'; $('end-score').textContent = number(e.score); $('end-best').textContent = number(best(cfg.id));
+      cfg.summary(e, (id, text) => { $(id).textContent = text; }); $('save').checked = saving(); set('end', 'end'); say(`${$('end-title').textContent}. Score ${number(e.score)}.`);
     }, 1100);
   }
   function finishCheck() {

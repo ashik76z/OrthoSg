@@ -12,6 +12,10 @@
   },
   "nav": [
     {
+      "label": "Draw the line",
+      "href": "/lab/draw-the-line/"
+    },
+    {
       "label": "FRCS & Viva",
       "href": "/viva"
     },

@@ -33,6 +33,17 @@
       "statusCode": 301
     },
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "hub\\.orthosg\\.org"
+        }
+      ],
+      "destination": "https://www.orthosg.org/",
+      "statusCode": 301
+    },
+    {
       "source": "/frcs",
       "destination": "/viva",
       "permanent": false
@@ -74,7 +85,7 @@
           "value": "camera=(), microphone=(), geolocation=()"
         },
         {
-          "key": "Content-Security-Policy-Report-Only",
+          "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
