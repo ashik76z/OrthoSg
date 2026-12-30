@@ -42,7 +42,7 @@ export const shellHeader = (current) => `<header class="osg-shell">
   </div>
 </header>`;
 
-// one footer for every public page: the learning sections, the policy, how to report an error, and the report link
+// one footer for every public page: the learning sections, the policy, how to report an error, and the exact banner
 export const shellFooter = (() => {
   const reg = JSON.parse(readFileSync(join(ROOT, "content/site/registry.json"), "utf8"));
   const learn = [...NAV.filter((n) => n.href !== "/about.html"), ...reg.resources.filter((r) => r.visible !== false && !NAV.some((n) => n.href === r.href)).map((r) => ({ label: r.title, href: r.href }))];
@@ -59,6 +59,7 @@ export const shellFooter = (() => {
       </nav>
       <div>
         <h2>Use with care</h2>
+        <p class="safety">${BANNER}</p>
         <a class="osg-fix" href="${esc(reg.feedback.form)}" rel="noopener noreferrer">Report an error or suggest a topic</a>
       </div>
     </div>
