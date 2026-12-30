@@ -41,12 +41,13 @@ Counts in summaries ("Eleven prompts") are written by the build from these files
 3. Daily Round viva topic: add a topic exactly as written on /finals to `daily.viva_topics`.
 4. Run `node tools/site/build.mjs` and commit the regenerated `index.html`, `about.html` and `site-data.js`.
 
-`/games` lists the 3D games (see below). It is in site search and the sitemap (registry `play`), and Home's Games card links to it. It is deliberately not in the menu, the footer or Home's list of sections, which hold teaching pages. The two game pages are noindex. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
+`/games` lists the 3D games (see below). It is in site search and the sitemap (registry `play`), and Home's Games card links to it. It is deliberately not in the menu, the footer or Home's list of sections, which hold teaching pages. The individual game pages are noindex. Nothing publishes by itself: every change reaches the site through a reviewed pull request.
 
-## 3D games
+## Arcade games
 
-Just for fun: no teaching, no clinical words, no assessment. Everything is drawn and sounded in code, with no model, picture or sound files.
+Just for fun: no teaching, no clinical words, no assessment. Rat Sharpshooting and Comet Reef draw and sound everything in code. Cortex Grove is an isolated static strategy game with original embedded AI-generated fantasy sprites and synthesised sound effects. Gentle effects are the default; intense fantasy splatter is opt-in. The game stores no scores or personal data; the shared site visit counter is unchanged.
 
+- `games/cortex-grove/index.html`: 2.5D lane-defence game, fixed-step engine and original embedded sprite atlas; no dependencies or external requests.
 - `games/<game>/rules.js`: the whole game as plain calculation, in fixed steps of 1/60 s. `scene.js`: models and light. `controls.js`: mouse, touch, keys. `main.js`: score bar, words, sounds.
 - `games/kit/`: what games share. `run.js` (start, loop, pause, end), `stage.js` (renderer, lowers its resolution on slow devices), `build.js`, `sound.js`, `best.js` (the only file that stores anything, after a tick), `selfcheck.js`.
 - `games/three/`: a small build of Three.js r187. Its README says how it is made; `tools/arcade/bundle.json` records its fingerprint.
