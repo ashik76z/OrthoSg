@@ -49,7 +49,7 @@
   const labels = svgEl('g', { class: 'dl-labels', 'aria-hidden': 'true' }, back); // never mirrored, so the words read
 
   // ---------- the drawing layer ----------
-  const svg = svgEl('svg', { viewBox: '0 0 400 400', class: 'dl-svg dl-top', role: 'img', 'aria-labelledby': 'dl-svg-t' }, host);
+  const svg = svgEl('svg', { viewBox: '0 0 400 400', class: 'dl-svg dl-top', role: 'group', 'aria-labelledby': 'dl-svg-t' }, host);
   const title = svgEl('title', { id: 'dl-svg-t' }, svg);
   const glowG = svgEl('g', { class: 'dl-glowg', 'aria-hidden': 'true' }, svg);
   const overlay = svgEl('g', { class: 'dl-ref' }, svg);
@@ -72,6 +72,16 @@
   choose.textContent = 'All six drills'; document.querySelector('.intro .lede').append(' · ', choose);
   const onward = document.createElement('a'); onward.className = 'osg-continue'; onward.href = '/viva';
   onward.textContent = 'Next activity: Viva →'; pick.after(onward);
+  // The way on follows the open drill: the lesson's next step when this drill is that lesson's own (the list under the page names both), otherwise the viva page.
+  // It waits under the drills and joins the buttons once a drill is finished.
+  const lesson = document.querySelector('.osg-route[data-from]'), step = lesson && lesson.querySelector('li.next a');
+  const wayOn = (finished) => {
+    const own = step && lesson.dataset.from === drill;
+    onward.href = own ? step.getAttribute('href') : '/viva';
+    onward.textContent = own ? `Next step: ${step.textContent.charAt(0).toLowerCase()}${step.textContent.slice(1)}\u00a0→` : 'Next activity: Viva →';
+    bar.classList.toggle('done', finished);
+    if (finished) bar.append(onward); else pick.after(onward);
+  };
 
   const NAMES = { klein: 'Klein\u2019s line', ahl: 'Anterior humeral line', cobb: 'Cobb angle', baumann: 'Baumann\u2019s angle', shenton: 'Shenton\u2019s line', critoe: 'CRITOE order' };
   const NEED_LINES = { klein: 1, ahl: 1, cobb: 2, baumann: 2, shenton: 0, critoe: 0 };
@@ -244,9 +254,9 @@
     drawLabels(lab); prompt.textContent = p; title.textContent = `${p} ${lab.say}`;
     for (let i = 0; i < NEED_LINES[drill]; i++) lines.push(makeLine({ x: 40, y: 330 - i * 40 }, { x: 140, y: 330 - i * 40 }, i));
     if (drill === 'shenton') arc = makeArc();
-    btnCheck.hidden = drill === 'critoe'; btnCheck.disabled = false; btnNext.hidden = true;
+    btnCheck.hidden = drill === 'critoe'; btnCheck.disabled = false; btnNext.hidden = true; wayOn(false);
     btnCheck.textContent = drill === 'shenton' ? 'Check my arc' : 'Check my lines';
-    btnHint.disabled = false; btnHint.textContent = 'Hint'; btnShow.disabled = false;
+    btnHint.hidden = btnShow.hidden = false; btnHint.disabled = false; btnHint.textContent = 'Hint';
     document.querySelectorAll('[data-drill]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drill === drill)));
     renderTally();
   }
@@ -257,7 +267,8 @@
   }
   const LABEL = { intersects: 'It meets the epiphysis', misses: 'It misses', anterior: 'Anterior third', middle: 'Middle third', posterior: 'Posterior third', intact: 'Intact', broken: 'Broken' };
   const READ_OPTS = { klein: ['intersects', 'misses'], ahl: ['anterior', 'middle', 'posterior', 'misses'], shenton: ['intact', 'broken'] };
-  function lockAids() { btnHint.disabled = true; btnShow.disabled = true; }
+  // a spent button leaves the bar, so the bar holds only what can be pressed now
+  function lockAids() { btnCheck.hidden = btnHint.hidden = btnShow.hidden = true; }
 
   // record an attempt unless the figure was shown; a shown figure was recorded when Show me was pressed
   function record(pass, angleError = null) {
@@ -266,7 +277,7 @@
   }
 
   function check() {
-    close3d(); state = 'done'; btnCheck.disabled = true; lockAids();
+    close3d(); state = 'done'; lockAids();
     const L = lines.map((l) => [l.a, l.b]), t = tolNow();
     if (drill === 'klein' || drill === 'ahl') {
       const r = D.scoreLine(L[0], sc.ref, t); refLine(sc.ref);
@@ -325,7 +336,7 @@
     if (mode === 'shown') add('Shown figure: not counted in your tally.');
     record(right && linePass, angleError); next();
   }
-  function next() { btnNext.hidden = false; btnNext.focus(); }
+  function next() { btnNext.hidden = false; wayOn(true); btnNext.focus(); }
 
   // ---------- hints: tier 1 words, tier 2 highlight ----------
   btnHint.addEventListener('click', () => {
@@ -339,7 +350,7 @@
   // ---------- Show me: worked demonstration, step by step ----------
   btnShow.addEventListener('click', () => {
     if (state !== 'draw') return;
-    close3d(); state = 'demo'; mode = 'shown'; lockAids(); btnCheck.hidden = true;
+    close3d(); state = 'demo'; mode = 'shown'; lockAids();
     tally = D.recordAttempt(tally, drill, { mode: 'shown' }); keepTally(); renderTally();
     ink.replaceChildren(); glowG.replaceChildren();
     const steps = D.demoSteps(sc), still = reducedMotion();
