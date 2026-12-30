@@ -2,7 +2,7 @@
 // Offline copy of OrthoSG's live pages. Pages are fetched from the network first and fall back to the copy.
 // Draft and unlisted pages are never stored. Nothing about the visitor is stored.
 'use strict';
-const VERSION = '913f3c3680ca';
+const VERSION = 'f41ae47dd05a';
 const CACHE = 'osg-offline-' + VERSION;
 const PRECACHE = ["/","/finals","/editorial.css","/favicon.svg","/finals/domains.js","/finals/finals.css","/finals/finals.js","/fonts/ibm-plex-mono-latin-500-normal.woff2","/fonts/ibm-plex-mono-latin-600-normal.woff2","/fonts/ibm-plex-sans-latin-wght-normal.woff2","/fonts/newsreader-latin-wght-normal.woff2","/img/home-elbow-xray-kilborn.jpg","/manifest.webmanifest","/search.css","/search.js","/shell.css","/shell.js","/site-data.js","/tokens.css","/ui.css","/week.js"];
 const NEVER = ["/fellowship","/lab/","/tools","/calc/","/viva","/_vercel/","/sw.js","/parallax"];
