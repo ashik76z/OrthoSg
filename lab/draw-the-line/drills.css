@@ -98,3 +98,26 @@ path.dl-glow{fill:none}
 }
 /* phones: the question comes straight after the figure, then the 3D button */
 @media (max-width:860px){.dl-left{display:contents}.dl-turn{order:3}}
+
+/* Task and action lead on phones. Keep all six choices in a normal, wrapping list. */
+.dl-work{grid-template-areas:"figure instruction" "figure controls" "figure feedback";grid-template-rows:auto auto 1fr;row-gap:8px}
+.dl-work>.dl-prompt{grid-area:instruction;margin:0;font:400 21px/1.35 var(--osg-serif)}
+.dl-work>.dl-bar{grid-area:controls;margin:0;position:static;padding:0 0 4px}
+.dl-work>.dl-left{grid-area:figure;display:block}
+.dl-work>.dl-side{grid-area:feedback;min-width:0}
+.dl-pick{margin:20px 0 0;scroll-margin-top:16px;overflow:visible;padding:0}
+.dl-browse{color:var(--osg-teal-ink);text-underline-offset:3px;white-space:nowrap}
+@media(max-width:860px){
+  main .intro:has(+noscript+.dl){padding-block:14px 0}
+  main .intro:has(+noscript+.dl) h1{font-size:clamp(28px,5vw,37px);line-height:1.08}
+  main .intro:has(+noscript+.dl) .lede{font-size:15px;line-height:1.4;margin:6px 0 0}
+  .dl{margin-top:12px}
+  .dl-work{grid-template-areas:"instruction" "controls" "figure" "feedback";grid-template-rows:auto;gap:8px}
+  .dl-work>.dl-prompt{font:500 17px/1.4 var(--osg-sans);margin:0}
+  .dl-work>.dl-bar{gap:6px}
+  .dl-work>.dl-bar .dl-btn{padding-inline:12px}
+  .dl-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .dl-pick .dl-btn{padding:8px 10px;line-height:1.25;white-space:normal;text-align:left}
+}
+
+.dl-anchor{display:block;height:0;scroll-margin-top:8px}.dl-work>.dl-prompt{scroll-margin-top:8px}

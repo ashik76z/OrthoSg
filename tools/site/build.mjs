@@ -223,6 +223,12 @@ const learners = { "@type": "Audience", audienceType: "Medical students and orth
     creativeWorkStatus: `${l.label}. ${l.about}`, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, editor: editorRef, isPartOf: site }));
 }
 
+{ // Viva: the page's own title and description, and the audience the registry gives it
+  const f = "viva/index.html", h = rd(f), r = resources.find((x) => x.href === "/viva");
+  seoPage(f, h, ldTag({ "@context": "https://schema.org", "@type": "LearningResource", url: `${SITE}/viva`, name: titleOf(h, f), description: metaOf(h, /<meta name="description" content="([^"]+)"/),
+    learningResourceType: "Viva practice cards", inLanguage: "en-GB", isAccessibleForFree: true, audience: { ...learners, audienceType: r.audience }, isPartOf: site }));
+}
+
 // Calculators: the list, the count and the review line on each come from the page's own sections and the register
 const calcLive = calcs.filter((c) => c.record.status !== "withheld");
 {

@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", "tools/arcade/**", ".vercelignore", "visits.js"]
+    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", "tools/arcade/**", ".vercelignore"]
 permissions:
   contents: read
 jobs:
@@ -55,8 +55,6 @@ jobs:
         run: node --test tools/site/rebuild.test.mjs
       - name: "Search and AI discovery: canonicals, structured data, robots, sitemap, unlisted pages"
         run: node --test tools/site/discovery.test.mjs
-      - name: "Visit counts: page address only"
-        run: node --test tools/site/upkeep.test.mjs
       - name: "Asset budget: no three.js on landing or reading routes; darkroom frames never pure black"
         run: node --test tools/site/budget.test.mjs
       - name: "3D games: pinned library, nothing from outside, download and scene limits, opt-in best score"

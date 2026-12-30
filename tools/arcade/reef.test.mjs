@@ -10,11 +10,11 @@ const quiet = (wave = 1) => { const s = R.newGame(3, { wave }); while (s.phase !
 const run = (s, n, act = idle) => { const seen = []; for (let i = 0; i < n; i++) seen.push(...R.step(s, act)); return seen; };
 const foe = (s, kind, x, z) => { s.foes = [{ id: 999, i: 0, kind, hp: R.KINDS[kind].hits, x, z, ox: x, oz: z, mode: "back", hurt: 0, t: 0 }]; return s.foes[0]; };
 
-test("waves: 14 creatures and 2 more each wave up to 30, faster to a limit, five patterns in turn", () => {
-  assert.deepEqual([1, 2, 9, 30].map((n) => R.waveSpec(n).count), [14, 16, 30, 30]);
+test("waves: gentler opening, then faster to a limit, five patterns in turn", () => {
+  assert.deepEqual([1, 2, 9, 30].map((n) => R.waveSpec(n).count), [10, 12, 30, 30]);
   assert.ok(R.waveSpec(5).boltSpeed > R.waveSpec(1).boltSpeed); assert.equal(R.waveSpec(60).boltSpeed, 8.5); assert.equal(R.waveSpec(60).fireEvery, 0.5); assert.equal(R.waveSpec(60).diveEvery, 2.4);
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(R.sectorOf), ["wheel", "ribbon", "fan", "spiral", "gate", "wheel"]);
-  for (let w = 1; w <= 10; w++) { const kinds = new Set(R.newGame(1, { wave: w }).foes.map((f) => f.kind)); assert.ok(kinds.has("ray") && kinds.has("thorn"), `wave ${w}`); assert.equal(kinds.has("bell"), w >= 2, `wave ${w}`); }
+  for (let w = 1; w <= 10; w++) { const kinds = new Set(R.newGame(1, { wave: w }).foes.map((f) => f.kind)); assert.ok(kinds.has("ray") && kinds.has("thorn"), `wave ${w}`); assert.equal(kinds.has("bell"), w >= 3, `wave ${w}`); }
 });
 
 test("patterns stay on the field, keep creatures apart, and are not rows that march sideways and drop", () => {

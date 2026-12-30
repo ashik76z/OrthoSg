@@ -16,12 +16,15 @@ const served = (re) => { const out = []; const walk = (d) => { for (const f of r
   if (ignored.includes(rel.split("/")[0]) || rel.startsWith(".git") || rel.includes("/three/") || rel.includes("/vendor/")) continue;
   if (statSync(p).isDirectory()) walk(p); else if (re.test(f)) out.push(rel); } }; walk(ROOT); return out; };
 
-test("every served page carries the exact safety banner in its own markup, outside noscript and hidden blocks", () => {
+// The fellowship page is programme information, not a teaching tool: it carries its own notice instead (owner's decision, 30 Dec 2026).
+const OWN_NOTICE = { "fellowship/index.html": "Programme information for prospective Clinical Fellows, not an offer of a place. Do not include patient details in your enquiry." };
+
+test("every served page carries the exact safety banner in its own markup, outside noscript and hidden blocks; Fellowship carries its own notice", () => {
   const pages = served(/\.html$/);
   assert.ok(pages.length >= 17);
   for (const p of pages) {
     const h = rd(p).replace(/<noscript>[\s\S]*?<\/noscript>/g, "").replace(/<template[\s\S]*?<\/template>/g, "");
-    const m = h.match(new RegExp(`<([a-z]+)[^>]*>\\s*${BANNER.replace(/\./g, "\\.")}\\s*</\\1>`));
+    const m = h.match(new RegExp(`<([a-z]+)[^>]*>\\s*${(OWN_NOTICE[p] ?? BANNER).replace(/\./g, "\\.")}\\s*</\\1>`));
     assert.ok(m, `${p}: banner missing`);
     assert.doesNotMatch(m[0], /\shidden\b|display:\s*none|aria-hidden="true"/, `${p}: banner hidden`);
   }

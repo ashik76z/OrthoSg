@@ -9,7 +9,7 @@ run({
   opening(s, { toast, say }) { toast('Wave 1', `Hit ${s.need} rats in 30 seconds`); say(`Wave 1. Hit ${s.need} rats in 30 seconds.`); },
   hud(s, { put }, aim) {
     const by = rules.multiplier(s.run);
-    put('h-score', number(s.score)); put('h-by', by > 1 ? `x${by}` : ''); put('h-wave', `Wave ${s.wave}`); put('h-hits', `${Math.min(s.waveHits, s.need)} of ${s.need}`); put('h-time', `${Math.ceil(s.time)} s`);
+    put('h-score', number(s.score)); put('h-by', by > 1 ? `x${by}` : ''); put('h-wave', `Wave ${s.wave}/${rules.LAST_WAVE}`); put('h-hits', `${Math.min(s.waveHits, s.need)} of ${s.need}`); put('h-time', `${Math.ceil(s.time)} s`);
     document.getElementById('h-bar').style.transform = `scaleX(${s.time / rules.WAVE_TIME})`; document.getElementById('hud').classList.toggle('late', s.time < 6 && s.phase === 'play');
     sight.style.left = `${50 + 50 * aim.x}%`; sight.style.top = `${50 - 50 * aim.y}%`; sight.classList.toggle('wait', s.cool > 0);
   },
@@ -26,7 +26,7 @@ run({
       [0, 0.1, 0.2].forEach((wait, i) => tone({ from: [523, 698, 932][i], length: 0.3, gain: 0.16, wait }));
       toast(`Wave ${e.wave} cleared`, `${e.accuracy}% accuracy, best run ${e.run}. Bonus ${number(e.bonus)}`, 2400); say(`Wave ${e.wave} cleared. ${e.accuracy} percent accuracy. Bonus ${number(e.bonus)}. Score ${number(s.score)}.`);
     }
-    if (e.t === 'wave') { toast(`Wave ${e.wave}`, `Hit ${e.need} rats in 30 seconds`); say(`Wave ${e.wave}. Hit ${e.need} rats.`); }
+    if (e.t === 'wave') { toast(`Wave ${e.wave}/${rules.LAST_WAVE}${e.theme ? ' · ' + e.theme : ''}`, `Hit ${e.need} rats in 30 seconds`); say(`Wave ${e.wave} of ${rules.LAST_WAVE}. ${e.theme || ''} Hit ${e.need} rats.`); }
     if (e.t === 'over') { tone({ from: 392, to: 196, length: 0.5, gain: 0.2 }); toast('Time is up', '', 1200); }
   },
   summary(e, put) { put('end-wave', String(e.wave)); put('end-accuracy', `${e.accuracy}%`); put('end-run', String(e.run)); },
