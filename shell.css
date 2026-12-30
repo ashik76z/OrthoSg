@@ -2,11 +2,11 @@
    Namespaced (.osg-*) so it cannot collide with section styles. Values come from /tokens.css.
    Edit the markup in tools/site/shell.mjs, never in a page. */
 .osg-shell{position:sticky;top:0;z-index:60;background:var(--osg-paper);border-bottom:1px solid var(--osg-line);font:500 15px/1.4 var(--osg-sans);color:var(--osg-ink);text-align:left}
-html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
+html{scroll-padding-top:calc(var(--osg-h,100px) + 12px);font-variant-numeric:tabular-nums}main [id]{scroll-margin-top:72px}
 .osg-shell *,.osg-foot *,.osg-route *{box-sizing:border-box}
 .osg-shell p.osg-banner,.osg-shell .osg-bar,.osg-shell nav.osg-nav{max-width:none;height:auto;float:none;position:static}
 .osg-shell nav.osg-nav{background:none;border:0;padding:0;margin:0}
-.osg-shell .osg-banner{margin:0;background:var(--osg-dark);color:var(--osg-on-dark);font:500 13px/1.4 var(--osg-sans);text-align:center;padding:7px 18px}
+.osg-shell .osg-banner{margin:0;background:var(--osg-dark);color:var(--osg-on-dark);font:500 13px/1.4 var(--osg-sans);text-align:center;padding:4px 18px}
 .osg-bar{display:flex;align-items:center;gap:20px;width:min(1180px,calc(100% - 64px));margin:0 auto;min-height:64px}
 .osg-shell .osg-brand,.osg-foot .osg-brand{font:600 25px/1 var(--osg-serif);letter-spacing:-.02em;text-decoration:none;color:var(--osg-ink);display:inline-flex;align-items:center;min-height:44px}
 .osg-shell .osg-brand span{color:var(--osg-teal)}
@@ -23,7 +23,7 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
 .osg-find .find-k{font:500 11px/1 var(--osg-mono);padding:4px 5px;border-radius:3px;background:var(--osg-paper);color:var(--osg-slate)}
 .osg-skip{position:fixed;left:16px;top:-80px;background:var(--osg-ink);color:#fff;padding:12px 16px;z-index:100;border-radius:var(--osg-r);font:600 15px/1.3 var(--osg-sans)}.osg-skip:focus{top:12px}
 @media(max-width:1100px){.osg-find .find-k{display:none}.osg-shell .osg-nav a{padding:0 8px}}
-@media(max-width:980px){
+@media(max-width:1100px){
   .osg-shell .osg-banner{font-size:12px;padding:6px 14px}
   .osg-bar{width:calc(100% - 36px);min-height:56px;flex-wrap:wrap;gap:0 8px}
   .osg-nav{overflow-x:auto;flex-basis:100%}.osg-nav a{white-space:nowrap}
@@ -38,7 +38,7 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
 }
 
 /* with scripting on, the phone menu starts closed so nothing jumps while the page loads */
-@media(max-width:980px) and (scripting:enabled){.osg-shell:not(.osg-js) .osg-nav{display:none}.osg-shell:not(.osg-js) .osg-toggle{display:inline-grid}}
+@media(max-width:1100px) and (scripting:enabled){.osg-shell:not(.osg-js) .osg-nav{display:none}.osg-shell:not(.osg-js) .osg-toggle{display:inline-grid}}
 
 /* the review line on calculators, drills and games: status comes from content/site/approvals.json */
 .osg-review{margin:16px 0;padding:0 0 0 12px;border-left:3px solid var(--osg-copper);font:400 14px/1.5 var(--osg-sans);color:var(--osg-slate)}
@@ -56,7 +56,7 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
 .osg-route li b{color:var(--osg-ink);font-weight:600}
 .osg-route li.next{border-top-color:var(--osg-teal)}
 .osg-route a:focus-visible{outline:3px solid var(--osg-focus);outline-offset:2px}
-@media(max-width:980px){.osg-route-in{width:calc(100% - 36px)}.osg-route ol{grid-template-columns:1fr}}
+@media(max-width:1100px){.osg-route-in{width:calc(100% - 36px)}.osg-route ol{grid-template-columns:1fr}}
 
 /* one footer on every public page */
 .osg-foot{background:var(--osg-dark);color:var(--osg-on-dark-muted);padding:44px 0 26px;margin:0;font:400 15px/1.55 var(--osg-sans);text-align:left}
@@ -75,7 +75,7 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
 .osg-foot-base p{margin:0;font-size:14px}
 .osg-foot .osg-brand{color:var(--osg-on-dark)}.osg-foot .osg-brand span{color:var(--osg-teal-light)}
 .osg-foot :focus-visible{outline:3px solid var(--osg-focus-dark);outline-offset:3px}
-@media(max-width:980px){.osg-foot{padding-top:32px}.osg-foot-in{width:calc(100% - 36px)}.osg-foot-cols{grid-template-columns:1fr}.osg-foot li a{min-height:44px}}
+@media(max-width:1100px){.osg-foot{padding-top:32px}.osg-foot-in{width:calc(100% - 36px)}.osg-foot-cols{grid-template-columns:1fr}.osg-foot li a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.osg-shell *,.osg-foot *{transition:none!important}}
 @media print{.osg-shell{position:static}.osg-toggle,.osg-nav,.osg-find,.osg-route,.osg-foot nav{display:none}.osg-foot,.osg-foot *,.osg-shell .osg-banner{background:#fff;color:#000}}
 .osg-route-hub{margin:10px 0 0;font-size:15px}.osg-route-hub a{display:inline-flex;align-items:center;min-height:44px}

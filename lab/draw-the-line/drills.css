@@ -6,7 +6,7 @@
 .dl-btn.alt[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
 .dl-btn:disabled{opacity:.55;cursor:default}
 .dl-prompt{max-width:48em;margin:6px 0 12px}
-.dl-stage{position:relative;aspect-ratio:1;background:#0b0e14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
+.dl-stage{position:relative;aspect-ratio:1;background:#0b0f14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
 .dl-svg{display:block;width:100%;height:auto;user-select:none}
 /* figure pieces are pictures; these shapes only carry taps and highlights */
 .dl-cartilage{opacity:.42}
@@ -121,3 +121,15 @@ path.dl-glow{fill:none}
 }
 
 .dl-anchor{display:block;height:0;scroll-margin-top:8px}.dl-work>.dl-prompt{scroll-margin-top:8px}
+/* the end of a drill: Next figure, with the way on beside it */
+.dl-bar [hidden]{display:none}
+.dl-bar .osg-continue{margin:0;border:0;min-height:44px}
+@media(max-width:860px){.dl-bar.done .dl-answers{display:none}}
+/* a phone held sideways: the figure takes the height, the words and buttons sit beside it */
+@media(max-height:500px) and (min-width:600px){
+  .dl-work{grid-template-areas:"figure instruction" "figure controls" "figure feedback";grid-template-columns:max(200px,calc(100vh - 110px)) minmax(0,1fr);grid-template-columns:max(200px,calc(100svh - 110px)) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:8px 20px}
+  .dl-stage{max-width:100%}
+  .dl-work>.dl-prompt{font:500 15px/1.35 var(--osg-sans)}
+}
+
+.dl-3d,.dl-3d canvas{touch-action:none;background:#0b0f14}

@@ -6,6 +6,8 @@
 html:has(.ss-page){scroll-padding-top:0;-webkit-text-size-adjust:100%}
 .ss-story [id],.ss-story a,.ss-story input,.ss-story .ss-btn{scroll-margin-top:calc(var(--ss-pin) + var(--ss-stageh) + 20px)}
 .ss-back,.ss-back [id],.ss-back a{scroll-margin-top:calc(var(--ss-pin) + 20px)}
+/* the pinned figure is always in view, so focusing its controls must not scroll the page */
+.ss-stage [id]{scroll-margin-top:0}
 /* small windows keep only the safety line pinned, so the figure and the words both fit */
 @media (max-width:819px),(max-height:700px){.ss-page .osg-shell{display:contents}.ss-page .osg-shell .osg-banner{position:sticky;top:0;z-index:60}.ss-page .osg-bar{width:100%;padding:0 18px;background:var(--osg-paper);border-bottom:1px solid var(--osg-line)}}
 
