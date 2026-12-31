@@ -190,6 +190,23 @@
       ]
     },
     {
+      "id": "ai-playbook",
+      "title": "AI Playbook for Medical Students",
+      "href": "/ai-playbook/",
+      "intent": "I want to recognise when AI is wrong.",
+      "summary": "Four interactive fictional challenges: independent reasoning, checking AI advice, verifying evidence and safe use.",
+      "short": "Recognise AI errors and verify evidence",
+      "audience": "Medical students",
+      "time": "10 minutes",
+      "review": "form",
+      "visible": true,
+      "links": [
+        {"label": "Practice challenges", "href": "/ai-playbook/#practice"},
+        {"label": "Five-move study loop", "href": "/ai-playbook/#method"},
+        {"label": "Pocket kit and references", "href": "/ai-playbook/#toolkit"}
+      ]
+    },
+    {
       "id": "fellowship",
       "title": "Clinical Fellowship",
       "href": "/fellowship",

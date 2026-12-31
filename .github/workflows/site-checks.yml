@@ -3,7 +3,7 @@
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", "tools/arcade/**", ".vercelignore"]
+    paths: ["content/**", "ai-playbook/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", "tools/arcade/**", ".vercelignore"]
 permissions:
   contents: read
 jobs:
@@ -69,6 +69,8 @@ jobs:
         run: node --test tools/arcade/cortex.test.mjs
       - name: "Lessons and tutor views: from approved cards only, missing steps omitted, progress in this tab only"
         run: node --test tools/site/lessons.test.mjs
+      - name: Student AI playbook, fictional calculations, privacy and references
+        run: node --test tools/site/ai-playbook.test.mjs && node --check ai-playbook/playbook.js
       - name: "Safeguards: banner on every view (print, offline, error), identifier guard, nothing clinical sent"
         run: node --test tools/site/safeguards.test.mjs
       - name: "PARALLAX (unlisted private preview): geometry, cases, privacy boundary and every journey"
