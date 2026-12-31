@@ -43,7 +43,7 @@ export const shellHeader = (current) => `<header class="osg-shell">
 </header>`;
 
 // one footer for every public page: the learning sections, the policy, how to report an error, and the exact banner
-export const shellFooter = (() => {
+export const shellFooterFor = (file = "") => {
   const reg = JSON.parse(readFileSync(join(ROOT, "content/site/registry.json"), "utf8"));
   const learn = [...NAV.filter((n) => n.href !== "/about.html"), ...reg.resources.filter((r) => r.visible !== false && !NAV.some((n) => n.href === r.href)).map((r) => ({ label: r.title, href: r.href }))];
   return `<footer class="osg-foot" id="site-foot">
@@ -60,7 +60,7 @@ export const shellFooter = (() => {
       <div>
         <h2>Use with care</h2>
         <p class="safety">${BANNER}</p>
-        <a class="osg-fix" href="${esc(reg.feedback.form)}" rel="noopener noreferrer">Report an error or suggest a topic</a>
+        <a class="osg-fix" href="${esc(reg.feedback.pageForms?.[file] ?? reg.feedback.form)}" rel="noopener noreferrer">Report an error or suggest a topic</a>
       </div>
     </div>
     <div class="osg-foot-base">
@@ -69,7 +69,8 @@ export const shellFooter = (() => {
     </div>
   </div>
 </footer>`;
-})();
+};
+export const shellFooter = shellFooterFor();
 
 // a lesson that crosses sections (registry "lesson"): the same ordered steps on each page that carries one
 export const LESSON = JSON.parse(readFileSync(join(ROOT, "content/site/registry.json"), "utf8")).lesson;

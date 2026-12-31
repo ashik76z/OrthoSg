@@ -353,7 +353,10 @@
   "hero_topic": "supracondylar",
   "feedback": {
     "_note": "The editor's Google form. The prefilled value must be one of the form's existing choices.",
-    "form": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Other"
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Other",
+    "pageForms": {
+      "ai-playbook/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=AI+Playbook+for+Medical+Students"
+    }
   },
   "lesson": {
     "_note": "One connected lesson. It only links pages that exist; each step's page shows the same list (tools/site/shell.mjs lessonRoute).",
