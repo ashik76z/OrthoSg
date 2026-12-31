@@ -139,7 +139,7 @@ const data = {
   about: [
     { label: "What OrthoSG is", href: "/about.html#ch2" }, { label: "The editor", href: "/about.html#ch3" },
     { label: "How content is checked", href: "/about.html#ch6" }, { label: "Change log", href: "/about.html#ch7" },
-    { label: "Report an error or suggest a topic", href: FORM },
+    { label: "Share feedback or report an error", href: FORM },
   ],
 };
 for (const r of data.research) if (r.href.includes("#") && !new RegExp(`id="${r.href.split("#")[1]}"`).test(rd("research/index.html"))) fail(`research anchor missing: ${r.href}`);
