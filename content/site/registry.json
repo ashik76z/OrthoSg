@@ -355,7 +355,20 @@
     "_note": "The editor's Google form. The prefilled value must be one of the form's existing choices.",
     "form": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Other",
     "pageForms": {
-      "ai-playbook/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=AI+Playbook+for+Medical+Students"
+      "ai-playbook/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=AI+Playbook+for+Medical+Students",
+      "index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Home+page%2C+search+or+navigation",
+      "viva/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=FRCS+%26+Viva",
+      "finals/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Finals+practice",
+      "calc/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Teaching+calculators+%28Tools%29",
+      "lab/draw-the-line/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Draw+the+line%2C+lessons+or+Weak+spots",
+      "lab/weak-spots/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Draw+the+line%2C+lessons+or+Weak+spots",
+      "lesson/scoliosis/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Draw+the+line%2C+lessons+or+Weak+spots",
+      "lesson/supracondylar/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Draw+the+line%2C+lessons+or+Weak+spots",
+      "research/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Research+studio",
+      "games/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=3D+arcade",
+      "games/comet-reef/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=3D+arcade",
+      "games/cortex-grove/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=3D+arcade",
+      "games/rat-sharpshooting/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=3D+arcade"
     }
   },
   "lesson": {
