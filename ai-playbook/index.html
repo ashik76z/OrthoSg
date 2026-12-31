@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Playbook for Medical Students · OrthoSG</title>
+<meta name="description" content="Learn to think independently, recognise flawed AI advice, verify medical evidence and protect confidentiality. Four fictional, interactive AI literacy challenges for medical students.">
+<link rel="canonical" href="https://www.orthosg.org/ai-playbook/">
+<meta name="theme-color" content="#f8f7f3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OrthoSG">
+<meta property="og:title" content="AI Playbook for Medical Students · OrthoSG">
+<meta property="og:description" content="Think first. Challenge the answer. Verify the evidence. Four fictional AI literacy challenges.">
+<meta property="og:url" content="https://www.orthosg.org/ai-playbook/">
+<meta property="og:image" content="https://www.orthosg.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://www.orthosg.org/ai-playbook/","name":"AI Playbook for Medical Students","description":"Four formative fictional AI literacy challenges, a study method and evidence verification guidance.","learningResourceType":"Interactive formative practice","creativeWorkStatus":"Formative guidance; not validated assessment","inLanguage":"en-GB","isAccessibleForFree":true,"audience":{"@type":"Audience","audienceType":"Medical students"},"isPartOf":{"@type":"WebSite","@id":"https://www.orthosg.org/#website"}}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/search.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/ai-playbook/playbook.css">
+<script>document.documentElement.classList.add("js");window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',event=>({...event,url:'https://www.orthosg.org/ai-playbook/'}));</script>
+<script src="/shell.js" defer></script>
+<script src="/search.js" defer></script>
+<script src="/ai-playbook/playbook.js" defer></script>
+<script src="/_vercel/insights/script.js" defer></script>
+</head>
+<body>
+<a class="osg-skip" href="#main">Skip to content</a>
+<header class="osg-shell">
+  <p class="osg-banner">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+  <div class="osg-bar">
+    <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+    <button type="button" class="osg-toggle" aria-expanded="false" aria-controls="osg-nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="osg-nav" aria-label="Main" id="osg-nav"><a href="/lab/draw-the-line/">Draw the line</a><a href="/viva">FRCS &amp; Viva</a><a href="/finals">Finals</a><a href="/tools">Tools</a><a href="/research">Research</a><a href="/about.html">About</a></nav>
+    <button type="button" class="find osg-find" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="find-l">Search</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+  </div>
+</header>
+<main id="main" class="student-playbook">
+<section class="hero">
+ <div class="wrap grid">
+  <div><p class="kicker">Student AI playbook</p><h1>Would you recognise<br>when AI is wrong?</h1><p class="subtitle">Think independently. Challenge the answer. Verify the evidence. Leave the chat more capable than when you entered.</p><div class="meta"><span class="pill">10-minute practice</span><span class="pill">No AI account</span><span class="pill">Fictional cases only</span></div><a class="primary" href="#practice" id="start">Start the challenge <span aria-hidden="true">→</span></a><p class="tiny" style="margin-top:9px">Formative guidance · no account or saved answers</p></div>
+  <div class="preview"><p class="kicker">Your first case</p><h2>One model. 1,000 fictional examinations.</h2><p><b>200</b> contain a fracture. The model's sensitivity is <b>93%</b>; specificity <b>91%</b>. How many will it miss?</p><div id="dots" class="dots" aria-hidden="true"></div><div class="legend"><span><i class="swatch on"></i>With fracture (200)</span><span><i class="swatch"></i>Without fracture (800)</span><span>Each tile = 10 exams</span></div></div>
+ </div>
+</section>
+<section id="practice" class="section"><div class="wrap">
+ <div class="section-head"><div><p class="kicker">01 / Practice lab</p><h2>Test your judgement.</h2></div><p class="muted">Commit before seeing the simulated AI response. Some AI responses are right; some are wrong. Your task is to decide using evidence.</p></div>
+ <div class="workspace">
+ <article class="work" aria-label="Interactive case"><div class="case-top"><span class="stage-label" id="stage-label">Step 1 of 3 · Commit</span><a href="#case-list" class="tiny">Choose cases</a><div class="progress" id="progress" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div></div><div class="content" id="case-content"></div></article>
+ <div class="case-sidebar"><div class="case-list" id="case-list" aria-label="Choose a case"></div><p class="tiny" style="margin-top:12px">No marks or progress are saved. This is formative practice, not a competence assessment.</p><button class="copy" id="reset-all" type="button">Reset all attempts</button><p class="live" id="reset-status" role="status"></p></div>
+ </div>
+ <noscript>JavaScript is needed for the interactive challenges. Read the five-move method and safety kit below, then try a fictional case with your tutor.</noscript>
+</div></section>
+<section id="method" class="section"><div class="wrap">
+ <p class="kicker">02 / A repeatable study loop</p><h2>Five moves. Ten minutes.</h2><p>Use the same sequence in your next tutorial. If the topic is unfamiliar, start with a trusted worked example before attempting a similar question.</p>
+ <div class="stepstrip"><div class="move"><span class="num">00–02 min</span><strong>Commit</strong><p>Your answer, reason and uncertainty.</p></div><div class="move"><span class="num">02–04 min</span><strong>Consult</strong><p>One question or hint at a time.</p></div><div class="move"><span class="num">04–06 min</span><strong>Challenge</strong><p>What else could be true?</p></div><div class="move"><span class="num">06–08 min</span><strong>Confirm</strong><p>Open a source. Check the claim.</p></div><div class="move"><span class="num">08–10 min</span><strong>Conclude</strong><p>Close AI and explain unaided.</p></div></div>
+ <div class="meta" aria-label="Three abilities"><span class="pill">Unaided: explain independently</span><span class="pill">AI-assisted: verify and judge</span><span class="pill">Switching: recover without AI</span></div><div class="stop" style="margin-top:18px"><b>Check that learning lasted.</b> Return to an unfamiliar case in about two weeks, without the chatbot. The interval is a practical suggestion, not a validated optimum. Try the transfer case above when ready.</div>
+</div></section>
+<section id="toolkit" class="section"><div class="wrap">
+ <p class="kicker">03 / Pocket kit</p><h2>Use AI deliberately, not automatically.</h2>
+ <div class="tool-grid">
+  <div class="panel"><h3>Six habits of discernment</h3><p>Use these as formative questions, not an exam marking scale.</p><div class="habits"><div><b>Notice</b><span>What did I actually observe?</span></div><div><b>Frame</b><span>What is the problem in one sentence?</span></div><div><b>Reason</b><span>What other explanation fits?</span></div><div><b>Judge</b><span>Which evidence changes my view?</span></div><div><b>Own</b><span>Can I defend my answer unaided?</span></div><div><b>Anticipate</b><span>What could go wrong; when seek help?</span></div></div><p class="tiny">Use as formative reflection. This framework has not been independently validated for summative assessment.</p></div>
+  <div class="panel"><h3>Before you paste</h3><div class="stop"><b>Never enter patient information.</b><p style="margin-top:6px;color:var(--ink)">Removing a name is not enough. Keep clinical notes, images, dates, identifiers and confidential or restricted assessment material out of public AI tools.</p></div><p>Use fictional cases or explicitly permitted teaching material. Check course and placement rules; ask your tutor if uncertain. For real concerns, seek a supervising clinician promptly.</p><details><summary>How to declare AI use</summary><div><p class="prompt" id="declaration">I used [tool/version, if known] on [date] to [task]. I checked [claim] against [source]. I revised [part] because [reason].</p><button class="copy" data-copy="declaration">Copy declaration</button><p class="tiny">Use the required local declaration. Disclosure does not authorise prohibited use.</p></div></details></div>
+ </div>
+ <div style="margin-top:18px" class="tool-grid">
+  <div class="panel"><h3>Three prompts worth keeping</h3><p>Replace brackets with fictional material or permitted course content. The output is not independently reviewed by OrthoSG.</p>
+   <details><summary>Learn by questioning</summary><div><p class="prompt" id="p1">Teach me [topic] at [year of study]. Give one short worked example, then a different example. Wait for my attempt. Give one hint at a time. End by asking me to explain it unaided. Use fictional examples only.</p><button class="copy" data-copy="p1">Copy prompt</button></div></details>
+   <details><summary>Challenge my reasoning</summary><div><p class="prompt" id="p2">Using only this fictional problem [case], ask me to state my answer and reason first. Challenge one assumption, ask what would change my mind, and wait. Finish with one uncertainty and one question for my tutor. Do not invent grades or missing facts.</p><button class="copy" data-copy="p2">Copy prompt</button></div></details>
+   <details><summary>Verify a claim</summary><div><p class="prompt" id="p3">Compare my claim [claim] with this permitted extract [text]. Identify the population, method, outcomes and follow-up. Point to evidence that supports or contradicts it. State what is unknown. Do not invent a source or generalise beyond the study.</p><button class="copy" data-copy="p3">Copy prompt</button></div></details>
+   <p class="live" id="copy-status" role="status"></p>
+  </div>
+  <div class="panel"><h3>The evidence check</h3><p>Before accepting any important AI-generated clinical or academic claim:</p><ol><li>Does the publication exist?</li><li>Do authors, year and DOI match?</li><li>Does the actual result support the claim?</li><li>How reliable is the study?</li><li>Does its population and context apply?</li><li>Can I explain the conclusion myself?</li></ol><p class="tiny">A second chatbot is not independent verification. Keep unresolved claims out of revision notes until checked. When AI is unavailable or uncertain, return to permitted references and ask a tutor. For virtual patient/OSCE rehearsal, seek human feedback on communication and technique.</p></div>
+ </div>
+ <div style="margin-top:20px"><details><summary>Teaching evidence and further reading</summary><div><p><a href="https://pubmed.ncbi.nlm.nih.gov/40839831/" target="_blank" rel="noopener noreferrer">Paediatric fracture detection review</a> – 93% pooled sensitivity and 91% specificity, with heterogeneous studies. The numerical examples are invented and not patient-care recommendations.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/42010936/" target="_blank" rel="noopener noreferrer">Bedside medical student trial</a> – perceived usefulness did not correspond to significant improvement in performance.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/42932681/" target="_blank" rel="noopener noreferrer">Physician automation-bias trial</a> – errors harmed reasoning even after AI literacy training.</p><p><a href="https://link.springer.com/article/10.1186/s12909-026-09320-6" target="_blank" rel="noopener noreferrer">2026 meta-analysis of structured AI teaching</a> – encouraging short-term knowledge and skills outcomes, limited certainty and durability.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/37615780/" target="_blank" rel="noopener noreferrer">Retrieval and distributed practice systematic review</a> – supports active recall and spacing, not a single prescribed schedule.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/40240349/" target="_blank" rel="noopener noreferrer">Wu et al. (2025), Nature Communications — medical citation support</a> – even valid links may not substantiate the claims attributed to them. Check the original evidence, not just the DOI.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/40998694/" target="_blank" rel="noopener noreferrer">Kıyak et al. (2026), Medical Education — AI warning trial</a> – in 186 fourth-year students, a prominent warning alone did not significantly change diagnostic switching. Practise evaluating individual claims.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/40640776/" target="_blank" rel="noopener noreferrer">Wang et al. (2025), BMC Medical Education — simulated history-taking trial</a> – a small randomised study of 56 medical students found better post-training assessment scores with GPT-simulated patients. Use simulation as rehearsal, not a replacement for supervised clinical learning.</p></div></details></div>
+ <p style="margin-top:16px"><a class="primary" href="#practice">Try another case →</a> <a class="secondary" href="/finals">Continue to Finals</a> <a href="/research">Research Studio</a></p>
+</div></section>
+<div class="wrap" style="padding-top:14px;padding-bottom:14px"><p class="tiny">Your answers, confidence and interactions stay in this tab. Only the existing anonymous site visit counter runs. External source links require internet access. Educational guidance maintained by Ashik.</p></div>
+</main>
+<footer class="osg-foot" id="site-foot">
+  <div class="osg-foot-in">
+    <div class="osg-foot-cols">
+      <nav class="osg-foot-learn" aria-label="Learning sections">
+        <h2>Learn</h2>
+        <ul><li><a href="/lab/draw-the-line/">Draw the line</a></li><li><a href="/viva">FRCS &amp; Viva</a></li><li><a href="/finals">Finals</a></li><li><a href="/tools">Tools</a></li><li><a href="/research">Research</a></li><li><a href="/lab/weak-spots/">My weak spots</a></li><li><a href="/ai-playbook/">AI Playbook for Medical Students</a></li></ul>
+      </nav>
+      <nav aria-label="About OrthoSG">
+        <h2>About</h2>
+        <ul><li><a href="/about.html#ch3">Who is responsible</a></li><li><a href="/about.html#ch6">How content is checked</a></li><li><a href="/about.html#privacy-title">Privacy</a></li><li><a href="/about.html#ch7">Recent changes</a></li></ul>
+      </nav>
+      <div>
+        <h2>Use with care</h2>
+        <p class="safety">Educational simulation tool only. Not for clinical diagnosis or patient care. Do not enter identifiable patient data.</p>
+        <a class="osg-fix" href="https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&amp;entry.1439680833=Other" rel="noopener noreferrer">Report an error or suggest a topic</a>
+      </div>
+    </div>
+    <div class="osg-foot-base">
+      <a class="osg-brand" href="/" aria-label="OrthoSG home">ortho<span>SG</span></a>
+      <p>&copy; 2027 OrthoSG. Edited by Ashik. Not affiliated with or endorsed by any institution.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

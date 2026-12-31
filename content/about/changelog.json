@@ -2,6 +2,12 @@
   "_note": "Source for the change log on About (chapter 07) and the homepage. Only the three most recent changes are kept and shown; older entries stay in the Git history. Newest first. Dates are Singapore dates of the public change, verified against the Git history. type: new | improvement | correction | editorial. Run: node tools/site/build.mjs",
   "entries": [
     {
+      "date": "2026-12-31",
+      "type": "new",
+      "title": "AI Playbook for Medical Students",
+      "body": "Four fictional exercises to practise independent reasoning, check AI advice against evidence and learn safe AI use. No account or saved answers."
+    },
+    {
       "date": "2026-12-29",
       "type": "new",
       "title": "Second new game: Comet Reef",
@@ -12,12 +18,6 @@
       "type": "new",
       "title": "First new game: Rat Sharpshooting",
       "body": "A short 3D arcade game with wind-up tin rats and a cork popper, on the Games page. It is just for a break: nothing in it is teaching or assessment."
-    },
-    {
-      "date": "2026-12-29",
-      "type": "improvement",
-      "title": "Viva asks how sure you are first",
-      "body": "Each viva now runs one question at a time. Say your answer, choose how sure you are, then open the evidence. The timer stays in view."
     }
   ]
 }
