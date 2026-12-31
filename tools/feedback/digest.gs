@@ -16,12 +16,34 @@ var ALERTS_PER_DAY = 10;
 var RESPOND_WITHIN_DAYS = { critical: 1, high: 3, medium: 7, low: 14, other: 7 }; // DRAFT targets: the owner sets these
 var COL = {
   time: 'Timestamp', part: 'Which part of OrthoSG is this about?', aiWrong: 'Did the AI give a wrong or unsafe answer?',
-  piiCheck: 'Did the patient-identifier paste check work as expected?', missing: 'What was missing?',
+  clinicalIssue: 'Did you find a clinical error, unsafe AI answer or bug?',
+  piiCheck: 'Did the Identifier check work as expected?', missing: 'What was missing?',
   isError: 'Are you reporting an error or unsafe content?', severity: 'Severity', where: 'Where is it? (page or section)',
   shouldSay: 'What should it say?', source: 'Source (if known)', change: 'One thing we should change',
-  useful: 'How useful was this?', ease: 'How easy was it to use?'
+  useful: 'How useful was this?', ease: 'How easy was it to use?',
+  exercise: 'Which exercise did you try?',
+  recognition: 'Did the exercise help you recognise when to challenge or verify AI advice?',
+  improvement: 'What is the single most useful improvement?'
 };
+var PLAYBOOK = 'AI Playbook for Medical Students';
+var EXERCISES = ['Evidence interpretation', 'AI advice and reasoning', 'Privacy', 'Applying evidence to a new context', 'None'];
+var RECOGNITION = ['Yes', 'Partly', 'No', 'Not applicable'];
 var DAY_MS = 24 * 3600 * 1000;
+
+// Look up exact question titles; retain compatibility with the earlier identifier-check title.
+function columnIndex(head, key) {
+  var i = head.indexOf(COL[key]);
+  return i < 0 && key === 'piiCheck' ? head.indexOf('Did the patient-identifier paste check work as expected?') : i;
+}
+function severityRank(sev) {
+  return /critical/i.test(sev) ? 0 : /high|unsafe|could mislead clinical understanding/i.test(sev) ? 1
+    : /medium|moderate/i.test(sev) ? 2 : /low|minor|typo or formatting/i.test(sev) ? 3 : 2;
+}
+function safetySignals(read) {
+  var yes = function (s) { return /^yes\b/i.test(s); };
+  var issue = read('clinicalIssue');
+  return { err: yes(read('isError')) || yes(issue), ai: yes(read('aiWrong')) || /^yes.*AI examiner gave a wrong or unsafe answer/i.test(issue), pii: /^no\b/i.test(read('piiCheck')) };
+}
 
 /** Replace anything that looks like an identifier. Returns the cleaned text and how many were replaced. */
 function redact(s) {
@@ -44,21 +66,23 @@ function redact(s) {
 function buildDigest(values, now, opts) {
   opts = opts || {};
   var head = values[0] || [], idx = {};
-  for (var k in COL) idx[k] = head.indexOf(COL[k]);
+  for (var k in COL) idx[k] = columnIndex(head, k);
   var statusIdx = head.indexOf(STATUS_COLUMN);
   var cleaned = {}; // row number -> true when something was redacted
   var raw = function (r, k) { return idx[k] < 0 ? '' : String(r[idx[k]] == null ? '' : r[idx[k]]).trim(); };
   var get = function (r, k, rowNo) { var x = redact(raw(r, k)); if (x.n) cleaned[rowNo] = true; return x.text; };
   var clip = function (s) { s = s.replace(/\s+/g, ' '); return s.length > 300 ? s.slice(0, 297) + '...' : s; };
-  var yes = function (s) { return /^yes\b/i.test(s); };
   var t0 = now.getTime(), since = t0 - 7 * DAY_MS;
   var link = function (rowNo) { return opts.url ? opts.url + '#gid=' + (opts.gid || 0) + '&range=A' + rowNo : ''; };
-  var isSafety = function (r) { return yes(raw(r, 'isError')) || yes(raw(r, 'aiWrong')) || /^no\b/i.test(raw(r, 'piiCheck')); };
+  var signals = function (r) { return safetySignals(function (k) { return raw(r, k); }); };
+  var isSafety = function (r) { var s = signals(r); return s.err || s.ai || s.pii; };
   var isClosed = function (r) { return statusIdx >= 0 && /^(done|fixed|closed|no action|resolved)\b/i.test(String(r[statusIdx] || '').trim()); };
-  var target = function (sev) { return /critical/i.test(sev) ? RESPOND_WITHIN_DAYS.critical : /high|unsafe/i.test(sev) ? RESPOND_WITHIN_DAYS.high : /medium|moderate/i.test(sev) ? RESPOND_WITHIN_DAYS.medium : /low|minor/i.test(sev) ? RESPOND_WITHIN_DAYS.low : RESPOND_WITHIN_DAYS.other; };
-  var rank = function (sev) { return /critical/i.test(sev) ? 0 : /high|unsafe/i.test(sev) ? 1 : /medium|moderate/i.test(sev) ? 2 : /low|minor/i.test(sev) ? 3 : 2; };
+  var rank = severityRank;
+  var target = function (sev) { var n = rank(sev); return n === 0 ? RESPOND_WITHIN_DAYS.critical : n === 1 ? RESPOND_WITHIN_DAYS.high : n === 3 ? RESPOND_WITHIN_DAYS.low : /medium|moderate/i.test(sev) ? RESPOND_WITHIN_DAYS.medium : RESPOND_WITHIN_DAYS.other; };
 
   var weeks = [0, 0, 0, 0], prevSafety = 0, safety = [], older = [], requests = {}, changes = [], parts = {}, prevParts = {}, total = 0, earlier = {};
+  var playbook = { exercises: {}, recognition: {}, improvements: [] };
+  var countChoice = function (counts, choices, value) { if (choices.indexOf(value) >= 0) counts[value] = (counts[value] || 0) + 1; };
   var placeKey = function (r) { return (raw(r, 'part') || '') + '|' + raw(r, 'where').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
   for (var i = 1; i < values.length; i++) {
     var r = values[i], rowNo = i + (opts.firstRow || 2) - 1, t = new Date(r[idx.time]);
@@ -78,13 +102,20 @@ function buildDigest(values, now, opts) {
     var u = parseFloat(raw(r, 'useful')), e = parseFloat(raw(r, 'ease'));
     if (u >= 1 && u <= 5) p.useful.push(u);
     if (e >= 1 && e <= 5) p.ease.push(e);
+    if (part === PLAYBOOK) {
+      countChoice(playbook.exercises, EXERCISES, raw(r, 'exercise'));
+      countChoice(playbook.recognition, RECOGNITION, raw(r, 'recognition'));
+      // Keep new free text in the response sheet; even unlabelled names can evade pattern redaction.
+      if (raw(r, 'improvement')) playbook.improvements.push(rowNo);
+    }
     if (isSafety(r) && !isClosed(r)) {
+      var signal = signals(r);
       var sev = raw(r, 'severity') || 'severity not given', what = [];
-      if (yes(raw(r, 'isError'))) what.push('error or unsafe content');
-      if (yes(raw(r, 'aiWrong'))) what.push('wrong or unsafe AI answer');
-      if (/^no\b/i.test(raw(r, 'piiCheck'))) what.push('patient-identifier paste check did not work');
-      var next = /^no\b/i.test(raw(r, 'piiCheck')) ? 'try the patient-identifier paste check on that page yourself and fix it before anything else'
-        : yes(raw(r, 'isError')) ? 'check the page against a source you trust, then fix it or record why not'
+      if (signal.err) what.push('error or unsafe content');
+      if (signal.ai) what.push('wrong or unsafe AI answer');
+      if (signal.pii) what.push('patient-identifier paste check did not work');
+      var next = signal.pii ? 'try the patient-identifier paste check on that page yourself and fix it before anything else'
+        : signal.err ? 'check the page against a source you trust, then fix it or record why not'
         : 'run the same prompt again; if the fault repeats, tighten the prompt or add a warning to it';
       var w = raw(r, 'where'), pm = w.match(/(?:https?:\/\/(?:www\.)?orthosg\.org)?(\/[a-z0-9][a-z0-9\/._#-]*)/i);
       var whereTxt = clip(get(r, 'where', rowNo)), sayTxt = clip(get(r, 'shouldSay', rowNo)), srcTxt = clip(get(r, 'source', rowNo));
@@ -117,6 +148,12 @@ function buildDigest(values, now, opts) {
   var high = safety.filter(function (s) { return s.rank <= 1; }).length;
   var delta = function (a, b) { var d = a - b; return d === 0 ? 'same as last week' : (d > 0 ? '+' : '') + d + ' on last week'; };
 
+  var countLine = function (counts, choices) { return choices.filter(function (c) { return counts[c]; }).map(function (c) { return c + ': ' + counts[c]; }).join(' · ') || 'none'; };
+  var playbookSeen = parts[PLAYBOOK] && (idx.exercise >= 0 || idx.recognition >= 0 || idx.improvement >= 0);
+  var playbookTitle = 'AI Playbook: self-reported feedback only (not a validated learning outcome)';
+  var playbookExercise = 'Exercise tried: ' + countLine(playbook.exercises, EXERCISES);
+  var playbookRecognition = 'Perceived help recognising when to challenge or verify AI advice: ' + countLine(playbook.recognition, RECOGNITION);
+
   // ---- plain text ----
   var L = ['OrthoSG feedback, week to ' + new Date(t0).toISOString().slice(0, 10), ''];
   L.push('NEEDS ACTION: ' + (safety.length ? safety.length + ' error or safety report' + (safety.length === 1 ? '' : 's') + (high ? ' (' + high + ' high or critical)' : '') : 'nothing new'));
@@ -146,6 +183,10 @@ function buildDigest(values, now, opts) {
     L.push('- ' + q.name + ': ' + q.n + ' (' + delta(q.n, q.prev) + ')' + (q.useful != null ? ', useful ' + q.useful + '/5 (' + q.nu + ' ratings)' : '') + (q.ease != null ? ', easy to use ' + q.ease + '/5 (' + q.ne + ' ratings)' : ''));
   });
   if (sameParts.length) L.push('- Other parts: ' + sameParts.join(', '));
+  if (playbookSeen) {
+    L.push('', playbookTitle, '- ' + playbookExercise, '- ' + playbookRecognition,
+      '- Improvements submitted: ' + playbook.improvements.length + (playbook.improvements.length ? ' (review in sheet: row ' + playbook.improvements.join(', ') + ')' : ''));
+  }
   L.push('', 'TOPIC REQUESTS' + (reqList.length ? ', most asked first' : ''));
   if (!reqList.length) L.push('- none');
   reqList.forEach(function (q) { L.push('- ' + (q.n > 1 ? q.n + ' × ' : '') + q.part + ': ' + q.text + ' (row ' + q.rows.join(', ') + ')'); });
@@ -191,6 +232,10 @@ function buildDigest(values, now, opts) {
     H.push('</tbody></table>');
   }
   if (sameParts.length) H.push('<p>Other parts: ' + esc(sameParts.join(', ')) + '.</p>');
+  if (playbookSeen) {
+    H.push('<h2 style="font-size:17px;margin:16px 0 6px">' + esc(playbookTitle) + '</h2><ul><li>' + esc(playbookExercise) + '</li><li>' + esc(playbookRecognition) + '</li><li>Improvements submitted: ' + playbook.improvements.length +
+      (playbook.improvements.length ? ' (review in sheet: ' + playbook.improvements.map(function (n) { return a(link(n), 'row ' + n); }).join(', ') + ')' : '') + '</li></ul>');
+  }
   H.push('<h2 style="font-size:17px;margin:16px 0 6px">Topic requests' + (reqList.length ? ', most asked first' : '') + '</h2><ul>' + (reqList.length ? reqList.map(function (q) {
     return '<li>' + (q.n > 1 ? '<strong>' + q.n + ' ×</strong> ' : '') + esc(q.part) + ': ' + esc(q.text) + ' (' + q.rows.map(function (n) { return a(link(n), 'row ' + n); }).join(', ') + ')</li>';
   }).join('') : '<li>none</li>') + '</ul>');
@@ -205,10 +250,10 @@ function buildDigest(values, now, opts) {
  *  severity, what kind of report it is, where it is and a link to the row; the reporter's own text stays in the sheet. */
 function buildAlert(head, row, rowNo, opts) {
   opts = opts || {};
-  var col = function (k) { var i = head.indexOf(COL[k]); return i < 0 ? '' : String(row[i] == null ? '' : row[i]).trim(); };
-  var sev = col('severity'), ai = /^yes\b/i.test(col('aiWrong')), pii = /^no\b/i.test(col('piiCheck')), err = /^yes\b/i.test(col('isError'));
+  var col = function (k) { var i = columnIndex(head, k); return i < 0 ? '' : String(row[i] == null ? '' : row[i]).trim(); };
+  var sev = col('severity'), signal = safetySignals(col), ai = signal.ai, pii = signal.pii, err = signal.err;
   if (!(err || ai || pii)) return null;
-  if (!(/critical|high|unsafe/i.test(sev) || ai || pii)) return null;
+  if (!(severityRank(sev) <= 1 || ai || pii)) return null;
   var what = [err ? 'error or unsafe content' : '', ai ? 'wrong or unsafe AI answer' : '', pii ? 'patient-identifier paste check did not work' : ''].filter(String).join('; ');
   var where = redact(col('where')).text.replace(/\s+/g, ' ').slice(0, 80);
   var href = opts.url ? opts.url + '#gid=' + (opts.gid || 0) + '&range=A' + rowNo : '';
@@ -252,7 +297,7 @@ function alertOnSubmit(e) {
 }
 
 /** Pure: which of the columns the digest reads are missing from the header row. */
-function missingColumns(head) { var out = []; for (var k in COL) if ((head || []).indexOf(COL[k]) < 0) out.push(COL[k]); return out; }
+function missingColumns(head) { var out = []; for (var k in COL) if (columnIndex(head || [], k) < 0) out.push(COL[k]); return out; }
 
 /** Run once by hand: checks the sheet, creates the Monday 08:00 digest (script time zone) and the alert on new
  *  responses, then sends a TEST digest so you can see it works. */
