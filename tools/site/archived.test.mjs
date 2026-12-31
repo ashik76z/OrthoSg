@@ -54,7 +54,7 @@ test("nothing publishes by itself: no scheduled workflow, none that can write to
 
 test("every internal link, script, style and picture on every served page resolves, and so does its anchor", () => {
   const v = JSON.parse(rd("vercel.json")), to = Object.fromEntries([...v.rewrites, ...v.redirects.filter((r) => !r.has)].map((r) => [r.source, r.destination]));
-  const fileOf = (path) => { const p = (to[path] ?? path).replace(/^\//, ""); return [p, join(p, "index.html"), p.replace(/\/$/, "") + ".html"].find(isFile); };
+  const fileOf = (path) => { const p = (to[path] ?? path).replace(/^\//, ""); return [p, join(p, "index.html"), p.replace(/\/$/, "") + ".html", p + ".mjs"].find(isFile); };
   let n = 0;
   for (const f of served.filter((x) => x.endsWith(".html"))) {
     for (const [, raw] of rd(f).replace(/<!--[\s\S]*?-->/g, "").matchAll(/(?<![\w-])(?:href|src)="([^"]*)"/g)) {

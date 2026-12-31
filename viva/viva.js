@@ -43,107 +43,16 @@
     distinction: "State the dilemma, weigh the options against the patient's goals and the evidence, choose one and defend it, say what you would tell the family, and say when you would seek a second opinion or refer.",
   };
 
-  // Same topic index in both views. Tutor selection never reads or changes learner progress.
-  function setupTopics(card, tutor, getKept = () => null) {
-    const rows = [...document.querySelectorAll("#v-list li")].map((li) => ({ li, card: V.cards.find((c) => c.slug === li.dataset.slug) })).filter((r) => r.card?.approved);
-    const fold = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2019']/g, "'").replace(/\bpediatric/g, "paediatric");
-    if (tutor) rows.forEach(({li, card:c}) => { li.querySelector("a").href = `?card=${encodeURIComponent(c.slug)}&view=tutor`; });
-    function list() {
-      const kept = tutor ? null : getKept();
-      const today = sgtDay(Date.now()), words = fold($("v-search").value).split(/[\s,]+/).filter(Boolean);
-      const hit = (c) => { const t = fold([c.title, c.slug.replace(/-/g, " "), c.exam_angle, ...c.aliases].join(" ")); return words.every((x) => t.includes(x)); };
-      const found = rows.filter((r) => hit(r.card)).length;
-      let due = 0;
-      rows.forEach(({ li, card: c }) => {
-        li.hidden = found > 0 && !hit(c);
-        li.querySelectorAll(".v-tag").forEach((t) => t.remove());
-        if (c === card) li.querySelector("a").setAttribute("aria-current", "page");
-        const k = kept && kept[c.slug];
-        if (k) { const isDue = k.due <= today; if (isDue) due++; li.append(el("span", isDue ? "due now" : `next ${fmt(new Date(k.due))}`, "v-tag" + (isDue ? " due" : ""))); }
-      });
-      $("v-filter-count").textContent = !words.length ? `${rows.length} reviewed paediatric topics` : found ? `${found} of ${rows.length} topics match` : `No topic matches that. Here are all ${rows.length}.`;
-      $("v-due").textContent = kept ? (due ? `${due} card${due > 1 ? "s" : ""} due for another attempt in this list.` : "Nothing due yet.") : "";
-    }
-    list();
-    $("v-search").addEventListener("input", () => { $("v-index-list").open = true; list(); });
-    return list;
-  }
+  const KEY = "osg-viva-marks";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
+  const save = (o) => { try { if (o) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch {} };
+  let kept = load();
 
   const w = sgtWeek(), now = pick(w);
   const q = new URLSearchParams(location.search);
   const chosen = V.cards.find((c) => c.slug === q.get("card"));
   const card = chosen || now.card;
   if (!card) return;
-  const tutorMode = q.get("view") === "tutor";
-  const learnerURL = (c) => `https://www.orthosg.org/viva?card=${encodeURIComponent(c.slug)}`;
-  const tutorURL = (c) => `?card=${encodeURIComponent(c.slug)}&view=tutor`;
-  if (tutorMode) {
-    // Render from the published, approval-gated record only. No learner marks, storage or AI call.
-    const topic = q.has("card") ? chosen : card, box = $("v-card"), intro = document.querySelector(".intro");
-    document.body.classList.add("v-tutor-mode");
-    $("title").textContent = "Teach a viva";
-    intro.querySelector(".lede").textContent = "A ten-minute teaching plan drawn from a reviewed case. No sign-in or AI needed.";
-    const switchView = $("v-teach-link"); switchView.textContent = "Individual practice"; switchView.href = topic?.approved ? learnerURL(topic) : "/viva";
-    box.replaceChildren(); box.id = "v-tutor"; box.setAttribute("aria-labelledby", "v-tutor-title");
-    const heading = el("h2", topic?.approved ? topic.title : "Choose a reviewed topic"); heading.id = "v-tutor-title";
-    box.append(el("p", "Tutor view · suggested ten minutes", "v-kicker"), heading);
-    if (!topic?.approved) {
-      box.append(el("p", "That reviewed card could not be found. Select a topic from the list."));
-      box.removeAttribute("data-loading"); setupTopics(null, true); return;
-    }
-    document.title = `${topic.title} · Tutor view · OrthoSG`;
-    const link = (title, href) => { const a = el("a", title); a.href = href; a.rel = "noopener noreferrer"; return a; };
-    const share = el("div", null, "v-tutor-actions");
-    const copy = el("button", "Copy learner link", "v-btn"); copy.type = "button";
-    const print = el("button", "Print tutor sheet", "v-btn alt"); print.type = "button";
-    const learner = link("Open learner view (no tutor answers)", learnerURL(topic)); learner.className = "v-tutor-learner";
-    const copied = el("p", "", "v-src"); copied.setAttribute("role", "status");
-    const url = learnerURL(topic);
-    copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(url); copied.textContent = "Learner link copied."; }
-      catch { copied.textContent = "Could not copy automatically. Copy the learner link manually."; }
-    });
-    print.addEventListener("click", () => window.print());
-    share.append(copy, print, learner); box.append(share, copied);
-    const status = el("p", `Card approved for publication by Ashik, ${topic.approved_on}. ${topic.guide?.approved ? "Approved marking guidance where available." : "Source-based discussion; no approved marking guide."}`, "v-src");
-    const plan = el("p", "2 min · independent case / 6 min · three prompts / 2 min · source and debrief.", "v-tutor-plan");
-    const stem = el("div", null, "v-stem"); stem.append(el("span", "Fictional case", "v-label"), el("p", topic.stem));
-    box.append(plan, stem, el("h3", "Three prompts"), el("p", "Let learners answer independently before reviewing the evidence.", "v-src"), status);
-    const questions = el("ol", null, "v-tutor-questions");
-    topic.questions.slice(0,3).forEach((question, i) => {
-      const li = el("li"), target = question.id || `q${i+1}`, guide = topic.guide?.approved ? topic.guide.prompts[target] : null;
-      li.append(el("p", question.prompt, "v-prompt"));
-      const d = el("details", null, "v-tutor-fold");
-      d.append(el("summary", guide ? "Review approved guide and sources" : "Review sources (no approved answer guide)"));
-      if (guide) { d.append(el("p", `Pass: ${guide.pass}`)); if (guide.higher) d.append(el("p", `Higher: ${guide.higher}`)); if (guide.unsourced) d.append(el("p", guide.unsourced, "v-src")); }
-      const mapped = topic.references.filter(r => (r.for || []).includes(target));
-      const refs = el("ul", null, "v-tutor-refs");
-      mapped.forEach(r => {
-        const item = el("li"); item.append(link(r.label, r.url));
-        if (r.strength === "partial") item.append(el("span", " · Partial support", "v-src"));
-        if (r.support) item.append(el("p", r.support, "v-src"));
-        else item.append(el("p", "Citation only: open the source.", "v-src"));
-        refs.append(item);
-      });
-      if (mapped.length) d.append(refs); else d.append(el("p","No source is mapped to this prompt; check the card’s reading list.", "v-src"));
-      li.append(d); questions.append(li);
-    });
-    box.append(questions);
-    const debrief = el("details", null, "v-tutor-fold");
-    debrief.append(el("summary", "Debrief: exam angle and safety trap"), el("p", topic.exam_angle), el("p", topic.safety_trap));
-    box.append(debrief, el("p", "Teaching aid only. Discuss the evidence and uncertainty with a supervisor; practice does not establish clinical competence or predict an exam result.", "v-src"));
-    let beforePrint = [];
-    addEventListener("beforeprint", () => { beforePrint = [...box.querySelectorAll("details")].filter(d => !d.open); beforePrint.forEach(d => { d.open = true; }); });
-    addEventListener("afterprint", () => { beforePrint.forEach(d => { d.open = false; }); beforePrint = []; });
-    box.removeAttribute("data-loading"); setupTopics(topic, true); return;
-  }
-  $("v-teach-link").href = tutorURL(card);
-
-  const KEY = "osg-viva-marks";
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
-  const save = (o) => { try { if (o) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch {} };
-  let kept = load();
-
   const isThisWeek = card === now.card;
   const mon = mondayOf(w), sun = new Date(+mon + 6 * 864e5);
   $("v-week").textContent = isThisWeek
@@ -352,7 +261,26 @@
     on.textContent = `Next step: ${nextStep.textContent.charAt(0).toLowerCase()}${nextStep.textContent.slice(1)}\u00a0→`;
   }
 
-  const list = setupTopics(card, false, () => kept);
+  // all cards are listed in the page itself; this filters them and, with a kept record, shows what is due
+  const rows = [...document.querySelectorAll("#v-list li")].map((li) => ({ li, card: V.cards.find((c) => c.slug === li.dataset.slug) })).filter((r) => r.card);
+  const fold = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2019']/g, "'").replace(/\bpediatric/g, "paediatric");
+  function list() {
+    const today = sgtDay(Date.now()), words = fold($("v-search").value).split(/[\s,]+/).filter(Boolean);
+    const hit = (c) => { const t = fold([c.title, c.slug.replace(/-/g, " "), c.exam_angle, ...c.aliases].join(" ")); return words.every((x) => t.includes(x)); };
+    const found = rows.filter((r) => hit(r.card)).length;
+    let due = 0;
+    rows.forEach(({ li, card: c }) => {
+      li.hidden = found > 0 && !hit(c);   // nothing found: keep the whole list so there is always a way on
+      li.querySelectorAll(".v-tag").forEach((t) => t.remove());
+      if (c === card) li.querySelector("a").setAttribute("aria-current", "page");
+      const k = kept && kept[c.slug];
+      if (k) { const isDue = k.due <= today; if (isDue) due++; li.append(el("span", isDue ? "due now" : `next ${fmt(new Date(k.due))}`, "v-tag" + (isDue ? " due" : ""))); }
+    });
+    $("v-filter-count").textContent = !words.length ? `${rows.length} reviewed paediatric topics` : found ? `${found} of ${rows.length} topics match` : `No topic matches that. Here are all ${rows.length}.`;
+    $("v-due").textContent = kept ? (due ? `${due} card${due > 1 ? "s" : ""} due for another attempt in this list.` : "Nothing due yet.") : "";
+  }
+  list();
+  $("v-search").addEventListener("input", () => { $("v-index-list").open = true; list(); });
 
   // timer: 60 s a question or a 5-minute station, counted against the real time so a locked phone cannot slow it
   let total = 60, left = 60e3, end = 0, tick = null;

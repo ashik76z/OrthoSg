@@ -122,28 +122,3 @@
   .v-stem p{font-size:17px;line-height:1.45}
   .v-hint,.v-mode{font-size:14px}
 }
-
-/* Faculty view: same card data and existing layout; no new navigation or learner state. */
-.v-jump{display:flex;flex-wrap:wrap;gap:0 18px}
-.v-jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal-ink);font-weight:600;text-underline-offset:4px}
-@media(min-width:861px){.v-jump .v-find-topic{display:none}}
-.v-tutor-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
-.v-tutor-learner{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--teal-ink)}
-#v-tutor h3{font:700 17px/1.4 var(--sans);margin:18px 0 8px}
-.v-tutor-plan{margin:8px 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
-.v-tutor-questions{padding-left:1.4em;margin:0 0 12px}
-.v-tutor-questions>li{margin:0 0 12px}
-.v-tutor-fold{border-top:1px solid var(--line);padding:0 4px;margin:6px 0}
-.v-tutor-fold summary{cursor:pointer;min-height:44px;padding:12px 0;color:var(--teal-ink);font-weight:600}
-.v-tutor-fold p,.v-tutor-refs{overflow-wrap:anywhere}
-.v-tutor-fold p{margin:4px 0 10px}
-.v-tutor-refs{padding-left:1.3em}
-.v-tutor-refs li{margin-bottom:8px}
-.v-tutor-refs a{color:var(--teal-ink)}
-@media(max-width:480px){.v-tutor-actions>.v-btn{flex:1 1 135px;padding:0 10px}.v-tutor-learner{flex-basis:100%}}
-@media print{
-  .v-tutor-mode .intro,.v-tutor-mode .v-all,.v-tutor-mode .v-tutor-actions,.v-tutor-mode .osg-foot,.v-tutor-mode .osg-shell .osg-bar{display:none!important}
-  .v-tutor-mode .v-layout{display:block;margin:0;max-width:none;width:100%}
-  .v-tutor-mode #v-tutor{border:0;padding:0}
-  .v-tutor-mode .v-tutor-questions>li{break-inside:avoid}
-}

@@ -3,3 +3,6 @@ tools
 content
 reports
 _archive
+node_modules
+.env
+.env.*

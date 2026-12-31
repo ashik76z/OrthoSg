@@ -45,7 +45,7 @@ test("every page carries the banner, the shared shell and links that resolve", (
     assert.ok(h.includes(BANNER), f);
     assert.equal((h.match(/<header class="osg-shell">/g) ?? []).length, 1, f);
     for (const [, href] of h.match(/<main[\s\S]*?<\/main>/)[0].matchAll(/href="(\/[^"#?]*)/g)) {
-      const p = href.replace(/\/$/, ""); const ok = existsSync(join(ROOT, p)) || existsSync(join(ROOT, p, "index.html")) || existsSync(join(ROOT, p + ".html"));
+      const p = href.replace(/\/$/, ""); const ok = existsSync(join(ROOT, p)) || existsSync(join(ROOT, p, "index.html")) || existsSync(join(ROOT, p + ".html")) || (p === "/faculty" && existsSync(join(ROOT,"api/faculty.mjs")));
       assert.ok(ok, `${f}: ${href}`);
     }
   }
@@ -60,24 +60,20 @@ test("simulations are labelled beside the exercise and never called a child's fi
   }
 });
 
-test("the learner page holds no answers; the tutor page copies the approved card word for word", () => {
+test("public learner and legacy tutor pages hold no tutor answers; old URLs point to faculty sign-in", () => {
   for (const id of ids) {
-    const t = reg.topics.find((x) => x.id === id), card = viva.cards.find((c) => c.slug === t.viva_card);
-    const learner = text(rd(`lesson/${id}/index.html`)), tutor = text(rd(`lesson/${id}/tutor/index.html`));
-    assert.ok(!learner.includes(unesc(card.safety_trap)), `${id}: safety trap on learner page`);
-    for (const p of Object.values(card.guide?.prompts ?? {})) assert.ok(!learner.includes(unesc(p.pass)), `${id}: answer on learner page`);
-    for (const r of card.references ?? []) if (r.support) assert.ok(!learner.includes(unesc(r.support)), `${id}: evidence notes on learner page`);
-    assert.ok(tutor.includes(unesc(card.exam_angle)), `${id}: objective`);
-    assert.ok(tutor.includes(unesc(card.stem)), `${id}: case`);
-    card.questions.slice(0, 3).forEach((q) => assert.ok(tutor.includes(unesc(q.prompt)), `${id}: prompt`));
-    // answers appear only inside folded details, and only from an approved guide
-    const h = rd(`lesson/${id}/tutor/index.html`);
-    const shown = [...h.matchAll(/<b>Pass:<\/b> ([^<]+)/g)].map((m) => m[1]);
-    if (!card.guide?.approved) assert.equal(shown.length, 0, id);
-    for (const s of shown) assert.ok(Object.values(card.guide.prompts).some((p) => p.pass.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;") === s || p.pass === s), id);
-    assert.doesNotMatch(h.replace(/<details class="ls-ans">[\s\S]*?<\/details>/g, ""), /<b>Pass:<\/b>/, `${id}: an answer outside a fold`);
-    assert.ok(tutor.includes(`https://www.orthosg.org/lesson/${id}/`), `${id}: stable learner link`);
-    assert.ok(learner.includes(LIMITS) && tutor.includes(LIMITS), id);
+    const t = reg.topics.find(x=>x.id===id),card = viva.cards.find(c=>c.slug===t.viva_card);
+    const learner=text(rd(`lesson/${id}/index.html`)),h=rd(`lesson/${id}/tutor/index.html`),tutor=text(h);
+    for (const page of [learner,tutor]) {
+      assert.ok(!page.includes(unesc(card.safety_trap)),id);
+      for (const g of Object.values(card.guide?.prompts??{})) assert.ok(!page.includes(unesc(g.pass)),id);
+      for (const r of card.references??[]) if(r.support)assert.ok(!page.includes(unesc(r.support)),id);
+    }
+    assert.ok(!tutor.includes(unesc(card.stem)),id);
+    assert.match(h,/<meta name="robots" content="noindex, nofollow">/);
+    assert.ok(h.includes(`href="/faculty?card=${card.slug}"`),id);
+    assert.ok(h.includes(`href="/lesson/${id}/"`),id);
+    assert.ok(learner.includes(LIMITS),id);
   }
 });
 
@@ -96,7 +92,7 @@ test("the source step names the study year, never 'recent', and a paper without 
 test("renders the same way from the same records, so the tutor view and print copy never drift from the lesson", () => {
   const L = lessonOf(reg.topics.find((t) => t.id === "supracondylar"), { cards: viva.cards });
   assert.equal(renderLesson(L, "https://www.orthosg.org"), renderLesson(L, "https://www.orthosg.org"));
-  assert.match(renderTutor(L, "https://www.orthosg.org"), /data-print hidden/);
+  assert.match(renderTutor(L, "https://www.orthosg.org"), /Sign in to faculty view/);
 });
 
 test("progress stays in this tab: sessionStorage only, Repeat clears it, print opens folded answers", () => {
@@ -121,11 +117,10 @@ test("progress stays in this tab: sessionStorage only, Repeat clears it, print o
   assert.equal(store.size, 0); assert.equal(els["[data-ls-next]"].href, "/s0");
 });
 
-test("search finds every lesson and its tutor view", () => {
-  const data = JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/, ""));
-  assert.deepEqual(data.lessons.map((l) => l.id).sort(), ids);
-  for (const l of data.lessons) assert.ok(existsSync(join(ROOT, l.href, "index.html")) && existsSync(join(ROOT, l.tutor, "index.html")), l.id);
-  const s = rd("search.js");
-  assert.match(s, /OSG\.lessons \|\| \[\]\)\.forEach/);
-  assert.match(s, /const ORDER = \[[^\]]*'Lessons'/, "a group missing from ORDER is never shown");
+test("search finds learner lessons but never faculty tutor views", () => {
+  const data=JSON.parse(rd("site-data.js").split("window.OSG = ")[1].trim().replace(/;$/, ""));
+  assert.deepEqual(data.lessons.map(l=>l.id).sort(),ids);
+  for(const l of data.lessons){assert.ok(existsSync(join(ROOT,l.href,"index.html")),l.id);assert.equal(l.tutor,undefined);}
+  assert.doesNotMatch(rd("sitemap.xml"),/\/tutor\/|\/faculty/);
+  const s=rd("search.js");assert.match(s,/OSG\.lessons \|\| \[\]\)\.forEach/);assert.doesNotMatch(s,/l\.tutor/);
 });
