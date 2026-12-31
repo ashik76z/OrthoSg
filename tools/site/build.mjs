@@ -223,10 +223,13 @@ const learners = { "@type": "Audience", audienceType: "Medical students and orth
     creativeWorkStatus: `${l.label}. ${l.about}`, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, editor: editorRef, isPartOf: site }));
 }
 
-{ // Viva: the page's own title and description, and the audience the registry gives it
+{ // Viva: a free formative learning resource, not a qualification or accredited programme.
   const f = "viva/index.html", h = rd(f), r = resources.find((x) => x.href === "/viva");
-  seoPage(f, h, ldTag({ "@context": "https://schema.org", "@type": "LearningResource", url: `${SITE}/viva`, name: titleOf(h, f), description: metaOf(h, /<meta name="description" content="([^"]+)"/),
-    learningResourceType: "Viva practice cards", inLanguage: "en-GB", isAccessibleForFree: true, audience: { ...learners, audienceType: r.audience }, isPartOf: site }));
+  seoPage(f, h, ldTag({ "@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "@id": `${SITE}/viva#learning-resource`, url: `${SITE}/viva`, name: "Paediatric viva practice", description: metaOf(h, /<meta name="description" content="([^"]+)"/),
+    learningResourceType: "Interactive viva practice", educationalLevel: "Postgraduate", educationalUse: "Revision and formative practice", interactivityType: "active",
+    teaches: "Paediatric orthopaedic clinical reasoning and recognition of unsafe assumptions", inLanguage: "en-GB", isAccessibleForFree: true,
+    audience: { "@type": "EducationalAudience", audienceType: r.audience, educationalRole: "Orthopaedic trainee" },
+    publisher: { "@type": "Organization", "@id": `${SITE}/#publisher`, name: ENTITY.name, url: ENTITY.url }, isPartOf: site, editor: editorRef }));
 }
 
 // Calculators: the list, the count and the review line on each come from the page's own sections and the register
