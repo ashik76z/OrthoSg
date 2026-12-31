@@ -11,7 +11,7 @@ const NEVER = JSON.parse(sw.match(/const NEVER = (\[.*\]);/)[1]);
 test('sw.js matches its generator', () => { execFileSync('node', ['tools/pwa/build.mjs', '--check']); });
 test('no draft, unlisted or analytics path is precached', () => {
   for (const u of PRE) assert.ok(!/fellowship|\/lab\/|\/tools|\/calc|\/viva|_vercel|\.html$/.test(u), u);
-  for (const p of ['/fellowship', '/lab/', '/tools', '/calc/', '/viva', '/_vercel/', '/parallax']) assert.ok(NEVER.includes(p), p);
+  for (const p of ['/fellowship', '/lab/', '/tools', '/calc/', '/viva', '/_vercel/', '/parallax', '/faculty', '/api/faculty', '/lesson/']) assert.ok(NEVER.includes(p), p);
   for (const u of PRE) assert.ok(!u.startsWith('/parallax'), u);
 });
 test('the fetch handler ignores draft pages and other sites, and serves the cache when offline', async () => {
@@ -23,6 +23,7 @@ test('the fetch handler ignores draft pages and other sites, and serves the cach
   vm.runInNewContext(sw, ctx);
   const ev = (url, mode = 'navigate') => { let p = null; handlers.fetch({ request: { url, method: 'GET', mode }, respondWith: (x) => (p = x) }); return p; };
   assert.equal(ev('https://www.orthosg.org/fellowship'), null);
+  for (const p of ['/faculty', '/api/faculty?action=view', '/lesson/scoliosis/tutor/']) assert.equal(ev('https://www.orthosg.org'+p),null);
   assert.equal(ev('https://www.orthosg.org/lab/draw-the-line/'), null);
   assert.equal(ev('https://example.com/finals'), null);
   assert.equal(ev('https://www.orthosg.org/games/cast-patrol.html', 'no-cors'), null);
