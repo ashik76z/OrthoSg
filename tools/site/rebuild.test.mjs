@@ -32,12 +32,12 @@ test("every custom property a stylesheet reads is defined somewhere", () => {
   for (const f of files) for (const m of rd(f).matchAll(/var\((--[a-z0-9-]+)\)/g)) assert.ok(defined.has(m[1]), `${f}: ${m[1]}`);
 });
 
-test("one header, footer, error link and responsibility link on every public page", () => {
+test("one header, footer, feedback link and responsibility link on every public page", () => {
   for (const f of pages) {
     const h = rd(f);
     assert.equal(h.split('<header class="osg-shell">').length, 2, f);
     assert.equal(h.split('<footer class="osg-foot"').length, 2, f);
-    assert.match(h, /Report an error or suggest a topic/, f);
+    assert.match(h, /Share feedback or report an error/, f);
     assert.match(h, /href="\/about\.html#ch3"/, f);
     assert.match(h, /class="osg-skip"|class="skip"/, f);
   }
@@ -97,4 +97,28 @@ test("the elbow lesson shows the same four steps, in the lesson page's own order
     assert.match(nav, new RegExp(`Step ${lesson.steps.indexOf(s) + 1} of ${own.length}`));
     for (const o of lesson.steps) if (o !== s) assert.ok(nav.includes(`href="${o.href}"`), `${s.file} -> ${o.href}`);
   }
+});
+
+test("audit feedback links prefill the matching existing module, without changing the form destination", () => {
+  const { feedback } = JSON.parse(rd("content/site/registry.json"));
+  const choices = {
+    "index.html": "Home page, search or navigation", "viva/index.html": "FRCS & Viva",
+    "finals/index.html": "Finals practice", "calc/index.html": "Teaching calculators (Tools)",
+    "lab/draw-the-line/index.html": "Draw the line, lessons or Weak spots",
+    "lab/weak-spots/index.html": "Draw the line, lessons or Weak spots",
+    "lesson/scoliosis/index.html": "Draw the line, lessons or Weak spots",
+    "lesson/supracondylar/index.html": "Draw the line, lessons or Weak spots",
+    "research/index.html": "Research studio", "ai-playbook/index.html": "AI Playbook for Medical Students",
+    "games/index.html": "3D arcade", "games/comet-reef/index.html": "3D arcade",
+    "games/cortex-grove/index.html": "3D arcade", "games/rat-sharpshooting/index.html": "3D arcade"
+  };
+  const form = new URL(feedback.form);
+  for (const [f, choice] of Object.entries(choices)) {
+    const link = rd(f).match(/<a class="osg-fix" href="([^"]+)"/);
+    assert.ok(link, f);
+    const u = new URL(link[1].replace(/&amp;/g, "&"));
+    assert.equal(u.origin + u.pathname, form.origin + form.pathname, f);
+    assert.equal(u.searchParams.get("entry.1439680833"), choice, f);
+  }
+  assert.match(rd("about.html"), /aggregate for educational service audit/);
 });

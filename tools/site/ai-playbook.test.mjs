@@ -41,13 +41,13 @@ test("only existing anonymous page count; URL is forced to canonical route",()=>
   assert.equal(clean({type:"pageview",url:"https://www.orthosg.org/ai-playbook/?example=fiction#test"}).url,"https://www.orthosg.org/ai-playbook/");
 });
 
-test("shared feedback registry prefills the playbook, not Other; other pages keep the default",()=>{
+test("shared feedback registry prefills the playbook, not Other; unmapped pages keep the default",()=>{
   const feedback = JSON.parse(read("content/site/registry.json")).feedback;
   const expected = "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=AI+Playbook+for+Medical+Students";
   assert.equal(feedback.pageForms["ai-playbook/index.html"], expected);
   const link = html => html.match(/<a class="osg-fix" href="([^"]+)"/)?.[1].replace(/&amp;/g,"&");
   assert.equal(link(page), expected);
   assert.equal(new URL(link(page)).searchParams.get("entry.1439680833"), "AI Playbook for Medical Students");
-  for (const file of ["index.html","finals/index.html","research/index.html"]) assert.equal(link(read(file)),feedback.form,file);
+  for (const file of ["about.html","404.html"]) assert.equal(link(read(file)),feedback.form,file);
   assert.equal(new URL(feedback.form).searchParams.get("entry.1439680833"),"Other");
 });
