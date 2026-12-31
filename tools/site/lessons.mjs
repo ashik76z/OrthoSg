@@ -92,59 +92,19 @@ ${steps.map((s, i) => `  <li class="ls-step" data-step="${i}">
   </fieldset>
   <p>${esc(LIMITS)}</p>
   <p>Viva card: ${esc(L.card.title)}. Approved for publication by Ashik, ${esc(L.card.approved_on ?? "")}.</p>
-  <p class="ls-actions"><button type="button" class="link" data-ls-reset hidden>Repeat the lesson</button> <a href="/lesson/${esc(L.id)}/tutor/">Tutor view and print copy</a></p>
+  <p class="ls-actions"><button type="button" class="link" data-ls-reset hidden>Repeat the lesson</button> <a href="/lesson/${esc(L.id)}/tutor/">Faculty sign-in for tutor view</a></p>
 </section>`;
   return page({ title: `${L.title}: lesson · OrthoSG`, desc: `A short lesson on ${L.title.toLowerCase()}: measurement, viva and source.`, canonical: `${SITE}/lesson/${L.id}/`, body });
 }
 
+// Legacy tutor URLs are now an answer-free sign-in pointer. The protected server renders the faculty sheet.
 export function renderTutor(L, SITE) {
-  const qs = L.card.questions.slice(0, 3).map((q, i) => ({ ...q, id: q.id ?? `q${i + 1}` }));
-  const guide = L.card.guide?.approved ? L.card.guide.prompts : null;
-  const refsFor = (q) => L.refs.filter((r) => (r.for ?? []).includes(q.id));
   const body = `<section class="ls-head">
-  <p class="kicker">Tutor view · ten minutes</p>
-  <h1>${esc(L.title)}</h1>
-  <p class="ls-lede">A plan for a ten-minute teaching slot, built from the approved viva card. Answers stay folded until you open them.</p>
-  <p class="ls-actions"><button type="button" class="btn" data-print hidden>Print this page</button> <a href="/lesson/${esc(L.id)}/">Learner link (no answers, no progress)</a></p>
-  <p class="ls-share">Share with learners: <code>${esc(SITE)}/lesson/${esc(L.id)}/</code></p>
-</section>
-<section class="ls-plan" aria-labelledby="plan-h">
-  <h2 id="plan-h">The ten minutes</h2>
-  <ol class="ls-time">
-${L.steps.filter((s) => s.kind !== "Viva" && s.kind !== "Source").map((s) => `    <li><b>${esc(s.kind)}</b> <a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join("\n")}
-    <li><b>Viva</b> three prompts from the card, below</li>
-    <li><b>Evidence</b> one source, below</li>
-  </ol>
-</section>
-<section aria-labelledby="obj-h">
-  <h2 id="obj-h">Learning objective</h2>
-  <p>${esc(L.card.exam_angle)}</p>
-  <p class="ls-src">From the approved viva card, ${esc(L.card.title)}.</p>
-</section>
-<section aria-labelledby="case-h">
-  <h2 id="case-h">The case (fictional)</h2>
-  <p>${esc(L.card.stem)}</p>
-</section>
-<section aria-labelledby="q-h">
-  <h2 id="q-h">Three prompts</h2>
-  <ol class="ls-q">
-${qs.map((q) => `    <li><p>${esc(q.prompt)}</p>
-${guide?.[q.id] ? `      <details class="ls-ans"><summary>Show the approved answer guide</summary><p><b>Pass:</b> ${esc(guide[q.id].pass)}</p>${guide[q.id].higher ? `<p><b>Higher:</b> ${esc(guide[q.id].higher)}</p>` : ""}</details>` : `      <p class="ls-src">No approved answer guide for this prompt yet, so none is shown.</p>`}
-${refsFor(q).length ? `      <details class="ls-ans"><summary>Evidence linked to this prompt</summary><ul>${refsFor(q).map((r) => `<li><a href="${esc(r.url ?? `https://doi.org/${r.doi}`)}" rel="noopener noreferrer">${esc(r.label)}</a>${r.support ? `<br>${esc(r.support)}` : ""}</li>`).join("")}</ul></details>` : ""}
-    </li>`).join("\n")}
-  </ol>
-  ${L.card.safety_trap ? `<details class="ls-ans"><summary>The safety trap on this card</summary><p>${esc(L.card.safety_trap)}</p></details>` : ""}
-</section>
-<section aria-labelledby="ev-h">
-  <h2 id="ev-h">Evidence discussion</h2>
-  ${L.paper ? `<p><a href="${esc(L.paper.href)}"${EXT(L.paper.href)}>${esc(L.paper.title)}</a> (${esc(L.paper.year)}). Citation only: OrthoSG has no summary of this paper, so discuss it from the full text.</p>` : ""}
-  <p>Ask: what was the design, who was studied, and what can it not tell us? Then: would this change what you do on call, and why not?</p>
-</section>
-<section class="ls-finish" aria-labelledby="lim-h">
-  <h2 id="lim-h">Limits</h2>
-  <p>${esc(LIMITS)}</p>
-  <p>Card approval: approved for publication by Ashik, ${esc(L.card.approved_on ?? "")}.</p>
+  <p class="kicker">Restricted teaching area</p>
+  <h1>Faculty sign-in</h1>
+  <p class="ls-lede">Tutor plans and print copies require an approved faculty account.</p>
+  <p><a class="btn" href="/faculty?card=${esc(L.card.slug)}">Sign in to faculty view</a></p>
+  <p><a href="/lesson/${esc(L.id)}/">Return to the public learner lesson</a></p>
 </section>`;
-  return page({ title: `${L.title}: tutor view · OrthoSG`, desc: `Ten-minute tutor plan and print copy for ${L.title.toLowerCase()}, from the approved viva card.`, canonical: `${SITE}/lesson/${L.id}/tutor/`, body,
-});
+  return page({ title: "Faculty sign-in · OrthoSG", desc: "Restricted faculty teaching area.", canonical: `${SITE}/lesson/${L.id}/tutor/`, body, robots: '<meta name="robots" content="noindex, nofollow">\n' });
 }
