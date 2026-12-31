@@ -1,4 +1,5 @@
 /* Styles scoped to the student playbook. Shared header, footer and tokens remain unchanged. */
+.playbook-page{margin:0;background:var(--osg-paper)}
 .student-playbook{--paper:var(--osg-paper);--white:var(--osg-surface);--ink:var(--osg-ink);--muted:var(--osg-slate);--teal:var(--osg-teal-ink);--line:var(--osg-line);--dark:var(--osg-dark);--copper:var(--osg-copper-ink);--good:var(--osg-ok);--soft:var(--osg-teal-soft);--warn:var(--osg-amber-soft);--radius:12px;--focus:var(--osg-focus)}
 .student-playbook,.student-playbook *{box-sizing:border-box}
 .student-playbook{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
