@@ -1,9 +1,9 @@
 # Checks every pull request that touches the shared registry, the homepage, the About page or a page
-# whose list feeds them (Finals, Research), and the shared header, search and safety banner on every page. Free: GitHub-hosted runner, no secrets, no network.
+# whose list feeds them (Finals, Research), and the shared header, search and safety banner on every page. GitHub-hosted runner; no secrets. Faculty verification uses the locked authentication dependency.
 name: Site checks
 on:
   pull_request:
-    paths: ["content/**", "ai-playbook/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", "tools/arcade/**", ".vercelignore"]
+    paths: ["api/**", "faculty-ui.*", "package*.json", ".gitignore", "content/**", "ai-playbook/**", "tools/site/**", "tools/about/**", "index.html", "about.html", "editorial.css", "home.js", "site.js", "site-data.js", "_archive/**", "games/**", "sitemap.xml", "robots.txt", ".github/workflows/**", "finals/index.html", "research/**", "tools/research/**", "home.css", "tokens.css", "ui.css", "week.js", "fonts/**", "404.html", "shell.js", "shell.css", "search.js", "search.css", "fellowship/**", "tools/fellowship/**", "sw.js", "manifest.webmanifest", "tools/pwa/**", "viva/**", "tools/viva/**", "tools/feedback/**", "tools/faculty/**", "home.js", "lesson/**", "lab/**", "tools/lab/**", "calc/**", "tools/calc/**", "vercel.json", "finals/**", "content/finals/**", "tools/finals/**", "tools/atlas3d/**", "keep.js", "parallax/**", "tools/parallax/**", "tools/arcade/**", ".vercelignore"]
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with: { node-version: "22" }
+      - name: Install locked faculty authentication dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Faculty access fail-closed, signed identity, allowlist and private responses
+        run: node --test tools/faculty/faculty.test.mjs
       - name: Committed pages match content/site/registry.json and the pages that own each list
         run: node tools/site/build.mjs --check
       - name: "Archived sections stay offline: not deployed, not linked, nothing auto-publishes, and every internal link resolves"
