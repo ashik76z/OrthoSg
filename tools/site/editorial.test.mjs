@@ -44,3 +44,15 @@ test("Topic links are generated from approved registry entries and exact opt-in 
   assert.ok(t.steps.every(s=>!s.href.includes("fellowship")));
  }
 });
+
+
+test("Editorial positioning is compact, open-access and guards against misinterpreting exercises",()=>{
+ const about=rd("about.html"), home=rd("index.html"), viva=rd("viva/index.html");
+ const block=about.slice(about.indexOf('<p class="ed-lede" id="ch2">'),about.indexOf('<h2 id="ch6">'));
+ const words=block.replace(/<!--[\s\S]*?-->/g,"").replace(/<[^>]+>/g," ").trim().split(/\s+/).length;
+ assert.ok(words>=120&&words<=160,`About positioning: ${words} words`);
+ for(const s of [/final-year Singapore medical students/,/FRCSEd\(Orth\) candidates/,/clinician-educators/,/clinical teaching and examination experience/i,/institutional clinical workflows/,/store patient records/,/If we solve the problem of unstructured revision/,/generic AI chat because/])assert.match(block,s);
+ assert.match(home,/Start with a question, not an account/);
+ assert.match(home,/adapted adult bone models for measurement practice, not diagnosis; paediatric anatomy is approximate/);
+ assert.match(viva,/Recognising an unsafe answer matters more than completing another question/);
+});

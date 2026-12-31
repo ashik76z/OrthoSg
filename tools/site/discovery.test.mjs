@@ -65,8 +65,14 @@ test("the same sentence describes OrthoSG in the text, description and sharing c
 test("Viva describes itself as a set of practice cards for trainees, in the page's own words", () => {
   const [ld, ...more] = lds("viva/index.html"), h = rd("viva/index.html");
   assert.equal(more.length, 0);
-  assert.deepEqual([ld["@type"], ld.url, ld.learningResourceType, ld.audience.audienceType], ["LearningResource", canonical("viva/index.html")[0], "Viva practice cards", "Orthopaedic trainees"]);
-  assert.ok(h.includes(`<meta name="description" content="${ld.description}">`));
+  assert.deepEqual([ld["@type"], ld.url, ld.learningResourceType, ld.audience.audienceType], [["WebPage", "LearningResource"], canonical("viva/index.html")[0], "Interactive viva practice", "Orthopaedic trainees"]);
+  assert.equal(ld["@id"], ld.url + "#learning-resource");
+  assert.deepEqual([ld.name, ld.inLanguage, ld.isAccessibleForFree, ld.educationalLevel, ld.educationalUse, ld.interactivityType], ["Paediatric viva practice", "en-GB", true, "Postgraduate", "Revision and formative practice", "active"]);
+  assert.deepEqual(ld.publisher, { "@type": "Organization", "@id": "https://www.orthosg.org/#publisher", name: "OrthoSG", url: "https://www.orthosg.org/" });
+  assert.equal(ld.audience["@type"], "EducationalAudience");
+  assert.equal(ld.audience.educationalRole, "Orthopaedic trainee");
+  assert.ok(h.includes(`<meta name="description" content="${ld.description.replace(/&/g, "&amp;")}">`));
+  assert.doesNotMatch(JSON.stringify(ld), /datePublished|dateModified|numberOfCredits|occupationalCredentialAwarded/);
 });
 
 test("every public page and Fellowship report a visit, once; a set-up or a shared list in the address is cut off first", () => {
