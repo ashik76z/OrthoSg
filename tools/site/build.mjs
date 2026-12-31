@@ -17,7 +17,7 @@ import { audit, load, statusLine } from "./approvals.mjs";
 import { ENTITY, siteNode, editorNode, siteRef, editorRef, ldTag } from "./entity.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BANNER, NAV, sectionOf, shellHeader, shellFooter, lessonRoute, LESSON, SHELL_ASSETS, EXT } from "./shell.mjs";
+import { BANNER, NAV, sectionOf, shellHeader, shellFooterFor, lessonRoute, LESSON, SHELL_ASSETS, EXT } from "./shell.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CHECK = process.argv.includes("--check");
@@ -223,10 +223,13 @@ const learners = { "@type": "Audience", audienceType: "Medical students and orth
     creativeWorkStatus: `${l.label}. ${l.about}`, inLanguage: "en-GB", isAccessibleForFree: true, audience: learners, editor: editorRef, isPartOf: site }));
 }
 
-{ // Viva: the page's own title and description, and the audience the registry gives it
+{ // Viva: a free formative learning resource, not a qualification or accredited programme.
   const f = "viva/index.html", h = rd(f), r = resources.find((x) => x.href === "/viva");
-  seoPage(f, h, ldTag({ "@context": "https://schema.org", "@type": "LearningResource", url: `${SITE}/viva`, name: titleOf(h, f), description: metaOf(h, /<meta name="description" content="([^"]+)"/),
-    learningResourceType: "Viva practice cards", inLanguage: "en-GB", isAccessibleForFree: true, audience: { ...learners, audienceType: r.audience }, isPartOf: site }));
+  seoPage(f, h, ldTag({ "@context": "https://schema.org", "@type": ["WebPage", "LearningResource"], "@id": `${SITE}/viva#learning-resource`, url: `${SITE}/viva`, name: "Paediatric viva practice", description: metaOf(h, /<meta name="description" content="([^"]+)"/),
+    learningResourceType: "Interactive viva practice", educationalLevel: "Postgraduate", educationalUse: "Revision and formative practice", interactivityType: "active",
+    teaches: "Paediatric orthopaedic clinical reasoning and recognition of unsafe assumptions", inLanguage: "en-GB", isAccessibleForFree: true,
+    audience: { "@type": "EducationalAudience", audienceType: r.audience, educationalRole: "Orthopaedic trainee" },
+    publisher: { "@type": "Organization", "@id": `${SITE}/#publisher`, name: ENTITY.name, url: ENTITY.url }, isPartOf: site, editor: editorRef }));
 }
 
 // Calculators: the list, the count and the review line on each come from the page's own sections and the register
@@ -278,7 +281,7 @@ for (const f of htmlFiles().sort()) {
   let h = out.get(f) ?? rd(f);
   if ((h.match(/<header class="osg-shell">/g) ?? []).length !== 1) fail(`${f}: needs exactly one shared header (<header class="osg-shell">)`);
   if ((h.match(/<footer class="osg-foot"/g) ?? []).length !== 1) fail(`${f}: needs exactly one shared footer (<footer class="osg-foot">)`);
-  let next = h.replace(SHELL_RE, shellHeader(sectionOf(f))).replace(FOOT_RE, () => shellFooter);
+  let next = h.replace(SHELL_RE, shellHeader(sectionOf(f))).replace(FOOT_RE, () => shellFooterFor(f));
   const route = lessonRoute(f);
   if (route) next = next.replace(ROUTE_RE, "").replace(/<footer class="osg-foot"/, () => `${route}\n<footer class="osg-foot"`);
   for (const a of SHELL_ASSETS) if (next.split(a).length !== 2) fail(`${f}: must load ${a} exactly once`);
