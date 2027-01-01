@@ -82,3 +82,4 @@ html{scroll-padding-top:calc(var(--osg-h,100px) + 12px)}
 
 /* A single secondary continuation, distinct from an activity’s own action. */
 .osg-continue{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 12px;margin:16px 0;border-top:1px solid var(--osg-line);font:600 15px/1.4 var(--osg-sans);color:var(--osg-teal-ink);text-decoration:none}.osg-continue:hover{text-decoration:underline}.osg-continue:focus-visible{outline:3px solid var(--osg-focus);outline-offset:2px}
+.osg-due.late{font-weight:600;color:var(--osg-copper-ink)}

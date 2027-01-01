@@ -55,6 +55,7 @@ Just for fun: no teaching, no clinical words, no assessment. Rat Sharpshooting a
 - `node --test tools/arcade/*.test.mjs` plays the rules and presses the page's buttons. How a game looks, sounds and feels still needs a person.
 
 ## Editorial maintenance
+- Review dates: every approved item in `content/site/approvals.json` has a `review_by` date, and viva cards take theirs from `viva_review` by rotation week. After that day the page says its review is overdue. No check fails and nothing is taken down.
 - Keep Home and About compact; no new carousel, animation library or content feed. Preserve the existing clinical approval statements and sources.
 - Never reuse game scores as professional grades.
 - The FRCS index consumes the existing generated card bank; planned topics are labelled and not included in rotation until their questions, references and approval hashes have been reviewed. No private teaching schedules or affiliation references in public pages.

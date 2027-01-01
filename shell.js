@@ -28,3 +28,14 @@
   if (!document.querySelector('link[rel="manifest"]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = '/manifest.webmanifest'; document.head.appendChild(l); }
   addEventListener('load', () => { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}); });
 })();
+
+// Clinical review dates: once the date has passed in Singapore, the page itself says its review is overdue.
+window.OSG_REVIEW = (() => {
+  const overdue = (iso, now = Date.now()) => new Date(now + 288e5).toISOString().slice(0, 10) > iso;
+  return { overdue };
+})();
+document.querySelectorAll('[data-review-by]').forEach((e) => {
+  if (!window.OSG_REVIEW.overdue(e.dataset.reviewBy)) return;
+  e.classList.add('late');
+  e.textContent = e.textContent.replace('Review due by', 'Review overdue since').replace(/\.$/, '. Check current guidance before relying on this page.');
+});

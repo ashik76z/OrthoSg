@@ -7,7 +7,7 @@ import { audit, load, revision, statusLine, contentOf } from "./approvals.mjs";
 const { register, rd, needed } = load();
 const PAGE = '<main><p class="a">Clinical text</p></main><script>answer=1</script>';
 const files = (page) => (p) => { if (p !== "x.html") throw new Error(p); return page; };
-const item = (over = {}) => ({ id: "lab-x", title: "X", route: "/lab/x/", kind: "files", files: [], page: "x.html", status: "approved", approver: "A", approved_on: "2026-12-16", evidence: "note", ...over });
+const item = (over = {}) => ({ id: "lab-x", title: "X", route: "/lab/x/", kind: "files", files: [], page: "x.html", status: "approved", approver: "A", approved_on: "2026-12-16", review_by: "2027-12-31", evidence: "note", ...over });
 const reg = (i) => ({ approver: "A", items: [i] });
 const good = item(); good.hash = revision(good, files(PAGE));
 
@@ -19,7 +19,7 @@ test("changed clinical wording or answers make an approval stale; a class name d
   assert.deepEqual(audit(reg(good), { rd: files(PAGE.replace('class="a"', 'class="b"')) }), []);
 });
 test("an approval needs the named approver, a date, evidence and a hash", () => {
-  for (const [over, re] of [[{ approver: "B" }, /approver/], [{ approved_on: undefined }, /approved_on/], [{ evidence: "" }, /evidence/], [{ hash: undefined }, /hash/]])
+  for (const [over, re] of [[{ approver: "B" }, /approver/], [{ approved_on: undefined }, /approved_on/], [{ evidence: "" }, /evidence/], [{ hash: undefined }, /hash/], [{ review_by: undefined }, /review_by missing/], [{ review_by: "2026-12-16" }, /after approved_on/]])
     assert.match(audit(reg({ ...good, ...over }), { rd: files(PAGE) }).join(), re);
 });
 test("pending passes the build check but fails the release gate; withheld passes both", () => {
@@ -42,4 +42,12 @@ test("the unconditional SCFE positioning and age-only DDH instructions are gone 
   for (const f of ["calc/index.html", "calc/calc.js", "calc/rules.js", "site-data.js", "viva/cards.js"])
     assert.doesNotMatch(rd(f), /(always )?get a frog/i, f);
   for (const f of ["viva/cards.js", "site-data.js"]) assert.doesNotMatch(rd(f), /ultrasound comes first|under six months, ultrasound/i, f);
+});
+
+test("every approved page states its review date, and /shell.js marks it overdue only after that day in Singapore", () => {
+  for (const i of register.items.filter((x) => x.status === "approved")) assert.ok(statusLine(i, rd).includes(`data-review-by="${i.review_by}"`), i.id);
+  const src = (rd("shell.js").match(/window\.OSG_REVIEW = ([\s\S]*?\n\}\)\(\));/) ?? [])[1];
+  const { overdue } = new Function(`return ${src}`)();
+  assert.equal(overdue("2027-12-31", Date.parse("2027-12-31T15:59:59Z")), false);
+  assert.equal(overdue("2027-12-31", Date.parse("2027-12-31T16:00:00Z")), true);
 });
