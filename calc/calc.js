@@ -105,6 +105,7 @@
       lines.push(el('p', l.stability
         ? `Loder: ${l.stability}. In Loder\u2019s 1993 series, osteonecrosis developed in ${l.osteonecrosis}.`
         : 'Choose a weight-bearing option to see Loder\u2019s stability.'));
+      if (l.stability === 'unstable') lines.push(el('p', 'For imaging safety, see the note above.'));
       put(out, ...lines);
     },
     /* /review:calc-scfe */
