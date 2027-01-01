@@ -4,6 +4,15 @@
   const shell = document.querySelector('.osg-shell');
   const btn = shell && shell.querySelector('.osg-toggle');
   if (!shell) return;
+  // A four-week reading palette, changing Monday 00:00 Singapore time.
+  // One selection per page load; no network, storage, timer or scheduled task.
+  // Leave the arcade, error and deliberately unlisted pages as they are.
+  if (!document.querySelector('meta[name="robots"][content*="noindex" i]') &&
+      !/^\/(?:games|fellowship|faculty|parallax|slides|api)(?:\/|$|\.html$)/.test(location.pathname)) {
+    const mondaySGT = Date.UTC(2026, 11, 27, 16); // 28 Dec 2026, 00:00 SGT
+    const weeks = Math.max(0, Math.floor((Date.now() - mondaySGT) / 604800000));
+    document.documentElement.dataset.osgPalette = ['ivory', 'mist', 'sage', 'pearl'][weeks % 4];
+  }
   // expose the shell height so section headers and sticky asides sit below it
   const h = () => document.documentElement.style.setProperty('--osg-h', `${shell.offsetHeight}px`);
   h(); addEventListener('resize', h);
