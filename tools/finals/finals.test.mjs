@@ -86,3 +86,25 @@ test("on a narrow screen every practice format stays in view, none hidden in a s
   assert.doesNotMatch(css, /overflow-x:auto/);
   assert.equal((page.match(/role="tab"/g) ?? []).length, 11);
 });
+
+test("all 11 copy-ready prompts remain task-led, concise and independently privacy-safe", () => {
+  const prompts = [...page.matchAll(/<p class="prompt">([\s\S]*?)<\/p>/g)].map(m => m[1]);
+  assert.equal(prompts.length, 11);
+  for (const p of prompts) {
+    assert.equal((p.match(/data-v="topic"/g) ?? []).length, 1);
+    assert.doesNotMatch(p, /\b(?:act as|you are|play a fictional|as if you were)\b/i);
+    assert.match(p, /fictional cases only; never request real patient details or images/);
+    assert.match(p, /stop and request synthetic material/);
+    assert.match(p, /Education only, not clinical advice/);
+    assert.match(p, /State uncertainty; never invent references; give checkable sources/);
+  }
+  for (const p of prompts.slice(0, 9)) {
+    assert.match(p, /not yet, shaky or secure with one reason from my answers; no answers, no rating/);
+  }
+  assert.match(prompts[1], /wait for my letter and confidence \(1–3\) before revealing/);
+  assert.match(prompts[2], /Do not assess hands-on technique from text\. Do not give a pass mark or official grade/);
+  assert.match(prompts[3], /disclose findings only when asked/);
+  assert.match(prompts[4], /do not claim to be showing or interpreting an image/);
+  assert.match(prompts[9], /Do not rate my understanding/);
+  assert.match(prompts[10], /non-identifying carry-over summary/);
+});
