@@ -315,18 +315,19 @@
 
   // the examiner prompt: same questions, the approved guide where there is one, and only the card's checked references
   const prompt = () => [
-    `Act as an FRCS (Tr & Orth) viva examiner on ${card.title}. Ask me these questions one at a time, opening question first, and wait for my spoken answer. Do not give the answer before I attempt it. Push deeper on anything vague, as a real examiner would.`,
-    "", `Case: ${card.stem}`, "",
+    `Practise FRCS (Tr & Orth) viva: ${card.title}. Ask in order, one question at a time; wait for my spoken answer before revealing the answer or feedback. Probe vague reasoning.`,
+    "", `Fictional case: ${card.stem}`, "",
     ...card.questions.map((x, i) => `${i + 1}. ${x.prompt}`), "",
     `For distinction: ${card.distinction}`, "",
     ...(guided ? [
-      "Mark only the prompts that have a marking guide below, on this closed 4 to 8 scale, with one reason. Do not mark the others.",
+      "Mark answered questions only where a guide is provided: use the closed 4 to 8 scale and one reason. No marks elsewhere.",
       ...SCALE.map(([n, name, d]) => `${n} ${name}: ${d}`), "",
       ...TARGETS.filter(hasGuide).map((t) => `Guide for ${TARGET(t)}. A 6 covers: ${card.guide.prompts[t].pass} A 7 or 8 adds: ${card.guide.prompts[t].higher}`), "",
-    ] : ["This card has no marking guide, so do not give a mark, a score or a prediction of an exam result.", ""]),
-    `If I say something unsafe, stop and tell me at once. The common unsafe answer here is: ${card.safety_trap}`,
-    "After each answer, name the most important point I missed and say which reference covers it, or say that none does. If I leave an answer blank, give no feedback on it. At the end, name my weakest answer and one thing to practise.",
-    card.references.length ? "If you cite evidence, use only these checked references, and say if a point is not covered by them:" : "Do not invent references; if I ask for a source, give one I can check.",
+    ] : ["No marking guide: do not give a mark, a score or a prediction of an exam result.", ""]),
+    `Interrupt unsafe answers immediately and explain why. Common unsafe answer: ${card.safety_trap}`,
+    "After each answer, name the biggest gap and supporting reference (or none). Blank answer: no feedback. Finish with my weakest answer and one practice action.",
+    "Education only, not clinical advice. Never request or accept real patient details or images; if supplied, stop and request fictional material. State uncertainty; no invented references or exam-result prediction.",
+    card.references.length ? "Use only these checked references; flag uncovered claims:" : "On request, provide a checkable source.",
     ...card.references.map((r, i) => `[${i + 1}] ${r.label}${r.pmid ? ` (PMID ${r.pmid})` : ""}`),
   ].join("\n");
   $("v-copy").addEventListener("click", async () => {

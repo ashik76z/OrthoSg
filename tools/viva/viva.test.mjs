@@ -210,3 +210,42 @@ test("Start brings up the question now open, and the elbow lesson's card goes on
   assert.match(rd("viva/index.html"), /<a class="osg-continue" href="\/tools" id="v-onward">/, "every other card keeps its own way on");
   assert.match(js, /lesson && !lesson\.hidden && lesson\.querySelector\("li\.next a"\)/, "the lesson's own list names the next step");
 });
+
+test("copied FRCS prompts are task-led and preserve every reviewed question, safety trap and approved guide", () => {
+  const js = rd("viva/viva.js");
+  const data = JSON.parse(rd("viva/cards.js").split("window.VIVA = ")[1].trim().replace(/;$/, ""));
+  const SCALE = new Function("return " + js.match(/const SCALE = (\[[\s\S]*?\]);/)[1])();
+  const TARGETS = ["q1", "q2", "q3", "q4", "q5", "distinction"];
+  const TARGET = t => t === "distinction" ? "distinction" : `Q${t.slice(1)}`;
+  const compose = new Function("card", "SCALE", "TARGETS", "TARGET", "guided", "hasGuide", "return " + js.match(/const prompt = \(\) => (\[[\s\S]*?\]\.join\("\\n"\));/)[1]);
+  const run = card => {
+    const hasGuide = t => !!(card.guide?.approved && card.guide.prompts[t]);
+    return compose(card, SCALE, TARGETS, TARGET, TARGETS.filter(hasGuide).length, hasGuide);
+  };
+  for (const card of data.cards) {
+    const p = run(card);
+    assert.doesNotMatch(p, /^Act as|^You are/i);
+    assert.match(p, /one question at a time; wait for my spoken answer before revealing/);
+    assert.match(p, /Interrupt unsafe answers immediately/);
+    assert.match(p, /Blank answer: no feedback/);
+    assert.match(p, /Never request or accept real patient details or images/);
+    assert.match(p, /State uncertainty; no invented references or exam-result prediction/);
+    assert.ok(p.includes(card.stem));
+    assert.ok(p.includes(card.distinction));
+    assert.ok(p.includes(card.safety_trap));
+    card.questions.forEach((q, i) => assert.ok(p.includes(`${i+1}. ${q.prompt}`)));
+    card.references.forEach(r => assert.ok(p.includes(r.label)));
+    if (card.guide?.approved) {
+      assert.match(p, /Mark answered questions only where a guide is provided/);
+      for (const [t, g] of Object.entries(card.guide.prompts)) {
+        assert.ok(p.includes(`Guide for ${TARGET(t)}. A 6 covers: ${g.pass} A 7 or 8 adds: ${g.higher}`));
+      }
+      const unapproved = clone(card);
+      unapproved.guide.approved = false;
+      assert.doesNotMatch(run(unapproved), /Guide for /);
+    } else {
+      assert.match(p, /do not give a mark, a score or a prediction/);
+      assert.doesNotMatch(p, /Guide for |Good pass:/);
+    }
+  }
+});
