@@ -19,8 +19,9 @@ test('prompt registry: size, uniqueness, categories and required fields', () => 
   assert.ok(PROMPTS.length >= 60 && PROMPTS.length <= 80, `prompt count ${PROMPTS.length}`);
   for (const c of Object.keys(CATEGORIES)) assert.ok(PROMPTS.some((p) => p.cat === c), `category ${c} empty`);
   for (const p of PROMPTS) {
-    for (const f of ['title', 'purpose', 'when', 'role', 'method', 'next', 'effort']) assert.ok(p[f], `${p.id} missing ${f}`);
+    for (const f of ['title', 'purpose', 'when', 'method', 'next', 'effort']) assert.ok(p[f], `${p.id} missing ${f}`);
     for (const f of ['inputs', 'steps', 'cons', 'out', 'verify', 'fail', 'stages']) assert.ok(Array.isArray(p[f]) && p[f].length, `${p.id} missing ${f}`);
+    assert.equal(Object.hasOwn(p, 'role'), false, `${p.id} contains a persona field`);
     assert.ok(p.steps.some((s) => s.core), `${p.id} has no core step for Quick level`);
     assert.ok(p.modes.includes(p.def), `${p.id} default mode not allowed`);
     assert.ok(pIds.has(p.follow), `${p.id} follow-up ${p.follow} missing`);
@@ -61,6 +62,7 @@ test('every prompt × platform × level × allowed mode composes with identical 
     for (const rule of INTEGRITY) assert.ok(out.includes(rule), `${p.id}/${platform}/${level}/${mode} missing integrity rule`);
     assert.ok(out.includes(MODE_RULES[mode]), `${p.id}/${platform}/${level}/${mode} missing mode rule`);
     assert.doesNotMatch(out, /undefined|\bnull\b|\[object /, `${p.id}/${platform} leaked a template value`);
+    assert.doesNotMatch(out, /^\s*(?:Act as|You are)\s+(?:an?|the)\b|<role>|## Role\b/im);
     assert.doesNotMatch(out, /chain[- ]of[- ]thought|think step by step|show your (?:hidden|internal) reasoning/i);
     assert.ok(out.includes(p.next), 'next action present');
     if (p.inputs.some((i) => i.src) && platform === 'claude') assert.match(out, /<source_material>/);

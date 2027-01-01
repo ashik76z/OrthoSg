@@ -39,7 +39,9 @@
  ],
  "cerebral-palsy-orthoses-rehabilitation": [
   "CP",
-  "AFO"
+  "AFO",
+  "cerebral palsy III",
+  "allied health management"
  ],
  "paediatric-acl-injury": [
   "ACL",
@@ -71,7 +73,8 @@
  ],
  "bone-and-joint-infection": [
   "septic arthritis",
-  "osteomyelitis"
+  "osteomyelitis",
+  "neonatal septic hip sequelae"
  ],
  "patellofemoral-instability": [
   "PFI",
@@ -79,7 +82,8 @@
  ],
  "physiological-variants-flexible-flatfoot": [
   "pes planus",
-  "in-toeing"
+  "in-toeing",
+  "physiological conditions in children"
  ],
  "rotational-profile-and-derotation": [
   "in-toeing",
@@ -105,14 +109,19 @@
  ],
  "osteochondroses-and-apophysitis": [
   "Osgood-Schlatter",
-  "Sever"
+  "Sever",
+  "Sinding-Larsen-Johansson",
+  "Kohler",
+  "Freiberg",
+  "osteochondritis"
  ],
  "paediatric-fracture-principles": [
   "Salter-Harris",
   "growth plate"
  ],
  "skeletal-dysplasias": [
-  "achondroplasia"
+  "achondroplasia",
+  "bony dysplasias"
  ],
  "fractures-around-growing-knee": [
   "tibial spine",
@@ -121,5 +130,20 @@
  "paediatric-bone-tumours": [
   "osteosarcoma",
   "Ewing"
+ ],
+ "paediatric-femoral-shaft-fractures": [
+  "TENS nailing",
+  "elastic stable intramedullary nailing"
+ ],
+ "lower-limb-malalignment-principles": [
+  "knee malalignment",
+  "knee malalignments and principles of management"
+ ],
+ "paediatric-benign-bone-lesions": [
+  "benign bone tumour",
+  "non-ossifying fibroma",
+  "unicameral bone cyst",
+  "osteochondroma",
+  "aneurysmal bone cyst"
  ]
 }

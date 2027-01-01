@@ -1,0 +1,129 @@
+{
+  "week": 9,
+  "order": 4,
+  "slug": "paediatric-benign-bone-lesions",
+  "title": "Paediatric benign bone lesions: recognition and fracture risk",
+  "approval": {
+    "status": "approved",
+    "statement": "Approved for publication by Ashik, 31 Dec 2026",
+    "content_hash": "sha256:32075a4b7578050b024a780c214bd1729cbc3240653afd7e90a7ff372b189a6a"
+  },
+  "exam_angle": "Systematic radiographic assessment of common benign bone lesions, fracture risk, selective investigations, observation versus specialist treatment and recognition of aggressive mimics.",
+  "stem": "A 9-year-old is assessed after a minor knee injury. Radiographs show a well-defined eccentric lucent lesion in the distal femoral metaphysis, without an apparent fracture. The child has no reported pre-existing pain.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "clinical",
+      "prompt": "What history and examination findings would you seek, and how would you describe the lesion systematically on plain radiographs?"
+    },
+    {
+      "id": "q2",
+      "type": "basic_science",
+      "prompt": "Compare the typical age, skeletal location, radiographic morphology and biological behaviour of non-ossifying fibroma, unicameral bone cyst, aneurysmal bone cyst and osteochondroma."
+    },
+    {
+      "id": "q3",
+      "type": "clinical",
+      "prompt": "Which symptoms, lesion characteristics and anatomical locations would influence your assessment of pathological fracture risk?"
+    },
+    {
+      "id": "q4",
+      "type": "clinical",
+      "prompt": "When would you consider further imaging or specialist referral rather than making a diagnosis from the radiographs alone?"
+    },
+    {
+      "id": "q5",
+      "type": "clinical",
+      "prompt": "How would you distinguish lesions suitable for observation and reassurance from those needing specialist assessment or treatment?"
+    }
+  ],
+  "distinction": "A different child presents with pain and an expansile proximal femoral lesion with cortical destruction. How would you assess the risk of fracture and an aggressive or malignant mimic, and plan investigations and specialist referral before an invasive procedure?",
+  "safety_trap": "Treating an indeterminate or aggressive lesion as a confirmed benign cyst and proceeding to unplanned biopsy, curettage or fixation.",
+  "references": [
+    {
+      "label": "POSNA: Benign bone tumours (Resident Review)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/blogs/resident-review/december-2017/benign-bone-tumors",
+      "for": [
+        "q1",
+        "q2",
+        "q3",
+        "q5"
+      ],
+      "kind": "topic_page",
+      "support": "Compares the presentation, imaging and management principles of common benign lesions and identifies situations requiring further assessment.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Unicameral bone cyst",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/unicameral-bone-cyst",
+      "for": [
+        "q2",
+        "q3",
+        "q5",
+        "distinction"
+      ],
+      "kind": "topic_page",
+      "support": "Describes typical lesion morphology and factors influencing fracture risk or the need for treatment, including proximal femoral location.",
+      "strength": "partial"
+    },
+    {
+      "label": "POSNA: Aneurysmal bone cyst",
+      "doi": null,
+      "pmid": null,
+      "url": "https://posna.org/physician-education/study-guide/aneurysmal-bone-cyst-%28abc%29",
+      "for": [
+        "q2",
+        "q4",
+        "distinction"
+      ],
+      "kind": "topic_page",
+      "support": "Discusses the differential diagnosis, imaging and histological confirmation of an expansile lesion.",
+      "strength": "partial"
+    },
+    {
+      "label": "Herget et al. Non-ossifying fibroma: natural history with an emphasis on a stage-related growth, fracture risk and the need for follow-up",
+      "doi": null,
+      "pmid": "27044378",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27044378/",
+      "for": [
+        "q2",
+        "q3",
+        "q5"
+      ],
+      "kind": "primary_study",
+      "support": "Associates fracture risk with lesion stage and extent in an observational series; it does not establish a universal treatment threshold.",
+      "strength": "partial"
+    },
+    {
+      "label": "ACR Appropriateness Criteria: Suspected primary bone tumours",
+      "doi": null,
+      "pmid": null,
+      "url": "https://acsearch.acr.org/docs/69421/Narrative",
+      "for": [
+        "q1",
+        "q4",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "Uses plain radiography initially and lesion characteristics to guide the selection of further imaging.",
+      "strength": "partial"
+    },
+    {
+      "label": "Gerrand et al. UK guidelines for the management of bone sarcomas. Br J Cancer 2025;132:32-48",
+      "doi": "10.1038/s41416-024-02868-4",
+      "pmid": "39550489",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/",
+      "for": [
+        "q4",
+        "distinction"
+      ],
+      "kind": "guideline",
+      "support": "Supports planned referral and biopsy through the specialist multidisciplinary pathway when a primary malignant bone tumour is suspected.",
+      "strength": "partial"
+    }
+  ]
+}
