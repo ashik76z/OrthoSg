@@ -509,3 +509,27 @@ test("a finished drill shows the way on beside Next figure: the lesson's next st
   assert.match(ui, /function next\(\) \{ btnNext\.hidden = false; wayOn\(true\); btnNext\.focus\(\); \}/);
   assert.match(ui, /function lockAids\(\) \{ btnCheck\.hidden = btnHint\.hidden = btnShow\.hidden = true; \}/, "spent buttons leave the bar");
 });
+
+test("hint and feedback styling follows the existing two-tier aid sequence and resets per figure", () => {
+  const from = ui.indexOf("  btnHint.addEventListener('click'"), to = ui.indexOf("  // ---------- Show me:",from);
+  assert.ok(from >= 0 && to > from);
+  const messages = [], classes = new Set(), out = {dataset:{}};
+  const btnHint = {textContent:"Hint",disabled:false,classList:{add:x=>classes.add(x)},addEventListener:(k,fn)=>btnHint[k]=fn};
+  let glowCalls=0;
+  const D = {hintText:()=>"Existing hint",hintGlow:()=>[]};
+  const inspect = new Function("btnHint","out","D","close3d","glow","add","drill","sc","tapOrder",
+    "let state='draw',hintTier=0,mode='scored';\n"+ui.slice(from,to)+"\nreturn ()=>({hintTier,mode});")(btnHint,out,D,()=>{},()=>glowCalls++,(...p)=>messages.push(...p),"ahl",{},[]);
+  btnHint.click();
+  assert.deepEqual(inspect(),{hintTier:1,mode:"hinted"}); assert.equal(out.dataset.feedback,"hint"); assert.ok(classes.has("dl-hint-used"));
+  assert.equal(btnHint.textContent,"Stronger hint"); assert.deepEqual(messages,["Hint: Existing hint","This figure will be recorded as hinted."]);
+  btnHint.click(); assert.deepEqual(inspect(),{hintTier:2,mode:"hinted"}); assert.equal(btnHint.disabled,true); assert.equal(glowCalls,1);
+  btnHint.click(); assert.equal(glowCalls,1);
+  assert.match(ui,/function start\(\) \{[\s\S]*?delete out\.dataset\.feedback; btnHint\.classList\.remove\('dl-hint-used'\);[\s\S]*?hintTier = 0/);
+  assert.match(ui,/const said = \(\.\.\.ps\) => \{ out\.dataset\.feedback = 'review'; out\.replaceChildren/);
+  assert.match(ui,/out\.dataset\.feedback = 'demo';\n    out\.replaceChildren\(txt\('p', 'Worked demonstration/);
+  const css = readFileSync(join(ROOT,"lab/draw-the-line/drills.css"),"utf8");
+  assert.match(css,/\.dl-btn:focus-visible\{outline:3px solid var\(--osg-focus\)/);
+  assert.match(css,/\.dl-out\[data-feedback="hint"\]\{background:var\(--osg-amber-soft\)/);
+  assert.match(css,/@media\(prefers-reduced-motion:no-preference\)\{\.dl-btn\{transition:/);
+  assert.match(page,/id="dl-out" aria-live="polite"/);
+});

@@ -249,3 +249,37 @@ test("copied FRCS prompts are task-led and preserve every reviewed question, saf
     }
   }
 });
+
+test("visible topics group by syllabus week without losing links, names or search and due states", () => {
+  const js = rd("viva/viva.js"), from = js.indexOf("  const rows ="), to = js.indexOf("  // timer:", from);
+  assert.ok(from >= 0 && to > from);
+  const source = js.slice(from, to);
+  class Element {
+    constructor(text = "", cls = "") { this.textContent = text; this.className = cls; this.children = []; this.attrs = {}; this.hidden = false; }
+    setAttribute(k, v) { this.attrs[k] = v; }
+    append(e) { e.parent = this; this.children.push(e); }
+    prepend(e) { e.parent = this; this.children.unshift(e); }
+    remove() { this.parent.children = this.parent.children.filter(c => c !== this); }
+    querySelector(q) { return q === "a" ? this.anchor : undefined; }
+    querySelectorAll(q) { return this.children.filter(c => q.split(",").some(k => c.className.split(" ").includes(k.slice(1)))); }
+    addEventListener(k, f) { this[k] = f; }
+  }
+  const V = {cards: [[1,"first","First station"],[2,"second","Second station"],[2,"third","Third station"],[3,"fourth","Fourth station"],[3,"fifth","Fifth station"]].map(([week,slug,title]) => ({week,slug,title,exam_angle:"",aliases:slug === "third" ? ["scfe"] : []}))};
+  const lis = V.cards.map(c => { const li = new Element(); li.dataset = {slug:c.slug}; li.anchor = new Element(`Week ${c.week}: ${c.title}`); li.anchor.href = "?card=" + c.slug; return li; });
+  const controls = Object.fromEntries(["v-search","v-filter-count","v-index-list","v-due"].map(x => [x, new Element()]));
+  controls["v-search"].value = "";
+  const document = {querySelectorAll: q => { assert.equal(q,"#v-list li"); return lis; }};
+  new Function("document","V","$","el","card","kept","sgtDay","fmt",source)(document,V,x=>controls[x],(tag,text,cls)=>new Element(text,cls),V.cards[2],{third:{due:"2027-01-01"}},()=>"2027-01-02",()=>"2 Jan 2027");
+  const headings = () => lis.flatMap(li => li.querySelectorAll(".v-week").map(e => e.textContent));
+  assert.deepEqual(headings(),["Week 1","Week 2","Week 3"]);
+  assert.equal(lis.filter(li=>!li.hidden).length,5);
+  lis.forEach((li,i) => { assert.equal(li.anchor.textContent,V.cards[i].title); assert.equal(li.anchor.attrs["aria-label"],`Week ${V.cards[i].week}: ${V.cards[i].title}`); assert.equal(li.anchor.href,"?card="+V.cards[i].slug); });
+  assert.equal(lis[2].anchor.attrs["aria-current"],"page");
+  assert.equal(lis[2].querySelectorAll(".v-tag")[0].textContent,"due now");
+  const search = q => { controls["v-search"].value=q;controls["v-search"].input(); };
+  search("scfe"); assert.deepEqual(headings(),["Week 2"]); assert.deepEqual(lis.map(li=>li.hidden),[true,true,false,true,true]); assert.equal(controls["v-filter-count"].textContent,"1 of 5 topics match");
+  assert.equal(controls["v-index-list"].open,true);
+  search("no match"); assert.deepEqual(headings(),["Week 1","Week 2","Week 3"]); assert.equal(lis.filter(li=>!li.hidden).length,5);
+  search(""); assert.deepEqual(headings(),["Week 1","Week 2","Week 3"]); assert.equal(lis[2].querySelectorAll(".v-tag").length,1);
+  assert.match(rd("viva/viva.css"), /#v-list a\{[^}]*min-height:44px/);
+});

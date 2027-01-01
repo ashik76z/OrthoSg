@@ -5,6 +5,10 @@
 .dl-btn.alt{background:var(--paper);color:var(--ink);border-color:var(--osg-control)}
 .dl-btn.alt[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal)}
 .dl-btn:disabled{opacity:.55;cursor:default}
+.dl-btn:focus-visible{outline:3px solid var(--osg-focus);outline-offset:2px}
+.dl-btn:not(:disabled):active{box-shadow:inset 0 0 0 2px currentColor}
+.dl-btn.alt.dl-hint-used{background:var(--osg-teal-soft);border-color:var(--osg-teal)}
+@media(prefers-reduced-motion:no-preference){.dl-btn{transition:background-color var(--osg-fast),border-color var(--osg-fast),box-shadow var(--osg-fast)}}
 .dl-prompt{max-width:48em;margin:6px 0 12px}
 .dl-stage{position:relative;aspect-ratio:1;background:#0b0e14;border-radius:var(--osg-r);width:100%;max-width:min(620px,calc((100vh - 300px)*var(--dl-ratio,1)));touch-action:none}
 .dl-svg{display:block;width:100%;height:auto;user-select:none}
@@ -30,7 +34,13 @@
 .dl-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;position:sticky;bottom:0;padding:8px 0;background:var(--bg);z-index:4}
 .dl-answers{display:flex;flex-wrap:wrap;gap:8px}
 .dl-out{min-height:1.5em;max-width:48em}
+.dl-out:empty{min-height:0}
+.dl-out:not(:empty){margin:4px 0 12px;padding:12px 14px;border:1px solid var(--osg-line);border-radius:var(--osg-r);background:var(--osg-surface);overflow-wrap:anywhere}
+.dl-out[data-feedback="hint"]{background:var(--osg-amber-soft);border-color:var(--osg-amber-ink)}
+.dl-out[data-feedback="demo"],.dl-out[data-feedback="review"]{border-left:3px solid var(--osg-teal)}
 .dl-out p{margin:4px 0}
+.dl-out[data-feedback] p:first-child{font-weight:600}
+.dl-out[data-feedback="hint"] p:last-child{color:var(--osg-amber-ink);font-size:14px}
 .dl-note{font-size:14px;color:var(--muted);max-width:48em}
 .dl-refs h2{font-size:24px}
 .dl-src{font-size:14px;color:var(--muted);padding-left:20px}
@@ -38,7 +48,7 @@
 /* level switch, scoreboard and session tally */
 .dl-level{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
 .dl-level-l{font-weight:600;font-size:14px;color:var(--muted)}
-.dl-score{font-size:14px;font-weight:600;margin:0 0 8px;max-width:48em}
+.dl-score{font-size:14px;font-weight:500;margin:0 0 8px;max-width:48em;color:var(--osg-slate);font-variant-numeric:tabular-nums}
 .dl-tally-wrap{overflow-x:auto;max-width:100%}
 .dl-tally{border-collapse:collapse;font-size:14px;min-width:100%}
 .dl-tally th,.dl-tally td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
