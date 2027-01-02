@@ -61,6 +61,7 @@
         <label class="t-check"><input type="checkbox" id="must-only"> Must-know topics only</label>
         <button type="button" class="btn ghost" id="suggest">Suggest my next topic</button>
       </div>
+      <p class="t-info">OrthoSG editorial priorities, not school requirements. <strong>Must see:</strong> seek supervised exposure if available; <strong>must know:</strong> core revision; <strong>good to know:</strong> wider study. The 19 can&rsquo;t-miss topics flag safety-focused revision, not a complete list of clinical red flags.</p>
       <p class="t-info" id="t-info" aria-live="polite"></p>
       <p class="t-due" id="t-due"></p>
       <p class="domain-links" id="domain-links" hidden></p>
@@ -94,8 +95,8 @@
       </article>
       <article class="fmt" role="tabpanel" id="p-history" aria-labelledby="t-history" data-hide>
         <h2>OSCE: history and explanation</h2>
-        <p class="fmt-what">A fictional patient or parent; feedback on structure and plain-English explanation.</p>
-        <p class="prompt">Run a focused medical finals history OSCE on <span data-v="topic">a topic I will name in my first reply</span>. Establish a consistent fictional patient or parent history; disclose findings only when asked, in plain English. Wait until I say “done”. Review structure, red flags and ideas, concerns and expectations; prioritise patient safety omissions. Ask me to explain diagnosis and next steps in plain English; assess clarity. Do not give a pass mark or official grade. Formative only: suggest not yet, shaky or secure with one reason from my answers; no answers, no rating.<span class="rules"> Rules: fictional cases only; never request real patient details or images. If supplied, stop and request synthetic material. Education only, not clinical advice. State uncertainty; never invent references; give checkable sources for safety-critical or disputed claims and on request.</span></p>
+        <p class="fmt-what">A fictional patient or parent; practise history, consent and shared decisions.</p>
+        <p class="prompt">Run a focused medical finals history OSCE on <span data-v="topic">a topic I will name in my first reply</span>. Establish a consistent fictional patient or parent history; disclose findings only when asked, in plain English. Wait until I say “done”. Review structure, red flags and ideas, concerns and expectations; prioritise patient safety omissions. Ask me to explain the diagnosis and next steps in plain English. When relevant, practise a simulated consent and shared decision explanation: options, benefits, risks, uncertainties and the fictional patient&rsquo;s preferences. Check clarity and understanding. Do not give a pass mark or official grade. Formative only: suggest not yet, shaky or secure with one reason from my answers; no answers, no rating.<span class="rules"> Rules: fictional cases only; never request real patient details or images. If supplied, stop and request synthetic material. Education only, not clinical advice. State uncertainty; never invent references; give checkable sources for safety-critical or disputed claims and on request.</span></p>
       </article>
       <article class="fmt" role="tabpanel" id="p-imaging" aria-labelledby="t-imaging" data-hide>
         <h2>Radiograph reading, in words</h2>
@@ -109,13 +110,13 @@
       </article>
       <article class="fmt" role="tabpanel" id="p-oncall" aria-labelledby="t-oncall" data-hide>
         <h2>On-call walk-through</h2>
-        <p class="fmt-what">A referral revealed in stages; unsafe plans flagged.</p>
-        <p class="prompt">Practise a medical finals on-call scenario on <span data-v="topic">a topic I will name in my first reply</span>. Reveal a fictional referral in stages: call, examination, investigations. At each stage ask my next action and wait. Flag unsafe decisions and explain why. End with five bullets on key decisions and red flags. Formative only: suggest not yet, shaky or secure with one reason from my answers; no answers, no rating.<span class="rules"> Rules: fictional cases only; never request real patient details or images. If supplied, stop and request synthetic material. Education only, not clinical advice. State uncertainty; never invent references; give checkable sources for safety-critical or disputed claims and on request.</span></p>
+        <p class="fmt-what">A fictional referral or perioperative review; practise escalation and SBAR handover.</p>
+        <p class="prompt">Practise a medical finals on-call scenario on <span data-v="topic">a topic I will name in my first reply</span>. Reveal a fictional referral in stages: call, examination, investigations. When relevant, use a fictional preoperative assessment or postoperative review instead. At each stage ask my next action and wait. Ask what needs senior review, how I would escalate safely, and for an SBAR (situation, background, assessment, recommendation) handover. Flag unsafe decisions and explain why. End with five bullets on key decisions and red flags. Formative only: suggest not yet, shaky or secure with one reason from my answers; no answers, no rating.<span class="rules"> Rules: fictional cases only; never request real patient details or images. If supplied, stop and request synthetic material. Education only, not clinical advice. State uncertainty; never invent references; give checkable sources for safety-critical or disputed claims and on request.</span></p>
       </article>
       <article class="fmt" role="tabpanel" id="p-teach" aria-labelledby="t-teach" data-hide>
         <h2>Teach it back</h2>
-        <p class="fmt-what">You explain; the assistant finds the gaps.</p>
-        <p class="prompt">Let me explain <span data-v="topic">a topic I will name in my first reply</span> at medical finals level to a beginner without clues. After I finish, correct errors, omissions and vagueness in priority order. Ask two probing questions; wait for answers, then identify what to reread. Formative only: suggest not yet, shaky or secure with one reason from my answers; no answers, no rating.<span class="rules"> Rules: fictional cases only; never request real patient details or images. If supplied, stop and request synthetic material. Education only, not clinical advice. State uncertainty; never invent references; give checkable sources for safety-critical or disputed claims and on request.</span></p>
+        <p class="fmt-what">Explain the reasoning, rehabilitation goals and team roles; identify gaps.</p>
+        <p class="prompt">Let me explain <span data-v="topic">a topic I will name in my first reply</span> at medical finals level to a beginner without clues. After I finish, correct errors, omissions and vagueness in priority order. Where relevant, probe rehabilitation goals, functional recovery and team roles in a fictional case. Ask two probing questions; wait for answers, then identify what to reread. Formative only: suggest not yet, shaky or secure with one reason from my answers; no answers, no rating.<span class="rules"> Rules: fictional cases only; never request real patient details or images. If supplied, stop and request synthetic material. Education only, not clinical advice. State uncertainty; never invent references; give checkable sources for safety-critical or disputed claims and on request.</span></p>
       </article>
       <article class="fmt" role="tabpanel" id="p-mistakes" aria-labelledby="t-mistakes" data-hide>
         <h2>Fix my mistakes</h2>
@@ -146,6 +147,19 @@
       </ul>
     </div>
   </div>
+</section>
+
+<section class="wrap" aria-label="Public curriculum sources">
+  <details id="school-guide" class="school-guide">
+    <summary>Optional: Singapore medical school curriculum guides</summary>
+    <p>Check the public guidance for your school and cohort. These sources are for orientation only; OrthoSG is independent, not affiliated with or endorsed by any school. This is not an official syllabus or assessment specification.</p>
+    <ul>
+      <li><strong>Yong Loo Lin School of Medicine (YLL)</strong>: the AY2026/27 bulletin distinguishes graduates up to 2027 from the enhanced curriculum for those graduating from 2028. See the <a href="https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-loo-lin-school-of-medicine-including-nursing/undergraduate-education/" rel="noopener noreferrer">2026/27 bulletin</a>, <a href="https://medicine.nus.edu.sg/os/undergraduate/year3.html" rel="noopener noreferrer">Year 3 orthopaedic posting</a> and <a href="https://medicine.nus.edu.sg/os/undergraduate/year5.html" rel="noopener noreferrer">Year 5 orthopaedic posting</a>.</li>
+      <li><strong>Lee Kong Chian School of Medicine (LKCMedicine)</strong>: in AY2026/27, Years 4 and 5 use the Imperial–NTU MBBS specification. The new NTU-only curriculum first graduates students in 2029. See the <a href="https://www.ntu.edu.sg/medicine/education/bachelor-of-medicine-and-bachelor-of-surgery-(mbbs)/educational-quality-assurance" rel="noopener noreferrer">public programme specifications</a> and <a href="https://www.ntu.edu.sg/medicine/news-events/news/detail/the-new-ntu-mbbs-nurturing-future-ready-doctors-with-a-heart-for-patients" rel="noopener noreferrer">curriculum transition</a>.</li>
+      <li><strong>Duke-NUS Medical School</strong>: a four-year graduate-entry MD; final-year advanced clinical rotations include an integrated musculoskeletal rotation covering orthopaedics. See the <a href="https://www.duke-nus.edu.sg/education/our-programmes/md-programme" rel="noopener noreferrer">MD programme</a> and <a href="https://www.duke-nus.edu.sg/education/our-programmes/md-programme/course-description/advanced-clinical-rotations" rel="noopener noreferrer">advanced clinical rotations</a>.</li>
+    </ul>
+    <p>These public links may change; your school&rsquo;s current cohort guidance takes precedence.</p>
+  </details>
 </section>
 
 <section class="wrap habits" aria-labelledby="habits-title">

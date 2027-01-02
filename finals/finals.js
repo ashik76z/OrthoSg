@@ -74,7 +74,7 @@
     const t = topic.value, tier = tierOf(t), p = prog[t];
     showDue();
     if (!tier) { info.textContent = ''; if (dom) dom.textContent = ''; return; }
-    let line = `Priority: ${tier}.${cantMiss(t) ? ' Time-critical: a can’t-miss topic for a safe junior.' : ''}`;
+    let line = `OrthoSG study priority: ${tier}.${cantMiss(t) ? ' Editorial can’t-miss flag for safety-focused revision.' : ''}`;
     if (p) line += ` Last practised ${nice(p.on)}, felt ${CONF[p.conf]}; ${p.due <= day() ? 'due again now' : `revisit on ${nice(p.due)}`}.`;
     info.textContent = line;
     document.querySelectorAll('input[name="conf"]').forEach((r) => { r.checked = !!p && +r.value === p.conf; });
@@ -108,7 +108,7 @@
     const due = all.filter(([t]) => prog[t] && prog[t].due <= today).sort((a, b) => prog[a[0]].due.localeCompare(prog[b[0]].due) || prog[a[0]].conf - prog[b[0]].conf);
     if (due.length) return [due[0][0], 'due for review'];
     const cm = all.find(([t]) => cantMiss(t) && !prog[t]);
-    if (cm) return [cm[0], 'can’t-miss topic not yet practised'];
+    if (cm) return [cm[0], 'OrthoSG can’t-miss topic not yet practised'];
     const cur = D.find((d) => d.topics.includes(topic.value));
     const ordered = cur ? [...all.filter(([, d]) => d === cur), ...all.filter(([, d]) => d !== cur)] : all;
     for (const tier of ['must know, must see', 'must know, good to see', 'good to know']) {
