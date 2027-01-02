@@ -1,6 +1,6 @@
 /* OrthoSG design tokens: the one source for colour, type and shape on every public page (approved palette, 18 Dec 2026).
    Every section reads these values. tools/site/tokens.test.mjs fails if another stylesheet redefines them.
-   Warm Paper is the ground for reading. Darkroom is for films, drills, 3D and the banner only.
+   Warm Paper is the no-script ground for reading. Weekly editions vary only paper on screen; darkroom is unchanged.
    Copper is used sparingly; at 4.2:1 on paper it is for marks and large type, so small text uses --osg-copper-ink.
    Fonts are self-hosted under the SIL Open Font License 1.1 (see /fonts). */
 @font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -19,6 +19,14 @@
   --osg-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --osg-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --osg-r:6px;--osg-ease:cubic-bezier(.2,.7,.2,1);--osg-fast:180ms;
+}
+/* Four weekly editions, selected once per public learning page by shell.js.
+   Keep the paper fallback, clinical colours, white surfaces and printed pages fixed. */
+@media screen{
+  :root[data-osg-palette="ivory"]{--osg-paper:#fff7ed}
+  :root[data-osg-palette="mist"]{--osg-paper:#e6fbff}
+  :root[data-osg-palette="sage"]{--osg-paper:#f3fbe0}
+  :root[data-osg-palette="pearl"]{--osg-paper:#f8f6fc}
 }
 /* names the section stylesheets already use, pointed at the tokens above */
 :root{
