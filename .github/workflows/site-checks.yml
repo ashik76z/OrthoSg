@@ -53,6 +53,8 @@ jobs:
         run: node --test tools/site/editorial.test.mjs
       - name: "Research Studio: identifier guard, planner, prompts and generated lists"
         run: node --test tools/research/studio.test.mjs && node tools/research/build.mjs --check
+      - name: "Study-size essay: numbers against SciPy, words against numbers, links, no clinical content"
+        run: node --test tools/research/study-size.test.mjs
       - name: "Clinical approval register: every page's status matches its current wording"
         run: node tools/site/approvals.mjs --check && node --test tools/site/approvals.test.mjs
       - name: "Design tokens, search names, storage, redirects and headers"

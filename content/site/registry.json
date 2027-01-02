@@ -232,6 +232,13 @@
       ]
     }
   ],
+  "essay": {
+    "_note": "The interactive essay under Research. Linked from the Research page (by hand), Home's list, site search and the sitemap; not in the menu or footer.",
+    "title": "The difference that went missing",
+    "href": "/research/study-size/",
+    "home": "Study-size essay",
+    "summary": "Interactive essay on study size: sample size, power, P values and confidence intervals"
+  },
   "play": {
     "_note": "The games. Listed in site search and the sitemap only: never in the menu, the footer's Learn list or Home's list, which hold teaching pages.",
     "title": "3D Arcade Games",
@@ -365,6 +372,7 @@
       "lesson/scoliosis/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Draw+the+line%2C+lessons+or+Weak+spots",
       "lesson/supracondylar/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Draw+the+line%2C+lessons+or+Weak+spots",
       "research/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Research+studio",
+      "research/study-size/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=Research+studio",
       "games/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=3D+arcade",
       "games/comet-reef/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=3D+arcade",
       "games/cortex-grove/index.html": "https://docs.google.com/forms/d/e/1FAIpQLSdBoiOICW4fpFNRPBa69lc1IStnqvDjI6YIrPBWcvlIbfgulQ/viewform?usp=pp_url&entry.1439680833=3D+arcade",

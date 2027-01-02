@@ -1,0 +1,108 @@
+/* The difference that went missing: an essay on study size. Every class starts ss-. Colours and type come from /tokens.css. */
+:root{--ss-pin:97px;--ss-stageh:0px}      /* defaults; app.js sets the measured heights here */
+.ss-page{margin:0;background:var(--osg-paper);color:var(--osg-ink)}
+.ss-page,.ss-page main *{box-sizing:border-box}
+/* no page-wide scroll padding: it made the page jump when a control in the pinned figure took focus. Targets carry margins instead. */
+html:has(.ss-page){scroll-padding-top:0;-webkit-text-size-adjust:100%}
+.ss-story [id],.ss-story a,.ss-story input,.ss-story .ss-btn{scroll-margin-top:calc(var(--ss-pin) + var(--ss-stageh) + 20px)}
+.ss-back,.ss-back [id],.ss-back a{scroll-margin-top:calc(var(--ss-pin) + 20px)}
+/* the pinned figure is always in view, so focusing its controls must not scroll the page */
+.ss-stage [id]{scroll-margin-top:0}
+/* small windows keep only the safety line pinned, so the figure and the words both fit */
+@media (max-width:819px),(max-height:700px){.ss-page .osg-shell{display:contents}.ss-page .osg-shell .osg-banner{position:sticky;top:0;z-index:60}.ss-page .osg-bar{width:100%;padding:0 18px;background:var(--osg-paper);border-bottom:1px solid var(--osg-line)}}
+
+#main{font:400 19px/1.58 var(--osg-serif)}
+.ss-wrap{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+.ss-story{padding:0 clamp(28px,4.4vw,76px)}
+.ss-stage{position:sticky;top:var(--ss-pin);height:calc(100vh - var(--ss-pin));height:calc(100dvh - var(--ss-pin));background:var(--osg-dark);color:var(--osg-on-dark);display:flex;flex-direction:column;min-width:0;align-self:start;font-family:var(--osg-sans)}
+html:not(.ss-js) .ss-stage{display:none}html:not(.ss-js) .ss-wrap{display:block;max-width:760px;margin:auto}
+.ss-js .ss-still{display:none}
+.ss-still{margin:26px 0}.ss-still svg{display:block;width:100%;height:auto;background:var(--osg-dark)}.ss-still figcaption,#main .ss-cap{font:400 14px/1.45 var(--osg-sans);color:var(--osg-slate);margin:8px 0 0}
+.ss-chapter{min-height:88vh;padding:9vh 0 7vh}
+.ss-chapter:first-child{padding-top:7vh}
+.ss-chapter:last-child{min-height:100vh}
+#main .kicker{margin:0 0 14px}
+#main h1{font:400 clamp(38px,4.3vw,62px)/1.04 var(--osg-serif);letter-spacing:-.02em;margin:0 0 22px;text-wrap:balance}
+#main h2{font:400 clamp(28px,2.6vw,38px)/1.14 var(--osg-serif);letter-spacing:-.01em;margin:0 0 18px}
+#main h3{font:600 16px/1.4 var(--osg-sans);margin:28px 0 6px}
+#main p{margin:0 0 1.05em;max-width:34em}
+#main .ss-lead{font-size:1.16em;line-height:1.5}
+.ss-aim{border:1px solid var(--osg-line);border-left:3px solid var(--osg-teal);background:var(--osg-teal-soft);border-radius:var(--osg-r);padding:16px 18px;margin:26px 0;max-width:36em}
+#main .ss-aim h2{font:600 14px/1.4 var(--osg-sans);letter-spacing:0;color:var(--osg-teal-ink);margin:0 0 2px}#main .ss-aim p{font:400 17px/1.5 var(--osg-sans);margin:0 0 12px}#main .ss-aim p:last-child{font-size:15px;margin:0}.ss-aim a{color:var(--osg-teal-ink)}
+.ss-take{margin:0;padding-left:1.4em;max-width:34em}.ss-take li{margin-bottom:16px;padding-left:4px}.ss-take b{font-weight:600}
+#main .ss-next{border-left:3px solid var(--osg-teal);background:var(--osg-teal-soft);border-radius:var(--osg-r);padding:14px 18px;margin:26px 0 0;max-width:34em}
+.ss-reports{margin:26px 0;padding:0;list-style:none;border-top:1px solid var(--osg-line)}
+.ss-reports li{border-bottom:1px solid var(--osg-line);padding:14px 0;max-width:34em}
+.ss-reports b{display:block;font:600 14px/1.4 var(--osg-sans);color:var(--osg-slate)}
+#main .ss-madeup{font:400 16px/1.5 var(--osg-sans);border-left:3px solid var(--osg-teal);padding:2px 0 2px 14px}
+#main .ss-care{font:400 16px/1.5 var(--osg-sans);background:var(--osg-copper-soft);padding:14px 16px;border-radius:var(--osg-r);margin:24px 0;max-width:36em}
+#main sup{line-height:0}#main sup a{font:600 .68em var(--osg-sans);color:var(--osg-teal-ink);text-decoration:none;padding:4px 3px}
+.ss-back a{color:var(--osg-teal-ink)}
+#main fieldset{border:1px solid var(--osg-line-2);background:var(--osg-surface);border-radius:var(--osg-r);padding:14px 16px 12px;margin:22px 0;max-width:36em;font:400 16px/1.45 var(--osg-sans);min-width:0}
+#main legend{font-weight:600;padding:0 6px;margin-left:-6px}
+.ss-opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ss-opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--osg-control);border-radius:var(--osg-r);padding:9px 14px;min-height:44px;cursor:pointer}
+.ss-opts label:has(input:checked){border-color:var(--osg-teal);background:var(--osg-teal-soft);font-weight:600}
+#main #ss-fb{margin:8px 0 0;min-height:1.45em}
+.ss-btn{font:600 15px/1.2 var(--osg-sans);color:var(--osg-teal-ink);background:var(--osg-surface);border:1px solid var(--osg-teal);border-radius:var(--osg-r);padding:11px 16px;min-height:44px;cursor:pointer}
+.ss-btn:hover{background:var(--osg-teal-soft)}.ss-btns{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 1.3em}
+html:not(.ss-js) .ss-needjs{display:none}
+#main table{border-collapse:collapse;font:400 15px/1.4 var(--osg-sans);font-variant-numeric:tabular-nums;width:100%}
+#main caption{text-align:left;font-weight:600;padding-bottom:8px}
+#main :is(th,td){text-align:right;padding:8px 10px;border-bottom:1px solid var(--osg-line);vertical-align:bottom}#main td{white-space:nowrap}#main :is(th,td):first-child{text-align:left;padding-left:0}#main th{font-weight:600;color:var(--osg-slate)}
+.ss-plan{max-width:36em;margin:20px 0 24px}
+.ss-scroll{overflow-x:auto}
+/* figure furniture */
+.ss-top{position:absolute;z-index:2;left:0;right:0;top:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 20px 0}
+#main .ss-top p{margin:0;font:400 14px/1.35 var(--osg-sans);color:var(--osg-on-dark-muted)}.ss-top strong{display:block;font-size:19px;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.ss-views{pointer-events:auto;display:flex;gap:6px;flex:none}
+.ss-stage button{font:600 13px/1 var(--osg-sans);color:var(--osg-on-dark);background:#1a2b45;border:1px solid #6f85a0;border-radius:var(--osg-r);min-height:38px;padding:0 12px;cursor:pointer}
+.ss-stage button:hover{background:#263c5d}.ss-stage button[aria-pressed=true]{background:var(--osg-on-dark);color:var(--osg-dark);border-color:var(--osg-on-dark)}
+.ss-stage button:disabled{opacity:.55;cursor:default}
+#main .ss-stage :focus-visible{outline-color:var(--osg-copper-light)}
+.ss-canvas{flex:1;min-height:0;position:relative}
+.ss-canvas canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.ss-canvas canvas:active{cursor:grabbing}
+.ss-controls{padding:10px 20px 6px;border-top:1px solid #2c4362}
+.ss-controls[hidden]{display:none}
+.ss-controls label{font:600 15px/1.3 var(--osg-sans);display:block}
+.ss-row{display:flex;align-items:center;gap:10px}
+.ss-row input{flex:1;min-width:0;height:44px;margin:0;accent-color:#5ad6c8}
+.ss-stage .ss-step{min-width:44px;min-height:44px;font-size:20px;padding:0}
+.ss-stage #ss-reset{min-height:44px}
+#main .ss-read{margin:0;padding:8px 20px 16px;font:400 15px/1.45 var(--osg-sans);color:var(--osg-on-dark);max-width:none;font-variant-numeric:tabular-nums;min-height:68px}
+.ss-read b{color:#5ad6c8}.ss-read i{font-style:normal;font-weight:700;color:#fff}
+#main #ss-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.ss-back{background:var(--osg-surface);border-top:1px solid var(--osg-line);padding:64px clamp(20px,6vw,96px) 72px}
+.ss-back>div{max-width:900px;margin:auto}#main .ss-back :is(p,li){font:400 16px/1.6 var(--osg-sans);max-width:44em}
+.ss-back ol{padding-left:1.3em}.ss-back li{margin-bottom:12px;overflow-wrap:anywhere}
+#main .ss-foot{color:var(--osg-slate)}
+/* narrow: the figure sits above the words */
+@media (max-width:819px) and (max-aspect-ratio:13/10) and (min-height:481px){
+ #main{font-size:18px}.ss-wrap{display:flex;flex-direction:column}
+ .ss-stage{order:-1;flex:none;align-self:stretch;height:47vh;height:47svh;min-height:322px;z-index:20}
+ .ss-story{padding:0 20px;display:flow-root}.ss-chapter{min-height:0;padding:44px 0 56px}.ss-chapter:first-child{padding-top:30px}
+ .ss-chapter:last-child{min-height:62vh}
+ .ss-top{padding:6px 10px 0}#main .ss-top p{font-size:12px;white-space:nowrap}.ss-top strong{font-size:14.5px;line-height:18px}
+ .ss-views{gap:4px}#ss-rv{display:none}.ss-stage button{min-height:32px;padding:0 8px;font-size:12px}
+ .ss-controls{padding:2px 10px 0}.ss-controls label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .ss-stage .ss-step{min-width:44px;min-height:40px}.ss-row input{height:40px}
+ #main .ss-read{padding:2px 10px 7px;font-size:12.5px;line-height:1.35;min-height:41px}
+}
+/* very small windows, such as a laptop zoomed to 200%: figures sit in the text, the live one inside its own chapter */
+@media (max-width:599px) and (max-height:480px){
+ .ss-js .ss-still{display:block}.ss-js .ss-wrap{display:block}.ss-stage{position:relative;top:0;height:470px;min-height:0;margin:20px 0}.ss-top{padding:10px 12px 0}.ss-top strong{font-size:15px}.ss-stage .ss-views button{min-height:32px;padding:0 9px;font-size:12px}.ss-js #take-away .ss-still{display:none}
+ .ss-story{padding:0 18px}.ss-chapter{min-height:0!important;padding:34px 0}
+}
+/* phone on its side */
+@media (max-height:520px) and (min-width:600px) and (min-aspect-ratio:13/10){
+ #main{font-size:17px}.ss-story{padding:0 22px}.ss-top{padding:6px 12px 0}#main .ss-top p{font-size:12px}.ss-top strong{font-size:14px}
+ .ss-stage button{min-height:32px;padding:0 9px;font-size:12px}.ss-controls{padding:0 12px}.ss-controls label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .ss-stage .ss-step{min-height:36px;min-width:44px}.ss-stage #ss-reset{min-height:36px}.ss-row input{height:36px}#main .ss-read{padding:0 12px 6px;font-size:12.5px;line-height:1.35;min-height:38px}
+ #main h1{font-size:34px}#main h2{font-size:26px}
+}
+@media (max-width:430px){.ss-stage .ss-long{display:none}#main table{font-size:14px}#main :is(th,td){padding:7px 6px}}
+/* printing: still figures, and the safety line repeated on every sheet as a table heading */
+@media print{.ss-stage,.ss-needjs,.osg-skip,.ss-page .osg-bar{display:none!important}.ss-wrap{display:block}.ss-js .ss-still,.ss-still{display:block!important;break-inside:avoid}
+ .ss-page{display:table;width:100%;font-size:11pt}.ss-page .osg-shell{display:table-header-group;break-inside:avoid;position:static}.ss-page #main{display:table-row-group;font-size:11pt}
+ .ss-chapter{min-height:0!important;padding:4mm 0}.ss-still svg{max-height:85mm}@page{margin:14mm}#main :is(h2,h3){break-after:avoid}.ss-back{padding:8mm 0}}
+@media (prefers-reduced-motion:no-preference){html:has(.ss-page){scroll-behavior:smooth}}
