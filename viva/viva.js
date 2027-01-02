@@ -263,15 +263,27 @@
 
   // all cards are listed in the page itself; this filters them and, with a kept record, shows what is due
   const rows = [...document.querySelectorAll("#v-list li")].map((li) => ({ li, card: V.cards.find((c) => c.slug === li.dataset.slug) })).filter((r) => r.card);
+  // Preserve the server-rendered links (including week names without JS). Group
+  // visible results by week, keeping each link's full accessible name.
+  rows.forEach(({ li }) => {
+    const a = li.querySelector("a");
+    a.setAttribute("aria-label", a.textContent);
+    a.textContent = a.textContent.replace(/^Week \d+:\s*/, "");
+  });
   const fold = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2019']/g, "'").replace(/\bpediatric/g, "paediatric");
   function list() {
     const today = sgtDay(Date.now()), words = fold($("v-search").value).split(/[\s,]+/).filter(Boolean);
     const hit = (c) => { const t = fold([c.title, c.slug.replace(/-/g, " "), c.exam_angle, ...c.aliases].join(" ")); return words.every((x) => t.includes(x)); };
     const found = rows.filter((r) => hit(r.card)).length;
-    let due = 0;
+    let due = 0, shownWeek = null;
     rows.forEach(({ li, card: c }) => {
       li.hidden = found > 0 && !hit(c);   // nothing found: keep the whole list so there is always a way on
-      li.querySelectorAll(".v-tag").forEach((t) => t.remove());
+      li.querySelectorAll(".v-tag,.v-week").forEach((t) => t.remove());
+      if (!li.hidden && c.week !== shownWeek) {
+        const heading = el("span", `Week ${c.week}`, "v-week");
+        heading.setAttribute("aria-hidden", "true"); // every link already includes its week
+        li.prepend(heading); shownWeek = c.week;
+      }
       if (c === card) li.querySelector("a").setAttribute("aria-current", "page");
       const k = kept && kept[c.slug];
       if (k) { const isDue = k.due <= today; if (isDue) due++; li.append(el("span", isDue ? "due now" : `next ${fmt(new Date(k.due))}`, "v-tag" + (isDue ? " due" : ""))); }

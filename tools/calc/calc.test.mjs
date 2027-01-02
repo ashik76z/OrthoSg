@@ -514,3 +514,17 @@ test("Epiphysiodesis: the page offers fictional presets only, with no free entry
   assert.equal(C.EPI_PRESETS.length, 3);
   for (const p of C.EPI_PRESETS) assert.equal(C.epiphysiodesisTiming(p.values).valid, T, p.id);
 });
+
+
+test("SCFE imaging safety note precedes inputs and is referenced when unstable", () => {
+  const section = page.match(/<section class="wrap c-calc" id="scfe"[\s\S]*?<\/section>/)[0];
+  assert.ok(section.indexOf('id="scfe-imaging-safety"') >= 0);
+  assert.ok(section.indexOf('id="scfe-imaging-safety"') < section.indexOf('data-calc="scfe"'));
+  assert.match(section, /If acute or unstable SCFE is suspected, avoid frog-leg positioning; use an AP pelvis and cross-table lateral instead\./);
+  assert.match(section, /Southwick angle cannot be measured on that cross-table lateral/);
+  assert.match(section, /aria-describedby="scfe-imaging-safety out-scfe"/);
+  assert.match(section, /posna\.org/);
+  assert.match(section, /rch\.org\.au/);
+  const script = readFileSync(join(ROOT, "calc/calc.js"), "utf8");
+  assert.match(script, /if \(l\.stability === 'unstable'\) lines\.push\(el\('p', 'For imaging safety, see the note above\.'\)\);/);
+});

@@ -122,3 +122,51 @@ test("audit feedback links prefill the matching existing module, without changin
   }
   assert.match(rd("about.html"), /aggregate for educational service audit/);
 });
+
+// The four approved reading editions change only paper, never semantic or darkroom colours.
+test("weekly reading palette turns over at Monday midnight SGT, with a continuous four-week cycle", () => {
+  const js = rd("shell.js");
+  const run = (date, pathname = "/", noindex = false, hasShell = true) => {
+    const root = { dataset: {}, style: { setProperty() {} } };
+    const shell = { querySelector: () => null, offsetHeight: 80 };
+    const document = { documentElement: root, querySelector: (s) => s === ".osg-shell" ? (hasShell ? shell : null) : (noindex ? {} : null) };
+    const Clock = class extends Date { static now() { return Date.parse(date); } };
+    vm.runInNewContext(js, { document, Date: Clock, location: { pathname }, navigator: {}, addEventListener() {} });
+    return root.dataset.osgPalette;
+  };
+  assert.equal(run("2026-12-01T00:00:00Z"), "ivory");
+  assert.equal(run("2027-01-03T15:59:59.999Z"), "ivory");
+  assert.equal(run("2027-01-03T16:00:00.000Z"), "mist");
+  assert.equal(run("2027-01-10T16:00:00.000Z"), "sage");
+  assert.equal(run("2027-01-17T16:00:00.000Z"), "pearl");
+  assert.equal(run("2027-01-24T16:00:00.000Z"), "ivory");
+  // Not ISO week-number modulo 4: the cycle never skips or repeats at new year.
+  assert.equal(run("2027-12-26T16:00:00.000Z"), "ivory");
+  assert.equal(run("2028-01-02T16:00:00.000Z"), "mist");
+  for (const path of ["/", "/about.html", "/viva", "/finals", "/tools", "/lab/draw-the-line/", "/lab/weak-spots/", "/research/", "/ai-playbook/", "/lesson/scoliosis/", "/lesson/supracondylar/"]) {
+    assert.equal(run("2027-01-10T16:00:00Z", path), "sage", path);
+  }
+  for (const path of ["/games", "/games/", "/games/comet-reef/", "/fellowship", "/fellowship/", "/faculty", "/parallax/", "/slides/", "/api/faculty"]) {
+    assert.equal(run("2027-01-10T16:00:00Z", path), undefined, path);
+  }
+  assert.equal(run("2027-01-10T16:00:00Z", "/404.html", true), undefined);
+  assert.equal(run("2027-01-10T16:00:00Z", "/lesson/scoliosis/tutor/", true), undefined);
+  assert.equal(run("2027-01-10T16:00:00Z", "/", false, false), undefined);
+});
+
+test("the four approved paper colours pass contrast and preserve the original fallback and darkroom", () => {
+  const css = rd("tokens.css");
+  const editions = Array.from(css.matchAll(/:root\[data-osg-palette="([^"]+)"\]\{(--osg-paper):(#[0-9a-f]{6})\}/g), m => [m[1], m[3]]);
+  assert.deepEqual(editions, [["ivory","#fff7ed"],["mist","#e6fbff"],["sage","#f3fbe0"],["pearl","#f8f6fc"]]);
+  assert.equal((css.match(/data-osg-palette=/g) ?? []).length, 4);
+  assert.match(css, /@media screen\s*\{\s*:root\[data-osg-palette=/);
+  assert.match(css, /--osg-paper:#f8f7f3;--osg-surface:#fff/);
+  assert.match(css, /--osg-dark:#0b1628;--osg-dark-2:#11262f/);
+  const lum = (hex) => hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((n, x, i) => n + x * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const [name, paper] of editions) {
+    for (const key of ["ink", "slate", "teal", "teal-ink", "copper-ink", "ok", "bad", "amber-ink", "focus"]) {
+      const colour = css.match(new RegExp("--osg-" + key + ":(#[0-9a-f]{6})"))[1];
+      assert.ok((lum(paper) + .05) / (lum(colour) + .05) >= 4.5, name + ": " + key);
+    }
+  }
+});
