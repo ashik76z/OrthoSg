@@ -234,7 +234,8 @@
     svgEl('text', { class: 'dl-err-lab', x: f1(a.label.x), y: f1(a.label.y) }, g).textContent = `${a.deg}\u00b0`;
     return a.deg;
   }
-  const said = (...ps) => out.replaceChildren(...ps.map((p) => txt('p', p)));
+  // Presentation state only: the same feedback text and scoring paths.
+  const said = (...ps) => { out.dataset.feedback = 'review'; out.replaceChildren(...ps.map((p) => txt('p', p))); };
   const add = (...ps) => out.append(...ps.map((p) => txt('p', p)));
 
   // ---------- round lifecycle ----------
@@ -242,6 +243,7 @@
   function start() {
     clearTimers(); close3d();
     bones.replaceChildren(); labels.replaceChildren(); glowG.replaceChildren(); overlay.replaceChildren(); ink.replaceChildren(); answers.replaceChildren(); out.replaceChildren();
+    delete out.dataset.feedback; btnHint.classList.remove('dl-hint-used');
     lines = []; arc = null; tapOrder = []; state = 'draw'; mode = 'scored'; hintTier = 0; vbEls = [];
     bsc = D[drill](seed);
     const v = tol().vary ? D.variant(seed) : D.IDENTITY;
@@ -342,6 +344,7 @@
   btnHint.addEventListener('click', () => {
     if (state !== 'draw' || hintTier >= 2) return;
     close3d(); hintTier += 1; if (mode === 'scored') mode = 'hinted';
+    out.dataset.feedback = 'hint'; btnHint.classList.add('dl-hint-used');
     if (hintTier === 1) { add(`Hint: ${D.hintText(drill)}`); btnHint.textContent = 'Stronger hint'; }
     else { glow(D.hintGlow(sc, tapOrder)); add(drill === 'critoe' ? 'Glowing: the next centre in the usual order.' : 'Glowing: the structure to draw along.'); btnHint.disabled = true; }
     add('This figure will be recorded as hinted.');
@@ -354,6 +357,7 @@
     tally = D.recordAttempt(tally, drill, { mode: 'shown' }); keepTally(); renderTally();
     ink.replaceChildren(); glowG.replaceChildren();
     const steps = D.demoSteps(sc), still = reducedMotion();
+    out.dataset.feedback = 'demo';
     out.replaceChildren(txt('p', 'Worked demonstration. This figure is marked as shown and does not count towards your score.'));
     const ol = txt('ol', '', 'dl-steps'); out.append(ol);
     const run = (i) => {
