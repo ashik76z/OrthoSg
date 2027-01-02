@@ -46,6 +46,13 @@ html:not(.js) .actions{display:none}
 .where li{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:baseline;font-size:15px;color:#aebbcc}
 .where a{color:#9fd8d2;font-weight:700;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
 
+.school-guide{margin:24px 0 0;max-width:58em;border-block:1px solid var(--line);font-size:16px}
+.school-guide summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
+.school-guide p{margin:8px 0;max-width:65ch}
+.school-guide ul{padding-left:24px;margin:12px 0}
+.school-guide li+li{margin-top:12px}
+.school-guide a{text-underline-offset:3px}
+
 .habits{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:64px;padding:80px 0 40px}
 .habits h2{font-size:clamp(28px,3vw,38px);line-height:1.1}
 .habits ol{margin:0;padding:0;list-style:none;counter-reset:h;border-top:2px solid var(--ink)}

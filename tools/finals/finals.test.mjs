@@ -74,7 +74,7 @@ test("the dropdown keeps exact topic text as the value and shows the tier in the
 test("can't-miss topics are real topics, flagged in the dropdown and suggested first", () => {
   const src = JSON.parse(rd("content/finals/domains.json"));
   const all = new Set(ds.flatMap((d) => d.topics));
-  assert.ok(src.cant_miss.length >= 10);
+  assert.equal(src.cant_miss.length, 19);
   for (const t of src.cant_miss) assert.ok(all.has(t), t);
   assert.match(selectHtml(ds), /compartment syndrome · must see · can’t miss<\/option>/);
   assert.match(rd("finals/finals.js"), /can’t-miss topic not yet practised/);
@@ -107,4 +107,58 @@ test("all 11 copy-ready prompts remain task-led, concise and independently priva
   assert.match(prompts[4], /do not claim to be showing or interpreting an image/);
   assert.match(prompts[9], /Do not rate my understanding/);
   assert.match(prompts[10], /non-identifying carry-over summary/);
+});
+
+test("public school guide is a single collapsed source list, with exact verified public links and no school-specific exam claim", () => {
+  const guides = page.match(/<details id="school-guide" class="school-guide">[\s\S]*?<\/details>/g);
+  assert.equal(guides?.length, 1);
+  const guide = guides[0];
+  assert.doesNotMatch(guide, /<details[^>]*\bopen\b|<(?:script|iframe|img|form|input)\b|<a[^>]*href="\//i);
+  assert.deepEqual([...guide.matchAll(/<strong>([^<]+)<\/strong>/g)].map(m=>m[1]), [
+    "Yong Loo Lin School of Medicine (YLL)", "Lee Kong Chian School of Medicine (LKCMedicine)", "Duke-NUS Medical School"
+  ]);
+  assert.deepEqual([...guide.matchAll(/href="([^"]+)"/g)].map(m=>m[1]), [
+    "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-loo-lin-school-of-medicine-including-nursing/undergraduate-education/",
+    "https://medicine.nus.edu.sg/os/undergraduate/year3.html",
+    "https://medicine.nus.edu.sg/os/undergraduate/year5.html",
+    "https://www.ntu.edu.sg/medicine/education/bachelor-of-medicine-and-bachelor-of-surgery-(mbbs)/educational-quality-assurance",
+    "https://www.ntu.edu.sg/medicine/news-events/news/detail/the-new-ntu-mbbs-nurturing-future-ready-doctors-with-a-heart-for-patients",
+    "https://www.duke-nus.edu.sg/education/our-programmes/md-programme",
+    "https://www.duke-nus.edu.sg/education/our-programmes/md-programme/course-description/advanced-clinical-rotations"
+  ]);
+  assert.match(guide, /up to 2027.*graduating from 2028/);
+  assert.match(guide, /Years 4 and 5.*Imperial–NTU MBBS.*2029/);
+  assert.match(guide, /four-year graduate-entry MD.*final-year advanced clinical rotations.*musculoskeletal/);
+  assert.match(guide, /independent, not affiliated with or endorsed by any school/);
+  assert.match(guide, /not an official syllabus or assessment specification/);
+  assert.doesNotMatch(page.replace(guide, ""), /Duke-NUS|\bYLL\b|LKCMedicine|\bNTU\b|https?:\/\/(?:[^/"]*\.)?(?:nus|ntu|duke-nus)\.edu\.sg/i);
+});
+
+test("existing prompt formats rehearse practical communication, perioperative reasoning and rehabilitation without clinical claims", () => {
+  const p = id => page.match(new RegExp('id="p-' + id + '"[\\s\\S]*?<p class="prompt">([\\s\\S]*?)</p>'))[1];
+  const history = p("history"), oncall = p("oncall"), teach = p("teach");
+  assert.match(history, /simulated consent and shared decision explanation: options, benefits, risks, uncertainties/);
+  assert.match(history, /Check clarity and understanding/);
+  assert.match(oncall, /fictional preoperative assessment or postoperative review/);
+  assert.match(oncall, /what needs senior review, how I would escalate safely/);
+  assert.match(oncall, /SBAR \(situation, background, assessment, recommendation\) handover/);
+  assert.match(teach, /rehabilitation goals, functional recovery and team roles in a fictional case/);
+  for(const text of [history,oncall,teach]) {
+    assert.match(text,/fictional cases only; never request real patient details or images/);
+    assert.match(text,/Education only, not clinical advice/);
+    assert.match(text,/no answers, no rating/);
+  }
+});
+
+test("priority labels are editorial study aids; all topic values and 19 flags remain intact", () => {
+  assert.equal(options.length - 1, 163);
+  assert.match(page, /OrthoSG editorial priorities, not school requirements/);
+  assert.match(page, /Must see:<\/strong> seek supervised exposure if available/);
+  assert.match(page, /must know:<\/strong> core revision/);
+  assert.match(page, /good to know:<\/strong> wider study/);
+  assert.match(page, /The 19 can&rsquo;t-miss topics flag safety-focused revision, not a complete list of clinical red flags/);
+  const js = rd("finals/finals.js");
+  assert.match(js, /OrthoSG study priority:/);
+  assert.match(js, /Editorial can’t-miss flag for safety-focused revision/);
+  assert.match(js, /OrthoSG can’t-miss topic not yet practised/);
 });
